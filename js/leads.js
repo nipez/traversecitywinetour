@@ -269,6 +269,13 @@
           <input type="hidden" name="operator" id="tourQuoteOperator" value="">
           <input type="hidden" name="itinerary" id="tourQuoteItinerary" value="">
           <input type="hidden" name="planner_url" id="tourQuotePlannerUrl" value="">
+          <input type="hidden" name="transport_type" id="tourQuoteTransportType" value="">
+          <input type="hidden" name="duration_hours" id="tourQuoteDurationHours" value="">
+          <input type="hidden" name="winery_stops" id="tourQuoteWineryStops" value="">
+          <input type="hidden" name="area" id="tourQuoteArea" value="">
+          <input type="hidden" name="estimate_total" id="tourQuoteEstimateTotal" value="">
+          <input type="hidden" name="estimate_per_person" id="tourQuoteEstimatePerPerson" value="">
+          <input type="hidden" name="estimate_breakdown" id="tourQuoteEstimateBreakdown" value="">
           <div class="form-row">
             <div class="form-group">
               <label for="tour-quote-name">Name</label>
@@ -358,6 +365,7 @@
     const interest = opts.interest || "";
     const plannerStop = opts.plannerStop || winerySlug || venueSlug || "";
     const stopName = winery || venue || "";
+    const estimator = opts.estimator && typeof opts.estimator === "object" ? opts.estimator : null;
     const label =
       opts.label ||
       winery ||
@@ -373,17 +381,21 @@
           : interest
             ? interest + " quote"
             : "Guided wine tour quote");
-    const summaryLabel = interest && !winery && !venue
-      ? "Tour interest"
-      : stopName
-        ? "Driver quote stop"
-        : "Guided visit including";
+    const summaryLabel = estimator
+      ? "Cost estimate inputs"
+      : interest && !winery && !venue
+        ? "Tour interest"
+        : stopName
+          ? "Driver quote stop"
+          : "Guided visit including";
     const itinerary = stopName ? "1. " + stopName : "";
     const plannerUrl = plannerStop ? plannerUrlForStop(plannerStop) : "";
 
-    const quoteTitle = stopName
-      ? "Request a driver quote"
-      : "Request a tour quote";
+    const quoteTitle = estimator
+      ? "Get an exact quote"
+      : stopName
+        ? "Request a driver quote"
+        : "Request a tour quote";
     overlay.querySelector("#tourQuoteTitle").textContent = quoteTitle;
     const submitBtn = overlay.querySelector("#tourQuoteForm .form-submit");
     if (submitBtn) submitBtn.textContent = quoteTitle;
@@ -398,6 +410,24 @@
     overlay.querySelector("#tourQuoteOperator").value = operator;
     overlay.querySelector("#tourQuoteItinerary").value = itinerary;
     overlay.querySelector("#tourQuotePlannerUrl").value = plannerUrl;
+    overlay.querySelector("#tourQuoteTransportType").value =
+      (estimator && estimator.transport_type) || "";
+    overlay.querySelector("#tourQuoteDurationHours").value =
+      (estimator && estimator.duration_hours) || "";
+    overlay.querySelector("#tourQuoteWineryStops").value =
+      (estimator && estimator.winery_stops) || "";
+    overlay.querySelector("#tourQuoteArea").value = (estimator && estimator.area) || "";
+    overlay.querySelector("#tourQuoteEstimateTotal").value =
+      (estimator && estimator.estimate_total) || "";
+    overlay.querySelector("#tourQuoteEstimatePerPerson").value =
+      (estimator && estimator.estimate_per_person) || "";
+    overlay.querySelector("#tourQuoteEstimateBreakdown").value =
+      (estimator && estimator.estimate_breakdown) || "";
+
+    if (opts.partySize) {
+      const partyInput = overlay.querySelector("#tour-quote-party");
+      if (partyInput) partyInput.value = opts.partySize;
+    }
 
     overlay.classList.add("show");
     document.body.style.overflow = "hidden";
@@ -440,6 +470,10 @@
     document.querySelectorAll("form[data-lead-form]").forEach(wireLeadForm);
     wireTourQuoteTriggers();
   }
+
+  // Used by js/tour-cost-estimator.js and data-tour-quote triggers.
+  window.openTourQuoteModal = openTourQuoteModal;
+  window.closeTourQuoteModal = closeTourQuoteModal;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

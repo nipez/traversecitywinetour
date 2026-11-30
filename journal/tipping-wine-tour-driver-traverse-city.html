@@ -365,6 +365,8 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 
 <p>Tipping on a Traverse City wine tour is mostly settled once you know whether gratuity is already in the booking and you have agreed on 15–20% of the fare for the driver who carried the day. Settle the plan with your group, bring cash or confirm an app, tip tasting-room staff on their own merits, and keep the focus where it belongs — on the pours along Old Mission and Leelanau.</p>
 
+<div id="cost-estimator" data-cost-estimator style="margin: 40px 0 8px;"></div>
+
 </div>
 <footer>
   <div class="footer-inner">
@@ -404,5 +406,7 @@ const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
 </script>
 <script src="/js/leads.js" defer></script>
+<script src="/js/tour-cost-ranges.js" defer></script>
+<script src="/js/tour-cost-estimator.js" defer></script>
 </body>
 </html>

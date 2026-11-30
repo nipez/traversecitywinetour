@@ -357,7 +357,11 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="section-divider"></div>
   </div>
   <p style="font-size:1rem;line-height:1.75;color:var(--text);margin-bottom:16px;">Searches for “Traverse City wine tours” used to split across the homepage, this page, and the <a href="/wine-tour-guides/" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">wine tour guides hub</a>. This page is the primary landing: operator styles, sourced price ranges, Old Mission vs Leelanau, and links into specific <a href="/tours/" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">bookable tour days</a>. The guides hub stays the deep 21-company directory; the homepage keeps the overview and quote modal.</p>
-  <p style="font-size:0.95rem;line-height:1.7;color:var(--text-light);margin:0;">We do not invent rates. Figures below are published on operator sites already cited in our guides — always reconfirm before you deposit. Tasting fees are usually paid separately at each winery.</p>
+  <p style="font-size:0.95rem;line-height:1.7;color:var(--text-light);margin:0;">We do not invent rates. Figures below are published on operator sites already cited in our guides — always reconfirm before you deposit. Tasting fees are usually paid separately at each winery. Prefer a quick planning range for your group? Use the <a href="#cost-estimator" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">cost estimator</a> first, then request an exact quote.</p>
+</section>
+
+<section id="cost-estimator" style="padding: 28px 40px 10px; max-width: 1000px; margin: 0 auto;">
+  <div data-cost-estimator></div>
 </section>
 
 <section style="padding: 20px 40px 10px; max-width: 1000px; margin: 0 auto;">
@@ -623,6 +627,8 @@ window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scr
 const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)';}});},{threshold:0.1});
 document.querySelectorAll('.winery-card,.article-card,.plan-card,.tour-card,.stay-card,.pricing-card,.fade-in,.journal-card,.pen-card').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity 0.6s ease, transform 0.6s ease';obs.observe(el);});
 </script><script src="/js/leads.js" defer></script>
+<script src="/js/tour-cost-ranges.js" defer></script>
+<script src="/js/tour-cost-estimator.js" defer></script>
 <script>
 document.querySelectorAll('[data-operator]').forEach(function (link) {
   link.addEventListener('click', function () {

@@ -36,6 +36,14 @@ export const PAYLOAD_FIELDS = {
     "venue_type",
     "interest",
     "message",
+    // Cost estimator (js/tour-cost-estimator.js) → quote lead details
+    "transport_type",
+    "duration_hours",
+    "winery_stops",
+    "area",
+    "estimate_total",
+    "estimate_per_person",
+    "estimate_breakdown",
   ],
   // plan-your-day "Email me this plan" — shareable URL + optional
   // group size/date. newsletter_opt_in is opt-in only (never default).
@@ -175,7 +183,10 @@ export function parseLeadBody(text) {
     : raw;
   const payload = {};
   for (const field of PAYLOAD_FIELDS[type] || []) {
-    const max = field === "notes" || field === "message" ? MAX_NOTES : MAX_FIELD;
+    const max =
+      field === "notes" || field === "message" || field === "estimate_breakdown" || field === "itinerary"
+        ? MAX_NOTES
+        : MAX_FIELD;
     const value = cleanText(payloadIn[field] ?? raw[field], max);
     if (value) payload[field] = value;
   }

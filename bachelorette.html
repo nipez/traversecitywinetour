@@ -588,8 +588,14 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     </div>
 
     <div class="transport-cta-note">
-      <p>Not sure which operator is right for your group? <a href="#planner" style="color:var(--gold-light);">Fill out the planning form below</a> and we'll match you with the best fit.</p>
+      <p>Not sure which operator is right for your group? <a href="#planner" style="color:var(--gold-light);">Fill out the planning form below</a> and we'll match you with the best fit — or <a href="#cost-estimator" style="color:var(--gold-light);">estimate the day cost</a> first.</p>
     </div>
+  </div>
+</section>
+
+<section id="cost-estimator" style="padding: 72px 40px; background: var(--cream);">
+  <div style="max-width: 1000px; margin: 0 auto;">
+    <div data-cost-estimator></div>
   </div>
 </section>
 
@@ -1199,5 +1205,7 @@ document.querySelectorAll('.jump-nav a, .bach-hero-buttons a').forEach(a => {
 </script>
 
 <script src="/js/leads.js" defer></script>
+<script src="/js/tour-cost-ranges.js" defer></script>
+<script src="/js/tour-cost-estimator.js" defer></script>
 </body>
 </html>
