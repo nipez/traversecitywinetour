@@ -62,10 +62,16 @@ Notify is best-effort: a failed email never blocks a successful form submission.
 - `generate.py` — static site generator (inline CSS, sized SVGs) that originally built the HTML from winery JSON
 - `sitemap.xml`, `sitemap.html`
 - `privacy.html` — privacy policy for form submissions
-- `js/leads.js` — shared form client
+- `js/leads.js` — shared form client (newsletter, tour quotes, itinerary)
+- `js/tour-cost-ranges.js` — editable planning dollar bands for the group cost estimator
+- `js/tour-cost-estimator.js` — “What will our wine tour cost?” UI (mounts on `[data-cost-estimator]`)
 - `functions/api/leads.js` — Pages Function that writes leads to D1 and best-effort emails Nick
 - `functions/_shared/notify.js` — Resend + optional webhook operator notify
 - `admin/leads.html` — token-gated inbox (not in the sitemap)
+
+### Cost estimator
+
+Embedded on `/wine-tours`, `/bachelorette`, and selected journal posts (first-timers tasting fees, tipping, group tour guide). Visitors set group size, hours, winery stops, peninsula, and transport; the widget shows transport + tasting + tip ranges and a **Get an exact quote** CTA that submits a normal `tour` lead with estimator fields attached (visible in `/admin/leads`). Edit ranges in `js/tour-cost-ranges.js` only — no D1 migration or new env vars.
 
 ## generate.py
 
