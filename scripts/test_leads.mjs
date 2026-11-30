@@ -189,6 +189,59 @@ assert.equal(guideTour.lead.source_page, "/wine-tour-guides/private-group-tours"
 
 expectError({ type: "tour", email: "a@b.com", consent: true }, "Name is required");
 
+const estimatorTour = parseLeadBody(JSON.stringify({
+  type: "tour",
+  email: "estimator@example.com",
+  name: "Jamie",
+  consent: true,
+  source_page: "/wine-tours",
+  payload: {
+    operator: "Cost estimator quote",
+    interest: "Wine tour cost estimate → exact quote",
+    party_size: "8",
+    preferred_date: "2026-09-19",
+    phone: "231-555-0177",
+    transport_type: "Sprinter / limo van",
+    duration_hours: "5",
+    winery_stops: "4",
+    area: "Leelanau Peninsula",
+    estimate_total: "$1,020 – $1,620",
+    estimate_per_person: "$128 – $203",
+    estimate_breakdown:
+      "Transport (Sprinter / limo van): $630 – $1,064 · Tasting fees (~4 stops × 8 guests): $160 – $480 · Tip (15–20% of transport): $95 – $213 · Total: $885 – $1,757 · Per person: $111 – $220",
+    message: "Hotel pickup downtown",
+    ignore_me: "nope",
+  },
+}));
+assert.equal(estimatorTour.lead.type, "tour");
+assert.equal(estimatorTour.lead.payload.operator, "Cost estimator quote");
+assert.equal(estimatorTour.lead.payload.transport_type, "Sprinter / limo van");
+assert.equal(estimatorTour.lead.payload.duration_hours, "5");
+assert.equal(estimatorTour.lead.payload.winery_stops, "4");
+assert.equal(estimatorTour.lead.payload.area, "Leelanau Peninsula");
+assert.equal(estimatorTour.lead.payload.estimate_total, "$1,020 – $1,620");
+assert.equal(estimatorTour.lead.payload.estimate_per_person, "$128 – $203");
+assert.match(estimatorTour.lead.payload.estimate_breakdown, /Transport \(Sprinter/);
+assert.equal(estimatorTour.lead.payload.party_size, "8");
+assert.equal(estimatorTour.lead.payload.ignore_me, undefined);
+assert.equal(estimatorTour.lead.source_page, "/wine-tours");
+
+const estimatorNotify = formatLeadNotify(
+  {
+    id: "lead-est-1",
+    type: "tour",
+    email: "estimator@example.com",
+    name: "Jamie",
+    source_page: "/wine-tours",
+    payload: estimatorTour.lead.payload,
+  },
+  "https://traversecitywinetour.com/admin/leads"
+);
+assert.match(estimatorNotify.subject, /Tour inquiry/);
+assert.match(estimatorNotify.text, /transport_type: Sprinter \/ limo van/);
+assert.match(estimatorNotify.text, /estimate_total: \$1,020/);
+assert.match(estimatorNotify.text, /Source page: \/wine-tours/);
+
 const itineraryLead = parseLeadBody(JSON.stringify({
   type: "itinerary",
   email: "TEST-itinerary@example.com",

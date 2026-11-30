@@ -136,6 +136,13 @@ export function formatLeadNotify(lead, adminUrl) {
     "itinerary",
     "planner_url",
     "newsletter_opt_in",
+    "transport_type",
+    "duration_hours",
+    "winery_stops",
+    "area",
+    "estimate_total",
+    "estimate_per_person",
+    "estimate_breakdown",
   ];
   const seen = new Set();
   const payloadLines = [];
