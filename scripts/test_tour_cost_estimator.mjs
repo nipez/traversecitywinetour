@@ -103,9 +103,19 @@ const dd = compute({
   area: "old-mission",
   transport: "designated_driver",
 });
-// 5-hour minimum at $59–$75/hr
+// 5-hour minimum at $59–$75/hr when 4 hrs selected
 assert.equal(dd.transportLow, 59 * 5);
 assert.equal(dd.transportHigh, 75 * 5);
+
+const ddFive = compute({
+  partySize: 4,
+  hours: 5,
+  stops: 3,
+  area: "old-mission",
+  transport: "designated_driver",
+});
+assert.equal(ddFive.transportLow, 59 * 5);
+assert.equal(ddFive.transportHigh, 75 * 5);
 
 const leelanau = compute({
   partySize: 6,
