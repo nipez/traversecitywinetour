@@ -6,6 +6,7 @@ export const LEAD_TYPES = new Set([
   "contact",
   "tour",
   "itinerary",
+  "event_submission",
 ]);
 
 export const PAYLOAD_FIELDS = {
@@ -54,6 +55,17 @@ export const PAYLOAD_FIELDS = {
     "itinerary",
     "planner_url",
     "newsletter_opt_in",
+  ],
+  // /events "Submit your event" — Nick reviews; never auto-published.
+  event_submission: [
+    "venue",
+    "venue_type",
+    "event_title",
+    "event_start",
+    "event_end",
+    "event_url",
+    "price",
+    "event_details",
   ],
 };
 
@@ -172,7 +184,8 @@ export function parseLeadBody(text) {
       type === "bach_kit" ||
       type === "advertise" ||
       type === "contact" ||
-      type === "tour") &&
+      type === "tour" ||
+      type === "event_submission") &&
     !name
   ) {
     return { error: "Name is required", status: 400 };
@@ -184,7 +197,11 @@ export function parseLeadBody(text) {
   const payload = {};
   for (const field of PAYLOAD_FIELDS[type] || []) {
     const max =
-      field === "notes" || field === "message" || field === "estimate_breakdown" || field === "itinerary"
+      field === "notes" ||
+      field === "message" ||
+      field === "estimate_breakdown" ||
+      field === "itinerary" ||
+      field === "event_details"
         ? MAX_NOTES
         : MAX_FIELD;
     const value = cleanText(payloadIn[field] ?? raw[field], max);
@@ -207,6 +224,21 @@ export function parseLeadBody(text) {
   if (type === "itinerary") {
     if (!payload.planner_url && !payload.itinerary) {
       return { error: "A plan link or itinerary is required", status: 400 };
+    }
+  }
+
+  if (type === "event_submission") {
+    if (!payload.venue) {
+      return { error: "Venue is required", status: 400 };
+    }
+    if (!payload.event_title) {
+      return { error: "Event title is required", status: 400 };
+    }
+    if (!payload.event_start) {
+      return { error: "Event start date is required", status: 400 };
+    }
+    if (!payload.event_details) {
+      return { error: "Event details are required", status: 400 };
     }
   }
 

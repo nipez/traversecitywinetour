@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wine Country Seasons | Traverse City Events Guide</title>
-<meta name="description" content="A seasonal guide to Traverse City wine country: blossom trail, cherry festival, harvest tastings, and winter wine rooms on Old Mission and Leelanau.">
+<title>Wine Country Events Calendar | Traverse City</title>
+<meta name="description" content="Dated Traverse City wine-country events on Old Mission and Leelanau — dinners, trail weekends, tastings, and festivals. Submit your winery event for review.">
 <link rel="canonical" href="https://traversecitywinetour.com/events">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -20,14 +20,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Wine Country Seasons | Traverse City Events Guide">
-<meta property="og:description" content="A seasonal guide to Traverse City wine country: blossom trail, cherry festival, harvest tastings, and winter wine rooms on Old Mission and Leelanau.">
+<meta property="og:title" content="Wine Country Events Calendar | Traverse City">
+<meta property="og:description" content="Dated Traverse City wine-country events on Old Mission and Leelanau — dinners, trail weekends, tastings, and festivals.">
 <meta property="og:url" content="https://traversecitywinetour.com/events">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wine Country Seasons | Traverse City Events Guide">
-<meta name="twitter:description" content="A seasonal guide to Traverse City wine country: blossom trail, cherry festival, harvest tastings, and winter wine rooms on Old Mission and Leelanau.">
+<meta name="twitter:title" content="Wine Country Events Calendar | Traverse City">
+<meta name="twitter:description" content="Dated Traverse City wine-country events on Old Mission and Leelanau — dinners, trail weekends, tastings, and festivals.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -44,10 +44,7 @@ html { scroll-behavior: smooth; }
 body { font-family: 'Outfit', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
 svg { flex-shrink: 0; }
 
-/* TOP BAR */
 .top-bar { background: var(--burgundy); color: var(--gold-light); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 0; text-align: center; }
-
-/* NAV */
 nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1px solid rgba(74,14,27,0.08); transition: box-shadow 0.3s; }
 nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-inner { max-width: 1340px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 80px; }
@@ -64,7 +61,6 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-cta::after { display: none !important; }
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
 
-/* PAGE HERO */
 .page-hero { position: relative; height: 45vh; min-height: 360px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
 .page-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .page-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(74,14,27,0.82) 0%, rgba(44,36,32,0.65) 50%, rgba(74,14,27,0.5) 100%); }
@@ -75,60 +71,29 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .page-hero h1 em { font-style: italic; color: var(--gold-light); }
 .page-hero-desc { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.6; color: rgba(245,240,232,0.8); margin-top: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
 
-/* BREADCRUMBS */
 .breadcrumbs { max-width: 1340px; margin: 0 auto; padding: 20px 40px; }
 .breadcrumbs a { font-size: 0.78rem; color: var(--text-light); text-decoration: none; transition: color 0.3s; }
 .breadcrumbs a:hover { color: var(--burgundy); }
 .breadcrumbs span { font-size: 0.78rem; color: var(--text-light); margin: 0 8px; }
 .breadcrumbs .current { font-size: 0.78rem; color: var(--burgundy); font-weight: 500; }
 
-/* SECTION HEADERS */
-.section-header { text-align: center; margin-bottom: 60px; }
-.section-tag { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-.section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; color: var(--burgundy); line-height: 1.15; }
-.section-divider { width: 60px; height: 1.5px; background: var(--gold); margin: 20px auto 0; }
-
-/* BUTTONS */
 .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--burgundy); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; border-radius: 4px; }
 .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-.btn-outline-dark { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--burgundy); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--burgundy); cursor: pointer; transition: all 0.3s; border-radius: 4px; }
+.btn-outline-dark { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--burgundy); padding: 14px 28px; font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--burgundy); cursor: pointer; transition: all 0.3s; border-radius: 4px; }
 .btn-outline-dark:hover { background: var(--burgundy); color: var(--cream); }
-.btn-burgundy { display: inline-flex; align-items: center; gap: 8px; background: var(--burgundy); color: var(--cream); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: background 0.3s; }
-.btn-burgundy:hover { background: var(--wine); }
-.btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--cream); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(245,240,232,0.35); cursor: pointer; transition: all 0.3s; }
-.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
 
-/* WINERY CARDS */
-.winery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.winery-card { background: var(--white); border-radius: 8px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; border: 1px solid rgba(74,14,27,0.06); text-decoration: none; color: inherit; display: block; }
-.winery-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(74,14,27,0.1); }
-.winery-img { height: 220px; background: var(--cream-dark); position: relative; overflow: hidden; }
-.winery-img-inner { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.5s; }
-.winery-card:hover .winery-img-inner { transform: scale(1.05); }
-.winery-badge { position: absolute; top: 16px; left: 16px; background: var(--burgundy); color: var(--gold-light); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: 3px; z-index: 2; }
-.winery-peninsula-tag { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.92); color: var(--burgundy); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 3px; z-index: 2; backdrop-filter: blur(6px); }
-.winery-info { padding: 28px; }
-.winery-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; color: var(--burgundy); margin-bottom: 6px; }
-.winery-type { font-size: 0.75rem; color: var(--text-light); letter-spacing: 0.04em; margin-bottom: 16px; }
-.winery-details { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(74,14,27,0.06); }
-.winery-detail { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--text-light); }
-.winery-detail svg { color: var(--gold); }
-.winery-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--burgundy); text-decoration: none; transition: gap 0.3s; }
-.winery-link:hover { gap: 10px; }
+.filter-btn { padding: 10px 20px; border: 1px solid var(--burgundy); background: transparent; color: var(--burgundy); font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: all 0.3s; }
+.filter-btn.active, .filter-btn:hover { background: var(--burgundy); color: var(--cream); }
 
-/* NEWSLETTER */
 .newsletter { background: var(--burgundy); padding: 80px 40px; text-align: center; }
 .newsletter-inner { max-width: 600px; margin: 0 auto; }
 .newsletter h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500; color: var(--cream); margin-bottom: 12px; }
 .newsletter p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: rgba(245,240,232,0.7); margin-bottom: 32px; }
 .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
-.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.3); background: rgba(255,255,255,0.06); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.88rem; border-radius: 4px; outline: none; transition: border-color 0.3s; }
+.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.3); background: rgba(255,255,255,0.06); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.88rem; border-radius: 4px; outline: none; }
 .newsletter-form input::placeholder { color: rgba(245,240,232,0.4); }
-.newsletter-form input:focus { border-color: var(--gold); }
-.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
-.newsletter-form button:hover { background: var(--gold-light); }
+.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; white-space: nowrap; }
 
-/* FOOTER */
 footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,240,232,0.6); }
 .footer-inner { max-width: 1340px; margin: 0 auto; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
@@ -141,48 +106,95 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
 .footer-col a { font-size: 0.88rem; color: rgba(245,240,232,0.5); text-decoration: none; transition: color 0.3s; }
 .footer-col a:hover { color: var(--gold-light); }
 .footer-bottom { border-top: 1px solid rgba(245,240,232,0.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
-.footer-bottom a { color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.3s; }
-.footer-bottom a:hover { color: var(--gold-light); }
+.footer-bottom a { color: rgba(245,240,232,0.4); text-decoration: none; }
 
-/* FILTER */
-.filter-btn { padding: 10px 24px; border: 1px solid var(--burgundy); background: transparent; color: var(--burgundy); font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: all 0.3s; }
-.filter-btn.active, .filter-btn:hover { background: var(--burgundy); color: var(--cream); }
+.events-wrap { max-width: 1100px; margin: 0 auto; padding: 24px 40px 80px; }
+.events-intro { font-size: 1.05rem; color: var(--text-light); line-height: 1.75; margin-bottom: 28px; max-width: 720px; }
+.events-toolbar { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: end; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid rgba(74,14,27,0.08); }
+.filter-group { display: flex; flex-direction: column; gap: 10px; }
+.filter-label { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.events-count { font-size: 0.88rem; color: var(--text-light); }
+.event-month { margin-bottom: 48px; }
+.event-month-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--burgundy); margin-bottom: 20px; font-weight: 500; }
+.event-grid { display: flex; flex-direction: column; gap: 16px; }
+.event-card { padding: 24px 28px; background: var(--cream); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; transition: transform 0.25s, box-shadow 0.25s; }
+.event-card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(74,14,27,0.08); }
+.event-card.is-hidden { display: none; }
+.event-card-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 10px; }
+.event-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.event-area, .event-type { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.event-type { color: var(--text-light); }
+.event-price { font-size: 0.82rem; font-weight: 600; color: var(--burgundy); text-align: right; max-width: min(46%, 16rem); line-height: 1.35; overflow-wrap: anywhere; }
+.event-price.free { color: #2f6b3a; }
+.event-price.muted { font-weight: 500; color: var(--text-light); }
+.event-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--burgundy); margin-bottom: 6px; font-weight: 600; overflow-wrap: anywhere; }
+.event-when, .event-venue { font-size: 0.9rem; color: var(--text); margin-bottom: 4px; overflow-wrap: anywhere; }
+.event-venue a { color: var(--burgundy); text-decoration: none; font-weight: 500; }
+.event-venue a:hover { text-decoration: underline; }
+.event-desc { font-size: 0.92rem; color: var(--text-light); line-height: 1.65; margin-top: 10px; overflow-wrap: anywhere; }
+.event-note { font-size: 0.82rem; color: var(--text-light); font-style: italic; margin-top: 8px; overflow-wrap: anywhere; }
+.event-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 16px; }
+.event-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--burgundy); text-decoration: none; }
+.event-source { font-size: 0.78rem; color: var(--text-light); text-decoration: underline; text-underline-offset: 2px; }
+.events-empty { padding: 32px; background: var(--cream); border-radius: 8px; color: var(--text-light); }
+.events-empty a { color: var(--burgundy); }
+.event-card { min-width: 0; }
+.events-wrap, #eventsCalendar, .event-grid, .event-month { min-width: 0; max-width: 100%; }
 
-/* ANIMATIONS */
-@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.season-block { margin-top: 72px; padding-top: 48px; border-top: 1px solid rgba(74,14,27,0.08); }
+.season-block h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--burgundy); margin-bottom: 12px; }
+.season-block > p { font-size: 0.95rem; color: var(--text-light); line-height: 1.7; margin-bottom: 24px; max-width: 720px; }
+.season-list { display: flex; flex-direction: column; gap: 16px; }
+.season-item { padding: 24px; background: var(--cream); border-radius: 8px; border-left: 3px solid var(--gold); }
+.season-item .label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.season-item h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--burgundy); margin-bottom: 4px; }
+.season-item p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
 
-/* RESPONSIVE */
-@media (max-width: 1024px) { .winery-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
-@media (max-width: 768px) { .nav-links { display: none; } .nav-toggle { display: block; } .winery-grid { grid-template-columns: 1fr; } .newsletter-form { flex-direction: column; } .footer-grid { grid-template-columns: 1fr; gap: 32px; } .footer-bottom { flex-direction: column; gap: 12px; text-align: center; } .page-hero { height: 35vh; min-height: 280px; } }
+.submit-block { margin-top: 72px; padding: 40px; background: linear-gradient(135deg, rgba(74,14,27,0.05), rgba(201,169,110,0.12)); border: 1px solid rgba(74,14,27,0.08); border-radius: 12px; }
+.submit-block h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--burgundy); margin-bottom: 10px; }
+.submit-block .lede { font-size: 0.95rem; color: var(--text-light); line-height: 1.7; margin-bottom: 24px; max-width: 640px; }
+.inquiry-form-card .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.inquiry-form-card .form-group { margin-bottom: 16px; }
+.inquiry-form-card .form-group.full { grid-column: 1 / -1; }
+.inquiry-form-card .form-group label { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); margin-bottom: 6px; }
+.inquiry-form-card .form-group input,
+.inquiry-form-card .form-group select,
+.inquiry-form-card .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid rgba(74,14,27,0.15); border-radius: 6px; background: var(--white); font-family: 'Outfit', sans-serif; font-size: 0.88rem; color: var(--text); outline: none; }
+.inquiry-form-card .form-group textarea { resize: vertical; min-height: 110px; }
+.inquiry-form-card .form-submit { display: inline-flex; align-items: center; justify-content: center; background: var(--burgundy); color: var(--cream); border: none; border-radius: 4px; padding: 14px 28px; font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.inquiry-form-card .form-submit:hover { background: var(--wine); }
+.inquiry-form-card .form-note { margin-top: 12px; font-size: 0.78rem; color: var(--text-light); line-height: 1.5; }
+.form-success { display: none; padding: 28px; background: var(--white); border-radius: 8px; border: 1px solid rgba(74,14,27,0.08); }
+.form-success h3 { font-family: 'Playfair Display', serif; color: var(--burgundy); margin-bottom: 8px; }
+.form-success p { color: var(--text-light); line-height: 1.6; }
+.form-success a { color: var(--burgundy); }
 
-
-
-/* ============================================================
-   ACCESSIBILITY: LARGER TEXT FOR 55+ READERS
-   ============================================================ */
-html { font-size: 18px !important; scroll-behavior: smooth; }
+html { font-size: 18px !important; }
 body { font-size: 1rem; line-height: 1.7; }
-p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
-.winery-desc, .exp-card p, .plan-card p, .journal-card p,
-.pen-desc, .section-desc, .footer-brand p,
-.article-body p, .article-body li { font-size: 1rem; line-height: 1.75; }
-.winery-type, .winery-detail, .winery-link, .pen-stat, .pen-link, .pen-label,
-.journal-card-cat, .journal-card-meta, .section-tag, .stat-label, .top-bar,
-.footer-col a, .footer-bottom, .plan-card-link, .quote-attr,
-.hero-tag, .hero-scroll span, .winery-badge, .winery-peninsula-tag { font-size: 0.875rem; line-height: 1.6; }
 .nav-links a, .nav-cta { font-size: 0.9rem !important; }
-.btn-primary, .btn-outline, .btn-outline-dark, .btn-burgundy { font-size: 0.9rem; }
-.winery-name { font-size: 1.25rem; }
-.newsletter-form input, .newsletter-form button { font-size: 1rem; padding: 16px 24px; }
-.hero-desc { line-height: 1.75; }
-.pen-card::after { background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 55%, transparent 75%) !important; }
-.hero-bg-photo { opacity: 0.18 !important; }
-.quote-text { color: var(--cream) !important; opacity: 1 !important; }
 .footer-brand p, .footer-col a { color: rgba(245,240,232,0.72) !important; }
 .footer-bottom { color: rgba(245,240,232,0.65) !important; }
-.section-desc { line-height: 1.75; font-size: 1.1rem; }
-.winery-detail { font-size: 0.9rem; line-height: 1.6; }
 
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; position: absolute; top: 80px; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 24px 40px; gap: 16px; border-bottom: 1px solid rgba(74,14,27,0.08); box-shadow: 0 8px 30px rgba(74,14,27,0.08); }
+  .nav-links.show { display: flex; }
+  .nav-toggle { display: block; }
+  .nav-inner, .breadcrumbs, .events-wrap { padding-left: 20px; padding-right: 20px; }
+  .page-hero { height: 35vh; min-height: 280px; }
+  .newsletter-form { flex-direction: column; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .inquiry-form-card .form-row { grid-template-columns: 1fr; }
+  .event-card { padding: 20px; }
+  .event-card-top { flex-direction: column; align-items: stretch; gap: 8px; }
+  .event-price { max-width: 100%; text-align: left; }
+  .submit-block { padding: 28px 20px; }
+  .events-toolbar { flex-direction: column; align-items: stretch; }
+}
 </style>
 </head>
 <body>
@@ -194,8 +206,8 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       "@type": "WebPage",
       "@id": "https://traversecitywinetour.com/events",
       "url": "https://traversecitywinetour.com/events",
-      "name": "Wine Country Seasons | Traverse City Events Guide",
-      "description": "A seasonal guide to Traverse City wine country: blossom trail, cherry festival, harvest tastings, and winter wine rooms on Old Mission and Leelanau.",
+      "name": "Traverse City Wine Country Events Calendar",
+      "description": "Dated Traverse City wine-country events on Old Mission and Leelanau \u2014 dinners, trail weekends, tastings, and festivals.",
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
       }
@@ -213,58 +225,703 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Wine Country Seasons",
+          "name": "Events",
           "item": "https://traversecitywinetour.com/events"
         }
       ]
     },
     {
-      "@type": "ItemList",
-      "name": "Traverse City wine country seasons",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Blossom Days and spring openings",
-          "item": "https://traversecitywinetour.com/events"
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#chateau-chantal-naughty-nice-2026-12-05",
+      "name": "Naughty & Nice Wine Dinner",
+      "description": "Five-course winter dinner by Executive Chef Randy Minish, each course paired with Chateau Chantal wine. Includes an indoor cellar tour at 6:00 PM before dinner seating at 6:30 PM.",
+      "startDate": "2026-12-05T18:00:00-05:00",
+      "endDate": "2026-12-05T21:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Chateau Chantal",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "15900 Rue de Vin, Traverse City, MI 49686",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "High season and National Cherry Festival",
-          "item": "https://traversecitywinetour.com/events"
+        "url": "https://traversecitywinetour.com/wineries/chateau-chantal"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Chateau Chantal"
+      },
+      "url": "https://www.traversecity.com/event-detail/chateau-chantal-naughty-%26-nice-wine-dinner/27311/",
+      "offers": {
+        "@type": "Offer",
+        "price": 95,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.traversecity.com/event-detail/chateau-chantal-naughty-%26-nice-wine-dinner/27311/"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#brengman-vip-tour-2026-12-07",
+      "name": "Vineyard & Cellar VIP Tour",
+      "description": "Scenic vineyard walk with a glass of wine, tank and barrel tour, then a seated tasting with charcuterie led by a winemaking expert.",
+      "startDate": "2026-12-07T17:00:00-05:00",
+      "endDate": "2026-12-07T22:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Brengman Family Wines",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "9720 S Center Hwy, Traverse City, MI 49684",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
         },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Harvest season",
-          "item": "https://traversecitywinetour.com/events"
+        "url": "https://traversecitywinetour.com/wineries/brengman-brothers"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Brengman Family Wines"
+      },
+      "url": "https://exploretraverse.com/events/vineyard-cellar-vip-tour",
+      "offers": {
+        "@type": "Offer",
+        "price": 75,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://exploretraverse.com/events/vineyard-cellar-vip-tour"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#black-star-farms-christmas-concert-2026-12-11",
+      "name": "A Christmas Concert \u2014 The Haunting of Ebenezer",
+      "description": "Holiday concert at the Inn at Black Star Farms. Dinner-and-show and concert-only tickets available.",
+      "startDate": "2026-12-11T19:00:00-05:00",
+      "endDate": "2026-12-11T21:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Black Star Farms",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "10844 E Revold Rd, Suttons Bay, MI 49682",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
         },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Wine and food weekends",
-          "item": "https://traversecitywinetour.com/events"
+        "url": "https://traversecitywinetour.com/wineries/black-star-farms"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Black Star Farms"
+      },
+      "url": "https://blackstarfarms.com/experience/featured/",
+      "offers": {
+        "@type": "Offer",
+        "price": 30,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://blackstarfarms.com/experience/featured/"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#mari-vineyards-winterfest-2026-12-12",
+      "name": "Winterfest at Mari Vineyards",
+      "description": "Holiday afternoon with carolers, a visit from Santa, tree lighting, festive food, local vendors, and wine.",
+      "startDate": "2026-12-12T15:00:00-05:00",
+      "endDate": "2026-12-12T18:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Mari Vineyards",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "8175 Center Rd, Traverse City, MI 49686",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
         },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": "Winter wine trail",
-          "item": "https://traversecitywinetour.com/events"
-        }
-      ]
+        "url": "https://traversecitywinetour.com/wineries/mari-vineyards"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Mari Vineyards"
+      },
+      "url": "https://www.traversecity.com/event-detail/winterfest-at-mari-vinyards/27488/",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.traversecity.com/event-detail/winterfest-at-mari-vinyards/27488/"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#chateau-chantal-naughty-nice-2026-12-12",
+      "name": "Naughty & Nice Wine Dinner",
+      "description": "Five-course winter dinner by Executive Chef Randy Minish, each course paired with Chateau Chantal wine. Includes an indoor cellar tour at 6:00 PM before dinner seating at 6:30 PM.",
+      "startDate": "2026-12-12T18:00:00-05:00",
+      "endDate": "2026-12-12T21:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Chateau Chantal",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "15900 Rue de Vin, Traverse City, MI 49686",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/wineries/chateau-chantal"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Chateau Chantal"
+      },
+      "url": "https://www.traversecity.com/event-detail/chateau-chantal-naughty-%26-nice-wine-dinner/27311/",
+      "offers": {
+        "@type": "Offer",
+        "price": 95,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.traversecity.com/event-detail/chateau-chantal-naughty-%26-nice-wine-dinner/27311/"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#black-star-farms-wine-chocolate-suttons-bay-2026-12-12",
+      "name": "Wine & Chocolate Tasting Workshop",
+      "description": "Wine-and-chocolate pairing workshop at Black Star Farms Suttons Bay with Grocer\u2019s Daughter Chocolate.",
+      "startDate": "2026-12-12T18:30:00-05:00",
+      "endDate": "2026-12-12T20:30:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Black Star Farms",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "10844 E Revold Rd, Suttons Bay, MI 49682",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/wineries/black-star-farms"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Black Star Farms"
+      },
+      "url": "https://blackstarfarms.com/experience/featured/",
+      "offers": {
+        "@type": "Offer",
+        "price": 40,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://blackstarfarms.com/experience/featured/"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#brengman-vip-tour-2026-12-14",
+      "name": "Vineyard & Cellar VIP Tour",
+      "description": "Scenic vineyard walk with a glass of wine, tank and barrel tour, then a seated tasting with charcuterie led by a winemaking expert.",
+      "startDate": "2026-12-14T17:00:00-05:00",
+      "endDate": "2026-12-14T22:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Brengman Family Wines",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "9720 S Center Hwy, Traverse City, MI 49684",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/wineries/brengman-brothers"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Brengman Family Wines"
+      },
+      "url": "https://exploretraverse.com/events/vineyard-cellar-vip-tour",
+      "offers": {
+        "@type": "Offer",
+        "price": 75,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://exploretraverse.com/events/vineyard-cellar-vip-tour"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#brengman-cafe-exalt-2026-12-17",
+      "name": "Cafe Exalt Food & Wine Series",
+      "description": "Reservation-only three-course winter menu from Executive Chef Josh Morrison. Optional wine pairing available. Full Cafe Exalt and cold bar menus also available.",
+      "startDate": "2026-12-17T13:00:00-05:00",
+      "endDate": "2026-12-19T19:15:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Brengman Family Wines",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "9720 S Center Hwy, Traverse City, MI 49684",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/wineries/brengman-brothers"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Brengman Family Wines"
+      },
+      "url": "https://www.traversecity.com/event-detail/cafe-exalt-food-%26-wine-series/27518/",
+      "offers": {
+        "@type": "Offer",
+        "price": 55,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.traversecity.com/event-detail/cafe-exalt-food-%26-wine-series/27518/"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#black-star-farms-wine-chocolate-old-mission-2026-12-19",
+      "name": "Wine & Chocolate Tasting Workshop",
+      "description": "Wine-and-chocolate pairing workshop at Black Star Farms Old Mission with Grocer\u2019s Daughter Chocolate.",
+      "startDate": "2026-12-19T18:30:00-05:00",
+      "endDate": "2026-12-19T20:30:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Black Star Farms (Old Mission)",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "360 E McKinley Rd, Traverse City, MI 49686",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/wineries/black-star-farms"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Black Star Farms (Old Mission)"
+      },
+      "url": "https://blackstarfarms.com/experience/featured/",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://blackstarfarms.com/experience/featured/",
+        "availability": "https://schema.org/InStock",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#brengman-vip-tour-2026-12-21",
+      "name": "Vineyard & Cellar VIP Tour",
+      "description": "Scenic vineyard walk with a glass of wine, tank and barrel tour, then a seated tasting with charcuterie led by a winemaking expert.",
+      "startDate": "2026-12-21T17:00:00-05:00",
+      "endDate": "2026-12-21T22:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Brengman Family Wines",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "9720 S Center Hwy, Traverse City, MI 49684",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/wineries/brengman-brothers"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Brengman Family Wines"
+      },
+      "url": "https://exploretraverse.com/events/vineyard-cellar-vip-tour",
+      "offers": {
+        "@type": "Offer",
+        "price": 75,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://exploretraverse.com/events/vineyard-cellar-vip-tour"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#brengman-vip-tour-2026-12-28",
+      "name": "Vineyard & Cellar VIP Tour",
+      "description": "Scenic vineyard walk with a glass of wine, tank and barrel tour, then a seated tasting with charcuterie led by a winemaking expert.",
+      "startDate": "2026-12-28T17:00:00-05:00",
+      "endDate": "2026-12-28T22:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Brengman Family Wines",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "9720 S Center Hwy, Traverse City, MI 49684",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/wineries/brengman-brothers"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Brengman Family Wines"
+      },
+      "url": "https://exploretraverse.com/events/vineyard-cellar-vip-tour",
+      "offers": {
+        "@type": "Offer",
+        "price": 75,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://exploretraverse.com/events/vineyard-cellar-vip-tour"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#black-star-farms-nye-dinner-2026-12-31",
+      "name": "The Year\u2019s Final Pour \u2014 New Year\u2019s Eve Wine Dinner",
+      "description": "Multi-course, wine-paired New Year\u2019s Eve dinner at the Inn at Black Star Farms with communal feasting tables.",
+      "startDate": "2026-12-31T19:00:00-05:00",
+      "endDate": "2026-12-31T21:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Black Star Farms",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "10844 E Revold Rd, Suttons Bay, MI 49682",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/wineries/black-star-farms"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Black Star Farms"
+      },
+      "url": "https://blackstarfarms.com/experience/featured/",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://blackstarfarms.com/experience/featured/",
+        "availability": "https://schema.org/InStock",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#brengman-vip-tour-2027-01-04",
+      "name": "Vineyard & Cellar VIP Tour",
+      "description": "Scenic vineyard walk with a glass of wine, tank and barrel tour, then a seated tasting with charcuterie led by a winemaking expert.",
+      "startDate": "2027-01-04T17:00:00-05:00",
+      "endDate": "2027-01-04T22:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Brengman Family Wines",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "9720 S Center Hwy, Traverse City, MI 49684",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/wineries/brengman-brothers"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Brengman Family Wines"
+      },
+      "url": "https://exploretraverse.com/events/vineyard-cellar-vip-tour",
+      "offers": {
+        "@type": "Offer",
+        "price": 75,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://exploretraverse.com/events/vineyard-cellar-vip-tour"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#lp-sips-and-soups-2027-01",
+      "name": "Sips & Soups",
+      "description": "Leelanau Peninsula Wine Trail weekend of homemade soup pairings with local wines at participating tasting rooms.",
+      "startDate": "2027-01-22T12:00:00-05:00",
+      "endDate": "2027-01-24T17:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Leelanau Peninsula Wine Trail",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Leelanau Peninsula Wine Trail, Traverse City, MI 49684",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/leelanau-peninsula"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Leelanau Peninsula Wine Trail"
+      },
+      "url": "https://lpwines.com/events/",
+      "offers": {
+        "@type": "Offer",
+        "price": 50,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://lpwines.com/events/"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#lp-snow-on-the-vines-2027-02",
+      "name": "Snow on the Vines",
+      "description": "Winter wine-trail weekend with curated wine and small-bite pairings at participating Leelanau wineries.",
+      "startDate": "2027-02-19T12:00:00-05:00",
+      "endDate": "2027-02-21T17:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Leelanau Peninsula Wine Trail",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Leelanau Peninsula Wine Trail, Traverse City, MI 49684",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/leelanau-peninsula"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Leelanau Peninsula Wine Trail"
+      },
+      "url": "https://www.eventbrite.com/e/snow-on-the-vines-tickets-2004384671509",
+      "offers": {
+        "@type": "Offer",
+        "price": 30,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.eventbrite.com/e/snow-on-the-vines-tickets-2004384671509"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#lp-mystery-vines-2027-03",
+      "name": "Mystery Vines Wine Hunt",
+      "description": "Blind 2 oz mystery pour at participating Leelanau wineries \u2014 guess the wine for a chance to win at each stop. Offered every day in March; check individual winery hours.",
+      "startDate": "2027-03-01T12:00:00-05:00",
+      "endDate": "2027-03-31T17:00:00-04:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Leelanau Peninsula Wine Trail",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Leelanau Peninsula Wine Trail, Traverse City, MI 49684",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/leelanau-peninsula"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Leelanau Peninsula Wine Trail"
+      },
+      "url": "https://www.eventbrite.com/e/mystery-vines-wine-hunt-tickets-2004387002481",
+      "offers": {
+        "@type": "Offer",
+        "price": 10,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.eventbrite.com/e/mystery-vines-wine-hunt-tickets-2004387002481"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#lp-wine-and-cheese-2027-03",
+      "name": "Leelanau Wine & Cheese",
+      "description": "Wine-and-cheese pairings at participating Leelanau Peninsula Wine Trail wineries. Tickets include an LP Wine Trail glass and cork cash.",
+      "startDate": "2027-03-12T12:00:00-05:00",
+      "endDate": "2027-03-14T17:00:00-04:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Leelanau Peninsula Wine Trail",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Leelanau Peninsula Wine Trail, Traverse City, MI 49684",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/leelanau-peninsula"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Leelanau Peninsula Wine Trail"
+      },
+      "url": "https://www.eventbrite.com/e/leelanau-wine-cheese-tickets-2005483225313",
+      "offers": {
+        "@type": "Offer",
+        "price": 30,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.eventbrite.com/e/leelanau-wine-cheese-tickets-2005483225313"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#cgt-jeep-week-2027-04",
+      "name": "Jeep Week at Chateau Grand Traverse",
+      "description": "Nine-day spring celebration of wine and Jeeps on Old Mission Peninsula, including a Jeep wine flight, culinary pairings, merch, and a ticketed off-road vineyard adventure for Wrangler and Gladiator owners.",
+      "startDate": "2027-04-03T11:00:00-04:00",
+      "endDate": "2027-04-11T17:00:00-04:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Chateau Grand Traverse",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "12239 Center Rd, Traverse City, MI 49686",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/wineries/chateau-grand-traverse"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Chateau Grand Traverse"
+      },
+      "url": "https://cgtwines.com/event/jeep-week/",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://cgtwines.com/event/jeep-week/"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#lp-wine-with-a-twist-2027-05",
+      "name": "Wine With A Twist",
+      "description": "Spring Leelanau Peninsula Wine Trail weekend event. Confirm tickets and participating wineries on the trail site.",
+      "startDate": "2027-05-14T08:00:00-04:00",
+      "endDate": "2027-05-16T17:00:00-04:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Leelanau Peninsula Wine Trail",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Leelanau Peninsula Wine Trail, Traverse City, MI 49684",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/leelanau-peninsula"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Leelanau Peninsula Wine Trail"
+      },
+      "url": "https://lpwines.com/events/",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://lpwines.com/events/",
+        "availability": "https://schema.org/InStock",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "https://traversecitywinetour.com/events#mari-vineyards-wine-run-5k-2027-05-16",
+      "name": "Mari Vineyards Wine Run 5K",
+      "description": "Timed 5K run/walk through the vines at Mari Vineyards with start waves at 8:30 AM and 10:30 AM. Registration includes t-shirt, wine cup, finisher medal (wine stopper), and a pour of wine.",
+      "startDate": "2027-05-16T08:30:00-04:00",
+      "endDate": "2027-05-16T12:00:00-04:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Mari Vineyards",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "8175 Center Rd, Traverse City, MI 49686",
+          "addressLocality": "Traverse City",
+          "addressRegion": "MI",
+          "addressCountry": "US"
+        },
+        "url": "https://traversecitywinetour.com/wineries/mari-vineyards"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Mari Vineyards"
+      },
+      "url": "https://runsignup.com/Race/MI/TraverseCity/MariVineyardsWineRun5k",
+      "offers": {
+        "@type": "Offer",
+        "price": 35,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://runsignup.com/Race/MI/TraverseCity/MariVineyardsWineRun5k"
+      }
     }
   ]
 }
 </script>
 
-<div class="top-bar">Michigan's #1 Wine Destination &nbsp;·&nbsp; 40+ Wineries on Two Peninsulas &nbsp;·&nbsp; Start Planning Today</div><nav id="mainNav">
+<div class="top-bar">Michigan's #1 Wine Destination &nbsp;·&nbsp; 40+ Wineries on Two Peninsulas &nbsp;·&nbsp; Start Planning Today</div>
+<nav id="mainNav">
   <div class="nav-inner">
     <a href="/" class="logo"><img src="/logo.svg" alt="Traverse City Wine Guide" height="44" style="display:block;"></a>
     <ul class="nav-links">
       <li><a href="/wineries/">Wineries</a></li>
       <li><a href="/cideries/">Cideries</a></li>
       <li><a href="/breweries/">Breweries</a></li>
+      <li><a href="/events">Events</a></li>
       <li><a href="/journal/">Journal</a></li>
       <li><a href="/plan-your-day">Plan Your Day</a></li>
       <li><a href="/wine-tours" class="nav-cta">Book a Tour</a></li>
@@ -272,52 +929,572 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
   </div>
 </nav>
-<section class="page-hero"><div class="page-hero-bg" style="background-image: url('/wineglasses.jpg');"></div><div class="page-hero-content"><div class="page-hero-tag">What's Happening</div><h1>Wine Country <em>Seasons</em></h1><p class="page-hero-desc">A year-round guide to blossom trail weekends, harvest tastings, and the festivals that shape a Traverse City wine trip.</p></div></section>
+<section class="page-hero"><div class="page-hero-bg" style="background-image: url('/wineglasses.jpg');"></div><div class="page-hero-content"><div class="page-hero-tag">What's Happening</div><h1>Wine Country <em>Events</em></h1><p class="page-hero-desc">Dated dinners, trail weekends, and tastings across Old Mission and Leelanau — verified from venue and tourism sources.</p></div></section>
 <div class="breadcrumbs"><a href="/">Home</a><span>›</span><span class="current">Events</span></div>
-<section style="padding: 60px 40px 80px; max-width: 900px; margin: 0 auto;">
-  <p style="font-size: 1.05rem; color: var(--text-light); line-height: 1.75; margin-bottom: 36px;">Exact dates shift each year. Use this seasonal guide to pick the right month, then confirm hours and tickets with the winery or festival before you go. Subscribe below if you want a heads-up when we publish dated listings.</p>
-  <div style="padding: 32px; background: var(--cream); border-radius: 12px; text-align: center; margin-bottom: 48px;">
-    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--burgundy); margin-bottom: 12px;">Want dated event alerts?</h3>
-    <p style="font-size: 0.95rem; color: var(--text-light); line-height: 1.6; margin-bottom: 24px;">We send a short note when blossom, harvest, and winter wine-trail weekends are announced. No fake calendar — just the seasons that actually matter for tasting-room trips.</p>
-    <a href="#newsletter" class="btn-primary">Get seasonal updates <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+
+<div class="events-wrap">
+  <p class="events-intro">Upcoming wine-country events with source links. Past dates hide automatically. Confirm tickets and hours with the venue before you go — listings are not auto-updated from every winery calendar.</p>
+
+  <div class="events-toolbar">
+    <div class="filter-group">
+      <div class="filter-label">Peninsula / area</div>
+      <div class="filter-row" id="areaFilters" role="group" aria-label="Filter by area">
+        <button type="button" class="filter-btn active" data-area="all">All</button>
+        <button type="button" class="filter-btn" data-area="Old Mission">Old Mission</button>
+        <button type="button" class="filter-btn" data-area="Leelanau">Leelanau</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Venue type</div>
+      <div class="filter-row" id="typeFilters" role="group" aria-label="Filter by venue type">
+        <button type="button" class="filter-btn active" data-venue-type="all">All</button>
+        <button type="button" class="filter-btn" data-venue-type="winery">Winery</button>
+        <button type="button" class="filter-btn" data-venue-type="trail">Wine trail</button>
+        <button type="button" class="filter-btn" data-venue-type="cidery">Cidery</button>
+        <button type="button" class="filter-btn" data-venue-type="brewery">Brewery</button>
+      </div>
+    </div>
+    <p class="events-count" id="eventsCount"></p>
   </div>
-  <h2 style="font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--burgundy); margin-bottom: 24px;">The wine-country year</h2>
-  <div style="display: flex; flex-direction: column; gap: 16px;">
-    <div style="padding: 24px; background: var(--cream); border-radius: 8px; border-left: 3px solid var(--gold);">
-      <div style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;">April–May</div>
-      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--burgundy); margin-bottom: 4px;">Blossom Days &amp; spring openings</h3>
-      <p style="font-size: 0.88rem; color: var(--text-light);">Cherry and apple blossoms usually peak in May. Many tasting rooms launch weekend hours, vineyard walks, and blossom-weekend flights. Book lodging early if you want a bay-view room.</p>
-    </div>
-    <div style="padding: 24px; background: var(--cream); border-radius: 8px; border-left: 3px solid var(--gold);">
-      <div style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;">June–August</div>
-      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--burgundy); margin-bottom: 4px;">High season &amp; National Cherry Festival</h3>
-      <p style="font-size: 0.88rem; color: var(--text-light);">July’s Cherry Festival fills downtown. Wineries run full tasting-room hours, live music, and patio service. Reserve tours and dinner seats; both peninsulas stay busy through Labor Day.</p>
-    </div>
-    <div style="padding: 24px; background: var(--cream); border-radius: 8px; border-left: 3px solid var(--gold);">
-      <div style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;">September–October</div>
-      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--burgundy); margin-bottom: 4px;">Harvest season</h3>
-      <p style="font-size: 0.88rem; color: var(--text-light);">Grapes come in, crush pads get busy, and harvest weekends are the most atmospheric time to visit. Expect limited-release pours, food trucks, and earlier sunset drives on Center Road and M-22.</p>
-    </div>
-    <div style="padding: 24px; background: var(--cream); border-radius: 8px; border-left: 3px solid var(--gold);">
-      <div style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;">November–December</div>
-      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--burgundy); margin-bottom: 4px;">Wine &amp; food weekends</h3>
-      <p style="font-size: 0.88rem; color: var(--text-light);">Late-fall pairing dinners and holiday open houses show up after harvest. Hours shorten; call ahead. Sparkling houses and downtown urban wineries stay especially welcoming.</p>
-    </div>
-    <div style="padding: 24px; background: var(--cream); border-radius: 8px; border-left: 3px solid var(--gold);">
-      <div style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;">January–March</div>
-      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--burgundy); margin-bottom: 4px;">Winter wine trail</h3>
-      <p style="font-size: 0.88rem; color: var(--text-light);">A quieter circuit of rooms that stay open through snow season. Fireplace tastings, ice-wine pours when the weather cooperates, and easier reservations. See our <a href="/journal/winter-wine-trail" style="color:var(--burgundy);">winter wine trail guide</a>.</p>
+
+  <div id="eventsCalendar">
+    
+      <section class="event-month" data-month="2026-12">
+        <h2 class="event-month-title">December 2026</h2>
+        <div class="event-grid">
+          
+    <article class="event-card" id="chateau-chantal-naughty-nice-2026-12-05" data-area="Old Mission" data-venue-type="winery" data-end="2026-12-05T21:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Old Mission</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price">$95 per person (all-inclusive)</span>
+      </div>
+      <h3 class="event-title">Naughty &amp; Nice Wine Dinner</h3>
+      <p class="event-when">Sat, Dec 5, 2026 · 6:00 PM–9:00 PM</p>
+      <p class="event-venue"><a href="/wineries/chateau-chantal">Chateau Chantal</a></p>
+      <p class="event-desc">Five-course winter dinner by Executive Chef Randy Minish, each course paired with Chateau Chantal wine. Includes an indoor cellar tour at 6:00 PM before dinner seating at 6:30 PM.</p>
+      
+      <div class="event-actions">
+        <a class="event-link" href="https://www.traversecity.com/event-detail/chateau-chantal-naughty-%26-nice-wine-dinner/27311/" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://www.traversecity.com/event-detail/chateau-chantal-naughty-%26-nice-wine-dinner/27311/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="brengman-vip-tour-2026-12-07" data-area="Leelanau" data-venue-type="winery" data-end="2026-12-07T22:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price">$75 per person</span>
+      </div>
+      <h3 class="event-title">Vineyard &amp; Cellar VIP Tour</h3>
+      <p class="event-when">Mon, Dec 7, 2026 · 5:00 PM–10:00 PM</p>
+      <p class="event-venue"><a href="/wineries/brengman-brothers">Brengman Family Wines</a></p>
+      <p class="event-desc">Scenic vineyard walk with a glass of wine, tank and barrel tour, then a seated tasting with charcuterie led by a winemaking expert.</p>
+      <p class="event-note">Also offered Mondays Dec 14, 21, and 28, 2026</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://exploretraverse.com/events/vineyard-cellar-vip-tour" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://exploretraverse.com/events/vineyard-cellar-vip-tour" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="black-star-farms-christmas-concert-2026-12-11" data-area="Leelanau" data-venue-type="winery" data-end="2026-12-11T21:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price">Concert $30; dinner &amp; concert $150</span>
+      </div>
+      <h3 class="event-title">A Christmas Concert — The Haunting of Ebenezer</h3>
+      <p class="event-when">Fri, Dec 11, 2026 · 7:00 PM–9:00 PM</p>
+      <p class="event-venue"><a href="/wineries/black-star-farms">Black Star Farms</a></p>
+      <p class="event-desc">Holiday concert at the Inn at Black Star Farms. Dinner-and-show and concert-only tickets available.</p>
+      <p class="event-note">Dinner seating available from 5:30 PM before the 7:00 PM show</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://blackstarfarms.com/experience/featured/" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://blackstarfarms.com/experience/featured/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="mari-vineyards-winterfest-2026-12-12" data-area="Old Mission" data-venue-type="winery" data-end="2026-12-12T18:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Old Mission</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price free">Free</span>
+      </div>
+      <h3 class="event-title">Winterfest at Mari Vineyards</h3>
+      <p class="event-when">Sat, Dec 12, 2026 · 3:00 PM–6:00 PM</p>
+      <p class="event-venue"><a href="/wineries/mari-vineyards">Mari Vineyards</a></p>
+      <p class="event-desc">Holiday afternoon with carolers, a visit from Santa, tree lighting, festive food, local vendors, and wine.</p>
+      
+      <div class="event-actions">
+        <a class="event-link" href="https://www.traversecity.com/event-detail/winterfest-at-mari-vinyards/27488/" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://www.traversecity.com/event-detail/winterfest-at-mari-vinyards/27488/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="chateau-chantal-naughty-nice-2026-12-12" data-area="Old Mission" data-venue-type="winery" data-end="2026-12-12T21:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Old Mission</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price">$95 per person (all-inclusive)</span>
+      </div>
+      <h3 class="event-title">Naughty &amp; Nice Wine Dinner</h3>
+      <p class="event-when">Sat, Dec 12, 2026 · 6:00 PM–9:00 PM</p>
+      <p class="event-venue"><a href="/wineries/chateau-chantal">Chateau Chantal</a></p>
+      <p class="event-desc">Five-course winter dinner by Executive Chef Randy Minish, each course paired with Chateau Chantal wine. Includes an indoor cellar tour at 6:00 PM before dinner seating at 6:30 PM.</p>
+      
+      <div class="event-actions">
+        <a class="event-link" href="https://www.traversecity.com/event-detail/chateau-chantal-naughty-%26-nice-wine-dinner/27311/" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://www.traversecity.com/event-detail/chateau-chantal-naughty-%26-nice-wine-dinner/27311/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="black-star-farms-wine-chocolate-suttons-bay-2026-12-12" data-area="Leelanau" data-venue-type="winery" data-end="2026-12-12T20:30:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price">$40 per person</span>
+      </div>
+      <h3 class="event-title">Wine &amp; Chocolate Tasting Workshop</h3>
+      <p class="event-when">Sat, Dec 12, 2026 · 6:30 PM–8:30 PM</p>
+      <p class="event-venue"><a href="/wineries/black-star-farms">Black Star Farms</a></p>
+      <p class="event-desc">Wine-and-chocolate pairing workshop at Black Star Farms Suttons Bay with Grocer’s Daughter Chocolate.</p>
+      
+      <div class="event-actions">
+        <a class="event-link" href="https://blackstarfarms.com/experience/featured/" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://www.traversecity.com/event-detail/wine-%26-chocolate-tasting-workshop-black-star-farms-suttons-bay/26749/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="brengman-vip-tour-2026-12-14" data-area="Leelanau" data-venue-type="winery" data-end="2026-12-14T22:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price">$75 per person</span>
+      </div>
+      <h3 class="event-title">Vineyard &amp; Cellar VIP Tour</h3>
+      <p class="event-when">Mon, Dec 14, 2026 · 5:00 PM–10:00 PM</p>
+      <p class="event-venue"><a href="/wineries/brengman-brothers">Brengman Family Wines</a></p>
+      <p class="event-desc">Scenic vineyard walk with a glass of wine, tank and barrel tour, then a seated tasting with charcuterie led by a winemaking expert.</p>
+      <p class="event-note">Monday VIP tours through December 2026</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://exploretraverse.com/events/vineyard-cellar-vip-tour" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://exploretraverse.com/events/vineyard-cellar-vip-tour" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="brengman-cafe-exalt-2026-12-17" data-area="Leelanau" data-venue-type="winery" data-end="2026-12-19T19:15:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price">$55 per person; optional wine pairing $20</span>
+      </div>
+      <h3 class="event-title">Cafe Exalt Food &amp; Wine Series</h3>
+      <p class="event-when">Dec 17–19, 2026 · from 1:00 PM</p>
+      <p class="event-venue"><a href="/wineries/brengman-brothers">Brengman Family Wines</a></p>
+      <p class="event-desc">Reservation-only three-course winter menu from Executive Chef Josh Morrison. Optional wine pairing available. Full Cafe Exalt and cold bar menus also available.</p>
+      <p class="event-note">Thu Dec 17 (1:00–6:15 PM); Fri–Sat Dec 18–19 (noon–7:15 PM)</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://www.traversecity.com/event-detail/cafe-exalt-food-%26-wine-series/27518/" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://www.traversecity.com/event-detail/cafe-exalt-food-%26-wine-series/27518/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="black-star-farms-wine-chocolate-old-mission-2026-12-19" data-area="Old Mission" data-venue-type="winery" data-end="2026-12-19T20:30:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Old Mission</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price muted">See source for tickets</span>
+      </div>
+      <h3 class="event-title">Wine &amp; Chocolate Tasting Workshop</h3>
+      <p class="event-when">Sat, Dec 19, 2026 · 6:30 PM–8:30 PM</p>
+      <p class="event-venue"><a href="/wineries/black-star-farms">Black Star Farms (Old Mission)</a></p>
+      <p class="event-desc">Wine-and-chocolate pairing workshop at Black Star Farms Old Mission with Grocer’s Daughter Chocolate.</p>
+      
+      <div class="event-actions">
+        <a class="event-link" href="https://blackstarfarms.com/experience/featured/" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://blackstarfarms.com/experience/featured/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="brengman-vip-tour-2026-12-21" data-area="Leelanau" data-venue-type="winery" data-end="2026-12-21T22:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price">$75 per person</span>
+      </div>
+      <h3 class="event-title">Vineyard &amp; Cellar VIP Tour</h3>
+      <p class="event-when">Mon, Dec 21, 2026 · 5:00 PM–10:00 PM</p>
+      <p class="event-venue"><a href="/wineries/brengman-brothers">Brengman Family Wines</a></p>
+      <p class="event-desc">Scenic vineyard walk with a glass of wine, tank and barrel tour, then a seated tasting with charcuterie led by a winemaking expert.</p>
+      <p class="event-note">Monday VIP tours through December 2026</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://exploretraverse.com/events/vineyard-cellar-vip-tour" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://exploretraverse.com/events/vineyard-cellar-vip-tour" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="brengman-vip-tour-2026-12-28" data-area="Leelanau" data-venue-type="winery" data-end="2026-12-28T22:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price">$75 per person</span>
+      </div>
+      <h3 class="event-title">Vineyard &amp; Cellar VIP Tour</h3>
+      <p class="event-when">Mon, Dec 28, 2026 · 5:00 PM–10:00 PM</p>
+      <p class="event-venue"><a href="/wineries/brengman-brothers">Brengman Family Wines</a></p>
+      <p class="event-desc">Scenic vineyard walk with a glass of wine, tank and barrel tour, then a seated tasting with charcuterie led by a winemaking expert.</p>
+      <p class="event-note">Monday VIP tours through December 2026</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://exploretraverse.com/events/vineyard-cellar-vip-tour" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://exploretraverse.com/events/vineyard-cellar-vip-tour" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="black-star-farms-nye-dinner-2026-12-31" data-area="Leelanau" data-venue-type="winery" data-end="2026-12-31T21:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price muted">See source for tickets</span>
+      </div>
+      <h3 class="event-title">The Year’s Final Pour — New Year’s Eve Wine Dinner</h3>
+      <p class="event-when">Thu, Dec 31, 2026 · 7:00 PM–9:00 PM</p>
+      <p class="event-venue"><a href="/wineries/black-star-farms">Black Star Farms</a></p>
+      <p class="event-desc">Multi-course, wine-paired New Year’s Eve dinner at the Inn at Black Star Farms with communal feasting tables.</p>
+      
+      <div class="event-actions">
+        <a class="event-link" href="https://blackstarfarms.com/experience/featured/" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://www.traversecity.com/event-detail/the-years-final-pour%e2%80%94a-new-years-eve-wine-dinner/27474/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+        </div>
+      </section>
+            
+
+      <section class="event-month" data-month="2027-01">
+        <h2 class="event-month-title">January 2027</h2>
+        <div class="event-grid">
+          
+    <article class="event-card" id="brengman-vip-tour-2027-01-04" data-area="Leelanau" data-venue-type="winery" data-end="2027-01-04T22:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price">$75 per person</span>
+      </div>
+      <h3 class="event-title">Vineyard &amp; Cellar VIP Tour</h3>
+      <p class="event-when">Mon, Jan 4, 2027 · 5:00 PM–10:00 PM</p>
+      <p class="event-venue"><a href="/wineries/brengman-brothers">Brengman Family Wines</a></p>
+      <p class="event-desc">Scenic vineyard walk with a glass of wine, tank and barrel tour, then a seated tasting with charcuterie led by a winemaking expert.</p>
+      <p class="event-note">Monday VIP tours through December 2026</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://exploretraverse.com/events/vineyard-cellar-vip-tour" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://exploretraverse.com/events/vineyard-cellar-vip-tour" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="lp-sips-and-soups-2027-01" data-area="Leelanau" data-venue-type="trail" data-end="2027-01-24T17:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">trail</span>
+        </div>
+        <span class="event-price">$50/person ($10 cork cash); Sunday-only $40</span>
+      </div>
+      <h3 class="event-title">Sips &amp; Soups</h3>
+      <p class="event-when">Jan 22–24, 2027 · from 12:00 PM</p>
+      <p class="event-venue"><a href="/leelanau-peninsula">Leelanau Peninsula Wine Trail</a></p>
+      <p class="event-desc">Leelanau Peninsula Wine Trail weekend of homemade soup pairings with local wines at participating tasting rooms.</p>
+      <p class="event-note">Friday–Sunday, 12:00–5:00 PM daily</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://lpwines.com/events/" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://www.traversecity.com/event-detail/sips-and-soups/27352/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+        </div>
+      </section>
+            
+
+      <section class="event-month" data-month="2027-02">
+        <h2 class="event-month-title">February 2027</h2>
+        <div class="event-grid">
+          
+    <article class="event-card" id="lp-snow-on-the-vines-2027-02" data-area="Leelanau" data-venue-type="trail" data-end="2027-02-21T17:00:00-05:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">trail</span>
+        </div>
+        <span class="event-price">$30/person; Sunday-only $20</span>
+      </div>
+      <h3 class="event-title">Snow on the Vines</h3>
+      <p class="event-when">Feb 19–21, 2027 · from 12:00 PM</p>
+      <p class="event-venue"><a href="/leelanau-peninsula">Leelanau Peninsula Wine Trail</a></p>
+      <p class="event-desc">Winter wine-trail weekend with curated wine and small-bite pairings at participating Leelanau wineries.</p>
+      <p class="event-note">Friday–Sunday, 12:00–5:00 PM daily</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://www.eventbrite.com/e/snow-on-the-vines-tickets-2004384671509" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://lpwines.com/snow-on-the-vines/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+        </div>
+      </section>
+            
+
+      <section class="event-month" data-month="2027-03">
+        <h2 class="event-month-title">March 2027</h2>
+        <div class="event-grid">
+          
+    <article class="event-card" id="lp-mystery-vines-2027-03" data-area="Leelanau" data-venue-type="trail" data-end="2027-03-31T17:00:00-04:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">trail</span>
+        </div>
+        <span class="event-price">$10 per person</span>
+      </div>
+      <h3 class="event-title">Mystery Vines Wine Hunt</h3>
+      <p class="event-when">Mar 1–31, 2027 · from 12:00 PM</p>
+      <p class="event-venue"><a href="/leelanau-peninsula">Leelanau Peninsula Wine Trail</a></p>
+      <p class="event-desc">Blind 2 oz mystery pour at participating Leelanau wineries — guess the wine for a chance to win at each stop. Offered every day in March; check individual winery hours.</p>
+      <p class="event-note">Every day in March 2027 (confirm hours per winery)</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://www.eventbrite.com/e/mystery-vines-wine-hunt-tickets-2004387002481" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://lpwines.com/winehunt/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="lp-wine-and-cheese-2027-03" data-area="Leelanau" data-venue-type="trail" data-end="2027-03-14T17:00:00-04:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">trail</span>
+        </div>
+        <span class="event-price">$30/person (glass + $10 cork cash); Sunday-only $20</span>
+      </div>
+      <h3 class="event-title">Leelanau Wine &amp; Cheese</h3>
+      <p class="event-when">Mar 12–14, 2027 · from 12:00 PM</p>
+      <p class="event-venue"><a href="/leelanau-peninsula">Leelanau Peninsula Wine Trail</a></p>
+      <p class="event-desc">Wine-and-cheese pairings at participating Leelanau Peninsula Wine Trail wineries. Tickets include an LP Wine Trail glass and cork cash.</p>
+      <p class="event-note">Friday–Sunday, 12:00–5:00 PM daily</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://www.eventbrite.com/e/leelanau-wine-cheese-tickets-2005483225313" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://lpwines.com/events/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+        </div>
+      </section>
+            
+
+      <section class="event-month" data-month="2027-04">
+        <h2 class="event-month-title">April 2027</h2>
+        <div class="event-grid">
+          
+    <article class="event-card" id="cgt-jeep-week-2027-04" data-area="Old Mission" data-venue-type="winery" data-end="2027-04-11T17:00:00-04:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Old Mission</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price free">Free</span>
+      </div>
+      <h3 class="event-title">Jeep Week at Chateau Grand Traverse</h3>
+      <p class="event-when">Apr 3–11, 2027 · from 11:00 AM</p>
+      <p class="event-venue"><a href="/wineries/chateau-grand-traverse">Chateau Grand Traverse</a></p>
+      <p class="event-desc">Nine-day spring celebration of wine and Jeeps on Old Mission Peninsula, including a Jeep wine flight, culinary pairings, merch, and a ticketed off-road vineyard adventure for Wrangler and Gladiator owners.</p>
+      <p class="event-note">April 3–11, 2027; tasting-room specials throughout the week</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://cgtwines.com/event/jeep-week/" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://cgtwines.com/event/jeep-week/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+        </div>
+      </section>
+            
+
+      <section class="event-month" data-month="2027-05">
+        <h2 class="event-month-title">May 2027</h2>
+        <div class="event-grid">
+          
+    <article class="event-card" id="lp-wine-with-a-twist-2027-05" data-area="Leelanau" data-venue-type="trail" data-end="2027-05-16T17:00:00-04:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Leelanau</span>
+          <span class="event-type">trail</span>
+        </div>
+        <span class="event-price muted">See source for tickets</span>
+      </div>
+      <h3 class="event-title">Wine With A Twist</h3>
+      <p class="event-when">May 14–16, 2027 · from 8:00 AM</p>
+      <p class="event-venue"><a href="/leelanau-peninsula">Leelanau Peninsula Wine Trail</a></p>
+      <p class="event-desc">Spring Leelanau Peninsula Wine Trail weekend event. Confirm tickets and participating wineries on the trail site.</p>
+      <p class="event-note">Friday–Sunday weekend</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://lpwines.com/events/" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://lpwines.com/events/" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+
+    <article class="event-card" id="mari-vineyards-wine-run-5k-2027-05-16" data-area="Old Mission" data-venue-type="winery" data-end="2027-05-16T12:00:00-04:00">
+      <div class="event-card-top">
+        <div class="event-meta">
+          <span class="event-area">Old Mission</span>
+          <span class="event-type">winery</span>
+        </div>
+        <span class="event-price">$35 (price increases after Feb 20, 2027)</span>
+      </div>
+      <h3 class="event-title">Mari Vineyards Wine Run 5K</h3>
+      <p class="event-when">Sun, May 16, 2027 · 8:30 AM–12:00 PM</p>
+      <p class="event-venue"><a href="/wineries/mari-vineyards">Mari Vineyards</a></p>
+      <p class="event-desc">Timed 5K run/walk through the vines at Mari Vineyards with start waves at 8:30 AM and 10:30 AM. Registration includes t-shirt, wine cup, finisher medal (wine stopper), and a pour of wine.</p>
+      <p class="event-note">Start waves at 8:30 AM and 10:30 AM</p>
+      <div class="event-actions">
+        <a class="event-link" href="https://runsignup.com/Race/MI/TraverseCity/MariVineyardsWineRun5k" target="_blank" rel="noopener">Tickets / details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="event-source" href="https://runsignup.com/Race/MI/TraverseCity/MariVineyardsWineRun5k" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+    
+        </div>
+      </section>
+            
+  </div>
+
+  <p style="margin-top: 12px; font-size: 0.92rem; color: var(--text-light);">Planning a tasting day around an event? Use <a href="/plan-your-day" style="color:var(--burgundy);">Plan Your Day</a> or <a href="/wine-tours" style="color:var(--burgundy);">book a guided tour</a>. Wineries and trails: <a href="#submit-event" style="color:var(--burgundy);">submit your event</a> for review.</p>
+
+  <div class="season-block" id="seasons">
+    <h2>Wine-country seasons</h2>
+    <p>Exact festival dates shift each year. Use this seasonal guide to pick the right month, then confirm hours and tickets with the winery or trail.</p>
+    <div class="season-list">
+      <div class="season-item"><div class="label">April–May</div><h3>Blossom Days &amp; spring openings</h3><p>Cherry and apple blossoms usually peak in May. Many tasting rooms launch weekend hours, vineyard walks, and blossom-weekend flights.</p></div>
+      <div class="season-item"><div class="label">June–August</div><h3>High season &amp; National Cherry Festival</h3><p>July’s Cherry Festival fills downtown. Wineries run full tasting-room hours, live music, and patio service through Labor Day.</p></div>
+      <div class="season-item"><div class="label">September–October</div><h3>Harvest season</h3><p>Grapes come in, crush pads get busy, and harvest weekends are the most atmospheric time to visit.</p></div>
+      <div class="season-item"><div class="label">November–December</div><h3>Wine &amp; food weekends</h3><p>Late-fall pairing dinners and holiday open houses. Hours shorten — call ahead.</p></div>
+      <div class="season-item"><div class="label">January–March</div><h3>Winter wine trail</h3><p>Quieter rooms, fireplace tastings, and trail weekends like Sips &amp; Soups. See our <a href="/journal/winter-wine-trail" style="color:var(--burgundy);">winter wine trail guide</a>.</p></div>
     </div>
   </div>
-  <p style="margin-top: 36px; font-size: 0.92rem; color: var(--text-light);">Planning a specific weekend? Start with <a href="/plan-your-day" style="color:var(--burgundy);">Plan Your Day</a> or <a href="/wine-tours" style="color:var(--burgundy);">book a guided tour</a>.</p>
-</section>
+
+  <div class="submit-block" id="submit-event">
+    <h2>Submit your event</h2>
+    <p class="lede">Wineries, cideries, and breweries can send a dated listing for review. Submissions are <strong>not</strong> auto-published — Nick reviews each one before it appears on the calendar. For paid placement, see <a href="/advertise" style="color:var(--burgundy);">Advertise</a>.</p>
+    <div class="inquiry-form-card">
+      <form data-lead-form="event_submission" data-success="eventSubmitSuccess">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ev-name">Contact name</label>
+            <input id="ev-name" type="text" name="name" required autocomplete="name" placeholder="First and last name">
+          </div>
+          <div class="form-group">
+            <label for="ev-email">Email</label>
+            <input id="ev-email" type="email" name="email" required autocomplete="email" placeholder="you@yourvenue.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ev-venue">Venue / business</label>
+            <input id="ev-venue" type="text" name="venue" required autocomplete="organization" placeholder="Winery, cidery, or brewery name">
+          </div>
+          <div class="form-group">
+            <label for="ev-venue-type">Venue type</label>
+            <select id="ev-venue-type" name="venue_type">
+              <option value="">Select…</option>
+              <option>Winery</option>
+              <option>Cidery</option>
+              <option>Brewery</option>
+              <option>Wine trail / multi-venue</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label for="ev-title">Event title</label>
+          <input id="ev-title" type="text" name="event_title" required placeholder="e.g. Harvest dinner, live music Friday">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ev-start">Start date</label>
+            <input id="ev-start" type="date" name="event_start" required>
+          </div>
+          <div class="form-group">
+            <label for="ev-end">End date <span style="font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></label>
+            <input id="ev-end" type="date" name="event_end">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ev-link">Event / ticket link</label>
+            <input id="ev-link" type="url" name="event_url" placeholder="https://…">
+          </div>
+          <div class="form-group">
+            <label for="ev-price">Price / tickets <span style="font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></label>
+            <input id="ev-price" type="text" name="price" placeholder="Free, $45, ticket link…">
+          </div>
+        </div>
+        <div class="form-group full">
+          <label for="ev-details">Event details</label>
+          <textarea id="ev-details" name="event_details" required placeholder="Times, recurrence (e.g. every Friday), what visitors should know…"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Submit for review</button>
+        <p class="form-note">We’ll email you if we need a clarification. Listings go live only after review — usually within a few business days.</p>
+      </form>
+      <div class="form-success" id="eventSubmitSuccess">
+        <h3>Submission received</h3>
+        <p>Thanks — we logged your event for review. It will not appear on the calendar until approved. Questions? Email <a href="mailto:hello@traversecitywinetour.com">hello@traversecitywinetour.com</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <section class="newsletter" id="newsletter">
   <div class="newsletter-inner">
     <h2>Stay Connected to Wine Country</h2>
     <p>Weekly updates on new wines, events, seasonal guides, and exclusive offers from Traverse City's finest wineries.</p>
     <form class="newsletter-form"><input type="email" name="email" placeholder="Enter your email address" required autocomplete="email"><button type="submit">Subscribe</button></form>
   </div>
-</section><footer>
+</section>
+<footer>
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -335,7 +1512,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         <li><a href="/wine-tours">Wine Tours</a></li>
         <li><a href="/where-to-stay">Hotels & Lodging</a></li>
         <li><a href="/plan-your-day">Plan Your Day</a></li>
-      <li><a href="/plan-your-visit">Visitor Guide</a></li>
+        <li><a href="/plan-your-visit">Visitor Guide</a></li>
         <li><a href="/about">About Us</a></li>
       </ul></div>
       <div class="footer-col"><h4>Resources</h4><ul>
@@ -353,10 +1530,61 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </div>
     </div>
   </div>
-</footer><script>
+</footer>
+<script type="application/json" id="events-data">[{"id": "chateau-chantal-naughty-nice-2026-12-05", "area": "Old Mission", "venue_type": "winery", "end": "2026-12-05T21:00:00-05:00", "start": "2026-12-05T18:00:00-05:00"}, {"id": "brengman-vip-tour-2026-12-07", "area": "Leelanau", "venue_type": "winery", "end": "2026-12-07T22:00:00-05:00", "start": "2026-12-07T17:00:00-05:00"}, {"id": "black-star-farms-christmas-concert-2026-12-11", "area": "Leelanau", "venue_type": "winery", "end": "2026-12-11T21:00:00-05:00", "start": "2026-12-11T19:00:00-05:00"}, {"id": "mari-vineyards-winterfest-2026-12-12", "area": "Old Mission", "venue_type": "winery", "end": "2026-12-12T18:00:00-05:00", "start": "2026-12-12T15:00:00-05:00"}, {"id": "chateau-chantal-naughty-nice-2026-12-12", "area": "Old Mission", "venue_type": "winery", "end": "2026-12-12T21:00:00-05:00", "start": "2026-12-12T18:00:00-05:00"}, {"id": "black-star-farms-wine-chocolate-suttons-bay-2026-12-12", "area": "Leelanau", "venue_type": "winery", "end": "2026-12-12T20:30:00-05:00", "start": "2026-12-12T18:30:00-05:00"}, {"id": "brengman-cafe-exalt-2026-12-17", "area": "Leelanau", "venue_type": "winery", "end": "2026-12-19T19:15:00-05:00", "start": "2026-12-17T13:00:00-05:00"}, {"id": "black-star-farms-wine-chocolate-old-mission-2026-12-19", "area": "Old Mission", "venue_type": "winery", "end": "2026-12-19T20:30:00-05:00", "start": "2026-12-19T18:30:00-05:00"}, {"id": "brengman-vip-tour-2026-12-14", "area": "Leelanau", "venue_type": "winery", "end": "2026-12-14T22:00:00-05:00", "start": "2026-12-14T17:00:00-05:00"}, {"id": "brengman-vip-tour-2026-12-21", "area": "Leelanau", "venue_type": "winery", "end": "2026-12-21T22:00:00-05:00", "start": "2026-12-21T17:00:00-05:00"}, {"id": "brengman-vip-tour-2026-12-28", "area": "Leelanau", "venue_type": "winery", "end": "2026-12-28T22:00:00-05:00", "start": "2026-12-28T17:00:00-05:00"}, {"id": "brengman-vip-tour-2027-01-04", "area": "Leelanau", "venue_type": "winery", "end": "2027-01-04T22:00:00-05:00", "start": "2027-01-04T17:00:00-05:00"}, {"id": "black-star-farms-nye-dinner-2026-12-31", "area": "Leelanau", "venue_type": "winery", "end": "2026-12-31T21:00:00-05:00", "start": "2026-12-31T19:00:00-05:00"}, {"id": "lp-sips-and-soups-2027-01", "area": "Leelanau", "venue_type": "trail", "end": "2027-01-24T17:00:00-05:00", "start": "2027-01-22T12:00:00-05:00"}, {"id": "lp-snow-on-the-vines-2027-02", "area": "Leelanau", "venue_type": "trail", "end": "2027-02-21T17:00:00-05:00", "start": "2027-02-19T12:00:00-05:00"}, {"id": "lp-mystery-vines-2027-03", "area": "Leelanau", "venue_type": "trail", "end": "2027-03-31T17:00:00-04:00", "start": "2027-03-01T12:00:00-05:00"}, {"id": "lp-wine-and-cheese-2027-03", "area": "Leelanau", "venue_type": "trail", "end": "2027-03-14T17:00:00-04:00", "start": "2027-03-12T12:00:00-05:00"}, {"id": "cgt-jeep-week-2027-04", "area": "Old Mission", "venue_type": "winery", "end": "2027-04-11T17:00:00-04:00", "start": "2027-04-03T11:00:00-04:00"}, {"id": "lp-wine-with-a-twist-2027-05", "area": "Leelanau", "venue_type": "trail", "end": "2027-05-16T17:00:00-04:00", "start": "2027-05-14T08:00:00-04:00"}, {"id": "mari-vineyards-wine-run-5k-2027-05-16", "area": "Old Mission", "venue_type": "winery", "end": "2027-05-16T12:00:00-04:00", "start": "2027-05-16T08:30:00-04:00"}]</script>
+<script>
 const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
-const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)';}});},{threshold:0.1});
-document.querySelectorAll('.winery-card,.article-card,.plan-card,.tour-card,.stay-card,.pricing-card,.fade-in,.journal-card,.pen-card').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity 0.6s ease, transform 0.6s ease';obs.observe(el);});
-</script><script src="/js/leads.js" defer></script>
+
+(function(){
+  const cards = Array.from(document.querySelectorAll('.event-card'));
+  const months = Array.from(document.querySelectorAll('.event-month'));
+  const countEl = document.getElementById('eventsCount');
+  let area = 'all';
+  let venueType = 'all';
+
+  function endPassed(card) {
+    const end = card.getAttribute('data-end');
+    if (!end) return false;
+    return new Date(end).getTime() < Date.now();
+  }
+
+  function applyFilters() {
+    let visible = 0;
+    cards.forEach((card) => {
+      const past = endPassed(card);
+      const areaOk = area === 'all' || card.getAttribute('data-area') === area;
+      const typeOk = venueType === 'all' || card.getAttribute('data-venue-type') === venueType;
+      const show = !past && areaOk && typeOk;
+      card.classList.toggle('is-hidden', !show);
+      if (show) visible += 1;
+    });
+    months.forEach((month) => {
+      const any = month.querySelectorAll('.event-card:not(.is-hidden)').length > 0;
+      month.style.display = any ? '' : 'none';
+    });
+    if (countEl) {
+      countEl.textContent = visible + ' upcoming event' + (visible === 1 ? '' : 's');
+    }
+  }
+
+  function wire(groupId, attr, setter) {
+    const group = document.getElementById(groupId);
+    if (!group) return;
+    group.addEventListener('click', (event) => {
+      const btn = event.target.closest('.filter-btn');
+      if (!btn) return;
+      group.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      setter(btn.getAttribute(attr) || 'all');
+      applyFilters();
+    });
+  }
+
+  wire('areaFilters', 'data-area', (v) => { area = v; });
+  wire('typeFilters', 'data-venue-type', (v) => { venueType = v; });
+  applyFilters();
+})();
+</script>
+<script src="/js/leads.js" defer></script>
 </body></html>

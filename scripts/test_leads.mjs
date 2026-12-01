@@ -585,4 +585,75 @@ assert.equal(escapeHtml("<script>"), "&lt;script&gt;");
   }
 }
 
+// --- event_submission lead type ---
+expectError(
+  {
+    type: "event_submission",
+    email: "a@b.com",
+    consent: true,
+    name: "Pat",
+    venue: "Test Winery",
+    event_title: "Harvest dinner",
+    event_start: "2027-09-12",
+  },
+  "Event details are required"
+);
+expectError(
+  {
+    type: "event_submission",
+    email: "a@b.com",
+    consent: true,
+    venue: "Test Winery",
+    event_title: "Harvest dinner",
+    event_start: "2027-09-12",
+    event_details: "5–8pm on the patio",
+  },
+  "Name is required"
+);
+
+const eventSubmission = parseLeadBody(
+  JSON.stringify({
+    type: "event_submission",
+    email: "events@example.com",
+    name: "Pat Rivera",
+    consent: true,
+    source_page: "/events",
+    payload: {
+      venue: "Mari Vineyards",
+      venue_type: "Winery",
+      event_title: "Winterfest",
+      event_start: "2026-12-12",
+      event_end: "2026-12-12",
+      event_url: "https://example.com/winterfest",
+      price: "Free",
+      event_details: "3–6 PM carolers and tree lighting",
+      ignore_me: "nope",
+    },
+  })
+);
+assert.equal(eventSubmission.lead.type, "event_submission");
+assert.equal(eventSubmission.lead.name, "Pat Rivera");
+assert.equal(eventSubmission.lead.payload.venue, "Mari Vineyards");
+assert.equal(eventSubmission.lead.payload.event_title, "Winterfest");
+assert.equal(eventSubmission.lead.payload.event_start, "2026-12-12");
+assert.equal(eventSubmission.lead.payload.event_details, "3–6 PM carolers and tree lighting");
+assert.equal(eventSubmission.lead.payload.ignore_me, undefined);
+assert.equal(eventSubmission.lead.source_page, "/events");
+
+const eventNotify = formatLeadNotify(
+  {
+    id: "lead-ev-1",
+    type: "event_submission",
+    email: "events@example.com",
+    name: "Pat Rivera",
+    source_page: "/events",
+    payload: eventSubmission.lead.payload,
+  },
+  "https://traversecitywinetour.com/admin/leads"
+);
+assert.match(eventNotify.subject, /Event submission/);
+assert.match(eventNotify.text, /event_title: Winterfest/);
+assert.match(eventNotify.text, /venue: Mari Vineyards/);
+assert.match(eventNotify.text, /Source page: \/events/);
+
 console.log("lead validation + notify tests passed");

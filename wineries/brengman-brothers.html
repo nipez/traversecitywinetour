@@ -428,6 +428,18 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 .winery-detail { font-size: 0.9rem; line-height: 1.6; }
 
 </style>
+
+<style id="venue-events-teaser-style">
+.venue-events-teaser .venue-event-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:10px;}
+.venue-events-teaser .venue-event-list li{font-size:0.88rem;line-height:1.45;color:var(--text);}
+.venue-events-teaser .venue-event-when{display:inline-block;min-width:3.4rem;font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);margin-right:6px;}
+.venue-events-teaser .venue-event-list a{color:var(--burgundy);text-decoration:none;font-weight:500;}
+.venue-events-teaser .venue-event-list a:hover{text-decoration:underline;}
+.venue-events-teaser .venue-event-more{margin:0 0 10px;font-size:0.8rem;}
+.venue-events-teaser .venue-event-more a,.venue-events-teaser .venue-events-all{color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;}
+.venue-events-teaser .venue-events-all{display:inline-block;margin-top:4px;}
+</style>
+
 </head>
 <body>
 <script type="application/ld+json">
@@ -529,7 +541,18 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="sidebar-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg> <div><a href="https://www.brengmanbrothers.com" target="_blank" rel="noopener">brengmanbrothers.com</a></div></div>
       <a href="https://www.brengmanbrothers.com" target="_blank" rel="noopener" class="sidebar-cta">Visit Official Website</a>
     </div>
-    <div class="sidebar-card">
+    
+    <!-- venue-events-teaser:start -->
+    <div class="sidebar-card venue-events-teaser">
+      <h3>Upcoming events</h3>
+      <ul class="venue-event-list">
+        <li><span class="venue-event-when">Dec 7</span> <a href="/events#brengman-vip-tour-2026-12-07">Vineyard & Cellar VIP Tour</a></li><li><span class="venue-event-when">Dec 14</span> <a href="/events#brengman-vip-tour-2026-12-14">Vineyard & Cellar VIP Tour</a></li><li><span class="venue-event-when">Dec 17</span> <a href="/events#brengman-cafe-exalt-2026-12-17">Cafe Exalt Food & Wine Series</a></li>
+      </ul>
+      <p class="venue-event-more"><a href="/events">+3 more on the calendar</a></p>
+      <a href="/events" class="venue-events-all">See all wine-country events →</a>
+    </div>
+    <!-- venue-events-teaser:end -->
+<div class="sidebar-card">
       <h3>Plan Your Visit</h3>
       <p style="font-size:0.88rem;color:var(--text-light);line-height:1.6;margin-bottom:16px;">Build a tasting day that includes Brengman Brothers, or request a short driver quote — no payment collected here.</p>
       <div class="venue-plan-actions">
