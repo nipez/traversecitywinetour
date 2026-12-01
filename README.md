@@ -14,7 +14,7 @@ npx serve .
 
 Then open the URL `serve` prints (usually http://localhost:3000). Newsletter and lead forms need the Pages Function below.
 
-Lead capture (newsletter, lodging “Get listed”, bachelorette planning kit, tour quotes, and plan-your-day “Email me this plan” itinerary saves):
+Lead capture (newsletter, lodging “Get listed”, bachelorette planning kit, tour quotes, plan-your-day “Email me this plan” itinerary saves, and `/events` “Submit your event”):
 
 ```bash
 npm install
@@ -59,6 +59,8 @@ Notify is best-effort: a failed email never blocks a successful form submission.
 - `wine-tours.html`, `plan-your-day.html`, `winery-map.html` — key planning pages
 - `logo.svg`, hero/placeholder JPEGs
 - `data-wineries.json`, `data-breweries.json`, `data-cideries.json` — listing data
+- `data-events.json` — dated wine-country events for `/events` (source URLs required)
+- `scripts/build_events.py` — rebuilds `events.html` from `data-events.json`
 - `generate.py` — static site generator (inline CSS, sized SVGs) that originally built the HTML from winery JSON
 - `sitemap.xml`, `sitemap.html`
 - `privacy.html` — privacy policy for form submissions

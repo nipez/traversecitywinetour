@@ -14,6 +14,7 @@ const TYPE_LABELS = {
   contact: "Contact message",
   tour: "Tour inquiry",
   itinerary: "Saved itinerary",
+  event_submission: "Event submission",
 };
 
 /**
@@ -129,6 +130,12 @@ export function formatLeadNotify(lead, adminUrl) {
     "venue",
     "venue_slug",
     "venue_type",
+    "event_title",
+    "event_start",
+    "event_end",
+    "event_url",
+    "price",
+    "event_details",
     "party_size",
     "preferred_date",
     "phone",
