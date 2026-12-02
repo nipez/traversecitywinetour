@@ -141,9 +141,34 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .gift-card-to { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: rgba(245,240,232,0.7); margin-bottom: 6px; }
 .gift-card-name { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3vw, 2.6rem); font-weight: 500; line-height: 1.1; margin-bottom: 22px; }
 .gift-card-message { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-style: italic; line-height: 1.55; color: rgba(245,240,232,0.9); margin-bottom: 28px; min-height: 2.8em; }
-.gift-card-meta { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 22px; border-top: 1px solid rgba(201,169,110,0.28); }
-.gift-card-meta div { font-size: 0.78rem; letter-spacing: 0.04em; color: rgba(245,240,232,0.72); }
-.gift-card-meta strong { display: block; font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--gold-light); margin-top: 4px; }
+.gift-card-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 48px;
+  row-gap: 18px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(201,169,110,0.28);
+}
+.gift-card-meta-item { min-width: 0; }
+.gift-card-meta-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.62);
+  margin-bottom: 6px;
+}
+.gift-card-meta-value {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--gold-light);
+  line-height: 1.3;
+  word-break: break-word;
+}
 .gift-card-footer { margin-top: 36px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,240,232,0.55); }
 .gift-card-badge {
   display: inline-block; margin: 0 0 18px;
@@ -204,20 +229,67 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
   .page-hero { min-height: 62vh; }
   .quote-panel { padding: 28px 20px; }
   .gift-card { padding: 32px 24px; min-height: 360px; }
+  .gift-card-meta { column-gap: 40px; }
   .share-row { flex-direction: column; }
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
 }
+@media (max-width: 480px) {
+  .gift-card-meta {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    row-gap: 16px;
+  }
+}
 
+@page {
+  size: letter;
+  margin: 0.5in;
+}
 @media print {
   .top-bar, nav, .breadcrumbs, .notice-band, .how-section, .card-form-panel, .quote-section, .faq-section, .newsletter, footer, .hero-buttons, .share-row, .form-actions, .card-disclaimer { display: none !important; }
   .page-hero { display: none !important; }
-  body { background: #fff; }
-  .card-section { padding: 0; background: #fff; }
-  .card-inner { display: block; max-width: none; }
-  .gift-card {
-    box-shadow: none; min-height: auto; page-break-inside: avoid;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  html, body { background: #fff !important; margin: 0; padding: 0; }
+  .card-section {
+    padding: 0.85in 0 0;
+    background: #fff !important;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: auto;
   }
+  .card-inner {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    gap: 0;
+  }
+  .gift-card {
+    width: 7in;
+    height: 5in;
+    max-width: 7in;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0.42in 0.48in;
+    box-shadow: none;
+    min-height: 0;
+    border-radius: 4px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    animation: none;
+  }
+  .gift-card-meta {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0.45in;
+    row-gap: 0.12in;
+  }
+  .gift-card-name { font-size: 2.1rem; }
+  .gift-card-message { font-size: 1.15rem; min-height: 0; margin-bottom: 0.28in; }
+  .gift-card-footer { margin-top: 0.32in; }
 }
 </style>
 </head>
@@ -428,8 +500,14 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
       <div class="gift-card-name" id="previewTo">Your recipient</div>
       <div class="gift-card-message" id="previewMessage">A Traverse City wine tour is waiting — we’ll pick the date together.</div>
       <div class="gift-card-meta">
-        <div>From<strong id="previewFrom">Someone who loves you</strong></div>
-        <div>Idea<strong id="previewIdea">Date &amp; peninsula TBD</strong></div>
+        <div class="gift-card-meta-item">
+          <span class="gift-card-meta-label">From</span>
+          <span class="gift-card-meta-value" id="previewFrom">Someone who loves you</span>
+        </div>
+        <div class="gift-card-meta-item">
+          <span class="gift-card-meta-label">Idea</span>
+          <span class="gift-card-meta-value" id="previewIdea">Date &amp; peninsula TBD</span>
+        </div>
       </div>
       <div class="gift-card-footer">traversecitywinetour.com/gift-a-wine-tour</div>
     </div>
