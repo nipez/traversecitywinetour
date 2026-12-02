@@ -656,4 +656,79 @@ assert.match(eventNotify.text, /event_title: Winterfest/);
 assert.match(eventNotify.text, /venue: Mari Vineyards/);
 assert.match(eventNotify.text, /Source page: \/events/);
 
+// --- gift_inquiry lead type ---
+expectError(
+  {
+    type: "gift_inquiry",
+    email: "a@b.com",
+    consent: true,
+    name: "Jordan",
+    party_size: "5–7 people",
+  },
+  "Recipient name is required"
+);
+expectError(
+  {
+    type: "gift_inquiry",
+    email: "a@b.com",
+    consent: true,
+    name: "Jordan",
+    recipient_name: "Alex",
+  },
+  "Group size is required"
+);
+expectError(
+  {
+    type: "gift_inquiry",
+    email: "a@b.com",
+    consent: true,
+    recipient_name: "Alex",
+    party_size: "5–7 people",
+  },
+  "Name is required"
+);
+
+const giftInquiry = parseLeadBody(
+  JSON.stringify({
+    type: "gift_inquiry",
+    email: "giver@example.com",
+    name: "Jordan Lee",
+    consent: true,
+    source_page: "/gift-a-wine-tour",
+    payload: {
+      recipient_name: "Alex Rivera",
+      party_size: "5–7 people",
+      preferred_area: "Old Mission Peninsula",
+      timing_window: "Spring 2027",
+      notes: "Anniversary surprise, hotel pickup preferred",
+      ignore_me: "nope",
+    },
+  })
+);
+assert.equal(giftInquiry.lead.type, "gift_inquiry");
+assert.equal(giftInquiry.lead.name, "Jordan Lee");
+assert.equal(giftInquiry.lead.payload.recipient_name, "Alex Rivera");
+assert.equal(giftInquiry.lead.payload.party_size, "5–7 people");
+assert.equal(giftInquiry.lead.payload.preferred_area, "Old Mission Peninsula");
+assert.equal(giftInquiry.lead.payload.timing_window, "Spring 2027");
+assert.equal(giftInquiry.lead.payload.notes, "Anniversary surprise, hotel pickup preferred");
+assert.equal(giftInquiry.lead.payload.ignore_me, undefined);
+assert.equal(giftInquiry.lead.source_page, "/gift-a-wine-tour");
+
+const giftNotify = formatLeadNotify(
+  {
+    id: "lead-gift-1",
+    type: "gift_inquiry",
+    email: "giver@example.com",
+    name: "Jordan Lee",
+    source_page: "/gift-a-wine-tour",
+    payload: giftInquiry.lead.payload,
+  },
+  "https://traversecitywinetour.com/admin/leads"
+);
+assert.match(giftNotify.subject, /Gift wine tour inquiry/);
+assert.match(giftNotify.text, /recipient_name: Alex Rivera/);
+assert.match(giftNotify.text, /preferred_area: Old Mission Peninsula/);
+assert.match(giftNotify.text, /Source page: \/gift-a-wine-tour/);
+
 console.log("lead validation + notify tests passed");

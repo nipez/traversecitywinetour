@@ -153,6 +153,62 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
 
 /* RESPONSIVE */
 @media (max-width: 1024px) { .winery-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
+.gift-season-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(135deg, #1F3A2E 0%, #2a1520 45%, #4A0E1B 100%);
+  border-radius: 8px;
+  padding: 28px 32px;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.gift-season-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(31,58,46,0.28);
+}
+.gift-season-banner-copy { min-width: 0; flex: 1 1 auto; }
+.gift-season-banner-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #C9A96E;
+  margin-bottom: 8px;
+}
+.gift-season-banner-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #F5F0E8;
+  margin: 0 0 6px;
+}
+.gift-season-banner-desc {
+  font-size: 0.9rem;
+  color: rgba(245,240,232,0.65);
+  max-width: 560px;
+  line-height: 1.55;
+  margin: 0;
+}
+.gift-season-banner-cta {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #C9A96E;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .gift-season-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 18px;
+  }
+  .gift-season-banner-cta { white-space: normal; }
+  .gift-season-banner-wrap { padding-left: 20px !important; padding-right: 20px !important; }
+}
 @media (max-width: 768px) { .nav-links { display: none; } .nav-toggle { display: block; } .winery-grid { grid-template-columns: 1fr; } .newsletter-form { flex-direction: column; } .footer-grid { grid-template-columns: 1fr; gap: 32px; } .footer-bottom { flex-direction: column; gap: 12px; text-align: center; } .page-hero { height: 35vh; min-height: 280px; } }
 
 
@@ -362,6 +418,17 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 
 <section id="cost-estimator" style="padding: 28px 40px 10px; max-width: 1000px; margin: 0 auto;">
   <div data-cost-estimator></div>
+</section>
+
+<section class="gift-season-banner-wrap" style="padding: 10px 40px 30px; max-width: 1000px; margin: 0 auto;">
+  <a href="/gift-a-wine-tour" class="gift-season-banner">
+    <div class="gift-season-banner-copy">
+      <div class="gift-season-banner-eyebrow">Holiday gift idea</div>
+      <h3 class="gift-season-banner-title">Gift a Traverse City wine tour</h3>
+      <p class="gift-season-banner-desc">Print a gift announcement, leave the date open, and request a planning quote. Exact price comes with the quote — not a prepaid voucher.</p>
+    </div>
+    <div class="gift-season-banner-cta">Gift a Tour →</div>
+  </a>
 </section>
 
 <section style="padding: 20px 40px 10px; max-width: 1000px; margin: 0 auto;">
@@ -601,6 +668,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </ul></div>
       <div class="footer-col"><h4>Plan Your Trip</h4><ul>
         <li><a href="/wine-tours">Wine Tours</a></li>
+        <li><a href="/gift-a-wine-tour">Gift a Wine Tour</a></li>
         <li><a href="/bachelorette">Bachelorette Parties</a></li>
         <li><a href="/where-to-stay">Hotels & Lodging</a></li>
         <li><a href="/plan-your-visit">Visitor Guide</a></li>

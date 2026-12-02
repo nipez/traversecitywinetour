@@ -15,6 +15,7 @@ const TYPE_LABELS = {
   tour: "Tour inquiry",
   itinerary: "Saved itinerary",
   event_submission: "Event submission",
+  gift_inquiry: "Gift wine tour inquiry",
 };
 
 /**
@@ -136,7 +137,11 @@ export function formatLeadNotify(lead, adminUrl) {
     "event_url",
     "price",
     "event_details",
+    "recipient_name",
     "party_size",
+    "preferred_area",
+    "timing_window",
+    "notes",
     "preferred_date",
     "phone",
     "start_time",

@@ -359,6 +359,67 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
   .journal-card:first-child .journal-card-img { height: 260px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
 }
+.gift-season-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 28px;
+  background: linear-gradient(135deg, #1F3A2E 0%, #2a1520 45%, #4A0E1B 100%);
+  border-radius: 8px;
+  padding: 36px 48px;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.gift-season-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(31,58,46,0.28);
+}
+.gift-season-banner-copy { min-width: 0; flex: 1 1 auto; }
+.gift-season-banner-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #C9A96E;
+  margin-bottom: 10px;
+}
+.gift-season-banner-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #F5F0E8;
+  margin-bottom: 8px;
+}
+.gift-season-banner-desc {
+  font-size: 0.92rem;
+  color: rgba(245,240,232,0.65);
+  max-width: 520px;
+  line-height: 1.6;
+  margin: 0;
+}
+.gift-season-banner-cta {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #C9A96E;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .gift-season-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px 20px;
+  }
+  .gift-season-banner-title { font-size: 1.35rem; }
+  .gift-season-banner-cta { white-space: normal; }
+}
+
 @media (max-width: 768px) {
   .nav-links { display: none; position: absolute; top: 80px; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 24px 40px; gap: 16px; border-bottom: 1px solid rgba(74,14,27,0.08); box-shadow: 0 8px 30px rgba(74,14,27,0.08); }
   .nav-links.show { display: flex; }
@@ -901,8 +962,19 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         <span class="plan-card-link">Open Map <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </a>
     </div>
+    <!-- HOLIDAY GIFT CALLOUT -->
+    <a href="/gift-a-wine-tour" class="gift-season-banner">
+      <div class="gift-season-banner-copy">
+        <div class="gift-season-banner-eyebrow">Holiday gift idea</div>
+        <h3 class="gift-season-banner-title">Gift a Traverse City Wine Tour</h3>
+        <p class="gift-season-banner-desc">Announce a group wine day on Old Mission or Leelanau, print a gift card, and request a planning quote. Pick the date later — not a prepaid voucher.</p>
+      </div>
+      <div class="gift-season-banner-cta">
+        Gift a Tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </a>
     <!-- BACHELORETTE CALLOUT BANNER -->
-    <a href="/bachelorette" style="display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:28px;background:linear-gradient(135deg,#4A0E1B 0%,#6B1A2A 50%,#722F37 100%);border-radius:8px;padding:36px 48px;text-decoration:none;transition:transform 0.3s,box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 40px rgba(74,14,27,0.25)';" onmouseout="this.style.transform='';this.style.boxShadow='';">
+    <a href="/bachelorette" style="display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:16px;background:linear-gradient(135deg,#4A0E1B 0%,#6B1A2A 50%,#722F37 100%);border-radius:8px;padding:36px 48px;text-decoration:none;transition:transform 0.3s,box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 40px rgba(74,14,27,0.25)';" onmouseout="this.style.transform='';this.style.boxShadow='';">
       <div>
         <div style="font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:#C9A96E;margin-bottom:10px;">Michigan's #1 Bachelorette Destination</div>
         <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:500;color:#F5F0E8;margin-bottom:8px;">Planning a Bachelorette Party in Traverse City?</h3>
@@ -991,6 +1063,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </ul></div>
       <div class="footer-col"><h4>Plan Your Trip</h4><ul>
         <li><a href="/wine-tours">Wine Tours</a></li>
+        <li><a href="/gift-a-wine-tour">Gift a Wine Tour</a></li>
         <li><a href="/tours/">Bookable Tours</a></li>
         <li><a href="/wine-tour-guides/">Wine Tour Guides</a></li>
         <li><a href="/bachelorette">Bachelorette Parties</a></li>

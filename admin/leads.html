@@ -64,6 +64,7 @@
             <option value="tour">Tour</option>
             <option value="itinerary">Itinerary</option>
             <option value="event_submission">Event submission</option>
+            <option value="gift_inquiry">Gift inquiry</option>
           </select>
         </div>
         <button type="submit">Refresh</button>
@@ -124,9 +125,14 @@ async function loadLeads() {
   document.getElementById("listStatus").textContent = body.total + " lead" + (body.total === 1 ? "" : "s");
   rows.innerHTML = (body.leads || []).map((lead) => {
     const details = formatPayload(lead.payload || {});
+    const prettyType = ({
+      gift_inquiry: "gift inquiry",
+      bach_kit: "bach kit",
+      event_submission: "event submission",
+    })[lead.type] || lead.type || "";
     const typeLabel = lead.type === "contact" && lead.payload && lead.payload.topic
-      ? escapeHtml(lead.type) + "<div class='muted'>" + escapeHtml(lead.payload.topic) + "</div>"
-      : escapeHtml(lead.type || "");
+      ? escapeHtml(prettyType) + "<div class='muted'>" + escapeHtml(lead.payload.topic) + "</div>"
+      : escapeHtml(prettyType);
     const notifyLabel = lead.notify_status
       ? escapeHtml(lead.notify_status) +
         (lead.notified_at ? "<div class='muted'>" + escapeHtml(lead.notified_at) + "</div>" : "")
@@ -162,7 +168,11 @@ function formatPayload(payload) {
     "event_url",
     "price",
     "event_details",
+    "recipient_name",
     "party_size",
+    "preferred_area",
+    "timing_window",
+    "notes",
     "preferred_date",
     "phone",
     "start_time",

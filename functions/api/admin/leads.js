@@ -7,6 +7,9 @@ const ALLOWED_TYPES = new Set([
   "advertise",
   "contact",
   "tour",
+  "itinerary",
+  "event_submission",
+  "gift_inquiry",
 ]);
 
 export async function onRequestGet(context) {
