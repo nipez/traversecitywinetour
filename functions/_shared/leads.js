@@ -7,6 +7,7 @@ export const LEAD_TYPES = new Set([
   "tour",
   "itinerary",
   "event_submission",
+  "gift_inquiry",
 ]);
 
 export const PAYLOAD_FIELDS = {
@@ -66,6 +67,14 @@ export const PAYLOAD_FIELDS = {
     "event_url",
     "price",
     "event_details",
+  ],
+  // /gift-a-wine-tour "Get a gift quote" — holiday gift planning inquiry.
+  gift_inquiry: [
+    "recipient_name",
+    "party_size",
+    "preferred_area",
+    "timing_window",
+    "notes",
   ],
 };
 
@@ -185,7 +194,8 @@ export function parseLeadBody(text) {
       type === "advertise" ||
       type === "contact" ||
       type === "tour" ||
-      type === "event_submission") &&
+      type === "event_submission" ||
+      type === "gift_inquiry") &&
     !name
   ) {
     return { error: "Name is required", status: 400 };
@@ -239,6 +249,15 @@ export function parseLeadBody(text) {
     }
     if (!payload.event_details) {
       return { error: "Event details are required", status: 400 };
+    }
+  }
+
+  if (type === "gift_inquiry") {
+    if (!payload.recipient_name) {
+      return { error: "Recipient name is required", status: 400 };
+    }
+    if (!payload.party_size) {
+      return { error: "Group size is required", status: 400 };
     }
   }
 
