@@ -42,11 +42,13 @@ Also set (Pages dashboard env vars, or secrets if you prefer):
 | `NOTIFY_FROM_EMAIL` | no | Defaults to `Traverse City Wine Tour <onboarding@resend.dev>` |
 | `NOTIFY_WEBHOOK_URL` | no | Optional POST webhook fallback if email is unavailable |
 
-Apply the D1 migration (adds `notified_at` / `notify_status`) after deploy:
+Apply D1 migrations after deploy (or whenever a new file lands under `migrations/`):
 
 ```bash
 npm run db:migrate
 ```
+
+`0002` adds `notified_at` / `notify_status`. `0003` adds pipeline indexes plus `updated_at` for the `/admin/leads` workflow (`status` / `notes` already exist from `0001`).
 
 Notify is best-effort: a failed email never blocks a successful form submission. Honeypot hits and newsletter `already_subscribed` responses do **not** send mail.
 ## Layout
@@ -69,7 +71,7 @@ Notify is best-effort: a failed email never blocks a successful form submission.
 - `js/tour-cost-estimator.js` — “What will our wine tour cost?” UI (mounts on `[data-cost-estimator]`)
 - `functions/api/leads.js` — Pages Function that writes leads to D1 and best-effort emails Nick
 - `functions/_shared/notify.js` — Resend + optional webhook operator notify
-- `admin/leads.html` — token-gated inbox (not in the sitemap)
+- `admin/leads.html` — token-gated lead pipeline (status/notes, filters, detail, CSV; not in the sitemap)
 
 ### Cost estimator
 
