@@ -3,37 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lead inbox | Traverse City Wine Tour</title>
+<title>Lead pipeline | Traverse City Wine Tour</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <style>
-  :root { --burgundy:#4A0E1B; --gold:#C9A96E; --cream:#F5F0E8; --text:#3A3330; --muted:#7A7068; }
+  :root {
+    --burgundy: #4A0E1B;
+    --gold: #C9A96E;
+    --cream: #F5F0E8;
+    --text: #3A3330;
+    --muted: #7A7068;
+    --line: rgba(74, 14, 27, 0.1);
+    --ok: #2f6b3a;
+    --warn: #8a5a12;
+  }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Outfit, system-ui, sans-serif; color: var(--text); background: #f7f3ec; }
-  header { background: var(--burgundy); color: var(--cream); padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  h1 { margin: 0; font-size: 1.1rem; font-weight: 600; }
-  main { max-width: 1200px; margin: 0 auto; padding: 24px; }
-  .card { background: #fff; border: 1px solid rgba(74,14,27,0.08); border-radius: 8px; padding: 20px; }
-  label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; }
-  input, select, button { font: inherit; }
-  input, select { width: 100%; padding: 10px 12px; border: 1px solid #d8cfc3; border-radius: 4px; }
-  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
-  .row > * { flex: 1; min-width: 160px; }
-  button { background: var(--burgundy); color: var(--cream); border: 0; border-radius: 4px; padding: 10px 16px; cursor: pointer; }
+  header {
+    background: var(--burgundy); color: var(--cream);
+    padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+  main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 48px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px;
+  }
+  label { display: block; font-size: 0.75rem; font-weight: 600; margin-bottom: 5px; color: var(--muted); letter-spacing: 0.02em; }
+  input, select, textarea, button { font: inherit; }
+  input, select, textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid #d8cfc3; border-radius: 4px; background: #fff; color: var(--text);
+  }
+  textarea { min-height: 88px; resize: vertical; line-height: 1.45; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  .row > * { flex: 1; min-width: 140px; }
+  .row .actions { flex: 0 0 auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    background: var(--burgundy); color: var(--cream); border: 0; border-radius: 4px;
+    padding: 9px 14px; cursor: pointer; white-space: nowrap;
+  }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
   button.secondary { background: transparent; color: var(--burgundy); border: 1px solid var(--burgundy); }
-  .status { margin: 12px 0 0; font-size: 0.9rem; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
-  th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-  .muted { color: var(--muted); }
-  .payload { white-space: pre-wrap; font-size: 0.78rem; color: var(--muted); max-width: 320px; }
+  button.ghost { background: transparent; color: var(--muted); border: 1px solid #ddd; }
+  .status { margin: 10px 0 0; font-size: 0.88rem; }
+  .status[data-kind="ok"] { color: var(--ok); }
+  .status[data-kind="error"] { color: #9b2c2c; }
   #gate, #app { display: none; }
   #gate.show, #app.show { display: block; }
+
+  .counts { display: grid; gap: 12px; margin-bottom: 14px; }
+  .count-block h2 {
+    margin: 0 0 8px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    appearance: none; background: #f3eee6; color: var(--text); border: 1px solid transparent;
+    border-radius: 999px; padding: 5px 10px; font-size: 0.78rem; cursor: pointer;
+  }
+  .chip strong { font-weight: 650; }
+  .chip.active { background: var(--burgundy); color: var(--cream); }
+  .chip:hover:not(.active) { border-color: rgba(74,14,27,0.25); }
+
+  .layout {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr); gap: 14px; align-items: start;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .detail-card { order: -1; }
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
+  th { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #faf7f2; }
+  tbody tr.active { background: #f3ebe0; }
+  .muted { color: var(--muted); }
+  .mono { font-variant-numeric: tabular-nums; }
+  .snippet { color: var(--muted); font-size: 0.78rem; max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .badge {
+    display: inline-block; font-size: 0.7rem; font-weight: 650; letter-spacing: 0.03em;
+    text-transform: uppercase; padding: 3px 7px; border-radius: 4px; background: #efe7dc; color: var(--text);
+  }
+  .badge.status-new { background: #e8f0ea; color: var(--ok); }
+  .badge.status-contacted { background: #e7eef7; color: #1f4d7a; }
+  .badge.status-quoted { background: #f5edd8; color: var(--warn); }
+  .badge.status-won { background: #e4f2e7; color: #1d5a2a; }
+  .badge.status-lost { background: #f1e8e8; color: #7a3a3a; }
+  .badge.status-spam { background: #ececec; color: #666; }
+
+  .detail-empty { color: var(--muted); padding: 28px 8px; text-align: center; }
+  .detail-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 14px; }
+  .detail-head h2 { margin: 0; font-size: 1.05rem; }
+  .meta-grid {
+    display: grid; grid-template-columns: 120px 1fr; gap: 6px 10px; font-size: 0.86rem; margin-bottom: 16px;
+  }
+  .meta-grid dt { color: var(--muted); }
+  .meta-grid dd { margin: 0; word-break: break-word; }
+  .fields { display: grid; gap: 10px; margin-bottom: 16px; }
+  .field {
+    border-top: 1px solid #f0ebe4; padding-top: 10px;
+  }
+  .field .label { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .field .value { white-space: pre-wrap; line-height: 1.45; word-break: break-word; }
+  .field .value a { color: var(--burgundy); }
+  .edit-grid { display: grid; gap: 12px; }
+  .pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .table-wrap { overflow-x: auto; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Traverse City Wine Tour · Lead inbox</h1>
+  <h1>Traverse City Wine Tour · Lead pipeline</h1>
   <button class="secondary" id="signOut" type="button">Sign out</button>
 </header>
 <main>
@@ -43,19 +124,30 @@
       <label for="token">Admin token</label>
       <input id="token" name="token" type="password" autocomplete="current-password" required>
       <div class="row" style="margin-top:12px;">
-        <button type="submit">Open inbox</button>
+        <div class="actions"><button type="submit">Open pipeline</button></div>
       </div>
     </form>
     <p class="status" id="authStatus"></p>
   </section>
 
   <section id="app">
-    <div class="card" style="margin-bottom:16px;">
+    <div class="counts">
+      <div class="card count-block">
+        <h2>By status <span id="totalLabel" class="muted"></span></h2>
+        <div class="chips" id="statusChips"></div>
+      </div>
+      <div class="card count-block">
+        <h2>By type</h2>
+        <div class="chips" id="typeChips"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
       <form id="filterForm" class="row">
         <div>
           <label for="type">Type</label>
           <select id="type" name="type">
-            <option value="">All</option>
+            <option value="">All types</option>
             <option value="newsletter">Newsletter</option>
             <option value="lodging">Lodging</option>
             <option value="bach_kit">Bach kit</option>
@@ -67,32 +159,184 @@
             <option value="gift_inquiry">Gift inquiry</option>
           </select>
         </div>
-        <button type="submit">Refresh</button>
+        <div>
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option value="">All statuses</option>
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="quoted">Quoted</option>
+            <option value="won">Won</option>
+            <option value="lost">Lost</option>
+            <option value="spam">Spam</option>
+          </select>
+        </div>
+        <div>
+          <label for="q">Search name / email</label>
+          <input id="q" name="q" type="search" placeholder="e.g. jordan@ or Riley" autocomplete="off">
+        </div>
+        <div>
+          <label for="from">From</label>
+          <input id="from" name="from" type="date">
+        </div>
+        <div>
+          <label for="to">To</label>
+          <input id="to" name="to" type="date">
+        </div>
+        <div class="actions">
+          <button type="submit">Apply</button>
+          <button type="button" class="secondary" id="exportCsv">Export CSV</button>
+          <button type="button" class="ghost" id="clearFilters">Clear</button>
+        </div>
       </form>
       <p class="status" id="listStatus"></p>
     </div>
-    <div class="card">
-      <table>
-        <thead>
-          <tr>
-            <th>When</th>
-            <th>Type</th>
-            <th>Email / name</th>
-            <th>Details</th>
-            <th>Source</th>
-            <th>Notified</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
+
+    <div class="layout">
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Email / name</th>
+              <th>Preview</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="pager">
+          <button type="button" class="ghost" id="prevPage">Previous</button>
+          <span class="muted mono" id="pageLabel"></span>
+          <button type="button" class="ghost" id="nextPage">Next</button>
+        </div>
+      </div>
+
+      <aside class="card detail-card" id="detail">
+        <div class="detail-empty" id="detailEmpty">Select a lead to review details, update status, and add private notes.</div>
+        <div id="detailBody" hidden>
+          <div class="detail-head">
+            <div>
+              <h2 id="detailTitle">Lead</h2>
+              <div class="muted mono" id="detailWhen"></div>
+            </div>
+            <span class="badge" id="detailStatusBadge"></span>
+          </div>
+          <dl class="meta-grid" id="detailMeta"></dl>
+          <div class="fields" id="detailFields"></div>
+          <form id="editForm" class="edit-grid">
+            <div>
+              <label for="editStatus">Pipeline status</label>
+              <select id="editStatus" name="status">
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="quoted">Quoted</option>
+                <option value="won">Won</option>
+                <option value="lost">Lost</option>
+                <option value="spam">Spam</option>
+              </select>
+            </div>
+            <div>
+              <label for="editNotes">Private notes</label>
+              <textarea id="editNotes" name="notes" maxlength="2000" placeholder="Internal notes — not shown to the visitor"></textarea>
+            </div>
+            <div class="row">
+              <div class="actions">
+                <button type="submit" id="saveLead">Save</button>
+              </div>
+            </div>
+            <p class="status" id="editStatusMsg"></p>
+          </form>
+        </div>
+      </aside>
     </div>
   </section>
 </main>
 <script>
 const TOKEN_KEY = "tcwt_admin_token";
+const PAGE_SIZE = 50;
+const TYPE_LABELS = {
+  newsletter: "Newsletter",
+  lodging: "Lodging",
+  bach_kit: "Bach kit",
+  advertise: "Advertise",
+  contact: "Contact",
+  tour: "Tour",
+  itinerary: "Itinerary",
+  event_submission: "Event submission",
+  gift_inquiry: "Gift inquiry",
+};
+const STATUS_LABELS = {
+  new: "New",
+  contacted: "Contacted",
+  quoted: "Quoted",
+  won: "Won",
+  lost: "Lost",
+  spam: "Spam",
+};
+const FIELD_LABELS = {
+  topic: "Topic",
+  message: "Message",
+  business_name: "Business name",
+  website: "Website",
+  subject: "Subject",
+  operator: "Operator",
+  interest: "Interest",
+  winery: "Winery",
+  winery_slug: "Winery slug",
+  venue: "Venue",
+  venue_slug: "Venue slug",
+  venue_type: "Venue type",
+  event_title: "Event title",
+  event_start: "Event start",
+  event_end: "Event end",
+  event_url: "Event URL",
+  price: "Price",
+  event_details: "Event details",
+  recipient_name: "Recipient",
+  party_size: "Party size",
+  preferred_area: "Preferred area",
+  timing_window: "Timing",
+  notes: "Form notes",
+  preferred_date: "Preferred date",
+  phone: "Phone",
+  start_time: "Start time",
+  itinerary: "Itinerary",
+  planner_url: "Plan link",
+  newsletter_opt_in: "Newsletter opt-in",
+  transport_type: "Transport",
+  duration_hours: "Duration (hours)",
+  winery_stops: "Winery stops",
+  area: "Area",
+  estimate_total: "Estimate total",
+  estimate_per_person: "Estimate / person",
+  estimate_breakdown: "Estimate breakdown",
+  property_name: "Property name",
+  property_type: "Property type",
+  location: "Location",
+  tier: "Tier",
+  bride_name: "Bride name",
+  weekend: "Weekend",
+  group_size: "Group size",
+  vibe: "Vibe",
+  company: "Company",
+  budget: "Budget",
+};
+const PREFERRED_FIELDS = Object.keys(FIELD_LABELS);
+
 const gate = document.getElementById("gate");
 const app = document.getElementById("app");
 const rows = document.getElementById("rows");
+
+const state = {
+  offset: 0,
+  total: 0,
+  leads: [],
+  selectedId: null,
+  selected: null,
+  counts: { total: 0, byType: {}, byStatus: {} },
+};
 
 function token() {
   return sessionStorage.getItem(TOKEN_KEY) || "";
@@ -109,96 +353,297 @@ function showApp() {
   app.classList.add("show");
 }
 
-async function loadLeads() {
+function authHeaders() {
+  return { Authorization: "Bearer " + token() };
+}
+
+function filterQuery(extra) {
+  const params = new URLSearchParams();
   const type = document.getElementById("type").value;
-  const url = "/api/admin/leads?limit=100" + (type ? "&type=" + encodeURIComponent(type) : "");
-  const response = await fetch(url, {
-    headers: { Authorization: "Bearer " + token() },
-  });
+  const status = document.getElementById("status").value;
+  const q = document.getElementById("q").value.trim();
+  const from = document.getElementById("from").value;
+  const to = document.getElementById("to").value;
+  if (type) params.set("type", type);
+  if (status) params.set("status", status);
+  if (q) params.set("q", q);
+  if (from) params.set("from", from);
+  if (to) params.set("to", to);
+  if (extra) {
+    for (const [k, v] of Object.entries(extra)) {
+      if (v == null || v === "") continue;
+      params.set(k, String(v));
+    }
+  }
+  return params;
+}
+
+async function api(path, options) {
+  const response = await fetch(path, options);
   if (response.status === 401) {
     sessionStorage.removeItem(TOKEN_KEY);
     showGate("That token was rejected.");
-    return;
+    throw new Error("Unauthorized");
   }
-  const body = await response.json();
-  if (!response.ok) throw new Error(body.error || "Could not load leads");
-  document.getElementById("listStatus").textContent = body.total + " lead" + (body.total === 1 ? "" : "s");
-  rows.innerHTML = (body.leads || []).map((lead) => {
-    const details = formatPayload(lead.payload || {});
-    const prettyType = ({
-      gift_inquiry: "gift inquiry",
-      bach_kit: "bach kit",
-      event_submission: "event submission",
-    })[lead.type] || lead.type || "";
-    const typeLabel = lead.type === "contact" && lead.payload && lead.payload.topic
-      ? escapeHtml(prettyType) + "<div class='muted'>" + escapeHtml(lead.payload.topic) + "</div>"
-      : escapeHtml(prettyType);
-    const notifyLabel = lead.notify_status
-      ? escapeHtml(lead.notify_status) +
-        (lead.notified_at ? "<div class='muted'>" + escapeHtml(lead.notified_at) + "</div>" : "")
-      : "<span class='muted'>—</span>";
-    return "<tr>" +
-      "<td>" + escapeHtml(lead.created_at || "") + "</td>" +
-      "<td>" + typeLabel + "</td>" +
-      "<td>" + escapeHtml(lead.email || "") + "<div class='muted'>" + escapeHtml(lead.name || "") + "</div></td>" +
-      "<td class='payload'>" + escapeHtml(details) + "</td>" +
-      "<td class='muted'>" + escapeHtml(lead.source_page || "") + "</td>" +
-      "<td>" + notifyLabel + "</td>" +
-      "</tr>";
-  }).join("") || "<tr><td colspan='6' class='muted'>No leads yet.</td></tr>";
+  const contentType = response.headers.get("content-type") || "";
+  if (contentType.includes("application/json")) {
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error || "Request failed");
+    return body;
+  }
+  if (!response.ok) throw new Error("Request failed");
+  return response;
 }
 
-function formatPayload(payload) {
-  const preferred = [
-    "topic",
-    "message",
-    "business_name",
-    "website",
-    "subject",
-    "operator",
-    "interest",
-    "winery",
-    "winery_slug",
-    "venue",
-    "venue_slug",
-    "venue_type",
-    "event_title",
-    "event_start",
-    "event_end",
-    "event_url",
-    "price",
-    "event_details",
-    "recipient_name",
-    "party_size",
-    "preferred_area",
-    "timing_window",
-    "notes",
-    "preferred_date",
-    "phone",
-    "start_time",
-    "itinerary",
-    "planner_url",
-    "newsletter_opt_in",
-    "transport_type",
-    "duration_hours",
-    "winery_stops",
-    "area",
-    "estimate_total",
-    "estimate_per_person",
-    "estimate_breakdown",
+async function loadLeads(keepSelection) {
+  const params = filterQuery({
+    limit: PAGE_SIZE,
+    offset: state.offset,
+  });
+  const body = await api("/api/admin/leads?" + params.toString(), {
+    headers: authHeaders(),
+  });
+  state.total = body.total || 0;
+  state.leads = body.leads || [];
+  state.counts = body.counts || { total: 0, byType: {}, byStatus: {} };
+  document.getElementById("listStatus").textContent =
+    state.total + " matching lead" + (state.total === 1 ? "" : "s");
+  renderCounts();
+  renderRows();
+  renderPager();
+
+  if (keepSelection && state.selectedId) {
+    const stillThere = state.leads.find((l) => l.id === state.selectedId);
+    if (stillThere) {
+      await selectLead(stillThere.id, false);
+      return;
+    }
+    try {
+      await loadLeadDetail(state.selectedId);
+      return;
+    } catch {
+      clearDetail();
+    }
+  } else if (!state.selectedId && state.leads[0]) {
+    await selectLead(state.leads[0].id, false);
+  } else if (!state.leads.length) {
+    clearDetail();
+  }
+}
+
+function renderCounts() {
+  const byStatus = state.counts.byStatus || {};
+  const byType = state.counts.byType || {};
+  const statusTotal = Object.values(byStatus).reduce((a, b) => a + b, 0);
+  document.getElementById("totalLabel").textContent =
+    statusTotal ? "(" + statusTotal + " in current filters)" : "";
+
+  const activeStatus = document.getElementById("status").value;
+  const activeType = document.getElementById("type").value;
+
+  document.getElementById("statusChips").innerHTML =
+    chip("All", "", activeStatus === "", statusTotal) +
+    Object.keys(STATUS_LABELS).map((key) =>
+      chip(STATUS_LABELS[key], key, activeStatus === key, byStatus[key] || 0, "status")
+    ).join("");
+
+  document.getElementById("typeChips").innerHTML =
+    chip("All", "", activeType === "", Object.values(byType).reduce((a, b) => a + b, 0)) +
+    Object.keys(TYPE_LABELS).map((key) =>
+      chip(TYPE_LABELS[key], key, activeType === key, byType[key] || 0, "type")
+    ).join("");
+
+  document.querySelectorAll("#statusChips .chip").forEach((el) => {
+    el.addEventListener("click", () => {
+      document.getElementById("status").value = el.dataset.value || "";
+      state.offset = 0;
+      loadLeads(true).catch(showListError);
+    });
+  });
+  document.querySelectorAll("#typeChips .chip").forEach((el) => {
+    el.addEventListener("click", () => {
+      document.getElementById("type").value = el.dataset.value || "";
+      state.offset = 0;
+      loadLeads(true).catch(showListError);
+    });
+  });
+}
+
+function chip(label, value, active, count, kind) {
+  return (
+    '<button type="button" class="chip' + (active ? " active" : "") +
+    '" data-value="' + escapeAttr(value) + '"' +
+    (kind ? ' data-kind="' + escapeAttr(kind) + '"' : "") +
+    ">" + escapeHtml(label) + " <strong>" + escapeHtml(String(count)) + "</strong></button>"
+  );
+}
+
+function renderRows() {
+  rows.innerHTML = state.leads.map((lead) => {
+    const prettyType = TYPE_LABELS[lead.type] || lead.type || "";
+    const typeExtra = lead.type === "contact" && lead.payload && lead.payload.topic
+      ? "<div class='muted'>" + escapeHtml(lead.payload.topic) + "</div>"
+      : "";
+    const status = lead.status || "new";
+    return (
+      "<tr data-id=\"" + escapeAttr(lead.id) + "\"" +
+      (lead.id === state.selectedId ? " class=\"active\"" : "") + ">" +
+      "<td class='mono'>" + escapeHtml(formatWhen(lead.created_at)) + "</td>" +
+      "<td>" + escapeHtml(prettyType) + typeExtra + "</td>" +
+      "<td><span class='badge status-" + escapeAttr(status) + "'>" +
+        escapeHtml(STATUS_LABELS[status] || status) + "</span></td>" +
+      "<td>" + escapeHtml(lead.email || "") +
+        "<div class='muted'>" + escapeHtml(lead.name || "") + "</div></td>" +
+      "<td class='snippet'>" + escapeHtml(previewText(lead)) + "</td>" +
+      "</tr>"
+    );
+  }).join("") || "<tr><td colspan='5' class='muted'>No leads match these filters.</td></tr>";
+
+  rows.querySelectorAll("tr[data-id]").forEach((tr) => {
+    tr.addEventListener("click", () => selectLead(tr.getAttribute("data-id"), true));
+  });
+}
+
+function renderPager() {
+  const start = state.total ? state.offset + 1 : 0;
+  const end = Math.min(state.offset + PAGE_SIZE, state.total);
+  document.getElementById("pageLabel").textContent =
+    state.total ? start + "–" + end + " of " + state.total : "0 of 0";
+  document.getElementById("prevPage").disabled = state.offset <= 0;
+  document.getElementById("nextPage").disabled = state.offset + PAGE_SIZE >= state.total;
+}
+
+function previewText(lead) {
+  const payload = lead.payload || {};
+  const keys = [
+    "estimate_total", "event_title", "recipient_name", "operator", "interest",
+    "property_name", "company", "itinerary", "message", "planner_url", "bride_name",
   ];
+  for (const key of keys) {
+    if (payload[key]) return String(payload[key]);
+  }
+  return lead.source_page || lead.notes || "";
+}
+
+async function selectLead(id, scrollDetail) {
+  state.selectedId = id;
+  renderRows();
+  await loadLeadDetail(id);
+  if (scrollDetail && window.matchMedia("(max-width: 960px)").matches) {
+    document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+async function loadLeadDetail(id) {
+  const body = await api("/api/admin/leads?" + new URLSearchParams({ id }).toString(), {
+    headers: authHeaders(),
+  });
+  state.selected = body.lead;
+  renderDetail(body.lead);
+}
+
+function clearDetail() {
+  state.selectedId = null;
+  state.selected = null;
+  document.getElementById("detailEmpty").hidden = false;
+  document.getElementById("detailBody").hidden = true;
+}
+
+function renderDetail(lead) {
+  document.getElementById("detailEmpty").hidden = true;
+  document.getElementById("detailBody").hidden = false;
+  document.getElementById("detailTitle").textContent =
+    (TYPE_LABELS[lead.type] || lead.type || "Lead") + " · " + (lead.email || "");
+  document.getElementById("detailWhen").textContent = formatWhen(lead.created_at, true);
+  const status = lead.status || "new";
+  const badge = document.getElementById("detailStatusBadge");
+  badge.className = "badge status-" + status;
+  badge.textContent = STATUS_LABELS[status] || status;
+
+  const meta = [
+    ["ID", lead.id],
+    ["Name", lead.name || "—"],
+    ["Email", lead.email || "—"],
+    ["Source page", lead.source_page || "—"],
+    ["UTM", [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(" / ") || "—"],
+    ["Notified", lead.notify_status
+      ? lead.notify_status + (lead.notified_at ? " · " + formatWhen(lead.notified_at, true) : "")
+      : "—"],
+    ["Updated", lead.updated_at ? formatWhen(lead.updated_at, true) : "—"],
+  ];
+  document.getElementById("detailMeta").innerHTML = meta.map(([k, v]) =>
+    "<dt>" + escapeHtml(k) + "</dt><dd>" + formatMetaValue(k, v) + "</dd>"
+  ).join("");
+
+  const fields = formatPayloadFields(lead.payload || {});
+  document.getElementById("detailFields").innerHTML = fields.length
+    ? fields.map((f) =>
+        "<div class='field'><div class='label'>" + escapeHtml(f.label) +
+        "</div><div class='value'>" + formatFieldValue(f.key, f.value) + "</div></div>"
+      ).join("")
+    : "<div class='muted'>No extra captured fields.</div>";
+
+  document.getElementById("editStatus").value = status;
+  document.getElementById("editNotes").value = lead.notes || "";
+  document.getElementById("editStatusMsg").textContent = "";
+  document.getElementById("editStatusMsg").removeAttribute("data-kind");
+}
+
+function formatPayloadFields(payload) {
   const seen = new Set();
-  const lines = [];
-  for (const key of preferred) {
+  const rows = [];
+  for (const key of PREFERRED_FIELDS) {
     if (payload[key] == null || String(payload[key]).trim() === "") continue;
-    lines.push(key + ": " + payload[key]);
+    rows.push({ key, label: FIELD_LABELS[key] || key, value: String(payload[key]) });
     seen.add(key);
   }
-  for (const [k, v] of Object.entries(payload)) {
-    if (seen.has(k) || v == null || String(v).trim() === "") continue;
-    lines.push(k + ": " + v);
+  for (const [key, value] of Object.entries(payload)) {
+    if (seen.has(key) || value == null || String(value).trim() === "") continue;
+    rows.push({ key, label: FIELD_LABELS[key] || key, value: String(value) });
   }
-  return lines.join("\n");
+  return rows;
+}
+
+function formatFieldValue(key, value) {
+  const escaped = escapeHtml(value);
+  if (/_url$/.test(key) || key === "website" || key === "planner_url" || key === "event_url") {
+    if (/^https?:\/\//i.test(value)) {
+      return "<a href=\"" + escapeAttr(value) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" +
+        escaped + "</a>";
+    }
+  }
+  if (key === "source_page" || (key === "planner_url" && value.startsWith("/"))) {
+    return "<a href=\"" + escapeAttr(value) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" +
+      escaped + "</a>";
+  }
+  return escaped;
+}
+
+function formatMetaValue(label, value) {
+  if (label === "Email" && value && value !== "—") {
+    return "<a href=\"mailto:" + escapeAttr(value) + "\">" + escapeHtml(value) + "</a>";
+  }
+  if (label === "Source page" && value && value !== "—" && value.startsWith("/")) {
+    return "<a href=\"" + escapeAttr(value) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" +
+      escapeHtml(value) + "</a>";
+  }
+  return escapeHtml(value);
+}
+
+function formatWhen(value, long) {
+  if (!value) return "";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  if (long) return d.toLocaleString();
+  return d.toLocaleString(undefined, {
+    month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+  });
+}
+
+function showListError(error) {
+  if (error.message === "Unauthorized") return;
+  document.getElementById("listStatus").textContent = error.message;
+  document.getElementById("listStatus").setAttribute("data-kind", "error");
 }
 
 function escapeHtml(value) {
@@ -209,23 +654,117 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
+function escapeAttr(value) {
+  return escapeHtml(value).replace(/'/g, "&#39;");
+}
+
 document.getElementById("authForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   sessionStorage.setItem(TOKEN_KEY, document.getElementById("token").value);
   showApp();
   try {
-    await loadLeads();
+    await loadLeads(false);
   } catch (error) {
-    showGate(error.message);
+    if (error.message !== "Unauthorized") showGate(error.message);
   }
 });
 
 document.getElementById("filterForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+  state.offset = 0;
   try {
-    await loadLeads();
+    await loadLeads(true);
   } catch (error) {
-    document.getElementById("listStatus").textContent = error.message;
+    showListError(error);
+  }
+});
+
+document.getElementById("clearFilters").addEventListener("click", async () => {
+  document.getElementById("type").value = "";
+  document.getElementById("status").value = "";
+  document.getElementById("q").value = "";
+  document.getElementById("from").value = "";
+  document.getElementById("to").value = "";
+  state.offset = 0;
+  try {
+    await loadLeads(true);
+  } catch (error) {
+    showListError(error);
+  }
+});
+
+document.getElementById("prevPage").addEventListener("click", async () => {
+  state.offset = Math.max(0, state.offset - PAGE_SIZE);
+  try { await loadLeads(true); } catch (error) { showListError(error); }
+});
+
+document.getElementById("nextPage").addEventListener("click", async () => {
+  state.offset += PAGE_SIZE;
+  try { await loadLeads(true); } catch (error) { showListError(error); }
+});
+
+document.getElementById("exportCsv").addEventListener("click", async () => {
+  try {
+    const params = filterQuery({ format: "csv" });
+    const response = await fetch("/api/admin/leads?" + params.toString(), {
+      headers: authHeaders(),
+    });
+    if (response.status === 401) {
+      sessionStorage.removeItem(TOKEN_KEY);
+      showGate("That token was rejected.");
+      return;
+    }
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      throw new Error(body.error || "Export failed");
+    }
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "leads-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    document.getElementById("listStatus").textContent = "CSV downloaded for the current filters.";
+    document.getElementById("listStatus").setAttribute("data-kind", "ok");
+  } catch (error) {
+    showListError(error);
+  }
+});
+
+document.getElementById("editForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!state.selectedId) return;
+  const msg = document.getElementById("editStatusMsg");
+  msg.textContent = "Saving…";
+  msg.removeAttribute("data-kind");
+  try {
+    const body = await api("/api/admin/leads", {
+      method: "PATCH",
+      headers: {
+        ...authHeaders(),
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        id: state.selectedId,
+        status: document.getElementById("editStatus").value,
+        notes: document.getElementById("editNotes").value,
+      }),
+    });
+    state.selected = body.lead;
+    const idx = state.leads.findIndex((l) => l.id === body.lead.id);
+    if (idx >= 0) state.leads[idx] = { ...state.leads[idx], ...body.lead };
+    // Refresh counts/rows after status changes, then re-show confirmation
+    // (renderDetail clears #editStatusMsg).
+    await loadLeads(true);
+    msg.textContent = "Saved.";
+    msg.setAttribute("data-kind", "ok");
+  } catch (error) {
+    if (error.message === "Unauthorized") return;
+    msg.textContent = error.message;
+    msg.setAttribute("data-kind", "error");
   }
 });
 
@@ -236,7 +775,9 @@ document.getElementById("signOut").addEventListener("click", () => {
 
 if (token()) {
   showApp();
-  loadLeads().catch((error) => showGate(error.message));
+  loadLeads(false).catch((error) => {
+    if (error.message !== "Unauthorized") showGate(error.message);
+  });
 } else {
   showGate("");
 }

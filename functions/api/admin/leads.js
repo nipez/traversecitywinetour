@@ -1,16 +1,14 @@
 import { isAllowedOrigin, jsonResponse, timingSafeEqual } from "../../_shared/leads.js";
+import {
+  buildLeadWhere,
+  leadsToCsv,
+  parseAdminLeadFilters,
+  parseLeadUpdate,
+  summarizeCounts,
+} from "../../_shared/admin-leads.js";
 
-const ALLOWED_TYPES = new Set([
-  "newsletter",
-  "lodging",
-  "bach_kit",
-  "advertise",
-  "contact",
-  "tour",
-  "itinerary",
-  "event_submission",
-  "gift_inquiry",
-]);
+const SELECT_COLS = `id, type, email, name, payload, source_page, utm_source, utm_medium,
+              utm_campaign, created_at, status, notes, notified_at, notify_status, updated_at`;
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -25,42 +23,146 @@ export async function onRequestGet(context) {
   }
 
   const url = new URL(request.url);
-  const type = (url.searchParams.get("type") || "").trim();
-  const limit = clampInt(url.searchParams.get("limit"), 50, 1, 200);
-  const offset = clampInt(url.searchParams.get("offset"), 0, 0, 10_000);
-
-  const conditions = [];
-  const binds = [];
-  if (type && ALLOWED_TYPES.has(type)) {
-    conditions.push("type = ?");
-    binds.push(type);
+  const { filters, error } = parseAdminLeadFilters(url.searchParams);
+  if (error) {
+    return jsonResponse({ error }, 400, corsHeaders(request));
   }
-  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
 
-  const [countRow, rows] = await env.DB.batch([
+  const { where, binds } = buildLeadWhere(filters);
+
+  // Single-lead fetch for the detail panel.
+  if (filters.id) {
+    const row = await env.DB.prepare(
+      `SELECT ${SELECT_COLS} FROM leads ${where} LIMIT 1`
+    )
+      .bind(...binds)
+      .first();
+    if (!row) {
+      return jsonResponse({ error: "Lead not found" }, 404, corsHeaders(request));
+    }
+    return jsonResponse(
+      { ok: true, lead: mapLead(row) },
+      200,
+      corsHeaders(request)
+    );
+  }
+
+  // Counts are scoped to the same type/search/date filters, but not status —
+  // so the status chips stay useful while drilling into one status.
+  const countFilters = { ...filters, status: "" };
+  const countWhere = buildLeadWhere(countFilters);
+
+  const exportAll = filters.format === "csv";
+  const limit = exportAll ? 5_000 : filters.limit;
+  const offset = exportAll ? 0 : filters.offset;
+
+  const [countRow, rows, countBreakdown] = await env.DB.batch([
     env.DB.prepare(`SELECT COUNT(*) AS total FROM leads ${where}`).bind(...binds),
     env.DB.prepare(
-      `SELECT id, type, email, name, payload, source_page, utm_source, utm_medium,
-              utm_campaign, created_at, status, notes, notified_at, notify_status
+      `SELECT ${SELECT_COLS}
        FROM leads ${where}
        ORDER BY created_at DESC
        LIMIT ? OFFSET ?`
     ).bind(...binds, limit, offset),
+    env.DB.prepare(
+      `SELECT type, status, COUNT(*) AS count FROM leads ${countWhere.where}
+       GROUP BY type, status`
+    ).bind(...countWhere.binds),
   ]);
 
-  const leads = (rows.results || []).map((row) => ({
-    ...row,
-    payload: safeJson(row.payload),
-  }));
+  const leads = (rows.results || []).map(mapLead);
+  const counts = summarizeCounts(countBreakdown.results || []);
+  const filteredTotal = countRow.results?.[0]?.total || 0;
+
+  if (exportAll) {
+    const csv = leadsToCsv(leads);
+    const origin = request.headers.get("Origin");
+    const headers = {
+      "content-type": "text/csv; charset=utf-8",
+      "content-disposition": `attachment; filename="leads-${stamp()}.csv"`,
+      "cache-control": "no-store",
+      "access-control-allow-methods": "GET, PATCH, OPTIONS",
+      "access-control-allow-headers": "content-type, authorization",
+      vary: "Origin",
+    };
+    if (origin && isAllowedOrigin(request)) {
+      headers["access-control-allow-origin"] = origin;
+    }
+    return new Response(csv, { status: 200, headers });
+  }
 
   return jsonResponse(
     {
       ok: true,
-      total: countRow.results?.[0]?.total || 0,
+      total: filteredTotal,
       limit,
       offset,
+      counts,
       leads,
     },
+    200,
+    corsHeaders(request)
+  );
+}
+
+export async function onRequestPatch(context) {
+  const { request, env } = context;
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: "Forbidden" }, 403);
+  }
+  if (!authorize(request, env)) {
+    return jsonResponse({ error: "Unauthorized" }, 401, corsHeaders(request));
+  }
+  if (!env.DB) {
+    return jsonResponse({ error: "Lead storage is not configured" }, 503, corsHeaders(request));
+  }
+
+  let raw;
+  try {
+    raw = await request.json();
+  } catch {
+    return jsonResponse({ error: "Invalid JSON" }, 400, corsHeaders(request));
+  }
+
+  const parsed = parseLeadUpdate(raw);
+  if (parsed.error) {
+    return jsonResponse({ error: parsed.error }, parsed.status, corsHeaders(request));
+  }
+
+  const { patch } = parsed;
+  const sets = [];
+  const binds = [];
+  if (Object.prototype.hasOwnProperty.call(patch, "status")) {
+    sets.push("status = ?");
+    binds.push(patch.status);
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, "notes")) {
+    sets.push("notes = ?");
+    binds.push(patch.notes);
+  }
+  sets.push("updated_at = ?");
+  const updatedAt = new Date().toISOString();
+  binds.push(updatedAt);
+  binds.push(patch.id);
+
+  const result = await env.DB.prepare(
+    `UPDATE leads SET ${sets.join(", ")} WHERE id = ?`
+  )
+    .bind(...binds)
+    .run();
+
+  if (!result.meta?.changes) {
+    return jsonResponse({ error: "Lead not found" }, 404, corsHeaders(request));
+  }
+
+  const row = await env.DB.prepare(
+    `SELECT ${SELECT_COLS} FROM leads WHERE id = ? LIMIT 1`
+  )
+    .bind(patch.id)
+    .first();
+
+  return jsonResponse(
+    { ok: true, lead: mapLead(row) },
     200,
     corsHeaders(request)
   );
@@ -81,10 +183,12 @@ function authorize(request, env) {
   return timingSafeEqual(token, expected);
 }
 
-function clampInt(value, fallback, min, max) {
-  const n = Number.parseInt(value, 10);
-  if (!Number.isFinite(n)) return fallback;
-  return Math.min(max, Math.max(min, n));
+function mapLead(row) {
+  if (!row) return null;
+  return {
+    ...row,
+    payload: safeJson(row.payload),
+  };
 }
 
 function safeJson(value) {
@@ -96,10 +200,14 @@ function safeJson(value) {
   }
 }
 
+function stamp() {
+  return new Date().toISOString().slice(0, 10);
+}
+
 function corsHeaders(request) {
   const origin = request.headers.get("Origin");
   const headers = {
-    "access-control-allow-methods": "GET, OPTIONS",
+    "access-control-allow-methods": "GET, PATCH, OPTIONS",
     "access-control-allow-headers": "content-type, authorization",
     vary: "Origin",
   };
