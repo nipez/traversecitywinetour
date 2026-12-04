@@ -8,7 +8,8 @@ import {
 } from "../../_shared/admin-leads.js";
 
 const SELECT_COLS = `id, type, email, name, payload, source_page, utm_source, utm_medium,
-              utm_campaign, created_at, status, notes, notified_at, notify_status, updated_at`;
+              utm_campaign, created_at, status, notes, notified_at, notify_status,
+              confirmed_at, confirm_status, updated_at`;
 
 export async function onRequestGet(context) {
   const { request, env } = context;

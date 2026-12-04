@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { parseLeadBody } from "../functions/_shared/leads.js";
 import {
+  formatLeadConfirmation,
+  looksInvalidEmail,
+  sendLeadConfirmation,
+} from "../functions/_shared/confirm.js";
+import {
   escapeHtml,
   formatLeadNotify,
   notifyOperator,
@@ -731,4 +736,153 @@ assert.match(giftNotify.text, /recipient_name: Alex Rivera/);
 assert.match(giftNotify.text, /preferred_area: Old Mission Peninsula/);
 assert.match(giftNotify.text, /Source page: \/gift-a-wine-tour/);
 
-console.log("lead validation + notify tests passed");
+// --- submitter confirmation formatting ---
+{
+  const tourConfirm = formatLeadConfirmation(
+    {
+      id: "lead-tour-c1",
+      type: "tour",
+      email: "planner@example.com",
+      name: "Casey",
+      payload: {
+        party_size: "4",
+        preferred_date: "2026-10-03",
+        operator: "Driver for planned itinerary",
+        planner_url: "https://traversecitywinetour.com/plan-your-day?stops=cgt",
+      },
+    },
+    "https://traversecitywinetour.com"
+  );
+  assert.ok(tourConfirm);
+  assert.match(tourConfirm.subject, /We got your wine tour request/);
+  assert.match(tourConfirm.text, /Preferred date: 2026-10-03/);
+  assert.match(tourConfirm.text, /Group size: 4/);
+  assert.match(tourConfirm.text, /not a booking/i);
+  assert.match(tourConfirm.html, /Traverse City Wine Tour/);
+  assert.match(tourConfirm.html, /Preferred date: 2026-10-03/);
+  assert.match(tourConfirm.html, /wine-tours/);
+  assert.ok(!/guaranteed|confirmed booking|final price/i.test(tourConfirm.text));
+}
+
+{
+  const itineraryConfirm = formatLeadConfirmation({
+    type: "itinerary",
+    email: "guest@example.com",
+    name: null,
+    payload: {
+      preferred_date: "2026-09-20",
+      itinerary: "1. Chateau Grand Traverse · 2. Brys Estate",
+      planner_url: "https://traversecitywinetour.com/plan-your-day?stops=cgt,be",
+    },
+  });
+  assert.match(itineraryConfirm.subject, /plan is saved/i);
+  assert.match(itineraryConfirm.text, /Your plan link:/);
+  assert.match(itineraryConfirm.html, /plan-your-day\?stops=cgt,be/);
+}
+
+{
+  const giftConfirm = formatLeadConfirmation({
+    type: "gift_inquiry",
+    email: "giver@example.com",
+    name: "Jordan Lee",
+    payload: {
+      recipient_name: "Alex Rivera",
+      party_size: "5–7 people",
+      preferred_area: "Old Mission Peninsula",
+      timing_window: "Spring 2027",
+    },
+  });
+  assert.match(giftConfirm.subject, /gift wine tour inquiry/i);
+  assert.match(giftConfirm.text, /Recipient: Alex Rivera/);
+  assert.match(giftConfirm.text, /Hi Jordan,/);
+  assert.match(giftConfirm.html, /gift-a-wine-tour/);
+}
+
+{
+  const newsletterConfirm = formatLeadConfirmation({
+    type: "newsletter",
+    email: "reader@example.com",
+    payload: {},
+  });
+  assert.match(newsletterConfirm.subject, /You're on the Traverse City Wine Tour list/);
+  assert.match(newsletterConfirm.text, /unsubscribe/i);
+}
+
+assert.equal(
+  formatLeadConfirmation({ type: "tour", email: "not-an-email", payload: {} }),
+  null
+);
+assert.equal(looksInvalidEmail("a@b"), true);
+assert.equal(looksInvalidEmail("ok@example.com"), false);
+
+// --- sendLeadConfirmation: unconfigured → skipped (no throw) ---
+{
+  const result = await sendLeadConfirmation(
+    {},
+    { id: "x", type: "tour", email: "a@b.com", payload: { party_size: "2" } }
+  );
+  assert.equal(result.status, "skipped");
+  assert.equal(result.emailed, false);
+}
+
+// --- sendLeadConfirmation: Resend success path (mocked fetch) ---
+{
+  const originalFetch = globalThis.fetch;
+  let called = null;
+  globalThis.fetch = async (url, init) => {
+    called = { url, init };
+    return new Response(JSON.stringify({ id: "re_confirm" }), { status: 200 });
+  };
+  try {
+    const result = await sendLeadConfirmation(
+      {
+        RESEND_API_KEY: "re_test_key",
+        NOTIFY_EMAIL: "ops@example.com",
+        NOTIFY_FROM_EMAIL: "TCWT <onboarding@resend.dev>",
+      },
+      {
+        id: "lead-c1",
+        type: "contact",
+        email: "visitor@example.com",
+        name: "Pat",
+        payload: { topic: "General question", message: "Hello" },
+      },
+      "http://127.0.0.1:8788"
+    );
+    assert.equal(result.status, "sent");
+    assert.equal(result.emailed, true);
+    assert.equal(called.url, "https://api.resend.com/emails");
+    const body = JSON.parse(called.init.body);
+    assert.deepEqual(body.to, ["visitor@example.com"]);
+    assert.equal(body.reply_to, "ops@example.com");
+    assert.equal(body.from, "TCWT <onboarding@resend.dev>");
+    assert.match(body.subject, /We got your message/);
+    assert.match(body.text, /General question/);
+    assert.match(body.html, /Message received/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+// --- sendLeadConfirmation: Resend failure → failed (still no throw) ---
+{
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("nope", { status: 500 });
+  try {
+    const result = await sendLeadConfirmation(
+      { RESEND_API_KEY: "re_bad" },
+      {
+        id: "lead-c2",
+        type: "newsletter",
+        email: "reader@example.com",
+        payload: {},
+      }
+    );
+    assert.equal(result.status, "failed");
+    assert.equal(result.emailed, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+console.log("lead validation + notify + confirmation tests passed");

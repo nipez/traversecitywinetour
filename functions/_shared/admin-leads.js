@@ -173,6 +173,8 @@ export function flattenLeadForCsv(lead) {
     notes: lead.notes || "",
     notified_at: lead.notified_at || "",
     notify_status: lead.notify_status || "",
+    confirmed_at: lead.confirmed_at || "",
+    confirm_status: lead.confirm_status || "",
     updated_at: lead.updated_at || "",
     payload: payloadPairs,
   };
@@ -192,6 +194,8 @@ const CSV_COLUMNS = [
   "notes",
   "notified_at",
   "notify_status",
+  "confirmed_at",
+  "confirm_status",
   "updated_at",
   "payload",
 ];

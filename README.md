@@ -37,20 +37,21 @@ Also set (Pages dashboard env vars, or secrets if you prefer):
 | Variable | Required | Purpose |
 |---|---|---|
 | `ADMIN_TOKEN` | yes | Bearer token for `/admin/leads` and `/api/admin/leads` |
-| `RESEND_API_KEY` | yes (for email) | Resend API key — operator email on each new lead insert |
-| `NOTIFY_EMAIL` | no | Defaults to `nickperez@gmail.com` |
+| `RESEND_API_KEY` | yes (for email) | Resend API key — operator notify + submitter confirmation on each new lead insert |
+| `NOTIFY_EMAIL` | no | Operator inbox (default `nickperez@gmail.com`); also Reply-To on confirmation emails |
 | `NOTIFY_FROM_EMAIL` | no | Defaults to `Traverse City Wine Tour <onboarding@resend.dev>` |
+| `PUBLIC_SITE_URL` | no | Canonical site used in confirmation email links (default `https://traversecitywinetour.com`) |
 | `NOTIFY_WEBHOOK_URL` | no | Optional POST webhook fallback if email is unavailable |
 
-Apply D1 migrations after deploy (or whenever a new file lands under `migrations/`):
+Apply D1 migrations after deploy (or whenever a new file lands under `migrations/`). Production has no `d1_migrations` table (older files were applied with `wrangler d1 execute --file`), so apply each new SQL file individually:
 
 ```bash
-npm run db:migrate
+npx wrangler d1 execute tcwinetour-leads --remote --file=migrations/0004_lead_confirmation_status.sql
 ```
 
-`0002` adds `notified_at` / `notify_status`. `0003` adds pipeline indexes plus `updated_at` for the `/admin/leads` workflow (`status` / `notes` already exist from `0001`).
+`0002` adds `notified_at` / `notify_status`. `0003` adds pipeline indexes plus `updated_at` for the `/admin/leads` workflow (`status` / `notes` already exist from `0001`). `0004` adds `confirmed_at` / `confirm_status` for submitter confirmation email tracking.
 
-Notify is best-effort: a failed email never blocks a successful form submission. Honeypot hits and newsletter `already_subscribed` responses do **not** send mail.
+Operator notify and submitter confirmation are best-effort: a failed or missing Resend key never blocks a successful form submission. Honeypot hits and newsletter `already_subscribed` responses do **not** send mail. Confirmation status (`sent` / `skipped` / `failed`) is visible on `/admin/leads`.
 ## Layout
 
 - `index.html` — homepage
@@ -69,9 +70,10 @@ Notify is best-effort: a failed email never blocks a successful form submission.
 - `js/leads.js` — shared form client (newsletter, tour quotes, itinerary)
 - `js/tour-cost-ranges.js` — editable planning dollar bands for the group cost estimator
 - `js/tour-cost-estimator.js` — “What will our wine tour cost?” UI (mounts on `[data-cost-estimator]`)
-- `functions/api/leads.js` — Pages Function that writes leads to D1 and best-effort emails Nick
+- `functions/api/leads.js` — Pages Function that writes leads to D1, best-effort emails Nick, and confirms to the submitter
 - `functions/_shared/notify.js` — Resend + optional webhook operator notify
-- `admin/leads.html` — token-gated lead pipeline (status/notes, filters, detail, CSV; not in the sitemap)
+- `functions/_shared/confirm.js` — Resend submitter confirmation (type-specific copy; Reply-To = `NOTIFY_EMAIL`)
+- `admin/leads.html` — token-gated lead pipeline (status/notes, confirmation status, filters, detail, CSV; not in the sitemap)
 
 ### Cost estimator
 

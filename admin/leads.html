@@ -91,6 +91,9 @@
   .badge.status-won { background: #e4f2e7; color: #1d5a2a; }
   .badge.status-lost { background: #f1e8e8; color: #7a3a3a; }
   .badge.status-spam { background: #ececec; color: #666; }
+  .badge.confirm-sent { background: #e4f2e7; color: #1d5a2a; }
+  .badge.confirm-failed { background: #f1e8e8; color: #7a3a3a; }
+  .badge.confirm-skipped { background: #ececec; color: #666; }
 
   .detail-empty { color: var(--muted); padding: 28px 8px; text-align: center; }
   .detail-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 14px; }
@@ -200,6 +203,7 @@
               <th>When</th>
               <th>Type</th>
               <th>Status</th>
+              <th>Confirm</th>
               <th>Email / name</th>
               <th>Preview</th>
             </tr>
@@ -485,6 +489,7 @@ function renderRows() {
       ? "<div class='muted'>" + escapeHtml(lead.payload.topic) + "</div>"
       : "";
     const status = lead.status || "new";
+    const confirm = lead.confirm_status || "";
     return (
       "<tr data-id=\"" + escapeAttr(lead.id) + "\"" +
       (lead.id === state.selectedId ? " class=\"active\"" : "") + ">" +
@@ -492,12 +497,15 @@ function renderRows() {
       "<td>" + escapeHtml(prettyType) + typeExtra + "</td>" +
       "<td><span class='badge status-" + escapeAttr(status) + "'>" +
         escapeHtml(STATUS_LABELS[status] || status) + "</span></td>" +
+      "<td>" + (confirm
+        ? "<span class='badge confirm-" + escapeAttr(confirm) + "'>" + escapeHtml(confirm) + "</span>"
+        : "<span class='muted'>—</span>") + "</td>" +
       "<td>" + escapeHtml(lead.email || "") +
         "<div class='muted'>" + escapeHtml(lead.name || "") + "</div></td>" +
       "<td class='snippet'>" + escapeHtml(previewText(lead)) + "</td>" +
       "</tr>"
     );
-  }).join("") || "<tr><td colspan='5' class='muted'>No leads match these filters.</td></tr>";
+  }).join("") || "<tr><td colspan='6' class='muted'>No leads match these filters.</td></tr>";
 
   rows.querySelectorAll("tr[data-id]").forEach((tr) => {
     tr.addEventListener("click", () => selectLead(tr.getAttribute("data-id"), true));
@@ -568,6 +576,9 @@ function renderDetail(lead) {
     ["UTM", [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(" / ") || "—"],
     ["Notified", lead.notify_status
       ? lead.notify_status + (lead.notified_at ? " · " + formatWhen(lead.notified_at, true) : "")
+      : "—"],
+    ["Confirmation", lead.confirm_status
+      ? lead.confirm_status + (lead.confirmed_at ? " · " + formatWhen(lead.confirmed_at, true) : "")
       : "—"],
     ["Updated", lead.updated_at ? formatWhen(lead.updated_at, true) : "—"],
   ];
