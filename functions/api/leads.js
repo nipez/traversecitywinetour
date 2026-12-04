@@ -6,6 +6,7 @@ import {
   parseLeadBody,
   clientIp,
 } from "../_shared/leads.js";
+import { sendLeadConfirmation } from "../_shared/confirm.js";
 import { formatLeadNotify, notifyOperator } from "../_shared/notify.js";
 
 export async function onRequestOptions(context) {
@@ -79,8 +80,11 @@ export async function onRequestPost(context) {
     return jsonResponse({ error: "Could not save your request" }, 500, corsHeaders(request));
   }
 
-  // Best-effort notify after a successful insert. Never fail the form caller.
-  await notifyLeadBestEffort(env, request, { id, ...lead });
+  // Best-effort operator notify + submitter confirmation after insert.
+  // Never fail the form caller if email is missing or Resend errors.
+  const saved = { id, ...lead };
+  await notifyLeadBestEffort(env, request, saved);
+  await confirmLeadBestEffort(env, request, saved);
 
   // Optional newsletter opt-in from itinerary "Email me this plan" only.
   // Never auto-subscribe; only when the visitor ticked the box.
@@ -159,6 +163,34 @@ async function notifyLeadBestEffort(env, request, lead) {
         .run();
     } catch (updateErr) {
       console.error("lead notify status update failed", updateErr);
+    }
+  }
+}
+
+async function confirmLeadBestEffort(env, request, lead) {
+  try {
+    const origin = new URL(request.url).origin;
+    const result = await sendLeadConfirmation(env, lead, origin);
+    const confirmedAt = result.status === "sent" ? new Date().toISOString() : null;
+    try {
+      await env.DB.prepare(
+        `UPDATE leads SET confirmed_at = ?, confirm_status = ? WHERE id = ?`
+      )
+        .bind(confirmedAt, result.status, lead.id)
+        .run();
+    } catch (err) {
+      console.error("lead confirm status update failed", err);
+    }
+  } catch (err) {
+    console.error("lead confirmation failed", err);
+    try {
+      await env.DB.prepare(
+        `UPDATE leads SET confirm_status = ? WHERE id = ?`
+      )
+        .bind("failed", lead.id)
+        .run();
+    } catch (updateErr) {
+      console.error("lead confirm status update failed", updateErr);
     }
   }
 }

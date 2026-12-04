@@ -147,6 +147,7 @@ assert.ok(LEAD_STATUSES.has("spam"));
     },
   ]);
   assert.match(csv, /^id,created_at,type,status,email/);
+  assert.match(csv, /confirm_status/);
   assert.match(csv, /"Riley, Guest"/);
   assert.match(csv, /estimate_total: \$100/);
   assert.match(csv, /"Line1\nLine2"/);
@@ -155,9 +156,13 @@ assert.ok(LEAD_STATUSES.has("spam"));
     id: "x",
     type: "itinerary",
     email: "x@y.com",
+    confirm_status: "sent",
+    confirmed_at: "2026-09-01T12:01:00.000Z",
     payload: { planner_url: "https://example.com/plan" },
   });
   assert.match(flat.payload, /planner_url: https:\/\/example.com\/plan/);
+  assert.equal(flat.confirm_status, "sent");
+  assert.equal(flat.confirmed_at, "2026-09-01T12:01:00.000Z");
 }
 
 console.log("admin leads pipeline tests passed");
