@@ -16,6 +16,7 @@ const TYPE_LABELS = {
   itinerary: "Saved itinerary",
   event_submission: "Event submission",
   gift_inquiry: "Gift wine tour inquiry",
+  operator_listing: "Operator listing request",
 };
 
 /**
@@ -124,6 +125,9 @@ export function formatLeadNotify(lead, adminUrl) {
     "business_name",
     "website",
     "subject",
+    "company",
+    "company_slug",
+    "request_type",
     "operator",
     "interest",
     "winery",
@@ -187,10 +191,15 @@ export function formatLeadNotify(lead, adminUrl) {
   ].filter((line) => line != null);
 
   const topic = payload.topic ? String(payload.topic).trim() : "";
-  const subject =
-    lead.type === "contact" && topic
-      ? `${label} (${topic}): ${lead.email}`
-      : `${label}: ${lead.email}`;
+  const requestType = payload.request_type ? String(payload.request_type).trim() : "";
+  const company = payload.company ? String(payload.company).trim() : "";
+  let subject = `${label}: ${lead.email}`;
+  if (lead.type === "contact" && topic) {
+    subject = `${label} (${topic}): ${lead.email}`;
+  } else if (lead.type === "operator_listing" && (company || requestType)) {
+    const detail = [company, requestType].filter(Boolean).join(" · ");
+    subject = `${label} (${detail}): ${lead.email}`;
+  }
 
   return {
     kind: "lead",

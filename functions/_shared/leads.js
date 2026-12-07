@@ -8,6 +8,13 @@ export const LEAD_TYPES = new Set([
   "itinerary",
   "event_submission",
   "gift_inquiry",
+  "operator_listing",
+]);
+
+export const OPERATOR_LISTING_REQUEST_TYPES = new Set([
+  "Claim this listing",
+  "Correct listing info",
+  "Featured placement",
 ]);
 
 export const PAYLOAD_FIELDS = {
@@ -18,6 +25,8 @@ export const PAYLOAD_FIELDS = {
   // topic + message required; business_name/website for listing requests;
   // subject kept for backward compatibility with older clients.
   contact: ["topic", "subject", "message", "business_name", "website"],
+  // Tour-company profile claim / correction / featured placement.
+  operator_listing: ["company", "company_slug", "phone", "request_type", "message"],
   // itinerary / start_time / planner_url / phone are used by the
   // plan-your-day "Get a driver" quote form; winery / winery_slug are
   // used by winery-page tour quote CTAs; venue / venue_slug /
@@ -195,7 +204,8 @@ export function parseLeadBody(text) {
       type === "contact" ||
       type === "tour" ||
       type === "event_submission" ||
-      type === "gift_inquiry") &&
+      type === "gift_inquiry" ||
+      type === "operator_listing") &&
     !name
   ) {
     return { error: "Name is required", status: 400 };
@@ -258,6 +268,18 @@ export function parseLeadBody(text) {
     }
     if (!payload.party_size) {
       return { error: "Group size is required", status: 400 };
+    }
+  }
+
+  if (type === "operator_listing") {
+    if (!payload.company) {
+      return { error: "Company is required", status: 400 };
+    }
+    if (!payload.request_type || !OPERATOR_LISTING_REQUEST_TYPES.has(payload.request_type)) {
+      return { error: "Please choose a request type", status: 400 };
+    }
+    if (!payload.message) {
+      return { error: "A message is required", status: 400 };
     }
   }
 
