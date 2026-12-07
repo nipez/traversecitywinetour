@@ -317,8 +317,22 @@ def profile_jsonld(company: dict) -> str:
         "description": company["summary"],
         "areaServed": company.get("peninsulas") or ["Traverse City"],
     }
-    if company.get("phone"):
-        business["telephone"] = f"+1-{company['phone']}"
+    telephones = []
+    for key in ("phone", "phone_alt"):
+        raw = company.get(key)
+        if not raw:
+            continue
+        digits = "".join(ch for ch in str(raw) if ch.isdigit())
+        if len(digits) == 11 and digits.startswith("1"):
+            digits = digits[1:]
+        if len(digits) == 10:
+            telephones.append(f"+1-{digits[:3]}-{digits[3:6]}-{digits[6:]}")
+        elif digits:
+            telephones.append(f"+1-{digits}")
+    if len(telephones) == 1:
+        business["telephone"] = telephones[0]
+    elif telephones:
+        business["telephone"] = telephones
     if company.get("email"):
         business["email"] = company["email"]
     if company.get("address"):
@@ -514,10 +528,16 @@ def build_profile(company: dict) -> str:
     addr = format_address(company.get("address"))
     if addr:
         facts.append(f"<li><strong>Address</strong> {esc_text(addr)}</li>")
-    if company.get("phone"):
-        facts.append(
-            f'<li><strong>Phone</strong> <a class="body-link" href="{tel_href(company["phone"])}">{esc_text(company["phone"])}</a></li>'
-        )
+    phone_bits = []
+    for key, label_key in (("phone", "phone_label"), ("phone_alt", "phone_alt_label")):
+        number = company.get(key)
+        if not number:
+            continue
+        label = company.get(label_key)
+        link = f'<a class="body-link" href="{tel_href(number)}">{esc_text(number)}</a>'
+        phone_bits.append(f"{esc_text(label)} {link}" if label else link)
+    if phone_bits:
+        facts.append(f'<li><strong>Phone</strong> {" · ".join(phone_bits)}</li>')
     emails = []
     if company.get("email"):
         emails.append(company["email"])

@@ -5,7 +5,7 @@
       "name": "Traverse City Wine & Beer Tours",
       "featured": false,
       "style": "Custom / group",
-      "style_label": "Group & Custom \u00b7 Vans & Buses",
+      "style_label": "Group & Custom · Vans & Buses",
       "summary": "Full-service wine and beer transportation with custom itineraries, lodging pickup, and vehicles sized for larger parties. Their site also lists limousine and wedding transportation alongside peninsula wine days. Best compared when you need van or bus capacity rather than a small private SUV.",
       "vehicle": "Vans and buses; limo and wedding transport also listed",
       "service_modes": [
@@ -28,7 +28,7 @@
         "addressCountry": "US"
       },
       "pricing": null,
-      "pricing_notes": "No public per-tour dollar amount was posted on the pages we reviewed \u2014 ask them directly for a quote.",
+      "pricing_notes": "No public per-tour dollar amount was posted on the pages we reviewed — ask them directly for a quote.",
       "sources": [
         {
           "url": "https://wineandbeertours.com/",
@@ -59,7 +59,7 @@
       "name": "Grand Traverse Tours",
       "featured": false,
       "style": "Private & join-in",
-      "style_label": "Public Join-In & Private \u00b7 Mercedes Shuttles & Limo",
+      "style_label": "Public Join-In & Private · Mercedes Shuttles & Limo",
       "summary": "Public join-in winery tours and private group charters on Old Mission and Leelanau. Vehicles include Mercedes-Benz high-top shuttles and limousine options; chauffeur/guides handle pickup from most Traverse City lodging.",
       "vehicle": "Mercedes shuttles, limo, Escalade options",
       "service_modes": [
@@ -81,7 +81,7 @@
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "Example private 4-hour rates (Apr\u2013Nov): Cadillac Escalade Sun\u2013Thu $379 / Fri\u2013Sat $449; Mercedes B-Style Shuttle Sun\u2013Thu $549 / Fri\u2013Sat $649; Mercedes A-Style Limousine Sun\u2013Thu $699 / Fri\u2013Sat $799. Tasting fees typically $5\u201310 per winery and are not included.",
+        "summary": "Example private 4-hour rates (Apr–Nov): Cadillac Escalade Sun–Thu $379 / Fri–Sat $449; Mercedes B-Style Shuttle Sun–Thu $549 / Fri–Sat $649; Mercedes A-Style Limousine Sun–Thu $699 / Fri–Sat $799. Tasting fees typically $5–10 per winery and are not included.",
         "source_url": "https://www.grandtraversetours.com/pricing/",
         "source_label": "grandtraversetours.com/pricing"
       },
@@ -118,8 +118,8 @@
       "name": "TC Wine Girl",
       "featured": false,
       "style": "Private only",
-      "style_label": "Private Chauffeur \u00b7 Couples & Small Groups",
-      "summary": "Private-only transportation \u2014 your group only, no join-in strangers. They plan Old Mission or Leelanau routes, coordinate winery reservations when needed, and include downtown / hotel-strip pickup plus snacks and water. Year-round operation is stated on their site.",
+      "style_label": "Private Chauffeur · Couples & Small Groups",
+      "summary": "Private-only transportation — your group only, no join-in strangers. They plan Old Mission or Leelanau routes, coordinate winery reservations when needed, and include downtown / hotel-strip pickup plus snacks and water. Year-round operation is stated on their site.",
       "vehicle": "Private chauffeur for couples and small groups",
       "service_modes": [
         "Private"
@@ -139,7 +139,7 @@
         "addressCountry": "US"
       },
       "pricing": null,
-      "pricing_notes": "Vehicle rates are booked through their online booking flow \u2014 we are not restating live calendar prices here. Tasting fees are separate (they cite a typical $5\u2013$15 per person range). Confirm with the operator.",
+      "pricing_notes": "Vehicle rates are booked through their online booking flow — we are not restating live calendar prices here. Tasting fees are separate (they cite a typical $5–$15 per person range). Confirm with the operator.",
       "sources": [
         {
           "url": "https://www.tcwinegirl.com/",
@@ -170,9 +170,9 @@
       "name": "TASTE TC",
       "featured": false,
       "style": "Private only",
-      "style_label": "Luxury Private \u00b7 Mercedes Sprinter (4\u201312)",
-      "summary": "Private Sprinter tours with both a driver and a tour guide. Personalized Old Mission and Leelanau itineraries include reservation coordination, snacks, and non-alcoholic drinks. Strong mid-size group fit (roughly 4\u201312) versus a 7-passenger SUV.",
-      "vehicle": "Mercedes Sprinter (about 4\u201312 guests)",
+      "style_label": "Luxury Private · Mercedes Sprinter (4–12)",
+      "summary": "Private Sprinter tours with both a driver and a tour guide. Personalized Old Mission and Leelanau itineraries include reservation coordination, snacks, and non-alcoholic drinks. Strong mid-size group fit (roughly 4–12) versus a 7-passenger SUV.",
+      "vehicle": "Mercedes Sprinter (about 4–12 guests)",
       "service_modes": [
         "Private"
       ],
@@ -180,19 +180,22 @@
         "Old Mission",
         "Leelanau"
       ],
-      "phone": null,
+      "phone": "586-215-9496",
+      "phone_label": "Kimberly",
+      "phone_alt": "248-892-2105",
+      "phone_alt_label": "Melissa",
       "email": "Kimberly@TasteTC.com",
       "email_alt": "Melissa@TasteTC.com",
       "website": "https://tastetc.com/",
       "website_label": "tastetc.com",
-      "how_to_book": "Email / site inquiry",
+      "how_to_book": "Phone / email / site inquiry",
       "address": {
         "addressLocality": "Traverse City",
         "addressRegion": "MI",
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "Four-hour tour rates from their site: Sunday\u2013Thursday $699; Friday\u2013Saturday $799. Additional hours $125/hour. Tour price does not include typical 20% gratuity. Seasonal note on their site: closed November 1, 2026 \u2013 April 15, 2027.",
+        "summary": "Four-hour tour rates from their site: Sunday–Thursday $699; Friday–Saturday $799. Additional hours $125/hour. Tour price does not include typical 20% gratuity. Seasonal note on their site: closed November 1, 2026 – April 15, 2027.",
         "source_url": "https://tastetc.com/",
         "source_label": "tastetc.com"
       },
@@ -219,16 +222,14 @@
           "label": "Limo & bus tours"
         }
       ],
-      "unverifiable": [
-        "No published phone number on the pages we reviewed"
-      ]
+      "unverifiable": []
     },
     {
       "slug": "grand-traverse-rides",
       "name": "Grand Traverse Rides",
       "featured": false,
       "style": "Private only",
-      "style_label": "Private SUV \u00b7 Old Mission & Leelanau",
+      "style_label": "Private SUV · Old Mission & Leelanau",
       "summary": "Private SUV day with flat vehicle rates. Dedicated chauffeur, custom or suggested itineraries, and door-to-door pickup. Their site lists free pickup within about five miles of NW Traverse City headquarters (downtown and several hotels included; farther pickups may cost extra).",
       "vehicle": "Chevy Suburban LT (up to 7)",
       "service_modes": [
@@ -249,7 +250,7 @@
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "Chevy Suburban LT flat rates (vehicle, not per person): 3-hour $375 \u00b7 4-hour $500 \u00b7 5-hour $600. Up to 7 passengers. Wine/food tasting costs not included.",
+        "summary": "Chevy Suburban LT flat rates (vehicle, not per person): 3-hour $375 · 4-hour $500 · 5-hour $600. Up to 7 passengers. Wine/food tasting costs not included.",
         "source_url": "https://www.grandtraverserides.com/winetours",
         "source_label": "grandtraverserides.com/winetours"
       },
@@ -283,7 +284,7 @@
       "name": "Wonderland Tours",
       "featured": false,
       "style": "Custom (private-style)",
-      "style_label": "Custom Wine Tours \u00b7 4 / 5 / 6 Hour Options",
+      "style_label": "Custom Wine Tours · 4 / 5 / 6 Hour Options",
       "summary": "Custom Old Mission or Leelanau itineraries with flexible tour length rather than a fixed join-in schedule. Pickup and drop-off from your accommodations; local guides help match stops to taste preferences.",
       "vehicle": "Flexible 4 / 5 / 6 hour wine itineraries (vehicle details not emphasized on reviewed pages)",
       "service_modes": [
@@ -304,7 +305,7 @@
         "addressCountry": "US"
       },
       "pricing": null,
-      "pricing_notes": "No public dollar pricing was listed on the wine-tour page we reviewed \u2014 request a quote for your date and party size.",
+      "pricing_notes": "No public dollar pricing was listed on the wine-tour page we reviewed — request a quote for your date and party size.",
       "sources": [
         {
           "url": "https://wonderlandtourstraversecity.com/wine-tours/",
@@ -332,7 +333,7 @@
       "name": "Magic Shuttle Bus",
       "featured": false,
       "style": "Join-in & private",
-      "style_label": "Scheduled Join-In & Private \u00b7 Old Mission & Leelanau",
+      "style_label": "Scheduled Join-In & Private · Old Mission & Leelanau",
       "summary": "Timed public shuttle wine tours with a fixed meeting point, plus private/party-bus options. Their Traverse City pages advertise Old Mission day and sunset itineraries and a Leelanau day tour, with online booking for join-in seats.",
       "vehicle": "Scheduled shuttle wine tours; private/party bus options",
       "service_modes": [
@@ -356,7 +357,7 @@
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "On this site\u2019s bookable product pages, Old Mission 4-winery join-in seats are listed from $79/person (~5 hours). Confirm live per-person rates on their booking flow before you pay \u2014 posted figures can differ across pages.",
+        "summary": "On this site’s bookable product pages, Old Mission 4-winery join-in seats are listed from $79/person (~5 hours). Confirm live per-person rates on their booking flow before you pay — posted figures can differ across pages.",
         "source_url": "https://book.magicshuttlebus.com/tour",
         "source_label": "book.magicshuttlebus.com"
       },
@@ -406,9 +407,9 @@
       "name": "Traverse Bay Tours",
       "featured": false,
       "style": "Private-style vans",
-      "style_label": "Van Wine Tours \u00b7 Old Mission & Leelanau",
+      "style_label": "Van Wine Tours · Old Mission & Leelanau",
       "summary": "Year-round Old Mission and Leelanau wine tours of about four hours with lodging pickup/drop-off. Useful when you want a dedicated tour van rather than a join-in shuttle seat or a luxury Sprinter package.",
-      "vehicle": "Ford Transit (up to ~12\u201314) and Nissan NV (about 6)",
+      "vehicle": "Ford Transit (up to ~12–14) and Nissan NV (about 6)",
       "service_modes": [
         "Private-style vans"
       ],
@@ -427,7 +428,7 @@
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "Example 4-hour fleet rates from their fleet page: Ford Transit Sun\u2013Thu $499 / Fri\u2013Sat $599; Nissan NV (smaller group) Sun\u2013Thu $429 / Fri\u2013Sat $529. Tasting fees are separate (their wine-tours page cites a typical $10\u2013$15 range).",
+        "summary": "Example 4-hour fleet rates from their fleet page: Ford Transit Sun–Thu $499 / Fri–Sat $599; Nissan NV (smaller group) Sun–Thu $429 / Fri–Sat $529. Tasting fees are separate (their wine-tours page cites a typical $10–$15 range).",
         "source_url": "https://traversebaytours.com/our-fleet/",
         "source_label": "traversebaytours.com/our-fleet"
       },
@@ -462,8 +463,8 @@
       "name": "TC Brew Bus",
       "featured": false,
       "style": "Private & join-in",
-      "style_label": "Private & Join-In \u00b7 Wine, Brewery & Distillery",
-      "summary": "Daily private tours on Old Mission and Leelanau, plus a join-in tour that visits Chateau Chantal, Old Mission Distilling, and Silver Spruce Brewing. Their site notes they do many more wine tours than brewery tours. Fleet published on their site includes a 2025 ID. Buzz, Mercedes Sprinter, Ford Transit, Subaru Tribeca, and small buses seating about 10\u201314.",
+      "style_label": "Private & Join-In · Wine, Brewery & Distillery",
+      "summary": "Daily private tours on Old Mission and Leelanau, plus a join-in tour that visits Chateau Chantal, Old Mission Distilling, and Silver Spruce Brewing. Their site notes they do many more wine tours than brewery tours. Fleet published on their site includes a 2025 ID. Buzz, Mercedes Sprinter, Ford Transit, Subaru Tribeca, and small buses seating about 10–14.",
       "vehicle": "ID. Buzz, Sprinter, Transit, and small buses (up to ~14)",
       "service_modes": [
         "Private",
@@ -486,7 +487,7 @@
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "Private tours start at $499 for four hours; $150 each additional hour. Fleet page also lists vehicle-specific Sun\u2013Thu / Fri\u2013Sat rates (e.g. Buzz / Sprinter $399 / $499; most buses $539 / $639). Join-in tour: $82 + tax per person including 20% gratuity. Guests pay winery fees (they cite a typical $7\u2013$15 per winery on private wine tours).",
+        "summary": "Private tours from $399 for four hours; $150 each additional hour. Fleet page also lists vehicle-specific Sun–Thu / Fri–Sat rates (e.g. Buzz / Sprinter $399 / $499; most buses $539 / $639). Join-in tour: $82 + tax per person including 20% gratuity. Guests pay winery fees (they cite a typical $7–$15 per winery on private wine tours).",
         "source_url": "https://tcbrewbus.com/tours/",
         "source_label": "tcbrewbus.com/tours"
       },
@@ -528,7 +529,7 @@
       "name": "Veer Charters",
       "featured": false,
       "style": "Private only",
-      "style_label": "Private Only \u00b7 Grand Wagoneer (up to 6)",
+      "style_label": "Private Only · Grand Wagoneer (up to 6)",
       "summary": "Private-only wine days on Old Mission, Leelanau, or both when time and routing allow (Odyssey package). Premium Grand Wagoneer for up to six guests. Packages include a personalized itinerary, pickup/drop-off within Traverse City, bottled water, and reservation coordination when needed.",
       "vehicle": "Premium Grand Wagoneer (up to 6)",
       "service_modes": [
@@ -550,7 +551,7 @@
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "Published packages (Apr\u2013Nov): The Prelude, 4 hours, $420 (Old Mission); The Horizon, 5 hours, $525 (either peninsula); The Odyssey, 6 hours, $630. November\u2013March: The Winter Escape and The Winter Wine Tour, each 5 hours, $525. Other charters starting at $150/hour.",
+        "summary": "Published packages (Apr–Nov): The Prelude, 4 hours, $420 (Old Mission); The Horizon, 5 hours, $525 (either peninsula); The Odyssey, 6 hours, $630. November–March: The Winter Escape and The Winter Wine Tour, each 5 hours, $525. Other charters starting at $150/hour.",
         "source_url": "https://www.veercharters.com/packages",
         "source_label": "veercharters.com/packages"
       },
@@ -588,8 +589,8 @@
       "name": "Movie Stars Wine Tours",
       "featured": false,
       "style": "Semi-private / join-in & private",
-      "style_label": "Semi-Private / Join-In & Private \u00b7 Luxury SUVs",
-      "summary": "Wine, distillery, and brew tours on Old Mission and Leelanau \u2014 their FAQ says wine tours are all they do. Semi-private / join-in products may combine couples; private tours up to 7 in one vehicle (larger private tours by contact). Luxury SUVs rather than buses; they make winery reservations.",
+      "style_label": "Semi-Private / Join-In & Private · Luxury SUVs",
+      "summary": "Wine, distillery, and brew tours on Old Mission and Leelanau — their FAQ says wine tours are all they do. Semi-private / join-in products may combine couples; private tours up to 7 in one vehicle (larger private tours by contact). Luxury SUVs rather than buses; they make winery reservations.",
       "vehicle": "Luxury SUVs (Yukon / Suburban; Escalade and Lincoln MKT listed)",
       "service_modes": [
         "Semi-private / join-in",
@@ -610,7 +611,7 @@
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "Example rates from their Book Now catalog: join-in-style from $89 (3-winery Old Mission) and $99 (4-winery / Escalade / sunset / winter). Private examples: 2\u20134 person food & wine from $440; 5\u20137 person Yukon or Lincoln MKT $599; Escalade limousine food & wine $599; \u201cThe Sequel\u201d 2\u20134 person Old Mission or Leelanau from $245. Tastings/flights/food extra.",
+        "summary": "Example rates from their Book Now catalog: join-in-style from $89 (3-winery Old Mission) and $99 (4-winery / Escalade / sunset / winter). Private examples: 2–4 person food & wine from $440; 5–7 person Yukon or Lincoln MKT $599; Escalade limousine food & wine $599; “The Sequel” 2–4 person Old Mission or Leelanau from $245. Tastings/flights/food extra.",
         "source_url": "https://moviestarswinetours.com/book-now/",
         "source_label": "moviestarswinetours.com/book-now"
       },
@@ -656,9 +657,9 @@
       "name": "Blue Lakes By The Bay",
       "featured": false,
       "style": "Private / group",
-      "style_label": "Private & Group \u00b7 Shuttles to Motorcoaches",
-      "summary": "Traverse City arm of Blue Lakes Charters & Tours. Private custom wine tours on Old Mission and Leelanau, plus bachelorette wine tours and \u201cStem to Stein\u201d wine + brewery mixes. Site says group and private wine tours daily; they help plan the route and make tasting appointments with pickup/return to hotel or VRBO.",
-      "vehicle": "Mini shuttles to motorcoaches (2\u201356); luxury SUV options",
+      "style_label": "Private & Group · Shuttles to Motorcoaches",
+      "summary": "Traverse City arm of Blue Lakes Charters & Tours. Private custom wine tours on Old Mission and Leelanau, plus bachelorette wine tours and “Stem to Stein” wine + brewery mixes. Site says group and private wine tours daily; they help plan the route and make tasting appointments with pickup/return to hotel or VRBO.",
+      "vehicle": "Mini shuttles to motorcoaches (2–56); luxury SUV options",
       "service_modes": [
         "Private",
         "Group"
@@ -680,7 +681,7 @@
         "addressCountry": "US"
       },
       "pricing": null,
-      "pricing_notes": "Rates are not published as a dollar amount \u2014 call to quote. Tours of 4, 5, and 6 hours. Wine page: private tours 7 days a week, 362 days a year. Parent also lists 800-282-4BUS.",
+      "pricing_notes": "Rates are not published as a dollar amount — call to quote. Tours of 4, 5, and 6 hours. Wine page: private tours 7 days a week, 362 days a year. Parent also lists 800-282-4BUS.",
       "sources": [
         {
           "url": "https://www.bluelakesbythebay.com/wine-tours.php",
@@ -708,7 +709,7 @@
         }
       ],
       "unverifiable": [
-        "Published from-price not listed \u2014 call for quote"
+        "Published from-price not listed — call for quote"
       ]
     },
     {
@@ -716,7 +717,7 @@
       "name": "Lakeshore Shuttle & Tours",
       "featured": false,
       "style": "Private only",
-      "style_label": "Private Only \u00b7 Small Group & Larger Van",
+      "style_label": "Private Only · Small Group & Larger Van",
       "summary": "Private-only small-group and larger-group wine tours (also brewery tours) on Leelanau and Old Mission. Available 7 days a week. Homepage lists a Lincoln Navigator and a 14-passenger van.",
       "vehicle": "Lincoln Navigator (max 6) and 14-passenger van",
       "service_modes": [
@@ -770,9 +771,9 @@
       "name": "Leelanau Transportation",
       "featured": false,
       "style": "Private only",
-      "style_label": "Private Transport \u00b7 Leelanau & Old Mission",
-      "summary": "Personalized private transport and tours (not described as join-in) serving Leelanau and/or Old Mission. Their site states 1\u201320 passengers; the LP Wine Trail listing notes a fleet of 6-passenger vehicles based in central Leelanau Country \u2014 both statements are published.",
-      "vehicle": "1\u201320 passengers per their site; LP Wine Trail also notes 6-passenger vehicles",
+      "style_label": "Private Transport · Leelanau & Old Mission",
+      "summary": "Personalized private transport and tours (not described as join-in) serving Leelanau and/or Old Mission. Their site states 1–20 passengers; the LP Wine Trail listing notes a fleet of 6-passenger vehicles based in central Leelanau Country — both statements are published.",
+      "vehicle": "1–20 passengers per their site; LP Wine Trail also notes 6-passenger vehicles",
       "service_modes": [
         "Private"
       ],
@@ -791,7 +792,7 @@
         "addressCountry": "US"
       },
       "pricing": null,
-      "pricing_notes": "Rates are not published \u2014 request a quote. Site says book up to 1 year in advance. State of Michigan Limo License #5803200629.",
+      "pricing_notes": "Rates are not published — request a quote. Site says book up to 1 year in advance. State of Michigan Limo License #5803200629.",
       "sources": [
         {
           "url": "https://leelanautransportation.com/",
@@ -823,9 +824,9 @@
       "name": "Up North Tours",
       "featured": false,
       "style": "Private group",
-      "style_label": "Private Group \u00b7 Ford Transit",
+      "style_label": "Private Group · Ford Transit",
       "summary": "Private group wine tours on Old Mission, Leelanau, and Torch Lake / Antrim. Based in Traverse City; guests choose the pickup location. Comfortable Ford Transit vehicles with snacks and water stocked.",
-      "vehicle": "Ford Transit (tiers for \u22647 and 8\u201312)",
+      "vehicle": "Ford Transit (tiers for ≤7 and 8–12)",
       "service_modes": [
         "Private group"
       ],
@@ -845,7 +846,7 @@
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "Private tours start at $499 for groups of 7 or less and $599 for groups 8 to 12. Tours start at 4 hours and can be extended. Tasting fees not included (site cites a typical $5\u2013$10).",
+        "summary": "Private tours start at $499 for groups of 7 or less and $599 for groups 8 to 12. Tours start at 4 hours and can be extended. Tasting fees not included (site cites a typical $5–$10).",
         "source_url": "https://upnorthtour.com/wine-tours/",
         "source_label": "upnorthtour.com/wine-tours"
       },
@@ -878,7 +879,7 @@
       "name": "UpNorthBrewVine",
       "featured": false,
       "style": "Private tasting tours",
-      "style_label": "Private Tasting Tours \u00b7 Formerly Good Guys",
+      "style_label": "Private Tasting Tours · Formerly Good Guys",
       "summary": "Private tasting tours on Leelanau and Old Mission. Suggested winery highlights include Chateau Chantal, Black Star Farms, and Brys Estate. Transportation for up to 6 people in vans; driver picks the group up at the desired location. A complimentary charcuterie board is advertised.",
       "vehicle": "Vans for up to 6 (formerly Good Guys)",
       "service_modes": [
@@ -899,7 +900,7 @@
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "Site displays $100.00 as the tour rate without clearly stating per hour vs per tour; the still-live Good Guys site states \u201c$100/per hour Private tour.\u201d Confirm the unit with the operator before you book.",
+        "summary": "Site displays $100.00 as the tour rate without clearly stating per hour vs per tour; the still-live Good Guys site states “$100/per hour Private tour.” Confirm the unit with the operator before you book.",
         "source_url": "https://upnorthbrewvine.com/",
         "source_label": "upnorthbrewvine.com"
       },
@@ -934,8 +935,8 @@
       "name": "Scenic Wine & Brew Tours",
       "featured": false,
       "style": "Custom private",
-      "style_label": "Custom Private \u00b7 \u201cNo Bus - No Rush\u201d",
-      "summary": "Customized private wine and microbrew tours. Homepage describes Traverse City and Leelanau\u2019s wine coast; Old Mission is not named on the pages reviewed here. They contact wineries in advance to make reservations. Also publish bachelor/bachelorette and wedding transportation pages.",
+      "style_label": "Custom Private · “No Bus - No Rush”",
+      "summary": "Customized private wine and microbrew tours. Homepage describes Traverse City and Leelanau’s wine coast; Old Mission is not named on the pages reviewed here. They contact wineries in advance to make reservations. Also publish bachelor/bachelorette and wedding transportation pages.",
       "vehicle": "Vehicle details not published on pages reviewed",
       "service_modes": [
         "Custom private"
@@ -988,8 +989,8 @@
       "name": "Grand Traverse Bike Tours",
       "featured": false,
       "style": "Guided & self-guided bike",
-      "style_label": "Guided & Self-Guided Bike \u00b7 Suttons Bay Bikes Sister",
-      "summary": "Guided and self-guided bike wine tours on Leelanau (primary, via the paved Leelanau Trail) and a separate guided Old Mission bike tour. Bianchi hybrid bike and helmet included; e-bike or carbon road-bike upgrades $20. Support van for wine-purchase pickup, lunch delivery, and rain rescue. Group tours advertised for \u201c2 or 30.\u201d",
+      "style_label": "Guided & Self-Guided Bike · Suttons Bay Bikes Sister",
+      "summary": "Guided and self-guided bike wine tours on Leelanau (primary, via the paved Leelanau Trail) and a separate guided Old Mission bike tour. Bianchi hybrid bike and helmet included; e-bike or carbon road-bike upgrades $20. Support van for wine-purchase pickup, lunch delivery, and rain rescue. Group tours advertised for “2 or 30.”",
       "vehicle": "Hybrid bike and helmet; e-bike upgrades; support van",
       "service_modes": [
         "Guided bike",
@@ -1012,11 +1013,11 @@
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "Self-guided Leelanau Wine Trail Bike Tour $85 per guest (everyday April\u2013November). Guided Leelanau $129\u2013$99 depending on group size. Old Mission Peninsula Bike Tour $119 per person, Thursdays and Fridays July\u2013October. Lunch included on guided tours (catered from MI Market).",
+        "summary": "Self-guided Leelanau Wine Trail Bike Tour $85 per guest (everyday April–November). Guided Leelanau $129–$99 depending on group size. Old Mission Peninsula Bike Tour $119 per person, Thursdays and Fridays July–October. Lunch included on guided tours (catered from MI Market).",
         "source_url": "https://www.grandtraversebiketours.com/leelanau-wine-trail-bike-tour.html",
         "source_label": "grandtraversebiketours.com (Leelanau self-guided)"
       },
-      "pricing_notes": "Wine tasting fees are stated as not included on the Leelanau pages; the Old Mission page has conflicting tasting-fee language \u2014 confirm with the operator.",
+      "pricing_notes": "Wine tasting fees are stated as not included on the Leelanau pages; the Old Mission page has conflicting tasting-fee language — confirm with the operator.",
       "sources": [
         {
           "url": "https://www.grandtraversebiketours.com/leelanau-wine-trail-bike-tour.html",
@@ -1043,7 +1044,7 @@
         }
       ],
       "unverifiable": [
-        "Conflicting tasting-fee language on Old Mission bike page \u2014 confirm with operator"
+        "Conflicting tasting-fee language on Old Mission bike page — confirm with operator"
       ]
     },
     {
@@ -1051,9 +1052,9 @@
       "name": "Wander with Direction",
       "featured": false,
       "style": "Private only (seasonal)",
-      "style_label": "Private Only \u00b7 Seasonal Classic VW (Mid-May Restart)",
-      "summary": "Private-only tours (one tour per day; no by-the-seat tickets) on Old Mission and Leelanau in a 1975 Volkswagen Type 2 Brazilian Deluxe Kombi (23-window \u201cSamba\u201d), name \u201cAtlas.\u201d Maximum 6 guests. Operator based in Lake Ann. Contact and tours pages checked for this listing: online booking opens again next year and tour season starts mid-May.",
-      "vehicle": "1975 VW Type 2 Kombi \u201cAtlas\u201d (max 6)",
+      "style_label": "Private Only · Seasonal Classic VW (Mid-May Restart)",
+      "summary": "Private-only tours (one tour per day; no by-the-seat tickets) on Old Mission and Leelanau in a 1975 Volkswagen Type 2 Brazilian Deluxe Kombi (23-window “Samba”), name “Atlas.” Maximum 6 guests. Operator based in Lake Ann. Contact and tours pages checked for this listing: online booking opens again next year and tour season starts mid-May.",
+      "vehicle": "1975 VW Type 2 Kombi “Atlas” (max 6)",
       "service_modes": [
         "Private"
       ],
@@ -1107,9 +1108,9 @@
       "name": "Designated Driver TC",
       "featured": false,
       "style": "Driver in your car (+ rickshaw option)",
-      "style_label": "Driver in Your Car \u00b7 Bay Life Getaways",
-      "summary": "Private designated-driver service \u2014 guests provide the car, they provide the driver \u2014 plus a separate rickshaw option. Custom \u201cTraverse City Adult Beverage Coast\u201d wine tours with help building the itinerary. This is winery transportation without a company vehicle (except the rickshaw product).",
-      "vehicle": "Guest\u2019s vehicle (1\u20136 or 7\u201314 tiers); rickshaw seats 2",
+      "style_label": "Driver in Your Car · Bay Life Getaways",
+      "summary": "Private designated-driver service — guests provide the car, they provide the driver — plus a separate rickshaw option. Custom “Traverse City Adult Beverage Coast” wine tours with help building the itinerary. This is winery transportation without a company vehicle (except the rickshaw product).",
+      "vehicle": "Guest’s vehicle (1–6 or 7–14 tiers); rickshaw seats 2",
       "service_modes": [
         "Designated driver in your car",
         "Rickshaw"
@@ -1121,14 +1122,14 @@
       "email": "hello@baylifegetaways.com",
       "website": "https://traversecityvacationpackages.com/wine-tour-traverse-city/",
       "website_label": "traversecityvacationpackages.com",
-      "how_to_book": "Site / phone \u2014 confirm rates with the operator",
+      "how_to_book": "Site / phone — confirm rates with the operator",
       "address": {
         "addressLocality": "Traverse City",
         "addressRegion": "MI",
         "addressCountry": "US"
       },
       "pricing": {
-        "summary": "Designated driver \u201c$59hr for 1-6 People | $85hr for 7-14 People with a 5-hr minimum.\u201d Same page also says groups larger than 8 should call. Rickshaw lines on that page conflict ($129/hr and $159/hr) \u2014 do not treat either as final; confirm with the operator. Tasting fees and gratuity not included (they cite 20% as industry average).",
+        "summary": "Designated driver “$59hr for 1-6 People | $85hr for 7-14 People with a 5-hr minimum.” Same page also says groups larger than 8 should call. Rickshaw lines on that page conflict ($129/hr and $159/hr) — do not treat either as final; confirm with the operator. Tasting fees and gratuity not included (they cite 20% as industry average).",
         "source_url": "https://traversecityvacationpackages.com/wine-tour-traverse-city/",
         "source_label": "traversecityvacationpackages.com/wine-tour-traverse-city"
       },
@@ -1169,9 +1170,9 @@
       "name": "Sunset Premier Shuttle",
       "featured": false,
       "style": "Scheduled & private (Petoskey-based)",
-      "style_label": "Petoskey-Based \u00b7 Scheduled & Private",
+      "style_label": "Petoskey-Based · Scheduled & Private",
       "summary": "Petoskey-based operator that also advertises Old Mission Peninsula Wine Trail and Leelanau Peninsula Wine Trail private tours (as well as regularly scheduled Petoskey Wine Region tours). Private tours can choose wineries in Petoskey and/or Traverse City.",
-      "vehicle": "Suburban (up to 6) and larger shuttles (1\u201388+)",
+      "vehicle": "Suburban (up to 6) and larger shuttles (1–88+)",
       "service_modes": [
         "Scheduled",
         "Private"
@@ -1192,7 +1193,7 @@
         "addressCountry": "US"
       },
       "pricing": null,
-      "pricing_notes": "Rates are not published as a dollar amount on the wine-tours page \u2014 call/text for a private quote. Tasting fees $5\u2013$10 per stop, paid by the guest. \u201cA small gratuity is included.\u201d Private tours advertised with a minimum 3 hours.",
+      "pricing_notes": "Rates are not published as a dollar amount on the wine-tours page — call/text for a private quote. Tasting fees $5–$10 per stop, paid by the guest. “A small gratuity is included.” Private tours advertised with a minimum 3 hours.",
       "sources": [
         {
           "url": "https://sunsetpremiershuttle.com/wine-tours/",
