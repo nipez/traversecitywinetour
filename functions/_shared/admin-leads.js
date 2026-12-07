@@ -20,6 +20,7 @@ export const LEAD_TYPE_LABELS = {
   itinerary: "Itinerary",
   event_submission: "Event submission",
   gift_inquiry: "Gift inquiry",
+  operator_listing: "Operator listing",
 };
 
 export const LEAD_STATUS_LABELS = {
@@ -262,6 +263,8 @@ export const PAYLOAD_FIELD_LABELS = {
   group_size: "Group size",
   vibe: "Vibe",
   company: "Company",
+  company_slug: "Company slug",
+  request_type: "Request type",
   budget: "Budget",
 };
 
@@ -311,6 +314,8 @@ const PREFERRED_PAYLOAD_ORDER = [
   "group_size",
   "vibe",
   "company",
+  "company_slug",
+  "request_type",
   "budget",
 ];
 

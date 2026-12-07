@@ -306,6 +306,82 @@ assert.equal(advertise.lead.payload.company, "Bayview Cellars");
 assert.equal(advertise.lead.payload.budget, "Sponsored Profile (~$150/month)");
 assert.equal(advertise.lead.payload.message, "Interested in Old Mission placement for harvest season.");
 
+expectError(
+  { type: "operator_listing", email: "a@b.com", consent: true },
+  "Name is required"
+);
+expectError(
+  {
+    type: "operator_listing",
+    email: "ops@tour.example",
+    name: "Alex Owner",
+    consent: true,
+    payload: { request_type: "Claim this listing", message: "Please claim" },
+  },
+  "Company is required"
+);
+expectError(
+  {
+    type: "operator_listing",
+    email: "ops@tour.example",
+    name: "Alex Owner",
+    consent: true,
+    payload: { company: "Magic Shuttle Bus", message: "Please claim" },
+  },
+  "Please choose a request type"
+);
+expectError(
+  {
+    type: "operator_listing",
+    email: "ops@tour.example",
+    name: "Alex Owner",
+    consent: true,
+    payload: {
+      company: "Magic Shuttle Bus",
+      request_type: "Not a real request",
+      message: "Please claim",
+    },
+  },
+  "Please choose a request type"
+);
+expectError(
+  {
+    type: "operator_listing",
+    email: "ops@tour.example",
+    name: "Alex Owner",
+    consent: true,
+    payload: {
+      company: "Magic Shuttle Bus",
+      request_type: "Claim this listing",
+    },
+  },
+  "A message is required"
+);
+
+const operatorListing = parseLeadBody(
+  JSON.stringify({
+    type: "operator_listing",
+    email: "ops@tour.example",
+    name: "Alex Owner",
+    consent: true,
+    source_page: "/tour-companies/magic-shuttle-bus/",
+    payload: {
+      company: "Magic Shuttle Bus",
+      company_slug: "magic-shuttle-bus",
+      phone: "231-555-0100",
+      request_type: "Claim this listing",
+      message: "I operate this company and want to claim the listing.",
+    },
+  })
+);
+assert.equal(operatorListing.lead.type, "operator_listing");
+assert.equal(operatorListing.lead.name, "Alex Owner");
+assert.equal(operatorListing.lead.payload.company, "Magic Shuttle Bus");
+assert.equal(operatorListing.lead.payload.company_slug, "magic-shuttle-bus");
+assert.equal(operatorListing.lead.payload.request_type, "Claim this listing");
+assert.equal(operatorListing.lead.payload.phone, "231-555-0100");
+assert.equal(operatorListing.lead.source_page, "/tour-companies/magic-shuttle-bus/");
+
 expectError({ type: "contact", email: "a@b.com", consent: true, name: "Pat" }, "Please choose a topic");
 expectError({
   type: "contact",
@@ -806,6 +882,24 @@ assert.match(giftNotify.text, /Source page: \/gift-a-wine-tour/);
   });
   assert.match(newsletterConfirm.subject, /You're on the Traverse City Wine Tour list/);
   assert.match(newsletterConfirm.text, /unsubscribe/i);
+}
+
+{
+  const operatorConfirm = formatLeadConfirmation({
+    type: "operator_listing",
+    email: "ops@tour.example",
+    name: "Alex Owner",
+    payload: {
+      company: "Magic Shuttle Bus",
+      company_slug: "magic-shuttle-bus",
+      request_type: "Claim this listing",
+      message: "Please claim the listing.",
+    },
+  });
+  assert.match(operatorConfirm.subject, /listing request/i);
+  assert.match(operatorConfirm.text, /Magic Shuttle Bus/);
+  assert.match(operatorConfirm.text, /Claim this listing/);
+  assert.match(operatorConfirm.text, /tour-companies\/magic-shuttle-bus\//);
 }
 
 assert.equal(

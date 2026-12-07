@@ -20,6 +20,7 @@ export const CONFIRM_TYPES = new Set([
   "itinerary",
   "event_submission",
   "gift_inquiry",
+  "operator_listing",
 ]);
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -363,6 +364,30 @@ function confirmationCopy(type, payload, site, firstName) {
         next: "We usually reply within 1–2 business days.",
         ctaLabel: "Back to the site",
         ctaUrl: `${site}/contact`,
+      };
+    }
+
+    case "operator_listing": {
+      const recap = pickRecap(payload, [
+        ["company", "Company"],
+        ["request_type", "Request"],
+        ["phone", "Phone"],
+        ["company_slug", "Listing"],
+        ["message", "Message"],
+      ]);
+      const listingPath = payload.company_slug
+        ? `${site}/tour-companies/${String(payload.company_slug).trim()}/`
+        : `${site}/tour-companies/`;
+      return {
+        subject: "We got your tour company listing request",
+        headline: "Listing request received",
+        greeting: hi,
+        intro:
+          "Thanks for reaching out about your Traverse City wine tour company listing. We've received your claim, correction, or featured-placement request — nothing auto-publishes.",
+        recap,
+        next: "We'll review manually and follow up within 1–2 business days.",
+        ctaLabel: "View listing directory",
+        ctaUrl: listingPath,
       };
     }
 

@@ -7,7 +7,8 @@
     "build:events": "python3 scripts/build_events.py",
     "test": "node scripts/test_leads.mjs && node scripts/test_admin_leads.mjs && node scripts/test_tour_cost_estimator.mjs && node scripts/test_hours.mjs && python3 scripts/check_jsonld.py --sitemap",
     "db:migrate:local": "wrangler d1 migrations apply tcwinetour-leads --local",
-    "db:migrate": "wrangler d1 migrations apply tcwinetour-leads --remote"
+    "db:migrate": "wrangler d1 migrations apply tcwinetour-leads --remote",
+    "build:tour-companies": "python3 scripts/build_tour_companies.py"
   },
   "devDependencies": {
     "wrangler": "^4.33.0"
