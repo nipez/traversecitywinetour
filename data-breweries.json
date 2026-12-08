@@ -24,7 +24,7 @@
     "lat": 44.7648,
     "lng": -85.6225,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.rarebirdbrewpub.com",
     "hoursSchedules": [
       {
@@ -45,7 +45,7 @@
     "address": "225 E 16th St, Traverse City, MI 49686",
     "phone": "(231) 944-1239",
     "website": "https://www.rightbrainbrewery.com",
-    "hours": "Sun 12–8pm · Mon 12–9pm · Tue–Thu 12–10pm · Fri–Sat 11am–10pm",
+    "hours": "Sun 12–7pm · Mon 12–8pm · Tue–Wed 12–9pm · Thu 12–10pm · Fri–Sat 11am–10pm",
     "description": "One of TC's most creative breweries — Right Brain grows many of its own ingredients on-property including fruits, vegetables, flowers, honey, and hops. Located off Boardman Lake with a massive rotating tap list and an artistic, community-focused taproom known for wildly experimental recipes.",
     "known_for": [
       "Barrel Aged Maple Cherry Potion",
@@ -63,7 +63,7 @@
     "lat": 44.7508,
     "lng": -85.6112,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.rightbrainbrewery.com/17/hours-of-operation-",
     "hoursSchedules": [
       {
@@ -71,7 +71,7 @@
         "label": "Current",
         "validFrom": "01-01",
         "validThrough": "12-31",
-        "hours": "Sun 12–8pm · Mon 12–9pm · Tue–Thu 12–10pm · Fri–Sat 11am–10pm"
+        "hours": "Sun 12–7pm · Mon 12–8pm · Tue–Wed 12–9pm · Thu 12–10pm · Fri–Sat 11am–10pm"
       }
     ],
     "holidayClosures": [
@@ -101,7 +101,8 @@
         "monthDay": "01-01",
         "hours": "Daily 11am–10pm"
       }
-    ]
+    ],
+    "hoursNote": "Updated on brewery site 11/12/2026."
   },
   {
     "name": "The Workshop Brewing Company",
@@ -129,7 +130,7 @@
     "lat": 44.7618,
     "lng": -85.6244,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.workshopbrewing.com/contact",
     "hoursSchedules": [
       {
@@ -168,7 +169,7 @@
     "lat": 44.7524,
     "lng": -85.6098,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.thefillingstationmicrobrewery.com",
     "hoursSchedules": [
       {
@@ -212,7 +213,7 @@
     "lat": 44.7658,
     "lng": -85.6271,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.northpeakbeer.com/traverse-city",
     "hoursSchedules": [
       {
@@ -251,7 +252,7 @@
     "lat": 44.7635,
     "lng": -85.6195,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://middlecoastbrewingco.com/",
     "hoursSchedules": [
       {
@@ -290,7 +291,7 @@
     "lat": 44.7712,
     "lng": -85.6148,
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": null,
     "hoursNote": "Official domain did not resolve; hours unverified.",
     "hoursSchedules": [],
@@ -323,7 +324,7 @@
     "lat": 44.7441,
     "lng": -85.5892,
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://breweryterrafirma.com",
     "hoursNote": "Site lists address/phone but no taproom hours.",
     "hoursSchedules": [],
@@ -354,7 +355,7 @@
     "lat": 44.7561,
     "lng": -85.6093,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.earthenales.com/taproom/",
     "hoursSchedules": [
       {
@@ -380,7 +381,7 @@
     "address": "658 S W Bay Shore Dr, Suttons Bay, MI 49682",
     "phone": "(231) 866-4445",
     "website": "https://hoplotbrewing.com",
-    "hours": "Sun 12–8pm · Mon–Thu 12–8:30pm · Fri–Sat 12–9pm",
+    "hours": "Sun 12–8pm · Mon–Tue, Thu 12–8:30pm · Fri–Sat 12–9pm",
     "description": "Rated one of the best beer gardens in the country, Hop Lot is a family-friendly brewery tucked behind acres of hardwoods along M-22 in Suttons Bay. The on-site hop garden supplies fresh Cascade hops for rotating ales. In winter, a heated igloo village transforms the grounds into one of the most memorable cold-weather experiences in the TC region.",
     "known_for": [
       "German-Style Biergarten",
@@ -399,18 +400,19 @@
     "lat": 44.9498,
     "lng": -85.6441,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://hoplotbrewing.com",
     "hoursSchedules": [
       {
         "id": "current",
-        "label": "Taproom",
+        "label": "Current",
         "validFrom": "01-01",
         "validThrough": "12-31",
-        "hours": "Sun 12–8pm · Mon–Thu 12–8:30pm · Fri–Sat 12–9pm"
+        "hours": "Sun 12–8pm · Mon–Tue, Thu 12–8:30pm · Fri–Sat 12–9pm"
       }
     ],
-    "holidayClosures": []
+    "holidayClosures": [],
+    "hoursNote": "Closed Wednesdays."
   },
   {
     "name": "Jolly Pumpkin Restaurant & Brewery",
@@ -438,7 +440,7 @@
     "lat": 44.8102,
     "lng": -85.4981,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://traversecity.jollypumpkin.com/",
     "hoursSchedules": [
       {
@@ -476,7 +478,7 @@
     "lat": 44.7263,
     "lng": -85.8492,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://lakeannbrewing.com",
     "hoursSchedules": [
       {
@@ -495,7 +497,8 @@
         "relativeTo": "thanksgiving",
         "hours": "Daily 12–4pm"
       }
-    ]
+    ],
+    "hoursNote": "Closed Sundays per brewery site."
   },
   {
     "name": "Silver Spruce Brewing Company",
@@ -522,7 +525,7 @@
     "lat": 44.7558,
     "lng": -85.6078,
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://silversprucebrewing.com",
     "hoursNote": "No taproom hours on official site pages checked.",
     "hoursSchedules": [],
@@ -536,7 +539,7 @@
     "address": "121 N Bridge St, Bellaire, MI 49615",
     "phone": "(231) 498-2300",
     "website": "https://www.shortsbrewing.com",
-    "hours": "Sun–Wed 11am–10pm · Fri–Sat 11am–11pm",
+    "hours": "Sun–Thu 11am–10pm · Fri–Sat 11am–11pm",
     "description": "The original Short's pub in Bellaire is a pilgrimage destination for Michigan craft beer fans — a renovated 100-year-old hardware store serving 20 rotating Short's beers and Starcut Ciders alongside gourmet pizzas, sandwiches, and soups. Fearlessly creative brewing (Soft Parade, Huma Lupa Licious, dozens of seasonals) has made Short's one of the defining craft breweries in the Midwest. Worth every mile of the 45-minute drive.",
     "known_for": [
       "Soft Parade Fruit Ale",
@@ -553,17 +556,20 @@
     ],
     "lat": 44.9779,
     "lng": -85.2012,
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.shortsbrewing.com/locations/bellaire/",
     "hoursNote": "Thursday not listed on official location page; Thanksgiving closed — call ahead.",
-    "hoursSchedules": [],
-    "holidayClosures": [
+    "hoursSchedules": [
       {
-        "id": "thanksgiving",
-        "name": "Thanksgiving"
+        "id": "current",
+        "label": "Pub hours",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Sun–Thu 11am–10pm · Fri–Sat 11am–11pm"
       }
-    ]
+    ],
+    "holidayClosures": []
   },
   {
     "name": "Short's Brewing — Elk Rapids Pull Barn",
@@ -573,7 +579,7 @@
     "address": "211 Industrial Park Dr, Elk Rapids, MI 49629",
     "phone": "(231) 498-2300",
     "website": "https://www.shortsbrewing.com/locations/elk-rapids/",
-    "hours": "Mon–Wed 2–8pm · Fri–Sat 11am–9pm · Sun 12–8pm",
+    "hours": "Mon–Thu 2–8pm · Fri–Sat 11am–9pm · Sun 12–8pm",
     "description": "The Pull Barn at Short's Elk Rapids production facility is the laid-back counterpart to the Bellaire pub — nestled between Lake Michigan, Elk Lake, and Bass Lake with bay views, year-round outdoor seating, draft beers, experimental releases, and a bring-your-own-food policy. About 30 minutes north of Traverse City on US-31.",
     "known_for": [
       "Production Facility Taproom",
@@ -590,16 +596,19 @@
     ],
     "lat": 44.9998,
     "lng": -85.4152,
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.shortsbrewing.com/locations/elk-rapids/",
     "hoursNote": "Thursday not listed on official location page; Thanksgiving closed — call ahead.",
-    "hoursSchedules": [],
-    "holidayClosures": [
+    "hoursSchedules": [
       {
-        "id": "thanksgiving",
-        "name": "Thanksgiving"
+        "id": "current",
+        "label": "Pull Barn",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Mon–Thu 2–8pm · Fri–Sat 11am–9pm · Sun 12–8pm"
       }
-    ]
+    ],
+    "holidayClosures": []
   }
 ]

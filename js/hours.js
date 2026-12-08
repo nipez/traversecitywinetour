@@ -685,28 +685,50 @@
     return specs.length ? specs : null;
   }
 
-  function formatCheckedNote(checkedAt) {
+  function formatCheckedNote(checkedAt, hoursStatus) {
     if (!checkedAt) return null;
     var parts = String(checkedAt).split("-");
-    if (parts.length !== 3) return "Hours last checked " + checkedAt;
     var months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
+      "January",
+      "February",
+      "March",
+      "April",
       "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
     ];
-    var mo = parseInt(parts[1], 10) - 1;
-    var day = parseInt(parts[2], 10);
-    var label = months[mo] + " " + day + ", " + parts[0];
-    return "Hours last checked " + label;
+    var when = checkedAt;
+    if (parts.length === 3) {
+      var mo = parseInt(parts[1], 10) - 1;
+      if (mo >= 0 && mo <= 11 && months[mo]) {
+        when = months[mo] + " " + parts[0];
+      }
+    }
+    // Only call hours "verified" when we actually trust the schedule.
+    if (hoursStatus === "call-ahead" || hoursStatus === "closed-season") {
+      return "Last checked " + when;
+    }
+    return "Hours verified " + when;
+  }
+
+  function reportWrongHoursUrl(venueName, slug) {
+    function enc(v) {
+      return encodeURIComponent(String(v == null ? "" : v));
+    }
+    var parts = ["topic=listing"];
+    if (venueName) parts.push("business=" + enc(venueName));
+    if (slug) parts.push("venue=" + enc(slug));
+    var msg =
+      "Report wrong hours" +
+      (venueName ? " for " + venueName : "") +
+      ". The listing hours appear incorrect for the current season.";
+    parts.push("message=" + enc(msg));
+    return "/contact?" + parts.join("&");
   }
 
   function parseDayQuery(value) {
@@ -787,6 +809,7 @@
     weeklyRows: weeklyRows,
     toOpeningHoursSpecification: toOpeningHoursSpecification,
     formatCheckedNote: formatCheckedNote,
+    reportWrongHoursUrl: reportWrongHoursUrl,
     todayDayIndex: todayDayIndex,
     weekStartingToday: weekStartingToday,
     parseDayQuery: parseDayQuery,

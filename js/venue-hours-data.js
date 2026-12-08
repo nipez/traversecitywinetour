@@ -6,7 +6,7 @@
     "name": "Chateau Grand Traverse",
     "hours": "Sun–Thu 11am–5pm · Fri–Sat 11am–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.cgtwines.com/contact/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -41,7 +41,7 @@
     "name": "Black Star Farms",
     "hours": "Sun–Thu 11am–5:30pm · Fri–Sat 11am–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.blackstarfarms.com/contact/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -62,7 +62,7 @@
     "name": "Peninsula Cellars",
     "hours": "Daily 10am–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.peninsulacellars.com/visit/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -120,7 +120,7 @@
     "name": "Chateau Chantal",
     "hours": "Daily 11am–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.chateauchantal.com/contact/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -141,7 +141,7 @@
     "name": "Brys Estate Vineyard & Winery",
     "hours": "Fri–Sat 11am–6pm · Sun–Thu 12–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://brysestate.com/visit_tastingroom/",
     "hoursNote": "Published through December 31 only; call ahead after New Year's.",
     "hoursSchedules": [
@@ -175,9 +175,9 @@
   "bowers-harbor-vineyards": {
     "slug": "bowers-harbor-vineyards",
     "name": "Bowers Harbor Vineyards",
-    "hours": "Daily 11am–6pm",
+    "hours": "Sun–Thu 11am–5pm · Fri–Sat 11am–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.bowersharbor.com/faq/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -252,7 +252,7 @@
     "name": "2 Lads Winery",
     "hours": "Daily 11am–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.2lwinery.com/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -285,7 +285,7 @@
     "name": "Mari Vineyards",
     "hours": "Daily 9am–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.marivineyards.com/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -306,7 +306,7 @@
     "name": "Bonobo Winery",
     "hours": "Mon–Thu 1–7pm · Fri–Sat 12–8pm · Sun 12–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.bonobowinery.com/contact",
     "hoursNote": null,
     "hoursSchedules": [
@@ -327,7 +327,7 @@
     "name": "Left Foot Charley",
     "hours": "Sun–Mon 12–6pm · Tue–Sat 12–7pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.leftfootcharley.com/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -348,7 +348,7 @@
     "name": "L. Mawby",
     "hours": "Sun–Mon 12–5pm · Thu–Fri 12–5pm · Sat 12–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://mawby.wine/contact",
     "hoursNote": null,
     "hoursSchedules": [
@@ -393,7 +393,7 @@
     "name": "Ciccone Vineyard & Winery",
     "hours": "Closed for the winter season",
     "hoursStatus": "closed-season",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://cicconevineyard.com/weddings",
     "hoursNote": "Official site: temporarily closed for winter. Call ahead for spring reopening.",
     "hoursSchedules": [],
@@ -404,11 +404,11 @@
   "good-harbor-vineyards": {
     "slug": "good-harbor-vineyards",
     "name": "Good Harbor Vineyards",
-    "hours": "Mon, Thu 11am–6pm · Fri–Sun 11am–7pm",
+    "hours": "Mon, Thu, Fri, Sun 12–5pm · Sat 12–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.goodharbor.com/visit-us",
-    "hoursNote": "Only November hours published on visit page; call ahead after November.",
+    "hoursNote": "Dec 26–31 open daily including Tue/Wed (holiday special).",
     "hoursSchedules": [
       {
         "id": "november",
@@ -416,6 +416,13 @@
         "validFrom": "11-01",
         "validThrough": "11-30",
         "hours": "Mon, Thu 11am–6pm · Fri–Sun 11am–7pm"
+      },
+      {
+        "id": "winter",
+        "label": "December–March",
+        "validFrom": "12-01",
+        "validThrough": "03-31",
+        "hours": "Mon, Thu, Fri, Sun 12–5pm · Sat 12–6pm"
       }
     ],
     "holidayClosures": [
@@ -443,7 +450,18 @@
         "name": "Easter"
       }
     ],
-    "holidayHours": [],
+    "holidayHours": [
+      {
+        "id": "dec-29",
+        "monthDay": "12-29",
+        "hours": "Daily 12–5pm"
+      },
+      {
+        "id": "dec-30",
+        "monthDay": "12-30",
+        "hours": "Daily 12–5pm"
+      }
+    ],
     "holidayRanges": []
   },
   "forty-five-north": {
@@ -451,7 +469,7 @@
     "name": "Forty-Five North Vineyard & Winery",
     "hours": "Sun–Thu 12–5pm · Fri–Sat 12–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.fortyfivenorth.com/tasting-room/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -472,7 +490,7 @@
     "name": "Shady Lane Cellars",
     "hours": "Sun–Thu 12–6pm · Fri–Sat 11am–7pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.shadylanecellars.com/visit/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -533,7 +551,7 @@
     "name": "Leelanau Cellars",
     "hours": "Mon–Sat 10am–6pm · Sun 11am–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "http://www.leelanaucellars.com/visit-us/",
     "hoursNote": "Site asks guests to call ahead for holiday hours.",
     "hoursSchedules": [
@@ -554,7 +572,7 @@
     "name": "Brengman Brothers",
     "hours": "Sun–Thu 1–7pm · Fri–Sat 12–8pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://brengmanfamilywines.com/contact/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -575,7 +593,7 @@
     "name": "Gill's Pier Vineyard & Winery",
     "hours": "",
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": null,
     "hoursNote": "Official gillspier.com domain is for sale; winter hours could not be verified.",
     "hoursSchedules": [],
@@ -587,11 +605,19 @@
     "slug": "bel-lago",
     "name": "Bel Lago Vineyard & Winery",
     "hours": "Fri–Sat 12–5pm",
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.bellagowine.com/visit",
-    "hoursNote": "Visit page lists Fri–Sat 12–5pm and Tue–Thu closed; Sunday/Monday not listed — call ahead.",
-    "hoursSchedules": [],
+    "hoursNote": "Closed Sun–Thu per visit page (December 2026).",
+    "hoursSchedules": [
+      {
+        "id": "winter",
+        "label": "Winter",
+        "validFrom": "11-01",
+        "validThrough": "04-30",
+        "hours": "Fri–Sat 12–5pm"
+      }
+    ],
     "holidayClosures": [],
     "holidayHours": [],
     "holidayRanges": []
@@ -601,14 +627,14 @@
     "name": "Verterra Winery",
     "hours": "Sun–Thu 12–5pm · Fri–Sat 12–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.verterrawinery.com/visit-us/hours/",
     "hoursNote": null,
     "hoursSchedules": [
       {
-        "id": "late-fall",
-        "label": "Nov 2–Dec 31 (Leland)",
-        "validFrom": "11-02",
+        "id": "december",
+        "label": "December 2026 (Leland)",
+        "validFrom": "12-01",
         "validThrough": "12-31",
         "hours": "Sun–Thu 12–5pm · Fri–Sat 12–6pm"
       },
@@ -620,10 +646,17 @@
         "hours": "Thu–Mon 12–5pm"
       },
       {
+        "id": "early-spring",
+        "label": "March onward (Leland)",
+        "validFrom": "03-01",
+        "validThrough": "05-31",
+        "hours": "Daily 12–5pm"
+      },
+      {
         "id": "late-summer",
-        "label": "Aug 17–Nov 1 (Leland)",
+        "label": "Aug 17–Nov 30 (Leland)",
         "validFrom": "08-17",
-        "validThrough": "11-01",
+        "validThrough": "11-30",
         "hours": "Mon–Sat 12–6pm · Sun 12–5pm"
       }
     ],
@@ -652,7 +685,13 @@
         "name": "Easter"
       }
     ],
-    "holidayHours": [],
+    "holidayHours": [
+      {
+        "id": "new-years-eve",
+        "monthDay": "12-31",
+        "hours": "Daily 12–3pm"
+      }
+    ],
     "holidayRanges": []
   },
   "hawthorne-vineyards": {
@@ -660,7 +699,7 @@
     "name": "Hawthorne Vineyards",
     "hours": "Sun–Thu 11am–6pm · Fri–Sat 11am–7pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.hawthornevineyards.com/contact-us/contact-us.html",
     "hoursNote": null,
     "hoursSchedules": [
@@ -681,7 +720,7 @@
     "name": "Tabone Vineyards",
     "hours": "Mon 12–5pm · Thu 12–5pm · Fri 11am–5pm · Sat 11am–5pm · Sun 12–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://tabonevineyards.com",
     "hoursNote": null,
     "hoursSchedules": [
@@ -695,11 +734,15 @@
     ],
     "holidayClosures": [
       {
+        "id": "easter",
+        "name": "Easter"
+      },
+      {
         "id": "thanksgiving",
         "name": "Thanksgiving"
       },
       {
-        "id": "black-friday",
+        "id": "thanksgiving+1",
         "name": "Black Friday",
         "relativeTo": "thanksgiving+1"
       },
@@ -722,10 +765,6 @@
         "id": "new-years",
         "name": "New Year's Day",
         "monthDay": "01-01"
-      },
-      {
-        "id": "easter",
-        "name": "Easter"
       }
     ],
     "holidayHours": [],
@@ -734,11 +773,11 @@
   "aurora-cellars": {
     "slug": "aurora-cellars",
     "name": "Aurora Cellars",
-    "hours": "Mon–Fri 12–6pm · Sat–Sun 12–7pm",
+    "hours": "Mon, Thu, Fri 12–5pm · Sat–Sun 12–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.auroracellars.com/visit-us",
-    "hoursNote": "Only November hours published; call ahead after November.",
+    "hoursNote": "Dec 26–31 open daily including Tue/Wed (holiday special).",
     "hoursSchedules": [
       {
         "id": "november",
@@ -746,6 +785,13 @@
         "validFrom": "11-01",
         "validThrough": "11-30",
         "hours": "Mon–Fri 12–6pm · Sat–Sun 12–7pm"
+      },
+      {
+        "id": "winter",
+        "label": "December–March",
+        "validFrom": "12-01",
+        "validThrough": "03-31",
+        "hours": "Mon, Thu, Fri 12–5pm · Sat–Sun 12–6pm"
       }
     ],
     "holidayClosures": [
@@ -773,7 +819,18 @@
         "name": "Easter"
       }
     ],
-    "holidayHours": [],
+    "holidayHours": [
+      {
+        "id": "dec-29",
+        "monthDay": "12-29",
+        "hours": "Daily 12–5pm"
+      },
+      {
+        "id": "dec-30",
+        "monthDay": "12-30",
+        "hours": "Daily 12–5pm"
+      }
+    ],
     "holidayRanges": []
   },
   "blustone-vineyards": {
@@ -781,7 +838,7 @@
     "name": "Blustone Vineyards",
     "hours": "Thu–Fri 12–5pm · Sat 12–6pm · Sun–Mon 12–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.blustonevineyards.com/visit",
     "hoursNote": null,
     "hoursSchedules": [
@@ -802,7 +859,7 @@
     "name": "Boathouse Vineyards",
     "hours": "Sun–Thu 12–5pm · Fri–Sat 12–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.boathousevineyards.com/contact/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -823,7 +880,7 @@
     "name": "Rove Estate",
     "hours": "Mon–Thu 12–6pm · Fri–Sat 12–7pm · Sun 12–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.roveestate.com",
     "hoursNote": null,
     "hoursSchedules": [
@@ -842,11 +899,11 @@
   "chateau-fontaine": {
     "slug": "chateau-fontaine",
     "name": "Chateau Fontaine",
-    "hours": "Daily 12–5pm",
+    "hours": "Thu–Mon 12–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.chateaufontaine.com",
-    "hoursNote": null,
+    "hoursNote": "Dec 21–31 open daily 12–5pm (including Tue/Wed); New Year's Eve 12–3pm.",
     "hoursSchedules": [
       {
         "id": "november",
@@ -884,9 +941,34 @@
         "id": "christmas",
         "name": "Christmas Day",
         "monthDay": "12-25"
+      },
+      {
+        "id": "new-years",
+        "name": "New Year's Day",
+        "monthDay": "01-01"
       }
     ],
     "holidayHours": [
+      {
+        "id": "dec-22",
+        "monthDay": "12-22",
+        "hours": "Daily 12–5pm"
+      },
+      {
+        "id": "dec-23",
+        "monthDay": "12-23",
+        "hours": "Daily 12–5pm"
+      },
+      {
+        "id": "dec-29",
+        "monthDay": "12-29",
+        "hours": "Daily 12–5pm"
+      },
+      {
+        "id": "dec-30",
+        "monthDay": "12-30",
+        "hours": "Daily 12–5pm"
+      },
       {
         "id": "new-years-eve",
         "monthDay": "12-31",
@@ -900,7 +982,7 @@
     "name": "Raftshol Vineyards",
     "hours": "",
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": null,
     "hoursNote": "Official site could not be verified; call ahead.",
     "hoursSchedules": [],
@@ -913,7 +995,7 @@
     "name": "Willow Vineyard",
     "hours": "Closed for the season (reopens mid-June)",
     "hoursStatus": "closed-season",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://willowvineyardwine.com",
     "hoursNote": "Season hours June 13–October 20, 2026 on official site.",
     "hoursSchedules": [
@@ -934,7 +1016,7 @@
     "name": "Silver Leaf Vineyard & Winery",
     "hours": "",
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": null,
     "hoursNote": "Winter hours could not be verified on the official site.",
     "hoursSchedules": [],
@@ -947,7 +1029,7 @@
     "name": "Chateau de Leelanau",
     "hours": "",
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": null,
     "hoursNote": "Official domain is parked; winter hours unverified.",
     "hoursSchedules": [],
@@ -960,7 +1042,7 @@
     "name": "Good Neighbor Organic Winery",
     "hours": "",
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": null,
     "hoursNote": "Official domain does not resolve; winter hours unverified.",
     "hoursSchedules": [],
@@ -973,7 +1055,7 @@
     "name": "Longview Winery",
     "hours": "",
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": null,
     "hoursNote": "Official domain does not resolve; winter hours unverified.",
     "hoursSchedules": [],
@@ -984,9 +1066,9 @@
   "laurentide-winery": {
     "slug": "laurentide-winery",
     "name": "Laurentide Winery",
-    "hours": "Fri–Tue 12–5pm",
+    "hours": "Thu–Mon 12–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://laurentidewinery.com/contact.asp",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1051,7 +1133,7 @@
     "name": "Tandem Ciders",
     "hours": "Mon–Sat 12–6pm · Sun 12–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.tandemciders.com",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1070,22 +1152,116 @@
   "suttons-bay-ciders": {
     "slug": "suttons-bay-ciders",
     "name": "Suttons Bay Ciders",
-    "hours": "Mon–Fri 12–8pm · Sat 11am–8pm · Sun 12–8pm",
+    "hours": "Fri 1–6pm · Sat 12–7pm · Sun 12–5pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.suttonsbayciders.com",
-    "hoursNote": null,
+    "hoursNote": "Winter hours list Fri–Sun only. Dec 18–Jan 3 open daily 12–6pm except Christmas.",
     "hoursSchedules": [
       {
-        "id": "current",
-        "label": "Current",
-        "validFrom": "01-01",
-        "validThrough": "12-31",
+        "id": "winter",
+        "label": "Winter",
+        "validFrom": "11-01",
+        "validThrough": "04-30",
+        "hours": "Fri 1–6pm · Sat 12–7pm · Sun 12–5pm"
+      },
+      {
+        "id": "summer",
+        "label": "Summer/Fall published earlier",
+        "validFrom": "05-01",
+        "validThrough": "10-31",
         "hours": "Mon–Fri 12–8pm · Sat 11am–8pm · Sun 12–8pm"
       }
     ],
-    "holidayClosures": [],
-    "holidayHours": [],
+    "holidayClosures": [
+      {
+        "id": "christmas",
+        "name": "Christmas Day",
+        "monthDay": "12-25"
+      }
+    ],
+    "holidayHours": [
+      {
+        "id": "dec-18",
+        "monthDay": "12-18",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-19",
+        "monthDay": "12-19",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-20",
+        "monthDay": "12-20",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-21",
+        "monthDay": "12-21",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-22",
+        "monthDay": "12-22",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-23",
+        "monthDay": "12-23",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-24",
+        "monthDay": "12-24",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-26",
+        "monthDay": "12-26",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-27",
+        "monthDay": "12-27",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-28",
+        "monthDay": "12-28",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-29",
+        "monthDay": "12-29",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-30",
+        "monthDay": "12-30",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-31",
+        "monthDay": "12-31",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "jan-01",
+        "monthDay": "01-01",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "jan-02",
+        "monthDay": "01-02",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "jan-03",
+        "monthDay": "01-03",
+        "hours": "Daily 12–6pm"
+      }
+    ],
     "holidayRanges": []
   },
   "taproot-cider-house": {
@@ -1093,7 +1269,7 @@
     "name": "Taproot Cider House",
     "hours": "Mon–Thu 11am–9pm · Fri–Sat 11am–10pm · Sun 12–9pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "http://www.taproottc.com/locations",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1114,7 +1290,7 @@
     "name": "Northern Natural Cider House",
     "hours": "Fri 3–9pm · Sat 12–9pm · Sun 12–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.northernnaturalwinery.com",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1134,11 +1310,19 @@
     "slug": "bel-lago-cidery",
     "name": "Bel Lago Winery & Cidery",
     "hours": "Fri–Sat 12–5pm",
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.bellagowine.com/visit",
-    "hoursNote": "Same Bel Lago visit page; Sun/Mon not listed — call ahead.",
-    "hoursSchedules": [],
+    "hoursNote": "Same tasting room as Bel Lago winery; closed Sun–Thu.",
+    "hoursSchedules": [
+      {
+        "id": "winter",
+        "label": "Winter",
+        "validFrom": "11-01",
+        "validThrough": "04-30",
+        "hours": "Fri–Sat 12–5pm"
+      }
+    ],
     "holidayClosures": [],
     "holidayHours": [],
     "holidayRanges": []
@@ -1148,7 +1332,7 @@
     "name": "Left Foot Charley Cider",
     "hours": "Sun–Mon 12–6pm · Tue–Sat 12–7pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.leftfootcharley.com/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1169,7 +1353,7 @@
     "name": "Rare Bird Brewpub",
     "hours": "Daily 12–10pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.rarebirdbrewpub.com",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1188,18 +1372,18 @@
   "right-brain-brewery": {
     "slug": "right-brain-brewery",
     "name": "Right Brain Brewery",
-    "hours": "Sun 12–8pm · Mon 12–9pm · Tue–Thu 12–10pm · Fri–Sat 11am–10pm",
+    "hours": "Sun 12–7pm · Mon 12–8pm · Tue–Wed 12–9pm · Thu 12–10pm · Fri–Sat 11am–10pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.rightbrainbrewery.com/17/hours-of-operation-",
-    "hoursNote": null,
+    "hoursNote": "Updated on brewery site 11/12/2026.",
     "hoursSchedules": [
       {
         "id": "current",
         "label": "Current",
         "validFrom": "01-01",
         "validThrough": "12-31",
-        "hours": "Sun 12–8pm · Mon 12–9pm · Tue–Thu 12–10pm · Fri–Sat 11am–10pm"
+        "hours": "Sun 12–7pm · Mon 12–8pm · Tue–Wed 12–9pm · Thu 12–10pm · Fri–Sat 11am–10pm"
       }
     ],
     "holidayClosures": [
@@ -1237,7 +1421,7 @@
     "name": "The Workshop Brewing Company",
     "hours": "Mon–Thu 12–10pm · Fri–Sat 12–11pm · Sun 12–10pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.workshopbrewing.com/contact",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1258,7 +1442,7 @@
     "name": "The Filling Station Microbrewery",
     "hours": "Thu–Mon 11am–10pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.thefillingstationmicrobrewery.com",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1284,7 +1468,7 @@
     "name": "North Peak Brewing Company",
     "hours": "Mon–Sat 11am–10pm · Sun 12–8pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.northpeakbeer.com/traverse-city",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1305,7 +1489,7 @@
     "name": "MiddleCoast Brewing Company",
     "hours": "Mon–Sat 11am–10pm · Sun 11am–8pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://middlecoastbrewingco.com/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1326,7 +1510,7 @@
     "name": "Brewery Ferment",
     "hours": "",
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": null,
     "hoursNote": "Official domain did not resolve; hours unverified.",
     "hoursSchedules": [],
@@ -1339,7 +1523,7 @@
     "name": "Brewery Terra Firma",
     "hours": "",
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://breweryterrafirma.com",
     "hoursNote": "Site lists address/phone but no taproom hours.",
     "hoursSchedules": [],
@@ -1352,7 +1536,7 @@
     "name": "Earthen Ales",
     "hours": "Sun–Mon 12–8pm · Tue–Sat 12–9pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.earthenales.com/taproom/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1376,18 +1560,18 @@
   "hop-lot-brewing": {
     "slug": "hop-lot-brewing",
     "name": "Hop Lot Brewing",
-    "hours": "Sun 12–8pm · Mon–Thu 12–8:30pm · Fri–Sat 12–9pm",
+    "hours": "Sun 12–8pm · Mon–Tue, Thu 12–8:30pm · Fri–Sat 12–9pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://hoplotbrewing.com",
-    "hoursNote": null,
+    "hoursNote": "Closed Wednesdays.",
     "hoursSchedules": [
       {
         "id": "current",
-        "label": "Taproom",
+        "label": "Current",
         "validFrom": "01-01",
         "validThrough": "12-31",
-        "hours": "Sun 12–8pm · Mon–Thu 12–8:30pm · Fri–Sat 12–9pm"
+        "hours": "Sun 12–8pm · Mon–Tue, Thu 12–8:30pm · Fri–Sat 12–9pm"
       }
     ],
     "holidayClosures": [],
@@ -1399,7 +1583,7 @@
     "name": "Jolly Pumpkin Restaurant & Brewery",
     "hours": "Mon–Fri 3–9pm · Sat 12–9pm · Sun 12–8pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://traversecity.jollypumpkin.com/",
     "hoursNote": null,
     "hoursSchedules": [
@@ -1420,9 +1604,9 @@
     "name": "Lake Ann Brewing Company",
     "hours": "Mon 4–9pm · Tue–Thu 2–10pm · Fri–Sat 12–11pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://lakeannbrewing.com",
-    "hoursNote": null,
+    "hoursNote": "Closed Sundays per brewery site.",
     "hoursSchedules": [
       {
         "id": "current",
@@ -1448,7 +1632,7 @@
     "name": "Silver Spruce Brewing Company",
     "hours": "",
     "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://silversprucebrewing.com",
     "hoursNote": "No taproom hours on official site pages checked.",
     "hoursSchedules": [],
@@ -1459,36 +1643,42 @@
   "shorts-brewing-bellaire": {
     "slug": "shorts-brewing-bellaire",
     "name": "Short's Brewing — Bellaire Pub",
-    "hours": "Sun–Wed 11am–10pm · Fri–Sat 11am–11pm",
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hours": "Sun–Thu 11am–10pm · Fri–Sat 11am–11pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.shortsbrewing.com/locations/bellaire/",
     "hoursNote": "Thursday not listed on official location page; Thanksgiving closed — call ahead.",
-    "hoursSchedules": [],
-    "holidayClosures": [
+    "hoursSchedules": [
       {
-        "id": "thanksgiving",
-        "name": "Thanksgiving"
+        "id": "current",
+        "label": "Pub hours",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Sun–Thu 11am–10pm · Fri–Sat 11am–11pm"
       }
     ],
+    "holidayClosures": [],
     "holidayHours": [],
     "holidayRanges": []
   },
   "shorts-brewing-elk-rapids": {
     "slug": "shorts-brewing-elk-rapids",
     "name": "Short's Brewing — Elk Rapids Pull Barn",
-    "hours": "Mon–Wed 2–8pm · Fri–Sat 11am–9pm · Sun 12–8pm",
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hours": "Mon–Thu 2–8pm · Fri–Sat 11am–9pm · Sun 12–8pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.shortsbrewing.com/locations/elk-rapids/",
     "hoursNote": "Thursday not listed on official location page; Thanksgiving closed — call ahead.",
-    "hoursSchedules": [],
-    "holidayClosures": [
+    "hoursSchedules": [
       {
-        "id": "thanksgiving",
-        "name": "Thanksgiving"
+        "id": "current",
+        "label": "Pull Barn",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Mon–Thu 2–8pm · Fri–Sat 11am–9pm · Sun 12–8pm"
       }
     ],
+    "holidayClosures": [],
     "holidayHours": [],
     "holidayRanges": []
   },
@@ -1497,7 +1687,7 @@
     "name": "Forty-Five North Vineyard & Winery",
     "hours": "Sun–Thu 12–5pm · Fri–Sat 12–6pm",
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.fortyfivenorth.com/tasting-room/",
     "hoursNote": null,
     "hoursSchedules": [

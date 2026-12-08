@@ -131,7 +131,8 @@ html{font-size:18px!important;}body{font-size:1rem;line-height:1.7;}p,li{font-si
         "latitude": 44.7635,
         "longitude": -85.6195
       },
-      "openingHours": "Mon–Thu 3–10pm · Fri 12–11pm · Sat 11am–11pm · Sun 11am–9pm"
+      "openingHours": "Mon\u2013Sat 11am\u201310pm \u00b7 Sun 11am\u20138pm",
+      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "11:00", "closes": "22:00", "validFrom": "2026-01-01", "validThrough": "2026-12-31"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "11:00", "closes": "20:00", "validFrom": "2026-01-01", "validThrough": "2026-12-31"}]
     },
     {
       "@type": "BreadcrumbList",
@@ -244,7 +245,7 @@ html{font-size:18px!important;}body{font-size:1rem;line-height:1.7;}p,li{font-si
       <h3>Visit Info</h3>
       <div class="info-row"><span class="info-icon">📍</span><span class="info-text">329 E State St, Traverse City, MI 49684</span></div>
       <div class="info-row"><span class="info-icon">📞</span><span class="info-text"><a href="tel:(231) 421-8271">(231) 421-8271</a></span></div>
-      <div class="info-row"><span class="info-icon">🕐</span><span class="info-text">Mon–Thu 3–10pm · Fri 12–11pm · Sat 11am–11pm · Sun 11am–9pm</span></div>
+      <div class="info-row"><span class="info-icon">🕐</span><span class="info-text">Mon–Sat 11am–10pm · Sun 11am–8pm</span></div>
       <div class="info-row"><span class="info-icon">🌐</span><span class="info-text"><a href="https://www.middlecoastbrewing.com" target="_blank" rel="noopener">Visit Website</a></span></div>
       <a href="https://www.middlecoastbrewing.com" target="_blank" rel="noopener" class="cta-btn">Visit Website</a>
       <div class="venue-plan-actions">
@@ -310,5 +311,6 @@ const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
 </script>
 <script src="/js/leads.js" defer></script>
+<script src="/js/venue-hours-data.js" defer></script>
 </body>
 </html>

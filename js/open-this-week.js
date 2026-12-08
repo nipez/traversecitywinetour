@@ -68,6 +68,8 @@
       ".winery-hours-week tr.is-today th,.winery-hours-week tr.is-today td{color:var(--burgundy,#4A0E1B);font-weight:600;}" +
       ".winery-hours-note{display:block;margin-top:10px;font-size:0.78rem;color:var(--text-light,#6B5E54);line-height:1.45;}" +
       ".winery-hours-checked{display:block;margin-top:6px;font-size:0.72rem;color:var(--text-light,#6B5E54);}" +
+      ".winery-hours-report{display:inline-block;margin-top:8px;font-size:0.72rem;color:var(--burgundy,#4A0E1B);text-decoration:underline;text-underline-offset:2px;}" +
+      ".winery-hours-report:hover{color:var(--text,#3D2C29);}" +
       "@media(max-width:768px){" +
       "#open-this-week,.otw-bar{scroll-margin-top:230px;}" +
       ".otw-bar{padding:12px 16px;}" +
@@ -320,6 +322,17 @@
     });
   }
 
+  function reportLinkHtml(meta, slug) {
+    if (typeof H.reportWrongHoursUrl !== "function") return "";
+    var name = (meta && meta.name) || "";
+    var href = H.reportWrongHoursUrl(name, slug || (meta && meta.slug));
+    return (
+      '<a class="winery-hours-report" href="' +
+      href +
+      '">Report wrong hours</a>'
+    );
+  }
+
   function enhanceDetailSidebar() {
     var host = qs("[data-hours-block]");
     if (!host) return;
@@ -330,10 +343,14 @@
       : H.parseHours(host.getAttribute("data-hours") || host.textContent);
     var rows = H.weeklyRows(parsed);
     var today = H.todayDayIndex();
-    var checked = H.formatCheckedNote(parsed.checkedAt || host.getAttribute("data-hours-checked"));
+    var checked = H.formatCheckedNote(
+      parsed.checkedAt || host.getAttribute("data-hours-checked"),
+      parsed.hoursStatus || host.getAttribute("data-hours-status")
+    );
     var checkedHtml = checked
       ? '<span class="winery-hours-checked">' + checked + "</span>"
       : "";
+    var reportHtml = reportLinkHtml(meta, slug);
     if (!rows) {
       var missing =
         parsed.hoursStatus === "call-ahead"
@@ -348,7 +365,8 @@
         H.SEASONAL_NOTE +
         (parsed.note ? " " + parsed.note : "") +
         "</p>" +
-        checkedHtml;
+        checkedHtml +
+        reportHtml;
       return;
     }
     var table =
@@ -377,6 +395,7 @@
       table +
       note +
       checkedHtml +
+      reportHtml +
       "</div>";
   }
 

@@ -147,7 +147,8 @@ p,li{font-size:1rem;line-height:1.75;}
         "latitude": 44.8621,
         "longitude": -85.7849
       },
-      "openingHours": "Daily 11am–6pm (seasonal hours vary)"
+      "openingHours": "Fri\u2013Sat 12\u20135pm",
+      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "12:00", "closes": "17:00", "validFrom": "2026-11-01", "validThrough": "2027-04-30"}]
     },
     {
       "@type": "BreadcrumbList",
@@ -259,7 +260,7 @@ p,li{font-size:1rem;line-height:1.75;}
       <h3>Visit Info</h3>
       <div class="info-row"><span class="info-icon">📍</span><span class="info-text">6530 S Lake Shore Dr, Cedar, MI 49621</span></div>
       <div class="info-row"><span class="info-icon">📞</span><span class="info-text"><a href="tel:(231) 228-4800">(231) 228-4800</a></span></div>
-      <div class="info-row"><span class="info-icon">🕐</span><span class="info-text">Daily 11am–6pm (seasonal hours vary)</span></div>
+      <div class="info-row"><span class="info-icon">🕐</span><span class="info-text">Fri–Sat 12–5pm</span></div>
       <div class="info-row"><span class="info-icon">🌐</span><span class="info-text"><a href="https://www.bellago.com" target="_blank" rel="noopener">Visit Website</a></span></div>
       <a href="https://www.bellago.com" target="_blank" rel="noopener" class="cta-btn">Visit Website</a>
       <div class="venue-plan-actions">
@@ -325,5 +326,6 @@ const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
 </script>
 <script src="/js/leads.js" defer></script>
+<script src="/js/venue-hours-data.js" defer></script>
 </body>
 </html>
