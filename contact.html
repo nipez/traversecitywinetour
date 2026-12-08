@@ -434,6 +434,19 @@ if(nav){window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',wi
     else if (requested === 'feedback' || requested === 'correction') setTopic('Site correction / feedback');
     else if (requested === 'general') setTopic('General question');
     else syncTopicUI();
+
+    const business = params.get('business') || params.get('venue_name');
+    const businessInput = document.getElementById('contact-business');
+    if (business && businessInput) {
+      businessInput.value = business;
+      if (!requested) setTopic(listingTopic);
+    }
+
+    const message = params.get('message');
+    const messageInput = document.getElementById('contact-message');
+    if (message && messageInput && !messageInput.value) {
+      messageInput.value = message;
+    }
   }
 
   const listingLink = document.getElementById('listingTopicLink');

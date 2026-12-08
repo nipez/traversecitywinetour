@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RESEARCH = ROOT / "scripts/hours_research_2026_11_25.json"
+RESEARCH = ROOT / "scripts/hours_research_2026_12_08.json"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 HOURS_FIELDS = (
@@ -69,8 +69,8 @@ def apply_to_list(items: list, research: dict, checked_at: str) -> tuple[int, li
     return updated, missing
 
 
-def active_hours_for_display(venue: dict, month_day: str = "11-25") -> str:
-    """Pick schedule hours for a representative late-November date."""
+def active_hours_for_display(venue: dict, month_day: str = "12-08") -> str:
+    """Pick schedule hours for a representative mid-December date."""
     status = venue.get("hoursStatus") or "verified"
     if status == "call-ahead":
         return (venue.get("hours") or "").strip()
@@ -225,37 +225,51 @@ def patch_html_attrs() -> None:
         path.write_text(html)
         print(f"✓ {rel} attrs")
 
-    # Individual winery pages
-    for w in wineries:
-        slug = w["slug"]
-        pages = [ROOT / "wineries" / f"{slug}.html"]
-        if slug == "forty-five-north":
-            pages.append(ROOT / "wineries/45-north.html")
-        hours = active_hours_for_display(w)
-        status = w.get("hoursStatus") or "call-ahead"
-        checked = w.get("hoursCheckedAt") or ""
-        for page in pages:
-            if not page.exists():
-                continue
-            html = page.read_text()
-            html = re.sub(
-                r'data-hours-block(?:\s+data-hours="[^"]*")?(?:\s+data-hours-status="[^"]*")?(?:\s+data-hours-checked="[^"]*")?(?:\s+data-hours-slug="[^"]*")?',
-                f'data-hours-block data-hours="{_esc(hours)}" data-hours-status="{_esc(status)}" data-hours-checked="{_esc(checked)}" data-hours-slug="{_esc(slug)}"',
-                html,
-                count=1,
-            )
-            # Update openingHours string + specification
-            html = _patch_schema(html, w, hours)
-            html = _ensure_venue_hours_script(html)
-            # Update hours-raw text if present
-            html = re.sub(
-                r'(<div class="hours-raw">)[^<]*(</div>)',
-                rf"\1{_esc_html(hours or 'Call ahead — hours not verified for this season')}\2",
-                html,
-                count=1,
-            )
-            page.write_text(html)
-        print(f"  ✓ wineries/{slug}.html")
+    # Individual venue pages (wineries + cideries + breweries)
+    for folder, items in (
+        ("wineries", wineries),
+        ("cideries", cideries),
+        ("breweries", breweries),
+    ):
+        for w in items:
+            slug = w["slug"]
+            pages = [ROOT / folder / f"{slug}.html"]
+            if folder == "wineries" and slug == "forty-five-north":
+                pages.append(ROOT / "wineries/45-north.html")
+            hours = active_hours_for_display(w)
+            status = w.get("hoursStatus") or "call-ahead"
+            checked = w.get("hoursCheckedAt") or ""
+            for page in pages:
+                if not page.exists():
+                    continue
+                html = page.read_text()
+                if "data-hours-block" in html:
+                    html = re.sub(
+                        r'data-hours-block(?:\s+data-hours="[^"]*")?(?:\s+data-hours-status="[^"]*")?(?:\s+data-hours-checked="[^"]*")?(?:\s+data-hours-slug="[^"]*")?',
+                        f'data-hours-block data-hours="{_esc(hours)}" data-hours-status="{_esc(status)}" data-hours-checked="{_esc(checked)}" data-hours-slug="{_esc(slug)}"',
+                        html,
+                        count=1,
+                    )
+                # Update openingHours string + specification
+                html = _patch_schema(html, w, hours)
+                html = _ensure_venue_hours_script(html)
+                # Update hours-raw text if present
+                html = re.sub(
+                    r'(<div class="hours-raw">)[^<]*(</div>)',
+                    rf"\1{_esc_html(hours or 'Call ahead — hours not verified for this season')}\2",
+                    html,
+                    count=1,
+                )
+                # Cidery/brewery info rows: replace first clock hours row when present
+                if folder in ("cideries", "breweries") and hours:
+                    html = re.sub(
+                        r'(<div class="info-row"><span class="info-icon">🕐</span><span class="info-text">)[^<]*(</span></div>)',
+                        rf"\1{_esc_html(hours)}\2",
+                        html,
+                        count=1,
+                    )
+                page.write_text(html)
+            print(f"  ✓ {folder}/{slug}.html")
 
     # winery-map inline hours
     path = ROOT / "winery-map.html"
@@ -296,10 +310,30 @@ def patch_html_attrs() -> None:
             obj = obj[:-2] + f', hoursStatus:"{status}", hoursCheckedAt:"{checked}", slug:"{slug}" ' + obj[-2:]
         else:
             obj = re.sub(r'hoursStatus:"[^"]*"', f'hoursStatus:"{status}"', obj)
+            if "hoursCheckedAt:" in obj:
+                obj = re.sub(
+                    r'hoursCheckedAt:"[^"]*"',
+                    f'hoursCheckedAt:"{checked}"',
+                    obj,
+                )
+            else:
+                obj = re.sub(
+                    r'(hoursStatus:"[^"]*")',
+                    rf'\1, hoursCheckedAt:"{checked}"',
+                    obj,
+                    count=1,
+                )
+            if "slug:" not in obj:
+                obj = re.sub(
+                    r'(hoursCheckedAt:"[^"]*")',
+                    rf'\1, slug:"{slug}"',
+                    obj,
+                    count=1,
+                )
         return obj
 
     html = re.sub(
-        r'\{ name:"[^"]+", type:"[^"]+", peninsula:"[^"]+",[\s\S]*?link:"[^"]+" \}',
+        r'\{ name:"[^"]+", type:"[^"]+", peninsula:"[^"]+",[\s\S]*?link:"[^"]+"(?:,[^}]*)? \}',
         hours_repl,
         html,
     )
@@ -427,7 +461,7 @@ def _patch_schema(html: str, venue: dict, hours: str) -> str:
         return html
 
     # Attach seasonal validFrom/validThrough when a covering schedule exists
-    md = "11-25"
+    md = "12-08"
     schedules = venue.get("hoursSchedules") or []
     covering = None
     for s in schedules:

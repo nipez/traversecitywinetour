@@ -25,7 +25,7 @@
     "lat": 44.9542,
     "lng": -85.6387,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.tandemciders.com",
     "hoursSchedules": [
       {
@@ -46,7 +46,7 @@
     "address": "715 S Maple St, Suttons Bay, MI 49682",
     "phone": "(231) 271-4545",
     "website": "https://www.suttonsbayciders.com",
-    "hours": "Mon–Fri 12–8pm · Sat 11am–8pm · Sun 12–8pm",
+    "hours": "Fri 1–6pm · Sat 12–7pm · Sun 12–5pm",
     "description": "Family-friendly cidery with panoramic views of West Grand Traverse Bay. Known for creative fruit-forward ciders using local apples, cherries, berries, and lavender sourced from Leelanau Peninsula farms.",
     "known_for": [
       "Smackintosh",
@@ -65,18 +65,114 @@
     "lat": 44.9701,
     "lng": -85.6452,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.suttonsbayciders.com",
     "hoursSchedules": [
       {
-        "id": "current",
-        "label": "Current",
-        "validFrom": "01-01",
-        "validThrough": "12-31",
+        "id": "winter",
+        "label": "Winter",
+        "validFrom": "11-01",
+        "validThrough": "04-30",
+        "hours": "Fri 1–6pm · Sat 12–7pm · Sun 12–5pm"
+      },
+      {
+        "id": "summer",
+        "label": "Summer/Fall published earlier",
+        "validFrom": "05-01",
+        "validThrough": "10-31",
         "hours": "Mon–Fri 12–8pm · Sat 11am–8pm · Sun 12–8pm"
       }
     ],
-    "holidayClosures": []
+    "holidayClosures": [
+      {
+        "id": "christmas",
+        "name": "Christmas Day",
+        "monthDay": "12-25"
+      }
+    ],
+    "hoursNote": "Winter hours list Fri–Sun only. Dec 18–Jan 3 open daily 12–6pm except Christmas.",
+    "holidayHours": [
+      {
+        "id": "dec-18",
+        "monthDay": "12-18",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-19",
+        "monthDay": "12-19",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-20",
+        "monthDay": "12-20",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-21",
+        "monthDay": "12-21",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-22",
+        "monthDay": "12-22",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-23",
+        "monthDay": "12-23",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-24",
+        "monthDay": "12-24",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-26",
+        "monthDay": "12-26",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-27",
+        "monthDay": "12-27",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-28",
+        "monthDay": "12-28",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-29",
+        "monthDay": "12-29",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-30",
+        "monthDay": "12-30",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-31",
+        "monthDay": "12-31",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "jan-01",
+        "monthDay": "01-01",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "jan-02",
+        "monthDay": "01-02",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "jan-03",
+        "monthDay": "01-03",
+        "hours": "Daily 12–6pm"
+      }
+    ]
   },
   {
     "name": "Taproot Cider House",
@@ -105,7 +201,7 @@
     "lat": 44.764,
     "lng": -85.6206,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "http://www.taproottc.com/locations",
     "hoursSchedules": [
       {
@@ -142,7 +238,7 @@
     "lat": 44.7645,
     "lng": -85.6198,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.northernnaturalwinery.com",
     "hoursSchedules": [
       {
@@ -180,11 +276,19 @@
     "photo": "wineglasses.jpg",
     "lat": 44.8621,
     "lng": -85.7849,
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.bellagowine.com/visit",
-    "hoursNote": "Same Bel Lago visit page; Sun/Mon not listed — call ahead.",
-    "hoursSchedules": [],
+    "hoursNote": "Same tasting room as Bel Lago winery; closed Sun–Thu.",
+    "hoursSchedules": [
+      {
+        "id": "winter",
+        "label": "Winter",
+        "validFrom": "11-01",
+        "validThrough": "04-30",
+        "hours": "Fri–Sat 12–5pm"
+      }
+    ],
     "holidayClosures": []
   },
   {
@@ -213,7 +317,7 @@
     "lat": 44.7558,
     "lng": -85.6089,
     "hoursStatus": "verified",
-    "hoursCheckedAt": "2026-11-25",
+    "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://www.leftfootcharley.com/",
     "hoursSchedules": [
       {

@@ -147,7 +147,8 @@ p,li{font-size:1rem;line-height:1.75;}
         "latitude": 44.9701,
         "longitude": -85.6452
       },
-      "openingHours": "Daily 12–8pm (seasonal hours vary)"
+      "openingHours": "Fri 1\u20136pm \u00b7 Sat 12\u20137pm \u00b7 Sun 12\u20135pm",
+      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday"], "opens": "13:00", "closes": "18:00", "validFrom": "2026-11-01", "validThrough": "2027-04-30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "12:00", "closes": "19:00", "validFrom": "2026-11-01", "validThrough": "2027-04-30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "12:00", "closes": "17:00", "validFrom": "2026-11-01", "validThrough": "2027-04-30"}]
     },
     {
       "@type": "BreadcrumbList",
@@ -260,7 +261,7 @@ p,li{font-size:1rem;line-height:1.75;}
       <h3>Visit Info</h3>
       <div class="info-row"><span class="info-icon">📍</span><span class="info-text">715 S Maple St, Suttons Bay, MI 49682</span></div>
       <div class="info-row"><span class="info-icon">📞</span><span class="info-text"><a href="tel:(231) 271-4545">(231) 271-4545</a></span></div>
-      <div class="info-row"><span class="info-icon">🕐</span><span class="info-text">Daily 12–8pm (seasonal hours vary)</span></div>
+      <div class="info-row"><span class="info-icon">🕐</span><span class="info-text">Fri 1–6pm · Sat 12–7pm · Sun 12–5pm</span></div>
       <div class="info-row"><span class="info-icon">🌐</span><span class="info-text"><a href="https://www.suttonsbayciders.com" target="_blank" rel="noopener">Visit Website</a></span></div>
       <a href="https://www.suttonsbayciders.com" target="_blank" rel="noopener" class="cta-btn">Visit Website</a>
       <div class="venue-plan-actions">
@@ -326,5 +327,6 @@ const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
 </script>
 <script src="/js/leads.js" defer></script>
+<script src="/js/venue-hours-data.js" defer></script>
 </body>
 </html>

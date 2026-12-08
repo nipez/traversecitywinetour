@@ -252,10 +252,81 @@ function assertEq(a, b, msg) {
 // formatCheckedNote
 {
   assertEq(
-    H.formatCheckedNote("2026-11-25"),
-    "Hours last checked Nov 25, 2026",
+    H.formatCheckedNote("2026-12-08"),
+    "Hours verified December 2026",
     "checked note format"
   );
+  assertEq(
+    H.formatCheckedNote("2026-12-08", "call-ahead"),
+    "Last checked December 2026",
+    "call-ahead checked note"
+  );
+  assertEq(
+    H.formatCheckedNote("2026-12-08", "closed-season"),
+    "Last checked December 2026",
+    "closed-season checked note"
+  );
+}
+
+// Report wrong hours link reuses contact listing form
+{
+  const url = H.reportWrongHoursUrl("Chateau Grand Traverse", "chateau-grand-traverse");
+  assert(url.indexOf("/contact?") === 0, "report url path");
+  assert(url.indexOf("topic=listing") >= 0, "report topic listing");
+  assert(url.indexOf("business=") >= 0, "report business");
+  assert(url.indexOf("message=") >= 0, "report message");
+}
+
+// Multi-day comma lists used by winter schedules
+{
+  const p = H.parseHours("Mon, Thu, Fri, Sun 12–5pm · Sat 12–6pm");
+  assert(p.ok, "comma day list ok");
+  assertEq(H.dayStatus(p, 1), "open", "mon open");
+  assertEq(H.dayStatus(p, 2), "closed", "tue closed");
+  assertEq(H.dayStatus(p, 4), "open", "thu open");
+  assertEq(H.dayStatus(p, 5), "open", "fri open");
+  assertEq(H.dayStatus(p, 6), "open", "sat open");
+  assertEq(H.dayStatus(p, 0), "open", "sun open");
+}
+
+{
+  const p = H.parseHours("Sun 12–8pm · Mon–Tue, Thu 12–8:30pm · Fri–Sat 12–9pm");
+  assert(p.ok, "hop-lot style ok");
+  assertEq(H.dayStatus(p, 3), "closed", "wed closed");
+  assertEq(H.dayStatus(p, 1), "open", "mon open");
+  assertEq(H.dayStatus(p, 4), "open", "thu open");
+}
+
+// December carrier picks winter schedule for Good Harbor-style data
+{
+  const venue = {
+    hoursStatus: "verified",
+    hoursCheckedAt: "2026-12-08",
+    hours: "Mon, Thu, Fri, Sun 12–5pm · Sat 12–6pm",
+    hoursSchedules: [
+      {
+        id: "november",
+        validFrom: "11-01",
+        validThrough: "11-30",
+        hours: "Mon, Thu 11am–6pm · Fri–Sun 11am–7pm",
+      },
+      {
+        id: "winter",
+        validFrom: "12-01",
+        validThrough: "03-31",
+        hours: "Mon, Thu, Fri, Sun 12–5pm · Sat 12–6pm",
+      },
+    ],
+  };
+  const carrier = H.detroitNow();
+  carrier._y = 2026;
+  carrier._mo = 11; // December
+  carrier._d = 8;
+  const resolved = H.resolveVenueHours(venue, carrier);
+  assert(resolved.ok, "dec resolve ok");
+  assertEq(resolved.displayHours, "Mon, Thu, Fri, Sun 12–5pm · Sat 12–6pm", "dec hours");
+  assertEq(H.dayStatus(resolved, 2), "closed", "dec tue closed");
+  assertEq(H.dayStatus(resolved, 5), "open", "dec fri open");
 }
 
 if (failed) {
