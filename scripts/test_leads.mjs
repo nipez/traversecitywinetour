@@ -257,6 +257,7 @@ const itineraryLead = parseLeadBody(JSON.stringify({
     preferred_date: "2026-09-20",
     start_time: "11:00 (11:00 AM)",
     itinerary: "1. Chateau Grand Traverse · 2. Brys Estate · 3. Bonobo Winery",
+    itinerary_stops: "chateau-grand-traverse,brys-estate,bonobo-winery",
     planner_url: "https://traversecitywinetour.com/plan-your-day?stops=chateau-grand-traverse,brys-estate,bonobo-winery&start=11:00",
     newsletter_opt_in: "true",
     ignore_me: "nope",
@@ -271,6 +272,10 @@ assert.equal(itineraryLead.lead.payload.start_time, "11:00 (11:00 AM)");
 assert.equal(
   itineraryLead.lead.payload.itinerary,
   "1. Chateau Grand Traverse · 2. Brys Estate · 3. Bonobo Winery"
+);
+assert.equal(
+  itineraryLead.lead.payload.itinerary_stops,
+  "chateau-grand-traverse,brys-estate,bonobo-winery"
 );
 assert.equal(
   itineraryLead.lead.payload.planner_url,

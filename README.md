@@ -14,6 +14,8 @@ npx serve .
 
 Then open the URL `serve` prints (usually http://localhost:3000). Newsletter and lead forms need the Pages Function below.
 
+Venue pages and directory cards can **Add to my day** (`js/my-day.js` → `localStorage`). The floating chip opens `/plan-your-day`, which also still accepts `?stops=` share links. Planner actions: share/copy link, print, and **Get a quote for this itinerary** (existing `tour` lead + `itinerary` / `itinerary_stops` / `planner_url` payload fields — no D1 migration).
+
 Lead capture (newsletter, lodging “Get listed”, bachelorette planning kit, tour quotes, plan-your-day “Email me this plan” itinerary saves, `/events` “Submit your event”, and `/gift-a-wine-tour` gift inquiries):
 
 ```bash

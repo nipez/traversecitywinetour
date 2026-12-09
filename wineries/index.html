@@ -1324,6 +1324,7 @@ function applyFilters(q, pen) {
 const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)';}});},{threshold:0.08});
 document.querySelectorAll('.winery-card').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity 0.5s ease,transform 0.5s ease';obs.observe(el);});
 </script>
+<script src="/js/my-day.js" defer></script>
 <script src="/js/leads.js" defer></script>
 <script src="/js/venue-hours-data.js" defer></script>
 <script src="/js/hours.js" defer></script>

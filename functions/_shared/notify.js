@@ -150,6 +150,7 @@ export function formatLeadNotify(lead, adminUrl) {
     "phone",
     "start_time",
     "itinerary",
+    "itinerary_stops",
     "planner_url",
     "newsletter_opt_in",
     "transport_type",

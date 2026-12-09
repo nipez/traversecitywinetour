@@ -36,6 +36,7 @@
 <script src="/js/map-basemap.js"></script>
 <script src="/js/winery-map-data.js"></script>
 <script src="/js/planner-extra-stops.js"></script>
+<script src="/js/my-day.js"></script>
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
@@ -396,6 +397,26 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 .section-desc { line-height: 1.75; font-size: 1.1rem; }
 .winery-detail { font-size: 0.9rem; line-height: 1.6; }
 
+.btn-print { flex: 0 0 auto; padding: 12px 14px; background: transparent; border: 1px solid rgba(74,14,27,0.15); color: var(--text); border-radius: 6px; font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; }
+.btn-print:hover { border-color: var(--burgundy); color: var(--burgundy); }
+.btn-print:disabled { opacity: 0.4; cursor: not-allowed; }
+.print-sheet { display: none; }
+
+@media print {
+  .top-bar, nav, .breadcrumbs, .map-col, .map-instructions, .curated-section,
+  .active-route-bar, .start-time, .panel-actions, .modal-overlay,
+  .my-day-chip, .leaflet-control-container { display: none !important; }
+  body { background: #fff; color: #000; }
+  .planner { display: block; height: auto; }
+  .panel { width: 100%; max-width: none; box-shadow: none; border: none; height: auto; max-height: none; overflow: visible; }
+  .panel-head, .itin-empty { display: none !important; }
+  .panel-body { display: block !important; padding: 0; overflow: visible; }
+  .itin-list { display: block !important; }
+  .panel-foot { display: block !important; border: none; padding: 16px 0 0; }
+  .print-sheet { display: block; padding: 0 0 16px; }
+  .print-sheet h1 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin: 0 0 6px; color: #4A0E1B; }
+  .print-sheet p { font-size: 0.9rem; color: #555; margin: 0 0 12px; }
+}
 </style>
 </head>
 <body>
@@ -531,15 +552,20 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           <div class="tt-total" id="statTotal">Total trip time</div>
         </div>
       </div>
+      <div class="print-sheet" id="printSheet" aria-hidden="true">
+        <h1>Your Traverse City wine day</h1>
+        <p id="printSheetMeta"></p>
+      </div>
       <div class="panel-actions">
         <button class="btn-driver" id="btnDriver" disabled type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M5 17a2 2 0 01-2-2V9a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v6a2 2 0 01-2 2M5 17l-1 3h2M19 17l1 3h-2"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>
-          Get a Driver for This Day
+          Get a quote for this itinerary
         </button>
         <button class="btn-share" id="btnShare" disabled type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
           Share Itinerary
         </button>
+        <button class="btn-print" id="btnPrint" disabled type="button">Print</button>
         <button class="btn-clear" id="btnClear" type="button">Clear All</button>
       </div>
     </div>
@@ -564,6 +590,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           <h3 class="email-plan-title">Email me this plan</h3>
           <p class="email-plan-desc">Optional — save this link so we can follow up.</p>
           <input type="hidden" name="itinerary" id="emailPlanItinerary" value="">
+          <input type="hidden" name="itinerary_stops" id="emailPlanItineraryStops" value="">
           <input type="hidden" name="start_time" id="emailPlanStartTime" value="">
           <input type="hidden" name="planner_url" id="emailPlanPlannerUrl" value="">
           <div class="form-group full">
@@ -593,7 +620,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
             <input type="text" id="emailPlanSuccessUrl" readonly aria-label="Your saved plan link" value="">
             <button type="button" id="btnCopySavedLink" onclick="copySavedLink()">Copy</button>
           </div>
-          <button type="button" class="btn-driver-share email-plan-driver" id="btnDriverFromEmailPlan">Get a Driver for This Day</button>
+          <button type="button" class="btn-driver-share email-plan-driver" id="btnDriverFromEmailPlan">Get a quote for this itinerary</button>
         </div>
       </div>
     </div>
@@ -603,7 +630,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         Copy as Text
       </button>
       <button class="btn-driver-share" id="btnDriverFromShare" type="button">
-        Get a Driver for This Day
+        Get a quote for this itinerary
       </button>
     </div>
   </div>
@@ -613,7 +640,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 <div class="modal-overlay" id="driverModal">
   <div class="modal driver-modal" role="dialog" aria-modal="true" aria-labelledby="driverModalTitle">
     <div class="modal-top">
-      <h2 id="driverModalTitle">Request a Driver Quote</h2>
+      <h2 id="driverModalTitle">Get a quote for this itinerary</h2>
       <button class="modal-close" onclick="closeDriverModal()" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="driver-summary" id="driverSummary">
@@ -622,8 +649,9 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="driver-summary-meta" id="driverSummaryMeta"></div>
     </div>
     <form class="driver-quote-form" id="driverQuoteForm" data-lead-form="tour" data-success="driverQuoteSuccess">
-      <input type="hidden" name="operator" value="Driver for planned itinerary">
+      <input type="hidden" name="operator" value="Quote for planned itinerary">
       <input type="hidden" name="itinerary" id="driverItinerary" value="">
+      <input type="hidden" name="itinerary_stops" id="driverItineraryStops" value="">
       <input type="hidden" name="start_time" id="driverStartTime" value="">
       <input type="hidden" name="planner_url" id="driverPlannerUrl" value="">
       <div class="form-row">
@@ -656,7 +684,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           <input type="text" id="driver-message" name="message" placeholder="Hotel pickup, occasion, etc.">
         </div>
       </div>
-      <button type="submit" class="form-submit">Request driver quote</button>
+      <button type="submit" class="form-submit">Request itinerary quote</button>
       <p class="form-note">We pass this itinerary to a tour partner who will follow up with availability and pricing. See our <a href="/privacy">privacy policy</a>.</p>
     </form>
     <div class="driver-success" id="driverQuoteSuccess">
@@ -935,12 +963,50 @@ function clearAll() {
   update();
 }
 
+function syncMyDayStorage() {
+  if (!window.TCWT_MyDay) return;
+  try {
+    if (itinerary.length === 0) {
+      TCWT_MyDay.clear();
+      return;
+    }
+    TCWT_MyDay.setStops(
+      itinerary.map(function(id) {
+        var w = WMap[id];
+        return (w && w.slug) || id;
+      }),
+      document.getElementById('startTime').value
+    );
+  } catch (err) {
+    // ignore storage failures
+  }
+}
+
+function updatePrintSheet() {
+  var meta = document.getElementById('printSheetMeta');
+  if (!meta) return;
+  if (itinerary.length === 0) {
+    meta.textContent = '';
+    return;
+  }
+  meta.textContent =
+    itineraryLabel() +
+    ' · start ' +
+    fmtTime(getStartHour()) +
+    ' · ' +
+    buildPlannerUrl();
+}
+
 function update() {
   updatePins();
   updateList();
   updateRoute();
   updateSummary();
   syncPlannerUrl();
+  syncMyDayStorage();
+  updatePrintSheet();
+  var btnPrint = document.getElementById('btnPrint');
+  if (btnPrint) btnPrint.disabled = itinerary.length === 0;
   // Hide instructions after first add
   if (itinerary.length > 0) document.getElementById('mapInstr').classList.add('hidden');
 }
@@ -1180,6 +1246,11 @@ document.getElementById('startTime').addEventListener('change', function() { upd
 document.getElementById('btnShare').addEventListener('click', openShareModal);
 document.getElementById('btnClear').addEventListener('click', clearAll);
 document.getElementById('btnDriver').addEventListener('click', openDriverModal);
+document.getElementById('btnPrint').addEventListener('click', function() {
+  if (itinerary.length === 0) return;
+  updatePrintSheet();
+  window.print();
+});
 document.getElementById('btnDriverFromShare').addEventListener('click', function() {
   closeModal();
   openDriverModal();
@@ -1238,6 +1309,7 @@ function fillEmailPlanFields(url) {
   var startVal = document.getElementById('startTime').value;
   var startLabel = fmtTime(getStartHour());
   document.getElementById('emailPlanItinerary').value = itineraryLabel();
+  document.getElementById('emailPlanItineraryStops').value = plannerStopsParam();
   document.getElementById('emailPlanStartTime').value = startVal + ' (' + startLabel + ')';
   document.getElementById('emailPlanPlannerUrl').value = url;
   document.getElementById('shareUrlInput').value = url;
@@ -1288,6 +1360,7 @@ function openDriverModal() {
     itinerary.length + ' stop' + (itinerary.length === 1 ? '' : 's') +
     ' · start ' + startLabel;
   document.getElementById('driverItinerary').value = itineraryLabel();
+  document.getElementById('driverItineraryStops').value = plannerStopsParam();
   document.getElementById('driverStartTime').value = startVal + ' (' + startLabel + ')';
   document.getElementById('driverPlannerUrl').value = buildPlannerUrl();
 
@@ -1298,9 +1371,10 @@ function openDriverModal() {
   form.reset();
   // Hidden fields are cleared by reset — restore them.
   document.getElementById('driverItinerary').value = itineraryLabel();
+  document.getElementById('driverItineraryStops').value = plannerStopsParam();
   document.getElementById('driverStartTime').value = startVal + ' (' + startLabel + ')';
   document.getElementById('driverPlannerUrl').value = buildPlannerUrl();
-  form.querySelector('[name="operator"]').value = 'Driver for planned itinerary';
+  form.querySelector('[name="operator"]').value = 'Quote for planned itinerary';
 
   var status = form.querySelector('.lead-status');
   if (status) status.textContent = '';
@@ -1358,34 +1432,46 @@ function copyText() {
 }
 
 // ═══════════════════════════════════════════
-// LOAD FROM URL PARAMS
+// LOAD FROM URL PARAMS OR LOCAL "MY DAY" BASKET
+// URL ?stops= wins (share links / deep links).
+// Otherwise hydrate from localStorage if present.
 // ═══════════════════════════════════════════
 (function() {
-  var params = new URLSearchParams(window.location.search);
-  if (params.has('stops')) {
-    var ids = params.get('stops').split(',').map(resolveStopToken).filter(Boolean);
-    // De-dupe while preserving order
+  function applyStops(tokens, start) {
+    var ids = (tokens || []).map(resolveStopToken).filter(Boolean);
     var seen = {};
     ids = ids.filter(function(id) {
       if (seen[id]) return false;
       seen[id] = true;
       return true;
     }).slice(0, 8);
-    if (ids.length > 0) {
-      itinerary = ids;
-      if (params.has('start')) {
-        var sel = document.getElementById('startTime');
-        var opts = Array.from(sel.options).map(function(o){ return o.value; });
-        if (opts.indexOf(params.get('start')) > -1) sel.value = params.get('start');
-      }
-      update();
-      // Keep Quick-Start cards collapsed so the prefilled itinerary is visible.
-      var curatedCards = document.getElementById('curatedCards');
-      var curatedToggle = document.getElementById('curatedToggleBtn');
-      if (curatedCards) curatedCards.classList.add('hidden');
-      if (curatedToggle) curatedToggle.textContent = 'Show ▼';
-      var bounds = L.latLngBounds(itinerary.map(function(id){ var w=WMap[id]; return [w.lat,w.lng]; }));
-      map.fitBounds(bounds, { padding: [60,60], maxZoom: 12 });
+    if (ids.length === 0) return false;
+    itinerary = ids;
+    if (start) {
+      var sel = document.getElementById('startTime');
+      var opts = Array.from(sel.options).map(function(o){ return o.value; });
+      if (opts.indexOf(start) > -1) sel.value = start;
+    }
+    update();
+    var curatedCards = document.getElementById('curatedCards');
+    var curatedToggle = document.getElementById('curatedToggleBtn');
+    if (curatedCards) curatedCards.classList.add('hidden');
+    if (curatedToggle) curatedToggle.textContent = 'Show ▼';
+    var bounds = L.latLngBounds(itinerary.map(function(id){ var w=WMap[id]; return [w.lat,w.lng]; }));
+    map.fitBounds(bounds, { padding: [60,60], maxZoom: 12 });
+    return true;
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  if (params.has('stops')) {
+    applyStops(params.get('stops').split(','), params.get('start') || '');
+    return;
+  }
+
+  if (window.TCWT_MyDay) {
+    var saved = TCWT_MyDay.read();
+    if (saved.stops && saved.stops.length) {
+      applyStops(saved.stops, saved.start || '');
     }
   }
 })();
