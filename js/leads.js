@@ -200,6 +200,9 @@
       .venue-plan-actions { display:flex; flex-direction:column; gap:0; margin-top:4px; }
       .winery-tour-cta-band-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
       .winery-tour-cta-band-actions .winery-tour-quote { display:inline-flex; width:auto; margin-top:0; min-height:48px; padding:14px 20px; }
+      .winery-tour-cta-band-actions .winery-tour-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:14px 18px; border:1px solid rgba(74,14,27,0.15); border-radius:4px; background:transparent; color:#4A0E1B; font-family:'Outfit',sans-serif; font-size:0.78rem; font-weight:500; letter-spacing:0.04em; text-decoration:none; }
+      .winery-tour-cta-band-actions .winery-tour-secondary:hover { border-color:#4A0E1B; }
+      .winery-tour-cta-band-actions .my-day-add { width:auto; }
 
       .tour-quote-overlay { position:fixed; inset:0; z-index:3000; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(44,36,32,0.6); backdrop-filter:blur(4px); opacity:0; pointer-events:none; transition:opacity 0.25s; }
       .tour-quote-overlay.show { opacity:1; pointer-events:auto; }
@@ -268,6 +271,7 @@
           <input type="hidden" name="interest" id="tourQuoteInterest" value="">
           <input type="hidden" name="operator" id="tourQuoteOperator" value="">
           <input type="hidden" name="itinerary" id="tourQuoteItinerary" value="">
+          <input type="hidden" name="itinerary_stops" id="tourQuoteItineraryStops" value="">
           <input type="hidden" name="planner_url" id="tourQuotePlannerUrl" value="">
           <input type="hidden" name="transport_type" id="tourQuoteTransportType" value="">
           <input type="hidden" name="duration_hours" id="tourQuoteDurationHours" value="">
@@ -366,6 +370,8 @@
     const plannerStop = opts.plannerStop || winerySlug || venueSlug || "";
     const stopName = winery || venue || "";
     const estimator = opts.estimator && typeof opts.estimator === "object" ? opts.estimator : null;
+    // Venue-page driver quotes stay scoped to the single venue. Full
+    // itinerary quotes live on /plan-your-day (and the floating chip).
     const label =
       opts.label ||
       winery ||
@@ -409,6 +415,8 @@
     overlay.querySelector("#tourQuoteInterest").value = interest;
     overlay.querySelector("#tourQuoteOperator").value = operator;
     overlay.querySelector("#tourQuoteItinerary").value = itinerary;
+    const stopsField = overlay.querySelector("#tourQuoteItineraryStops");
+    if (stopsField) stopsField.value = plannerStop || "";
     overlay.querySelector("#tourQuotePlannerUrl").value = plannerUrl;
     overlay.querySelector("#tourQuoteTransportType").value =
       (estimator && estimator.transport_type) || "";

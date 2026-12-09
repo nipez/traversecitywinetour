@@ -329,9 +329,9 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     </div>
     <div class="sidebar-card">
       <h3>Plan Your Visit</h3>
-      <p style="font-size:0.88rem;color:var(--text-light);line-height:1.6;margin-bottom:16px;">Build a tasting day that includes Chateau Fontaine, or request a short driver quote — no payment collected here.</p>
+      <p style="font-size:0.88rem;color:var(--text-light);line-height:1.6;margin-bottom:16px;">Add Chateau Fontaine to your tasting day, or request a short driver quote — no payment collected here.</p>
       <div class="venue-plan-actions">
-      <a href="/plan-your-day?stops=chateau-fontaine" class="winery-tour-cta">Plan a day here</a>
+      <button type="button" class="my-day-add" data-add-to-day="chateau-fontaine" data-add-to-day-name="Chateau Fontaine" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
       <button type="button" class="winery-tour-quote" data-tour-quote data-winery-name="Chateau Fontaine" data-winery-slug="chateau-fontaine" data-planner-stop="chateau-fontaine">Get a driver quote</button>
       <a href="/wine-tours" class="winery-tour-secondary">Browse wine tour operators</a>
     </div>
@@ -387,14 +387,14 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   </div>
 </section>
 
-<section class="winery-tour-cta-band" aria-label="Plan a day or request a driver quote">
+<section class="winery-tour-cta-band" aria-label="Add to your day or request a driver quote">
   <div class="winery-tour-cta-band-inner">
     <div class="winery-tour-cta-copy">
       <h2>Add Chateau Fontaine to your day</h2>
-      <p>Open the planner with this stop already added, or send a quick driver-quote request. We’ll follow up with local options.</p>
+      <p>Save this stop while you browse, then open Plan Your Day to map the route — or send a quick driver-quote request.</p>
     </div>
     <div class="winery-tour-cta-band-actions">
-      <a href="/plan-your-day?stops=chateau-fontaine" class="winery-tour-cta">Plan a day here</a>
+      <button type="button" class="my-day-add" data-add-to-day="chateau-fontaine" data-add-to-day-name="Chateau Fontaine" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
       <button type="button" class="winery-tour-quote" data-tour-quote data-winery-name="Chateau Fontaine" data-winery-slug="chateau-fontaine" data-planner-stop="chateau-fontaine">Get a driver quote</button>
     </div>
   </div>
@@ -445,6 +445,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
 </script>
+<script src="/js/my-day.js" defer></script>
 <script src="/js/leads.js" defer></script>
 <script src="/js/venue-hours-data.js" defer></script>
 <script src="/js/hours.js" defer></script>
