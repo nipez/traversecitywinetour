@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Wire Add-to-my-day + planner + driver-quote CTAs on venue detail pages.
+"""Wire Add-to-my-day + driver-quote CTAs on venue detail pages.
 
-Idempotent. Reuses js/my-day.js (localStorage basket), js/leads.js tour modal,
-and /plan-your-day?stops=<slug>. Does not touch titles, meta descriptions,
-canonicals, or schema blocks. Skips redirect stubs (e.g. wineries/45-north.html).
+Idempotent. Reuses js/my-day.js (localStorage basket) and js/leads.js tour
+modal. Does not touch titles, meta descriptions, canonicals, or schema.
+Skips redirect stubs (e.g. wineries/45-north.html).
+
+Sidebar: Add to my day · Get a driver quote · Browse wine tour operators
+Band: Add to my day · Get a driver quote (max 2)
 """
 
 from __future__ import annotations
@@ -17,13 +20,20 @@ ROOT = Path(__file__).resolve().parents[1]
 H1_RE = re.compile(r"<h1>([^<]+)</h1>", re.IGNORECASE)
 REFRESH_RE = re.compile(r'http-equiv=["\']refresh["\']', re.IGNORECASE)
 
-# Existing Visitor Guide / Plan Your Visit sidebar card on winery pages.
+# Match any Plan Your Visit / Visitor Guide sidebar card (structure varies:
+# wine-club pages, venue-events teasers, etc. break brittle lookaheads).
 WINERY_SIDEBAR_CARD_RE = re.compile(
     r'<div class="sidebar-card">\s*'
-    r"<h3>(?:Visitor Guide|Plan Your Visit)</h3>.*?"
-    r"</div>\s*(?=<div class=\"sidebar-card\">|</div>\s*</div>\s*"
-    r'<section class="related-wineries">|</div>\s*</div>\s*'
-    r"<section)",
+    r"<h3>(?:Visitor Guide|Plan Your Visit)</h3>\s*"
+    r"(?:<p\b[^>]*>.*?</p>\s*)?"
+    r"(?:<div class=\"venue-plan-actions\">.*?</div>\s*"
+    r"|<a href=\"/plan-your-day\?stops=[^\"]+\"[^>]*>.*?</a>\s*"
+    r"(?:<button type=\"button\" class=\"winery-tour-quote\"[^>]*>.*?</button>\s*)?"
+    r"(?:<a href=\"/wine-tours\" class=\"winery-tour-secondary\">.*?</a>\s*)?"
+    r"|<button type=\"button\" class=\"(?:winery-tour-cta|my-day-add)\"[^>]*>.*?</button>\s*"
+    r"(?:.*?)?"
+    r")"
+    r"</div>",
     re.IGNORECASE | re.DOTALL,
 )
 
@@ -32,7 +42,6 @@ WINERY_BAND_RE = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 
-# Leftover pre-planner "Visitor Guide" card with guided-tour CTA (replace missed these).
 LEGACY_VISITOR_GUIDE_CARD_RE = re.compile(
     r'\n?\s*<div class="sidebar-card">\s*'
     r"<h3>Visitor Guide</h3>\s*"
@@ -44,11 +53,11 @@ LEGACY_VISITOR_GUIDE_CARD_RE = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 
-# Brewery/cidery: replace previous tour CTA block after Visit Website.
 VENUE_CTA_AFTER_WEBSITE_RE = re.compile(
     r'(<a href="[^"]*" target="_blank" rel="noopener" class="cta-btn">'
     r"Visit Website</a>)\s*"
-    r'(?:<button type="button" class="winery-tour-cta"[^>]*>.*?</button>\s*)?'
+    r'(?:<button type="button" class="(?:winery-tour-cta|my-day-add)"[^>]*>.*?</button>\s*)?'
+    r'(?:<a href="/plan-your-day\?stops=[^"]+"[^>]*>.*?</a>\s*)?'
     r'(?:<a href="/wine-tours" class="winery-tour-secondary">.*?</a>\s*)?'
     r'(?:<div class="venue-plan-actions">.*?</div>\s*)?',
     re.IGNORECASE | re.DOTALL,
@@ -70,57 +79,31 @@ def venue_name_from(html: str, slug: str) -> str:
     return slug.replace("-", " ").title()
 
 
-def planner_href(slug: str) -> str:
-    return f"/plan-your-day?stops={escape(slug, quote=True)}"
-
-
-def add_to_day_btn(name: str, slug: str, *, primary: bool = True) -> str:
-    cls = "my-day-add" if primary else "winery-tour-secondary my-day-add"
-    # Primary "Add" reuses gold CTA look via .my-day-add; secondary keeps outline.
-    if not primary:
-        cls = "winery-tour-secondary my-day-add"
+def add_to_day_btn(name: str, slug: str) -> str:
     return (
-        f'<button type="button" class="{cls}" '
+        f'<button type="button" class="my-day-add" '
         f'data-add-to-day="{escape(slug, quote=True)}" '
         f'data-add-to-day-name="{escape(name, quote=True)}" '
         f'data-add-label="Add to my day" '
-        f'data-added-label="Remove from my day" '
+        f'data-view-when-added="true" '
+        f'data-view-label="View my day" '
         f'aria-pressed="false">'
         f"Add to my day</button>"
     )
 
 
-def winery_actions(name: str, slug: str) -> str:
-    add = add_to_day_btn(name, slug, primary=True)
-    plan = (
-        f'<a href="{planner_href(slug)}" class="winery-tour-secondary">'
-        f"Open in planner</a>"
-    )
-    quote = (
+def winery_quote_btn(name: str, slug: str) -> str:
+    return (
         f'<button type="button" class="winery-tour-quote" data-tour-quote '
         f'data-winery-name="{escape(name, quote=True)}" '
         f'data-winery-slug="{escape(slug, quote=True)}" '
         f'data-planner-stop="{escape(slug, quote=True)}">'
         f"Get a driver quote</button>"
     )
+
+
+def venue_quote_btn(name: str, slug: str, venue_type: str) -> str:
     return (
-        '<div class="venue-plan-actions">\n'
-        f"      {add}\n"
-        f"      {quote}\n"
-        f"      {plan}\n"
-        f'      <a href="/wine-tours" class="winery-tour-secondary">'
-        f"Browse wine tour operators</a>\n"
-        f"    </div>"
-    )
-
-
-def venue_actions(name: str, slug: str, venue_type: str) -> str:
-    add = add_to_day_btn(name, slug, primary=True)
-    plan = (
-        f'<a href="{planner_href(slug)}" class="winery-tour-secondary">'
-        f"Open in planner</a>"
-    )
-    quote = (
         f'<button type="button" class="winery-tour-quote" data-tour-quote '
         f'data-venue-name="{escape(name, quote=True)}" '
         f'data-venue-slug="{escape(slug, quote=True)}" '
@@ -128,11 +111,24 @@ def venue_actions(name: str, slug: str, venue_type: str) -> str:
         f'data-planner-stop="{escape(slug, quote=True)}">'
         f"Get a driver quote</button>"
     )
+
+
+def winery_actions(name: str, slug: str) -> str:
     return (
         '<div class="venue-plan-actions">\n'
-        f"      {add}\n"
-        f"      {quote}\n"
-        f"      {plan}\n"
+        f"      {add_to_day_btn(name, slug)}\n"
+        f"      {winery_quote_btn(name, slug)}\n"
+        f'      <a href="/wine-tours" class="winery-tour-secondary">'
+        f"Browse wine tour operators</a>\n"
+        f"    </div>"
+    )
+
+
+def venue_actions(name: str, slug: str, venue_type: str) -> str:
+    return (
+        '<div class="venue-plan-actions">\n'
+        f"      {add_to_day_btn(name, slug)}\n"
+        f"      {venue_quote_btn(name, slug, venue_type)}\n"
         f'      <a href="/wine-tours" class="winery-tour-secondary">'
         f"Browse wine tour operators</a>\n"
         f"    </div>"
@@ -144,8 +140,8 @@ def winery_sidebar_card(name: str, slug: str) -> str:
         '<div class="sidebar-card">\n'
         "      <h3>Plan Your Visit</h3>\n"
         '      <p style="font-size:0.88rem;color:var(--text-light);line-height:1.6;'
-        f'margin-bottom:16px;">Add {escape(name)} to your tasting day, open the '
-        "planner map, or request a short driver quote — no payment collected here.</p>\n"
+        f'margin-bottom:16px;">Add {escape(name)} to your tasting day, or request '
+        "a short driver quote — no payment collected here.</p>\n"
         f"      {winery_actions(name, slug)}\n"
         "    </div>"
     )
@@ -161,14 +157,8 @@ def winery_band(name: str, slug: str) -> str:
         "the route — or send a quick driver-quote request.</p>\n"
         "    </div>\n"
         '    <div class="winery-tour-cta-band-actions">\n'
-        f"      {add_to_day_btn(name, slug, primary=True)}\n"
-        f'      <a href="{planner_href(slug)}" class="winery-tour-secondary">'
-        f"Open in planner</a>\n"
-        f'      <button type="button" class="winery-tour-quote" data-tour-quote '
-        f'data-winery-name="{escape(name, quote=True)}" '
-        f'data-winery-slug="{escape(slug, quote=True)}" '
-        f'data-planner-stop="{escape(slug, quote=True)}">'
-        f"Get a driver quote</button>\n"
+        f"      {add_to_day_btn(name, slug)}\n"
+        f"      {winery_quote_btn(name, slug)}\n"
         "    </div>\n"
         "  </div>\n"
         "</section>\n"
@@ -186,15 +176,8 @@ def venue_band(name: str, slug: str, venue_type: str) -> str:
         "to map nearby wineries — or send a quick driver-quote request.</p>\n"
         "    </div>\n"
         '    <div class="winery-tour-cta-band-actions">\n'
-        f"      {add_to_day_btn(name, slug, primary=True)}\n"
-        f'      <a href="{planner_href(slug)}" class="winery-tour-secondary">'
-        f"Open in planner</a>\n"
-        f'      <button type="button" class="winery-tour-quote" data-tour-quote '
-        f'data-venue-name="{escape(name, quote=True)}" '
-        f'data-venue-slug="{escape(slug, quote=True)}" '
-        f'data-venue-type="{escape(venue_type, quote=True)}" '
-        f'data-planner-stop="{escape(slug, quote=True)}">'
-        f"Get a driver quote</button>\n"
+        f"      {add_to_day_btn(name, slug)}\n"
+        f"      {venue_quote_btn(name, slug, venue_type)}\n"
         "    </div>\n"
         "  </div>\n"
         "</section>\n"
@@ -224,9 +207,8 @@ def patch_winery(path: Path) -> bool:
 
     card = winery_sidebar_card(name, slug)
     if WINERY_SIDEBAR_CARD_RE.search(html):
-        html = WINERY_SIDEBAR_CARD_RE.sub(card + "\n    ", html, count=1)
-    elif 'data-planner-stop="' + slug + '"' not in html and 'data-add-to-day="' + slug + '"' not in html:
-        # Insert a Plan Your Visit card after the Visit Information card CTA.
+        html = WINERY_SIDEBAR_CARD_RE.sub(card, html, count=1)
+    elif f'data-add-to-day="{slug}"' not in html:
         pattern = re.compile(
             r'(<a href="[^"]*" target="_blank" rel="noopener" class="sidebar-cta">'
             r"Visit Official Website</a>\s*</div>)",
@@ -236,7 +218,6 @@ def patch_winery(path: Path) -> bool:
         if not n:
             return False
 
-    # Drop any leftover Visitor Guide card the first-pass regex skipped.
     html = LEGACY_VISITOR_GUIDE_CARD_RE.sub("", html)
 
     band = winery_band(name, slug)
@@ -271,7 +252,7 @@ def patch_venue(path: Path, venue_type: str) -> bool:
         return match.group(1) + "\n      " + actions + "\n      "
 
     html, n = VENUE_CTA_AFTER_WEBSITE_RE.subn(repl, html, count=1)
-    if not n and f'data-planner-stop="{slug}"' not in html and f'data-add-to-day="{slug}"' not in html:
+    if not n and f'data-add-to-day="{slug}"' not in html:
         return False
 
     band = venue_band(name, slug, venue_type)

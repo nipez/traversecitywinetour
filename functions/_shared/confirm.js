@@ -206,7 +206,6 @@ function confirmationCopy(type, payload, site, firstName) {
         ["estimate_total", "Planning estimate"],
         ["phone", "Phone"],
         ["itinerary", "Itinerary"],
-        ["itinerary_stops", "Stop slugs"],
         ["planner_url", "Plan link"],
         ["message", "Notes"],
       ]);
@@ -229,7 +228,6 @@ function confirmationCopy(type, payload, site, firstName) {
         ["party_size", "Group size"],
         ["start_time", "Start time"],
         ["itinerary", "Stops"],
-        ["itinerary_stops", "Stop slugs"],
         ["planner_url", "Your plan link"],
       ]);
       return {

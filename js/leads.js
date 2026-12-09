@@ -336,52 +336,15 @@
     return overlay;
   }
 
-  function plannerUrlForStops(stopTokens) {
-    const stops = (Array.isArray(stopTokens) ? stopTokens : [stopTokens])
-      .map((token) => String(token || "").trim())
-      .filter(Boolean);
-    if (!stops.length) return "";
+  function plannerUrlForStop(stopToken) {
+    if (!stopToken) return "";
     try {
       const url = new URL("/plan-your-day", window.location.origin);
-      url.searchParams.set("stops", stops.join(","));
+      url.searchParams.set("stops", stopToken);
       return url.toString();
     } catch {
-      return (
-        "/plan-your-day?stops=" +
-        encodeURIComponent(stops.join(","))
-      );
+      return "/plan-your-day?stops=" + encodeURIComponent(stopToken);
     }
-  }
-
-  function resolveQuoteStops(opts) {
-    const plannerStop = String(opts.plannerStop || "").trim();
-    const stopName = opts.winery || opts.venue || "";
-    let stops = [];
-    if (window.TCWT_MyDay && typeof window.TCWT_MyDay.read === "function") {
-      try {
-        stops = window.TCWT_MyDay.read().stops.slice();
-      } catch {
-        stops = [];
-      }
-    }
-    if (plannerStop && stops.indexOf(plannerStop) === -1) {
-      stops = [plannerStop].concat(stops).slice(0, 8);
-    }
-    if (!stops.length && plannerStop) stops = [plannerStop];
-
-    const itinerary = stops
-      .map((slug, index) => {
-        const name = slug === plannerStop && stopName ? stopName : slug;
-        return index + 1 + ". " + name;
-      })
-      .join(" · ");
-
-    return {
-      stops,
-      itinerary,
-      itineraryStops: stops.join(","),
-      plannerUrl: plannerUrlForStops(stops),
-    };
   }
 
   function openTourQuoteModal(opts) {
@@ -407,49 +370,38 @@
     const plannerStop = opts.plannerStop || winerySlug || venueSlug || "";
     const stopName = winery || venue || "";
     const estimator = opts.estimator && typeof opts.estimator === "object" ? opts.estimator : null;
-    const quoteStops = resolveQuoteStops({
-      plannerStop,
-      winery,
-      venue,
-    });
+    // Venue-page driver quotes stay scoped to the single venue. Full
+    // itinerary quotes live on /plan-your-day (and the floating chip).
     const label =
       opts.label ||
-      (quoteStops.stops.length > 1
-        ? quoteStops.stops.length + " planned stops"
-        : winery ||
-          venue ||
-          interest ||
-          "a guided Traverse City wine tour");
+      winery ||
+      venue ||
+      interest ||
+      "a guided Traverse City wine tour";
     const operator =
       opts.operator ||
-      (quoteStops.stops.length > 1
-        ? "Quote for planned itinerary"
-        : winery
-          ? "Driver quote including " + winery
-          : venue
-            ? "Driver quote including " + venue
-            : interest
-              ? interest + " quote"
-              : "Guided wine tour quote");
+      (winery
+        ? "Driver quote including " + winery
+        : venue
+          ? "Driver quote including " + venue
+          : interest
+            ? interest + " quote"
+            : "Guided wine tour quote");
     const summaryLabel = estimator
       ? "Cost estimate inputs"
       : interest && !winery && !venue
         ? "Tour interest"
-        : quoteStops.stops.length > 1
-          ? "Planned itinerary"
-          : stopName
-            ? "Driver quote stop"
-            : "Guided visit including";
-    const itinerary = quoteStops.itinerary || (stopName ? "1. " + stopName : "");
-    const plannerUrl = quoteStops.plannerUrl || "";
+        : stopName
+          ? "Driver quote stop"
+          : "Guided visit including";
+    const itinerary = stopName ? "1. " + stopName : "";
+    const plannerUrl = plannerStop ? plannerUrlForStop(plannerStop) : "";
 
     const quoteTitle = estimator
       ? "Get an exact quote"
-      : quoteStops.stops.length > 1
-        ? "Get a quote for this itinerary"
-        : stopName
-          ? "Request a driver quote"
-          : "Request a tour quote";
+      : stopName
+        ? "Request a driver quote"
+        : "Request a tour quote";
     overlay.querySelector("#tourQuoteTitle").textContent = quoteTitle;
     const submitBtn = overlay.querySelector("#tourQuoteForm .form-submit");
     if (submitBtn) submitBtn.textContent = quoteTitle;
@@ -464,7 +416,7 @@
     overlay.querySelector("#tourQuoteOperator").value = operator;
     overlay.querySelector("#tourQuoteItinerary").value = itinerary;
     const stopsField = overlay.querySelector("#tourQuoteItineraryStops");
-    if (stopsField) stopsField.value = quoteStops.itineraryStops || "";
+    if (stopsField) stopsField.value = plannerStop || "";
     overlay.querySelector("#tourQuotePlannerUrl").value = plannerUrl;
     overlay.querySelector("#tourQuoteTransportType").value =
       (estimator && estimator.transport_type) || "";

@@ -107,12 +107,14 @@
   }
 
   function plannerUrl(data) {
-    data = data || read();
-    var params = new URLSearchParams();
-    if (data.stops.length) params.set("stops", data.stops.join(","));
-    if (data.start) params.set("start", data.start);
-    var qs = params.toString();
-    return "/plan-your-day" + (qs ? "?" + qs : "");
+    // Bare planner URL so /plan-your-day hydrates from localStorage
+    // without treating the chip as a share link that must not persist.
+    return "/plan-your-day";
+  }
+
+  function setChipPadding(visible) {
+    document.documentElement.classList.toggle("my-day-chip-visible", !!visible);
+    document.body.classList.toggle("my-day-chip-visible", !!visible);
   }
 
   function injectStyles() {
@@ -120,7 +122,8 @@
     var style = document.createElement("style");
     style.id = "my-day-styles";
     style.textContent =
-      ".my-day-chip{position:fixed;right:16px;bottom:16px;z-index:2400;display:none;align-items:center;gap:10px;padding:10px 12px 10px 14px;background:#4A0E1B;color:#F5F0E8;border-radius:999px;box-shadow:0 10px 30px rgba(74,14,27,0.28);font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.02em;text-decoration:none;max-width:calc(100vw - 32px);}" +
+      "html.my-day-chip-visible,body.my-day-chip-visible{padding-bottom:72px;}" +
+      ".my-day-chip{position:fixed;right:16px;bottom:16px;z-index:900;display:none;align-items:center;gap:8px;padding:10px 12px 10px 14px;background:#4A0E1B;color:#F5F0E8;border-radius:999px;box-shadow:0 10px 30px rgba(74,14,27,0.28);font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.02em;text-decoration:none;max-width:calc(100vw - 32px);}" +
       ".my-day-chip.show{display:inline-flex;}" +
       ".my-day-chip:hover,.my-day-chip:focus-visible{background:#6B1A2A;outline:2px solid #C9A96E;outline-offset:2px;}" +
       ".my-day-chip-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#C9A96E;color:#4A0E1B;font-weight:700;font-size:0.72rem;}" +
@@ -133,12 +136,19 @@
       ".my-day-add:disabled{opacity:0.55;cursor:not-allowed;}" +
       ".sidebar-card .my-day-add,.info-card .my-day-add,.venue-plan-actions .my-day-add{width:100%;}" +
       ".winery-tour-cta-band-actions .my-day-add{width:auto;}" +
-      ".my-day-card-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:8px 12px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;background:transparent;color:#4A0E1B;font-family:'Outfit',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;}" +
+      ".my-day-card-wrap{display:flex;flex-direction:column;height:100%;}" +
+      ".my-day-card-wrap .winery-card{flex:1 1 auto;}" +
+      ".my-day-card-actions{display:flex;padding:0 16px 16px;}" +
+      ".my-day-card-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:0;padding:8px 12px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;background:var(--white,#FEFCF9);color:#4A0E1B;font-family:'Outfit',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;}" +
       ".my-day-card-btn:hover,.my-day-card-btn:focus-visible{border-color:#4A0E1B;outline:2px solid #C9A96E;outline-offset:2px;}" +
       ".my-day-card-btn.is-added{background:rgba(74,14,27,0.06);}" +
-      ".winery-card .my-day-card-btn{position:relative;z-index:2;}" +
-      "@media (max-width:640px){.my-day-chip{right:12px;bottom:12px;padding:9px 11px 9px 12px;font-size:0.74rem;}}" +
-      "@media print{.my-day-chip{display:none!important;}}";
+      ".venue-card .my-day-card-btn{width:auto;margin-top:10px;}" +
+      "@media (max-width:640px){" +
+      "html.my-day-chip-visible,body.my-day-chip-visible{padding-bottom:64px;}" +
+      ".my-day-chip{right:12px;bottom:max(12px, env(safe-area-inset-bottom, 0px));padding:8px 10px;gap:6px;font-size:0.7rem;}" +
+      ".my-day-chip-label{max-width:9.5rem;}" +
+      "}" +
+      "@media print{.my-day-chip{display:none!important;}html.my-day-chip-visible,body.my-day-chip-visible{padding-bottom:0!important;}}";
     document.head.appendChild(style);
   }
 
@@ -163,12 +173,14 @@
     if (/^\/plan-your-day\/?$/.test(global.location.pathname.replace(/\.html$/, ""))) {
       var existing = document.getElementById("myDayChip");
       if (existing) existing.classList.remove("show");
+      setChipPadding(false);
       return;
     }
     var chip = ensureChip();
     var count = data.stops.length;
     chip.href = plannerUrl(data);
     chip.classList.toggle("show", count > 0);
+    setChipPadding(count > 0);
     chip.setAttribute(
       "aria-label",
       count
@@ -180,12 +192,17 @@
     if (countEl) countEl.textContent = String(count);
     if (labelEl) {
       labelEl.textContent =
-        count === 1 ? "stop in my day · view plan" : "stops in my day · view plan";
+        count === 1 ? "stop · view my day" : "stops · view my day";
     }
   }
 
   function labelForButton(btn, added, atMax) {
-    if (added) return btn.getAttribute("data-added-label") || "Remove from my day";
+    if (added) {
+      if (btn.getAttribute("data-view-when-added") === "true") {
+        return btn.getAttribute("data-view-label") || "View my day";
+      }
+      return btn.getAttribute("data-added-label") || "Remove from my day";
+    }
     if (atMax) return "Day is full (8)";
     return btn.getAttribute("data-add-label") || "Add to my day";
   }
@@ -196,10 +213,15 @@
     document.querySelectorAll("[data-add-to-day]").forEach(function (btn) {
       var slug = btn.getAttribute("data-add-to-day") || "";
       var added = hasStop(slug, data);
+      var viewWhenAdded = btn.getAttribute("data-view-when-added") === "true";
       btn.classList.toggle("is-added", added);
       btn.setAttribute("aria-pressed", added ? "true" : "false");
       btn.disabled = !added && atMax;
       var text = labelForButton(btn, added, !added && atMax);
+      if (btn.tagName === "A" && viewWhenAdded) {
+        btn.setAttribute("href", added ? "/plan-your-day" : "#");
+        btn.setAttribute("role", added ? "link" : "button");
+      }
       if (btn.childElementCount === 0) {
         btn.textContent = text;
       } else {
@@ -215,10 +237,17 @@
       if (btn.dataset.myDayWired === "1") return;
       btn.dataset.myDayWired = "1";
       btn.addEventListener("click", function (event) {
-        event.preventDefault();
-        event.stopPropagation();
         var slug = btn.getAttribute("data-add-to-day");
         if (!slug) return;
+        var viewWhenAdded = btn.getAttribute("data-view-when-added") === "true";
+        if (viewWhenAdded && hasStop(slug)) {
+          // Navigate to the planner — do not remove the stop.
+          event.preventDefault();
+          global.location.href = "/plan-your-day";
+          return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
         toggleStop(slug);
       });
     });
@@ -229,6 +258,22 @@
     return h ? h.textContent.trim() : "";
   }
 
+  function makeCardButton(slug, name) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "my-day-card-btn";
+    btn.setAttribute("data-add-to-day", slug);
+    btn.setAttribute("data-add-to-day-name", name || "");
+    btn.setAttribute("data-add-label", "Add to my day");
+    btn.setAttribute("data-added-label", "Added · remove");
+    btn.setAttribute(
+      "aria-label",
+      "Add " + (name || "this stop") + " to my day"
+    );
+    btn.textContent = "Add to my day";
+    return btn;
+  }
+
   function enhanceDirectoryCards() {
     // Brewery / cidery cards are <div>, so a button fits cleanly.
     document.querySelectorAll(".venue-card[data-hours-slug]").forEach(function (card) {
@@ -236,40 +281,31 @@
       var slug = card.getAttribute("data-hours-slug");
       if (!slug) return;
       var body = card.querySelector(".venue-card-body") || card;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "my-day-card-btn";
-      btn.setAttribute("data-add-to-day", slug);
-      btn.setAttribute("data-add-to-day-name", cardTitle(card));
-      btn.setAttribute("data-add-label", "Add to my day");
-      btn.setAttribute("data-added-label", "Added · remove");
-      btn.textContent = "Add to my day";
+      var btn = makeCardButton(slug, cardTitle(card));
       var link = body.querySelector(".venue-link");
       if (link) link.insertAdjacentElement("afterend", btn);
       else body.appendChild(btn);
     });
 
-    // Winery directory cards are full-card <a> links. Nesting a button is
-    // imperfect HTML, but stopPropagation keeps navigation intact and
-    // avoids restructuring every card markup.
+    // Winery directory cards are full-card <a> links. Wrap so the Add
+    // button is a sibling (valid HTML), not nested inside the anchor.
     document.querySelectorAll("a.winery-card[data-hours-slug]").forEach(function (card) {
+      if (card.parentElement && card.parentElement.classList.contains("my-day-card-wrap")) {
+        return;
+      }
       if (card.querySelector("[data-add-to-day]")) return;
       var slug = card.getAttribute("data-hours-slug");
       if (!slug) return;
-      var info = card.querySelector(".winery-info") || card;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "my-day-card-btn";
-      btn.setAttribute("data-add-to-day", slug);
-      btn.setAttribute("data-add-to-day-name", cardTitle(card));
-      btn.setAttribute("data-add-label", "Add to my day");
-      btn.setAttribute("data-added-label", "Added · remove");
-      btn.setAttribute(
-        "aria-label",
-        "Add " + (cardTitle(card) || "this winery") + " to my day"
-      );
-      btn.textContent = "Add to my day";
-      info.appendChild(btn);
+
+      var wrap = document.createElement("div");
+      wrap.className = "my-day-card-wrap";
+      card.parentNode.insertBefore(wrap, card);
+      wrap.appendChild(card);
+
+      var actions = document.createElement("div");
+      actions.className = "my-day-card-actions";
+      actions.appendChild(makeCardButton(slug, cardTitle(card)));
+      wrap.appendChild(actions);
     });
   }
 
