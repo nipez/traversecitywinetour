@@ -7,6 +7,13 @@
   var KEY = "tcwt_my_day_v1";
   var MAX = 8;
   var CHANGE = "tcwt:my-day-change";
+  var IDLE_MS = 900;
+  var chipScrollHidden = false;
+  var chipFooterHidden = false;
+  var lastScrollY = 0;
+  var idleTimer = null;
+  var scrollWired = false;
+  var footerObserver = null;
 
   function normalizeStops(list) {
     var seen = {};
@@ -106,15 +113,16 @@
     return write({ stops: [], start: "" });
   }
 
-  function plannerUrl(data) {
+  function plannerUrl() {
     // Bare planner URL so /plan-your-day hydrates from localStorage
     // without treating the chip as a share link that must not persist.
     return "/plan-your-day";
   }
 
-  function setChipPadding(visible) {
-    document.documentElement.classList.toggle("my-day-chip-visible", !!visible);
-    document.body.classList.toggle("my-day-chip-visible", !!visible);
+  function isPlannerPage() {
+    return /^\/plan-your-day\/?$/.test(
+      global.location.pathname.replace(/\.html$/, "")
+    );
   }
 
   function injectStyles() {
@@ -122,9 +130,9 @@
     var style = document.createElement("style");
     style.id = "my-day-styles";
     style.textContent =
-      "html.my-day-chip-visible,body.my-day-chip-visible{padding-bottom:72px;}" +
-      ".my-day-chip{position:fixed;right:16px;bottom:16px;z-index:900;display:none;align-items:center;gap:8px;padding:10px 12px 10px 14px;background:#4A0E1B;color:#F5F0E8;border-radius:999px;box-shadow:0 10px 30px rgba(74,14,27,0.28);font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.02em;text-decoration:none;max-width:calc(100vw - 32px);}" +
+      ".my-day-chip{position:fixed;right:16px;bottom:16px;z-index:900;display:none;align-items:center;gap:8px;padding:10px 12px 10px 14px;background:#4A0E1B;color:#F5F0E8;border-radius:999px;box-shadow:0 10px 30px rgba(74,14,27,0.28);font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.02em;text-decoration:none;max-width:min(220px, calc(100vw - 32px));opacity:1;transform:translateY(0);transition:opacity 0.2s ease, transform 0.2s ease;}" +
       ".my-day-chip.show{display:inline-flex;}" +
+      ".my-day-chip.is-obscured{opacity:0;pointer-events:none;transform:translateY(8px);}" +
       ".my-day-chip:hover,.my-day-chip:focus-visible{background:#6B1A2A;outline:2px solid #C9A96E;outline-offset:2px;}" +
       ".my-day-chip-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#C9A96E;color:#4A0E1B;font-weight:700;font-size:0.72rem;}" +
       ".my-day-chip-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}" +
@@ -136,6 +144,12 @@
       ".my-day-add:disabled{opacity:0.55;cursor:not-allowed;}" +
       ".sidebar-card .my-day-add,.info-card .my-day-add,.venue-plan-actions .my-day-add{width:100%;}" +
       ".winery-tour-cta-band-actions .my-day-add{width:auto;}" +
+      ".my-day-add-stack{display:flex;flex-direction:column;align-items:stretch;gap:6px;}" +
+      ".sidebar-card .my-day-add-stack,.info-card .my-day-add-stack,.venue-plan-actions .my-day-add-stack{width:100%;}" +
+      ".winery-tour-cta-band-actions .my-day-add-stack{width:auto;align-items:flex-start;}" +
+      ".my-day-remove{align-self:center;padding:0;border:none;background:none;color:#7A7068;font-family:'Outfit',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.02em;text-decoration:underline;text-underline-offset:2px;cursor:pointer;}" +
+      ".my-day-remove:hover,.my-day-remove:focus-visible{color:#4A0E1B;outline:none;}" +
+      ".winery-tour-cta-band-actions .my-day-remove{align-self:flex-start;margin-left:2px;}" +
       ".my-day-card-wrap{display:flex;flex-direction:column;height:100%;}" +
       ".my-day-card-wrap .winery-card{flex:1 1 auto;}" +
       ".my-day-card-actions{display:flex;padding:0 16px 16px;}" +
@@ -144,11 +158,11 @@
       ".my-day-card-btn.is-added{background:rgba(74,14,27,0.06);}" +
       ".venue-card .my-day-card-btn{width:auto;margin-top:10px;}" +
       "@media (max-width:640px){" +
-      "html.my-day-chip-visible,body.my-day-chip-visible{padding-bottom:64px;}" +
-      ".my-day-chip{right:12px;bottom:max(12px, env(safe-area-inset-bottom, 0px));padding:8px 10px;gap:6px;font-size:0.7rem;}" +
-      ".my-day-chip-label{max-width:9.5rem;}" +
+      ".my-day-chip{right:12px;bottom:max(12px, env(safe-area-inset-bottom, 0px));height:36px;max-width:140px;padding:0 10px 0 8px;gap:6px;font-size:0.7rem;box-shadow:0 6px 18px rgba(74,14,27,0.22);}" +
+      ".my-day-chip-count{min-width:20px;height:20px;font-size:0.68rem;}" +
+      ".my-day-chip-label{max-width:5.5rem;}" +
       "}" +
-      "@media print{.my-day-chip{display:none!important;}html.my-day-chip-visible,body.my-day-chip-visible{padding-bottom:0!important;}}";
+      "@media print{.my-day-chip{display:none!important;}}";
     document.head.appendChild(style);
   }
 
@@ -162,25 +176,34 @@
     chip.setAttribute("aria-live", "polite");
     chip.innerHTML =
       '<span class="my-day-chip-count" id="myDayChipCount">0</span>' +
-      '<span class="my-day-chip-label" id="myDayChipLabel">stops in my day</span>';
+      '<span class="my-day-chip-label" id="myDayChipLabel">My day</span>';
     document.body.appendChild(chip);
     return chip;
   }
 
+  function applyChipVisibility(chip) {
+    if (!chip) return;
+    var obscure = chipScrollHidden || chipFooterHidden;
+    chip.classList.toggle("is-obscured", obscure);
+    chip.setAttribute("aria-hidden", obscure ? "true" : "false");
+    if (obscure) chip.setAttribute("tabindex", "-1");
+    else chip.removeAttribute("tabindex");
+  }
+
   function renderChip(data) {
     data = data || read();
-    // Hide on the planner itself — the panel already shows the itinerary.
-    if (/^\/plan-your-day\/?$/.test(global.location.pathname.replace(/\.html$/, ""))) {
+    if (isPlannerPage()) {
       var existing = document.getElementById("myDayChip");
-      if (existing) existing.classList.remove("show");
-      setChipPadding(false);
+      if (existing) {
+        existing.classList.remove("show");
+        existing.classList.add("is-obscured");
+      }
       return;
     }
     var chip = ensureChip();
     var count = data.stops.length;
-    chip.href = plannerUrl(data);
+    chip.href = plannerUrl();
     chip.classList.toggle("show", count > 0);
-    setChipPadding(count > 0);
     chip.setAttribute(
       "aria-label",
       count
@@ -190,10 +213,62 @@
     var countEl = document.getElementById("myDayChipCount");
     var labelEl = document.getElementById("myDayChipLabel");
     if (countEl) countEl.textContent = String(count);
-    if (labelEl) {
-      labelEl.textContent =
-        count === 1 ? "stop · view my day" : "stops · view my day";
+    if (labelEl) labelEl.textContent = "My day";
+    applyChipVisibility(chip);
+    ensureChipBehavior();
+  }
+
+  function onScrollDirection() {
+    var y = global.scrollY || document.documentElement.scrollTop || 0;
+    var delta = y - lastScrollY;
+    if (Math.abs(delta) > 8) {
+      if (delta > 0 && y > 40) {
+        chipScrollHidden = true;
+      } else if (delta < 0) {
+        chipScrollHidden = false;
+      }
+      lastScrollY = y;
+      applyChipVisibility(document.getElementById("myDayChip"));
     }
+    if (idleTimer) global.clearTimeout(idleTimer);
+    idleTimer = global.setTimeout(function () {
+      chipScrollHidden = false;
+      applyChipVisibility(document.getElementById("myDayChip"));
+    }, IDLE_MS);
+  }
+
+  function observeFooterZones() {
+    if (footerObserver || typeof IntersectionObserver === "undefined") return;
+    var targets = Array.prototype.slice.call(
+      document.querySelectorAll("footer, .newsletter, section.newsletter")
+    );
+    if (!targets.length) return;
+
+    footerObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          entry.target.__myDayInView = entry.isIntersecting;
+        });
+        chipFooterHidden = targets.some(function (el) {
+          return !!el.__myDayInView;
+        });
+        applyChipVisibility(document.getElementById("myDayChip"));
+      },
+      { root: null, threshold: 0, rootMargin: "0px 0px -4% 0px" }
+    );
+    targets.forEach(function (el) {
+      footerObserver.observe(el);
+    });
+  }
+
+  function ensureChipBehavior() {
+    if (isPlannerPage()) return;
+    if (!scrollWired) {
+      scrollWired = true;
+      lastScrollY = global.scrollY || 0;
+      global.addEventListener("scroll", onScrollDirection, { passive: true });
+    }
+    observeFooterZones();
   }
 
   function labelForButton(btn, added, atMax) {
@@ -205,6 +280,35 @@
     }
     if (atMax) return "Day is full (8)";
     return btn.getAttribute("data-add-label") || "Add to my day";
+  }
+
+  function ensureRemoveLink(btn, slug, added) {
+    if (btn.getAttribute("data-view-when-added") !== "true") return;
+    var stack = btn.parentElement;
+    if (!stack || !stack.classList.contains("my-day-add-stack")) {
+      stack = document.createElement("div");
+      stack.className = "my-day-add-stack";
+      btn.parentNode.insertBefore(stack, btn);
+      stack.appendChild(btn);
+    }
+    var remove = stack.querySelector("[data-my-day-remove]");
+    if (!remove) {
+      remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "my-day-remove";
+      remove.setAttribute("data-my-day-remove", slug);
+      remove.textContent = "Remove";
+      remove.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        removeStop(slug);
+      });
+      stack.appendChild(remove);
+    } else {
+      remove.setAttribute("data-my-day-remove", slug);
+    }
+    remove.hidden = !added;
+    remove.style.display = added ? "" : "none";
   }
 
   function syncButtons(data) {
@@ -229,6 +333,7 @@
         if (label) label.textContent = text;
         else btn.setAttribute("aria-label", text);
       }
+      ensureRemoveLink(btn, slug, added);
     });
   }
 
@@ -241,7 +346,6 @@
         if (!slug) return;
         var viewWhenAdded = btn.getAttribute("data-view-when-added") === "true";
         if (viewWhenAdded && hasStop(slug)) {
-          // Navigate to the planner — do not remove the stop.
           event.preventDefault();
           global.location.href = "/plan-your-day";
           return;
@@ -275,7 +379,6 @@
   }
 
   function enhanceDirectoryCards() {
-    // Brewery / cidery cards are <div>, so a button fits cleanly.
     document.querySelectorAll(".venue-card[data-hours-slug]").forEach(function (card) {
       if (card.querySelector("[data-add-to-day]")) return;
       var slug = card.getAttribute("data-hours-slug");
@@ -287,8 +390,6 @@
       else body.appendChild(btn);
     });
 
-    // Winery directory cards are full-card <a> links. Wrap so the Add
-    // button is a sibling (valid HTML), not nested inside the anchor.
     document.querySelectorAll("a.winery-card[data-hours-slug]").forEach(function (card) {
       if (card.parentElement && card.parentElement.classList.contains("my-day-card-wrap")) {
         return;
@@ -315,6 +416,7 @@
     wireAddButtons();
     renderChip();
     syncButtons();
+    ensureChipBehavior();
     global.addEventListener("storage", function (event) {
       if (event.key === KEY) {
         var data = read();
