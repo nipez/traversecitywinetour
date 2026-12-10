@@ -61,7 +61,7 @@ Operator notify and submitter confirmation are best-effort: a failed or missing 
 - `breweries/` — 16 brewery pages (plus index)
 - `cideries/` — 7 cidery pages (plus index)
 - `journal/` — 12 wine-country guides (plus index)
-- `wine-tours.html`, `plan-your-day.html`, `gift-a-wine-tour.html`, `winery-map.html` — key planning pages
+- `wine-tours.html`, `plan-your-day.html`, `wineries-open-in-winter.html`, `gift-a-wine-tour.html`, `winery-map.html` — key planning pages
 - `logo.svg`, hero/placeholder JPEGs
 - `data-wineries.json`, `data-breweries.json`, `data-cideries.json` — listing data
 - `data-events.json` — dated wine-country events for `/events` (source URLs required)

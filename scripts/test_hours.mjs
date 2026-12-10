@@ -249,6 +249,30 @@ function assertEq(a, b, msg) {
   assert(verified + callAhead + closedSeason === 34 + 6 + 15, "expected venue counts");
 }
 
+// Arbitrary calendar dates for winter planner
+{
+  const c = H.dateCarrierFromISO("2026-12-25");
+  assert(c, "christmas carrier");
+  assertEq(c._detroitWeekday, 5, "2026-12-25 Friday");
+  const venue = {
+    hoursStatus: "verified",
+    hours: "Daily 10am–5pm",
+    hoursSchedules: [
+      {
+        id: "winter",
+        validFrom: "11-01",
+        validThrough: "04-30",
+        hours: "Daily 10am–5pm",
+      },
+    ],
+    holidayClosures: [{ id: "christmas", monthDay: "12-25" }],
+  };
+  const resolved = H.resolveVenueHours(venue, c);
+  assert(resolved.holidayClosed, "christmas holiday closed");
+  assertEq(H.dayStatus(resolved, c._detroitWeekday), "closed", "christmas day closed");
+  assertEq(H.isoFromCarrier(c), "2026-12-25", "iso from carrier");
+}
+
 // formatCheckedNote
 {
   assertEq(
