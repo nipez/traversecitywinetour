@@ -53,10 +53,44 @@
     return { startYear: startYear, endYear: startYear + 1 };
   }
 
+  function winterSeasonBounds(asOfIso) {
+    var years = winterSeasonYears(asOfIso || todayISO());
+    return {
+      startYear: years.startYear,
+      endYear: years.endYear,
+      start: years.startYear + "-11-01",
+      end: years.endYear + "-04-30",
+    };
+  }
+
+  function isInWinterSeason(iso, asOfIso) {
+    if (!iso || !parseISO(iso)) return false;
+    var bounds = winterSeasonBounds(asOfIso || todayISO());
+    return iso >= bounds.start && iso <= bounds.end;
+  }
+
+  /**
+   * Keep dates inside the current winter season (Nov 1–Apr 30).
+   * Out of range → today if today is in season, else the nearest season boundary.
+   */
+  function clampIsoToWinterSeason(iso, asOfIso) {
+    var today = asOfIso && parseISO(asOfIso) ? asOfIso : todayISO();
+    var bounds = winterSeasonBounds(today);
+    if (iso && parseISO(iso) && iso >= bounds.start && iso <= bounds.end) {
+      return iso;
+    }
+    if (today >= bounds.start && today <= bounds.end) return today;
+    // Off-season (typically May–Oct): upcoming Nov 1 is the nearest boundary.
+    if (today < bounds.start) return bounds.start;
+    return bounds.end;
+  }
+
   function selectedFromUrl() {
     var params = new URLSearchParams(window.location.search);
     var date = params.get("date");
-    if (date && parseISO(date)) return { mode: "date", iso: date };
+    if (date && parseISO(date)) {
+      return { mode: "date", iso: clampIsoToWinterSeason(date) };
+    }
     var month = params.get("month");
     if (month) {
       var key = String(month).toLowerCase().slice(0, 3);
@@ -78,10 +112,14 @@
       if (m) {
         var years = winterSeasonYears(todayISO());
         var year = m >= 11 ? years.startYear : years.endYear;
-        return { mode: "month", month: m, iso: secondSaturday(year, m) };
+        return {
+          mode: "month",
+          month: m,
+          iso: clampIsoToWinterSeason(secondSaturday(year, m)),
+        };
       }
     }
-    return { mode: "date", iso: todayISO() };
+    return { mode: "date", iso: clampIsoToWinterSeason(todayISO()) };
   }
 
   function statusBadge(status) {
@@ -172,11 +210,13 @@
       ".wo-quote:hover{border-color:var(--burgundy,#4A0E1B);background:rgba(74,14,27,0.04);}" +
       ".wo-empty{padding:28px 12px;text-align:center;color:var(--text-light,#7A7068);font-size:0.9rem;}" +
       ".wo-section-label{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold,#C9A96E);font-weight:600;margin:18px 0 8px;}" +
+      "#winter-open-tool,#winterOpenTool{scroll-margin-top:96px;}" +
       "@media(max-width:720px){" +
       ".wo-tool{padding:16px;}" +
       ".wo-row{grid-template-columns:1fr;}" +
       ".wo-actions{justify-content:stretch;}" +
       ".wo-actions .my-day-add,.wo-actions .wo-quote{width:100%;}" +
+      "#winter-open-tool,#winterOpenTool{scroll-margin-top:96px;}" +
       "}";
     document.head.appendChild(css);
   }
@@ -415,7 +455,12 @@
       }
       params.set("date", state.iso);
       var qsStr = params.toString();
-      history.replaceState(null, "", window.location.pathname + (qsStr ? "?" + qsStr : "") + "#winter-open-tool");
+      // No hash — changing date/month must not jump the page.
+      history.replaceState(
+        null,
+        "",
+        window.location.pathname + (qsStr ? "?" + qsStr : "")
+      );
     } catch (err) {}
   }
 
@@ -425,9 +470,11 @@
       if (!t) return;
       if (t.id === "woDate") {
         if (!t.value || !parseISO(t.value)) return;
+        var clamped = clampIsoToWinterSeason(t.value);
         state.mode = "date";
         state.month = null;
-        state.iso = t.value;
+        state.iso = clamped;
+        if (t.value !== clamped) t.value = clamped;
         mount.querySelectorAll(".wo-month").forEach(function (b) {
           b.setAttribute("aria-pressed", "false");
         });
@@ -509,6 +556,14 @@
       }, 40);
     }
   }
+
+  window.TCWT_WINTER_OPEN = {
+    winterSeasonYears: winterSeasonYears,
+    winterSeasonBounds: winterSeasonBounds,
+    isInWinterSeason: isInWinterSeason,
+    clampIsoToWinterSeason: clampIsoToWinterSeason,
+    secondSaturday: secondSaturday,
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

@@ -98,6 +98,7 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .tool-inner{max-width:1100px;margin:0 auto;}
 .tool-intro{max-width:760px;margin-bottom:24px;}
 .tool-intro p{font-size:0.95rem;line-height:1.7;color:var(--text-light);margin-top:12px;}
+#winterOpenTool,#winter-open-tool{scroll-margin-top:96px;}
 .cta-band{padding:56px 40px;background:linear-gradient(120deg,var(--pine),var(--burgundy));}
 .cta-band-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;}
 .cta-band h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--cream);font-weight:500;max-width:26rem;}
@@ -209,18 +210,18 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
         },
         {
           "@type": "Question",
-          "name": "What about holidays like Christmas and New Year's Day?",
+          "name": "What about Christmas, New Year’s, and other holidays?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Holiday closures vary by venue. Some rooms publish Christmas Day or New Year's Day closures in our hours data; others keep regular winter hours or shortened holiday windows. Always use the date picker for December 24–25 and January 1, then call ahead."
+            "text": "Closures are venue-specific. Some listings include Christmas Day or New Year’s Day closures; others keep winter hours or shortened holiday windows. Pick the holiday date in the planner, then confirm by phone."
           }
         },
         {
           "@type": "Question",
-          "name": "Should I call ahead in winter weather?",
+          "name": "Do weather and “call ahead” statuses matter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Even verified winter hours can change after storms, private events, or staff shortages. Listings marked call-ahead do not have a confirmed open window for that date. Build a shorter route, use Plan Your Day for drive order, and confirm before you leave downtown."
+            "text": "Yes. Verified hours can still change after a storm. Call-ahead means we will not mark the room open for filtering. Use the winery map and Plan Your Day once you have a short open list."
           }
         }
       ]
@@ -249,7 +250,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
 </nav>
 
 <section class="page-hero">
-  <div class="page-hero-bg" role="img" aria-label="Snowy Traverse City vineyard rows"></div>
+  <div class="page-hero-bg" role="img" aria-label="Vineyard rows in Traverse City wine country"></div>
   <div class="page-hero-content">
     <div class="page-hero-tag">Winter planner</div>
     <h1>Wineries open <em>this winter</em></h1>
@@ -272,8 +273,8 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     <span class="section-tag">Direct answer</span>
     <h2 class="section-title">Are Traverse City wineries open in winter?</h2>
     <div class="section-divider"></div>
-    <p style="margin-top:22px;">Yes. A large core of Traverse City wineries on Old Mission and Leelanau stay open through winter with shorter or weekend-leaning hours. Some rooms are appointment-only or closed for the season; a few need a call because published winter hours were not confirmed. This page uses the same verified seasonal hours data as each venue page — it does not invent schedules.</p>
-    <p>Use the planner below for a specific day, or scan the month summaries generated from that data (mid-month Saturday counts, plus weekday notes).</p>
+    <p style="margin-top:22px;">Yes. A large core of Traverse City wineries on Old Mission and Leelanau stay open through winter with shorter or weekend-leaning hours. Some rooms are appointment-only or closed for the season; a few need a call because published winter hours were not confirmed. This page uses the same verified seasonal hours data as each venue page.</p>
+    <p>Use the planner below for a specific day, or scan the month summaries (mid-month Saturday counts, plus weekday notes).</p>
     <div class="winter-open-counts" id="month-counts">
       <h2>Winter month snapshot (from verified hours)</h2>
       <!-- winter-open-counts:start -->
@@ -287,7 +288,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
       </ul>
       <p class="winter-open-counts-note">Weekdays are quieter: a mid-December Wednesday shows 18 verified wineries open (vs 26 on Saturday); mid-January Wednesday shows 16. Hours last checked against venue sites — always confirm before you go.</p>
       <!-- winter-open-counts:end -->
-      <p style="margin-top:14px;font-size:0.82rem;color:var(--text-light);line-height:1.55;">Counts exclude inventing hours. “Call ahead” means we do not treat the venue as open for filtering. Cross-check <a class="body-link" href="/journal/winter-wine-trail">winter wine trail</a> and the <a class="body-link" href="/journal/traverse-city-wineries-winter-guide">winter wineries guide</a> for trip narrative.</p>
+      <p style="margin-top:14px;font-size:0.82rem;color:var(--text-light);line-height:1.55;">“Call ahead” means we do not treat the venue as open for filtering. See also the <a class="body-link" href="/journal/winter-wine-trail">winter wine trail</a> and <a class="body-link" href="/journal/traverse-city-wineries-winter-guide">winter wineries guide</a>.</p>
     </div>
   </div>
 </section>
@@ -308,7 +309,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
   <div class="cta-band-inner">
     <div>
       <h2>Turn open rooms into a winter route</h2>
-      <p>Save stops with Add to my day, refine the order on Plan Your Day, or request a driver quote — same tour lead flow as venue pages. No new lead type.</p>
+      <p>Save stops with Add to my day, refine the order on Plan Your Day, or request a driver quote.</p>
     </div>
     <div class="cta-actions">
       <a class="btn-primary" href="/plan-your-day">Open Plan Your Day</a>
@@ -341,7 +342,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     </div>
     <div class="faq-item">
       <h3>Do weather and “call ahead” statuses matter?</h3>
-      <p>Yes. Verified hours can still change after a storm. Call-ahead means we will not mark the room open for filtering. Prefer Old Mission when the forecast looks messy; use the <a class="body-link" href="/winery-map">winery map</a> and Plan Your Day once you have a short open list.</p>
+      <p>Yes. Verified hours can still change after a storm. Call-ahead means we will not mark the room open for filtering. Use the <a class="body-link" href="/winery-map">winery map</a> and Plan Your Day once you have a short open list.</p>
     </div>
   </div>
 </section>

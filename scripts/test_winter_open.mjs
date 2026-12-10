@@ -137,7 +137,7 @@ function statusFor(slug, iso) {
   );
 }
 
-// Page + sitemap presence
+// Page + sitemap presence + review copy / FAQ schema
 {
   assert(existsSync(join(root, "wineries-open-in-winter.html")), "page exists");
   const page = readFileSync(join(root, "wineries-open-in-winter.html"), "utf8");
@@ -146,10 +146,103 @@ function statusFor(slug, iso) {
   assert(page.includes("winter-open-counts:start"), "counts markers");
   assert(page.includes("26 verified wineries"), "Dec count baked in");
   assert(page.includes('id="winterOpenTool"'), "tool mount");
+  assert(
+    page.includes('aria-label="Vineyard rows in Traverse City wine country"'),
+    "hero aria-label updated"
+  );
+  assert(!page.includes("Counts exclude inventing hours"), "no inventing-hours note");
+  assert(!page.includes("No new lead type"), "no lead-type note");
+  assert(!page.includes("same tour lead flow"), "no internal lead-flow wording");
+  assert(!page.includes("it does not invent schedules"), "no invent-schedules clause");
+  assert(!page.includes("generated from that data"), "no generated-from note");
+  assert(!page.includes("for trip narrative"), "no trip-narrative note");
+  assert(!page.includes("Prefer Old Mission when the forecast looks messy"), "no Old Mission weather tip");
+  assert(
+    page.includes('scroll-margin-top:96px'),
+    "scroll-margin for tool jump target"
+  );
+
+  const holidayQ = "What about Christmas, New Year’s, and other holidays?";
+  const weatherQ = "Do weather and “call ahead” statuses matter?";
+  assert(page.includes(`<h3>${holidayQ}</h3>`), "visible holiday FAQ heading");
+  assert(page.includes(`<h3>${weatherQ}</h3>`), "visible weather FAQ heading");
+  assert(page.includes(`"name": "${holidayQ}"`), "FAQPage holiday question matches visible");
+  assert(page.includes(`"name": "${weatherQ}"`), "FAQPage weather question matches visible");
+
   const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
   assert(
     sitemap.includes("https://traversecitywinetour.com/wineries-open-in-winter"),
     "sitemap includes winter open page"
+  );
+
+  const woJs = readFileSync(join(root, "js/winter-open.js"), "utf8");
+  assert(
+    !woJs.includes('(qsStr ? "?" + qsStr : "") + "#winter-open-tool"') &&
+      !woJs.includes("+ \"#winter-open-tool\""),
+    "syncUrl does not append #winter-open-tool"
+  );
+  assert(
+    /history\.replaceState\(\s*null,\s*""\s*,\s*window\.location\.pathname \+ \(qsStr \? "\?" \+ qsStr : ""\)\s*\)/.test(
+      woJs.replace(/\s+/g, " ")
+    ),
+    "syncUrl replaceState has no hash"
+  );
+  assert(woJs.includes("scroll-margin-top:96px"), "JS styles include scroll-margin");
+}
+
+// Season clamp helpers (load winter-open.js without a mount)
+{
+  const documentStub = {
+    readyState: "complete",
+    querySelector: () => null,
+    getElementById: () => null,
+    createElement: () => ({ style: {}, setAttribute() {}, appendChild() {} }),
+    head: { appendChild() {} },
+    addEventListener() {},
+  };
+  const windowStub = {
+    TCWT_HOURS: H,
+    TCWT_VENUE_HOURS: hours,
+    TCWT_WINTER_OPEN_VENUES: venues,
+    document: documentStub,
+    location: { pathname: "/wineries-open-in-winter", search: "", hash: "" },
+    history: { replaceState() {} },
+    URLSearchParams,
+  };
+  documentStub.defaultView = windowStub;
+  const sandbox = {
+    window: windowStub,
+    document: documentStub,
+    globalThis: windowStub,
+  };
+  vm.runInNewContext(readFileSync(join(root, "js/winter-open.js"), "utf8"), sandbox);
+  const WO = sandbox.window.TCWT_WINTER_OPEN;
+  assert(WO && WO.clampIsoToWinterSeason, "winter open helpers exported");
+
+  assertEq(
+    WO.clampIsoToWinterSeason("2026-12-12", "2026-12-10"),
+    "2026-12-12",
+    "in-season date kept"
+  );
+  assertEq(
+    WO.clampIsoToWinterSeason("2026-07-04", "2026-12-10"),
+    "2026-12-10",
+    "summer date → today when today in season"
+  );
+  assertEq(
+    WO.clampIsoToWinterSeason("2028-01-15", "2026-12-10"),
+    "2026-12-10",
+    "other-year winter → today when today in season"
+  );
+  assertEq(
+    WO.clampIsoToWinterSeason("2026-07-04", "2026-06-15"),
+    "2026-11-01",
+    "off-season → nearest Nov 1 boundary"
+  );
+  assertEq(
+    WO.clampIsoToWinterSeason("2026-12-12", "2026-06-15"),
+    "2026-12-12",
+    "valid winter date kept even when as-of is off-season"
   );
 }
 
