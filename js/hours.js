@@ -299,6 +299,51 @@
     return carrier;
   }
 
+  /**
+   * Build a Detroit-local calendar carrier for resolveVenueHours.
+   * month is 1–12. Day-of-week uses the civil calendar date (no TZ shift).
+   */
+  function dateCarrierFromYMD(year, month, day) {
+    var y = parseInt(year, 10);
+    var m = parseInt(month, 10);
+    var d = parseInt(day, 10);
+    if (!y || !m || !d || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    var civil = new Date(y, m - 1, d);
+    if (
+      civil.getFullYear() !== y ||
+      civil.getMonth() !== m - 1 ||
+      civil.getDate() !== d
+    ) {
+      return null;
+    }
+    var carrier = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+    carrier._y = y;
+    carrier._mo = m - 1;
+    carrier._d = d;
+    carrier._detroitWeekday = civil.getDay();
+    return carrier;
+  }
+
+  function dateCarrierFromISO(iso) {
+    if (!iso) return null;
+    var m = String(iso)
+      .trim()
+      .match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    return dateCarrierFromYMD(m[1], m[2], m[3]);
+  }
+
+  function isoFromCarrier(carrier) {
+    if (!carrier || carrier._y == null) return null;
+    return (
+      carrier._y +
+      "-" +
+      pad2(carrier._mo + 1) +
+      "-" +
+      pad2(carrier._d)
+    );
+  }
+
   function todayDayIndex() {
     return detroitNow()._detroitWeekday;
   }
@@ -814,6 +859,9 @@
     weekStartingToday: weekStartingToday,
     parseDayQuery: parseDayQuery,
     detroitNow: detroitNow,
+    dateCarrierFromYMD: dateCarrierFromYMD,
+    dateCarrierFromISO: dateCarrierFromISO,
+    isoFromCarrier: isoFromCarrier,
     normalize: normalize,
     monthDayInRange: monthDayInRange,
     pickSchedule: pickSchedule,
