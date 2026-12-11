@@ -1,6 +1,6 @@
 /**
- * Sourced wine-style tags for directory/map filters and style landing pages.
- * Only venues with a public source are tagged — see wineStyleSources in data-wineries.json.
+ * Wine-style tags for directory/map filters and style landing pages.
+ * Generated from data-wineries.json — run: python3 scripts/build_wine_styles.py
  */
 (function (global) {
   var STYLES = [
@@ -24,9 +24,9 @@
   },
   {
     "id": "rose",
-    "label": "Ros\u00e9",
+    "label": "Rosé",
     "group": "style",
-    "short": "Ros\u00e9"
+    "short": "Rosé"
   },
   {
     "id": "reds",
@@ -71,10 +71,10 @@
         "Riesling Ice Wine"
       ],
       "rose": [
-        "Vin Gris Ros\u00e9 (homepage cellar)"
+        "Vin Gris Rosé"
       ],
       "reds": [
-        "Gamay Noir Reserve (homepage cellar)"
+        "Gamay Noir Reserve"
       ]
     }
   },
@@ -83,11 +83,7 @@
     "peninsula": "Leelanau",
     "styles": [
       "dry-riesling",
-      "semi-dry-riesling",
-      "sparkling",
-      "ice-dessert",
-      "rose",
-      "reds"
+      "semi-dry-riesling"
     ],
     "source": "https://blackstarfarms.com/?s=riesling",
     "notes": {
@@ -96,18 +92,6 @@
       ],
       "semi-dry-riesling": [
         "Arcturos Semi-Dry Riesling"
-      ],
-      "sparkling": [
-        "Sparkling Wine collection"
-      ],
-      "ice-dessert": [
-        "Dessert Wine collection"
-      ],
-      "rose": [
-        "Ros\u00e9 (search results / shop nav)"
-      ],
-      "reds": [
-        "Red Wine collection"
       ]
     }
   },
@@ -156,24 +140,24 @@
     "source": "https://www.chateauchantal.com/wp-content/uploads/2026/06/Tasting-Room-Menu-2026.pdf",
     "notes": {
       "dry-riesling": [
-        "Reserve Riesling (Dry White section)"
+        "Reserve Riesling"
       ],
       "semi-dry-riesling": [
-        "Riesling, Semi Dry"
+        "Semi Dry Riesling"
       ],
       "sparkling": [
-        "Tonight (dry white bubbly)",
-        "Celebrate (semi-dry ros\u00e9 bubbly)",
+        "Tonight",
+        "Celebrate",
         "Spark",
         "Bubbly Cherry"
       ],
       "ice-dessert": [
-        "Riesling, Late Harvest",
+        "Late Harvest Riesling",
         "Estate Ice Wine",
         "Cabernet Franc Ice Wine"
       ],
       "rose": [
-        "Dry Ros\u00e9"
+        "Dry Rosé"
       ],
       "reds": [
         "Pinot Noir",
@@ -184,70 +168,18 @@
       ]
     }
   },
-  "brys-estate": {
-    "name": "Brys Estate Vineyard & Winery",
-    "peninsula": "Old Mission",
-    "styles": [
-      "sparkling",
-      "rose",
-      "reds"
-    ],
-    "source": "https://brysestate.com/",
-    "notes": {
-      "sparkling": [
-        "Sparkling collection"
-      ],
-      "rose": [
-        "Ros\u00e9s collection"
-      ],
-      "reds": [
-        "Reds collection"
-      ]
-    }
-  },
   "bowers-harbor-vineyards": {
     "name": "Bowers Harbor Vineyards",
     "peninsula": "Old Mission",
     "styles": [
-      "sparkling",
-      "rose",
-      "reds",
-      "cider"
+      "reds"
     ],
     "source": "https://www.bowersharbor.com/",
     "notes": {
-      "sparkling": [
-        "Sparkling Wine shop category"
-      ],
-      "rose": [
-        "White & Rose shop category"
-      ],
       "reds": [
-        "Red Wine shop category; Pinot Noir, Merlot, Cabernet Franc named on homepage"
-      ],
-      "cider": [
-        "Spirit Cider shop category"
-      ]
-    }
-  },
-  "2-lads-winery": {
-    "name": "2 Lads Winery",
-    "peninsula": "Old Mission",
-    "styles": [
-      "sparkling",
-      "rose",
-      "reds"
-    ],
-    "source": "https://www.2lwinery.com/",
-    "notes": {
-      "sparkling": [
-        "Sparkling Wines shop category"
-      ],
-      "rose": [
-        "Ros\u00e9 Wines shop category"
-      ],
-      "reds": [
-        "Red Wines shop category"
+        "Pinot Noir",
+        "Merlot",
+        "Cabernet Franc"
       ]
     }
   },
@@ -256,8 +188,7 @@
     "peninsula": "Old Mission",
     "styles": [
       "sparkling",
-      "rose",
-      "reds"
+      "rose"
     ],
     "source": "https://www.marivineyards.com/visit/",
     "notes": {
@@ -265,10 +196,7 @@
         "Simplicissimus Sparkling Riesling"
       ],
       "rose": [
-        "Ros\u00e9 (visit page flights)"
-      ],
-      "reds": [
-        "Estate reds / Italian-inspired reds (vineyards page)"
+        "Rosé"
       ]
     }
   },
@@ -286,10 +214,10 @@
     "source": "https://www.leftfootcharley.com/wine-cider/media-and-wholesale/",
     "notes": {
       "dry-riesling": [
-        "Dry Riesling (tech sheets)"
+        "Dry Riesling"
       ],
       "semi-dry-riesling": [
-        "2023 Longcore Riesling (labeled off-dry)"
+        "2023 Longcore Riesling"
       ],
       "sparkling": [
         "Sparkling Gitali",
@@ -299,10 +227,10 @@
         "Late Harvest Riesling"
       ],
       "cider": [
-        "Hard cider (winery homepage)"
+        "Hard cider"
       ],
       "reds": [
-        "Blaufr\u00e4nkisch (media list)"
+        "Blaufränkisch"
       ]
     }
   },
@@ -315,8 +243,8 @@
     "source": "https://mawby.wine/",
     "notes": {
       "sparkling": [
-        "Talism\u00f8n Brut Estate Cuv\u00e9e",
-        "Sex Brut Ros\u00e9",
+        "Talismøn Brut Estate Cuvée",
+        "Sex Brut Rosé",
         "Blanc Brut"
       ]
     }
@@ -326,23 +254,15 @@
     "peninsula": "Leelanau",
     "styles": [
       "dry-riesling",
-      "ice-dessert",
-      "sparkling",
-      "rose"
+      "ice-dessert"
     ],
     "source": "https://www.goodharbor.com/blog/what-is-riesling",
     "notes": {
       "dry-riesling": [
-        "Dry Riesling (product + blog)"
+        "Dry Riesling"
       ],
       "ice-dessert": [
-        "Late Harvest Riesling (blog)"
-      ],
-      "sparkling": [
-        "Sparkling Wines shop category"
-      ],
-      "rose": [
-        "Rose Wines shop category"
+        "Late Harvest Riesling"
       ]
     }
   },
@@ -369,7 +289,7 @@
         "Northpor+ dessert wine"
       ],
       "sparkling": [
-        "Sparkling Fruit (peach & white wine blend)"
+        "Sparkling Fruit"
       ],
       "cider": [
         "Fresh Coast",
@@ -389,10 +309,10 @@
     "source": "https://shadylanecellars.com/faq/",
     "notes": {
       "sparkling": [
-        "Sparkling Riesling (FAQ known-for)"
+        "Sparkling Riesling"
       ],
       "reds": [
-        "Blaufr\u00e4nkisch (FAQ known-for)"
+        "Blaufränkisch"
       ]
     }
   },
@@ -400,24 +320,12 @@
     "name": "Verterra Winery",
     "peninsula": "Leelanau",
     "styles": [
-      "sparkling",
-      "rose",
-      "reds",
-      "cider"
+      "reds"
     ],
     "source": "https://www.verterrawinery.com/",
     "notes": {
-      "sparkling": [
-        "Sparkling shop nav"
-      ],
-      "rose": [
-        "Ros\u00e9 shop nav"
-      ],
       "reds": [
-        "Pinot Noir named on homepage; Red shop nav"
-      ],
-      "cider": [
-        "Hard Cider shop nav"
+        "Pinot Noir"
       ]
     }
   },
@@ -428,7 +336,6 @@
       "dry-riesling",
       "semi-dry-riesling",
       "ice-dessert",
-      "sparkling",
       "rose",
       "reds",
       "cider"
@@ -445,11 +352,8 @@
         "Select Harvest Riesling",
         "Ice Wine"
       ],
-      "sparkling": [
-        "Bubbly Wine (shop)"
-      ],
       "rose": [
-        "Ros\u00e9"
+        "Rosé"
       ],
       "reds": [
         "Pinot Noir",
@@ -469,7 +373,6 @@
       "semi-dry-riesling",
       "sparkling",
       "rose",
-      "cider",
       "ice-dessert"
     ],
     "source": "https://tabonevineyards.com/our-wines/",
@@ -482,51 +385,14 @@
         "2022 Estate Riesling"
       ],
       "sparkling": [
-        "2023 Renell Sparkling Ros\u00e9 of Pinot Meunier",
+        "2023 Renell Sparkling Rosé of Pinot Meunier",
         "2022 Bubbly Chardonnay"
       ],
       "rose": [
-        "2022 Ros\u00e9 of Pinot Meunier"
+        "2022 Rosé of Pinot Meunier"
       ],
       "ice-dessert": [
         "2021 Estate Sweet Harvest Riesling"
-      ],
-      "cider": [
-        "Estate heirloom cider apples (pommeau-style listing)"
-      ]
-    }
-  },
-  "aurora-cellars": {
-    "name": "Aurora Cellars",
-    "peninsula": "Leelanau",
-    "styles": [
-      "sparkling",
-      "rose",
-      "reds"
-    ],
-    "source": "https://www.auroracellars.com/shop/sparkling-wines",
-    "notes": {
-      "sparkling": [
-        "Sparkling Wines shop category"
-      ],
-      "rose": [
-        "Red and Ros\u00e9 Wines shop category"
-      ],
-      "reds": [
-        "Red and Ros\u00e9 Wines shop category"
-      ]
-    }
-  },
-  "rove-estate": {
-    "name": "Rove Estate",
-    "peninsula": "Leelanau",
-    "styles": [
-      "cider"
-    ],
-    "source": "https://rovewinery.com/",
-    "notes": {
-      "cider": [
-        "Cider section in site nav"
       ]
     }
   },
@@ -539,8 +405,8 @@
     "source": "https://www.chateaufontaine.com/",
     "notes": {
       "sparkling": [
-        "Cows on the Beach sparkling",
-        "Boutain (Chardonnay with bubbly twist)"
+        "Cows on the Beach",
+        "Boutain"
       ]
     }
   }
