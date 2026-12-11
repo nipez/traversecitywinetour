@@ -564,6 +564,9 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <p style="font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:16px;">Season matters too. Summer and harvest weekends are the busiest; spring and late fall trade crowds for quieter bars and easier reservations. Many rooms stay open through winter with shorter hours or appointment windows — useful if you want a slower tasting pace. Whatever the season, group size changes the logistics: couples can walk in more often, while six-plus guests should call ahead for seating and pour schedules.</p>
     <p style="font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:20px;">Use the jump links below to browse by peninsula, or search the full directory. Each winery page covers hours, map pins, and how to add the stop to a private tour.</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      <a href="#wine-style-filter" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Find by wine style →</a>
+      <a href="/wineries/riesling" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Michigan Riesling →</a>
+      <a href="/wineries/sparkling" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Sparkling wine →</a>
       <a href="#open-this-week" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Open this week →</a>
       <a href="/wineries-open-in-winter" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Open in winter →</a>
       <a href="#sec-old" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Old Mission Peninsula →</a>
@@ -625,6 +628,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   });
 })();
 </script>
+<div id="wineStyleFilter" data-wsf-scope="directory"></div>
 <div id="openThisWeek" data-otw-scope="directory"></div>
 <div class="pen-header winery-section-head">
       <div>
@@ -1330,5 +1334,7 @@ document.querySelectorAll('.winery-card').forEach(el=>{el.style.opacity='0';el.s
 <script src="/js/venue-hours-data.js" defer></script>
 <script src="/js/hours.js" defer></script>
 <script src="/js/open-this-week.js" defer></script>
+<script src="/js/wine-styles-data.js" defer></script>
+<script src="/js/wine-styles.js" defer></script>
 </body>
 </html>
