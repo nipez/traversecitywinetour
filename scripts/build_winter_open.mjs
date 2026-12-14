@@ -165,6 +165,15 @@ function fmtIso(iso) {
 }
 
 function buildCountsHtml(samples, winerySat, allSat, wineryWed) {
+  const colLabels = [
+    "Sample Saturday",
+    "Wineries open",
+    "Call ahead",
+    "Closed",
+    "All venues open",
+    "Wed open (wineries)",
+  ];
+
   const rows = samples
     .map((s, i) => {
       const w = winerySat[i];
@@ -173,16 +182,43 @@ function buildCountsHtml(samples, winerySat, allSat, wineryWed) {
       const [y, m, d] = s.iso.split("-").map(Number);
       const wedDate = new Date(y, m - 1, d - 3);
       const wedIso = `${wedDate.getFullYear()}-${String(wedDate.getMonth() + 1).padStart(2, "0")}-${String(wedDate.getDate()).padStart(2, "0")}`;
+      const cells = [
+        fmtIso(s.iso),
+        String(w.open),
+        String(w.unknown),
+        String(w.closed),
+        String(a.open),
+        `${wed.open} <span class="wo-table-sub">(${fmtIso(wedIso)})</span>`,
+      ];
+      const tds = cells
+        .map(
+          (val, idx) =>
+            `<td data-label="${colLabels[idx]}">${val}</td>`
+        )
+        .join("");
+      return `<tr data-month="${s.key}"><th scope="row">${s.label}</th>${tds}</tr>`;
+    })
+    .join("\n        ");
+
+  const cards = samples
+    .map((s, i) => {
+      const w = winerySat[i];
+      const a = allSat[i];
+      const wed = wineryWed[i];
+      const [y, m, d] = s.iso.split("-").map(Number);
+      const wedDate = new Date(y, m - 1, d - 3);
+      const wedIso = `${wedDate.getFullYear()}-${String(wedDate.getMonth() + 1).padStart(2, "0")}-${String(wedDate.getDate()).padStart(2, "0")}`;
       return (
-        `<tr data-month="${s.key}">` +
-        `<th scope="row">${s.label}</th>` +
-        `<td>${fmtIso(s.iso)}</td>` +
-        `<td>${w.open}</td>` +
-        `<td>${w.unknown}</td>` +
-        `<td>${w.closed}</td>` +
-        `<td>${a.open}</td>` +
-        `<td>${wed.open} <span class="wo-table-sub">(${fmtIso(wedIso)})</span></td>` +
-        `</tr>`
+        `<article class="wo-month-card" data-month="${s.key}">` +
+        `<h3 class="wo-month-card-title">${s.label}</h3>` +
+        `<dl class="wo-month-card-dl">` +
+        `<div><dt>Sample Saturday</dt><dd>${fmtIso(s.iso)}</dd></div>` +
+        `<div><dt>Wineries open</dt><dd>${w.open}</dd></div>` +
+        `<div><dt>Call ahead</dt><dd>${w.unknown}</dd></div>` +
+        `<div><dt>Closed</dt><dd>${w.closed}</dd></div>` +
+        `<div><dt>All venues open</dt><dd>${a.open}</dd></div>` +
+        `<div><dt>Wed open (wineries)</dt><dd>${wed.open} <span class="wo-table-sub">(${fmtIso(wedIso)})</span></dd></div>` +
+        `</dl></article>`
       );
     })
     .join("\n        ");
@@ -206,6 +242,9 @@ function buildCountsHtml(samples, winerySat, allSat, wineryWed) {
     `        ${rows}\n` +
     `        </tbody>\n` +
     `      </table>\n` +
+    `      </div>\n` +
+    `      <div class="wo-month-cards" aria-label="Winter month snapshot cards">\n` +
+    `        ${cards}\n` +
     `      </div>\n` +
     `      <p class="winter-open-counts-note">“All venues open” includes cideries and breweries. Wednesday counts use the Wednesday of the same sample week. Always confirm before you go.</p>\n` +
     `      <!-- winter-open-counts:end -->`

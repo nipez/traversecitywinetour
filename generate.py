@@ -570,7 +570,7 @@ for w in wineries:
         else ("Closed for the season" if hours_status == "closed-season" else "Hours not listed — check with the winery")
     )
     checked_note = (
-        f'<span class="winery-hours-checked">Hours last checked {hours_checked}</span>'
+        f'<span class="winery-hours-checked">Hours checked {hours_checked}</span>'
         if hours_checked
         else ""
     )

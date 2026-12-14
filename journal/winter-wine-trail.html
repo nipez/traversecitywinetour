@@ -184,17 +184,30 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
 .cta-box p{color:rgba(245,240,232,0.75);font-size:0.9rem;margin-bottom:20px;}
 .cta-box a{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--burgundy);padding:12px 28px;border-radius:4px;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;}
 
-.comparison-table{width:100%;border-collapse:collapse;margin:12px 0 8px;min-width:640px;}
-.comparison-table th{font-family:'Playfair Display',serif;font-size:0.95rem;padding:12px 14px;text-align:left;border-bottom:2px solid var(--gold);color:var(--burgundy);white-space:nowrap;}
-.comparison-table td,.comparison-table th[scope="row"]{padding:10px 14px;font-size:0.88rem;line-height:1.45;border-bottom:1px solid rgba(74,14,27,0.07);vertical-align:top;}
+.comparison-table{width:100%;border-collapse:collapse;margin:12px 0 8px;table-layout:fixed;}
+.comparison-table th{font-family:'Playfair Display',serif;font-size:0.82rem;padding:8px 6px;text-align:left;border-bottom:2px solid var(--gold);color:var(--burgundy);white-space:normal;line-height:1.25;hyphens:auto;}
+.comparison-table td,.comparison-table th[scope="row"]{padding:8px 6px;font-size:0.82rem;line-height:1.35;border-bottom:1px solid rgba(74,14,27,0.07);vertical-align:top;word-break:break-word;}
 .comparison-table th[scope="row"]{font-family:'Outfit',sans-serif;font-weight:600;color:var(--burgundy);}
 .comparison-table tr:nth-child(even) td,.comparison-table tr:nth-child(even) th[scope="row"]{background:rgba(245,240,232,0.4);}
-.wo-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px;}
-.wo-table-sub{display:block;font-size:0.72rem;color:var(--text-light);font-weight:400;}
+.winter-open-table{min-width:0;}
+.wo-table-wrap{overflow-x:visible;margin:8px 0 4px;max-width:100%;}
+.wo-table-sub{display:block;font-size:0.7rem;color:var(--text-light);font-weight:400;}
+.wo-month-cards{display:none;}
+.wo-month-card{background:rgba(245,240,232,0.55);border:1px solid rgba(74,14,27,0.1);border-radius:8px;padding:14px 16px;margin:0 0 12px;}
+.wo-month-card-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--burgundy);margin:0 0 10px;font-weight:600;}
+.wo-month-card-dl{margin:0;display:grid;gap:8px;}
+.wo-month-card-dl > div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:8px;align-items:baseline;font-size:0.84rem;line-height:1.4;}
+.wo-month-card-dl dt{margin:0;color:var(--text-light);font-weight:500;}
+.wo-month-card-dl dd{margin:0;color:var(--burgundy);font-weight:600;text-align:right;}
 .body-link{color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);}
 .body-link:hover{opacity:0.8;}
 #editorial{scroll-margin-top:100px;}
-@media(max-width:768px){#editorial{scroll-margin-top:230px;}}
+@media(max-width:768px){
+  #editorial{scroll-margin-top:230px;}
+  .wo-table-wrap{display:none;}
+  .wo-month-cards{display:block;}
+  .winter-open-counts{padding:18px 16px;}
+}
 
 </style>
 <script type="application/ld+json">
@@ -362,14 +375,22 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
           </tr>
         </thead>
         <tbody>
-        <tr data-month="nov"><th scope="row">November</th><td>Nov 14, 2026</td><td>26</td><td>6</td><td>2</td><td>44</td><td>20 <span class="wo-table-sub">(Nov 11, 2026)</span></td></tr>
-        <tr data-month="dec"><th scope="row">December</th><td>Dec 12, 2026</td><td>26</td><td>6</td><td>2</td><td>44</td><td>18 <span class="wo-table-sub">(Dec 9, 2026)</span></td></tr>
-        <tr data-month="jan"><th scope="row">January</th><td>Jan 9, 2027</td><td>25</td><td>7</td><td>2</td><td>42</td><td>16 <span class="wo-table-sub">(Jan 6, 2027)</span></td></tr>
-        <tr data-month="feb"><th scope="row">February</th><td>Feb 13, 2027</td><td>25</td><td>7</td><td>2</td><td>42</td><td>16 <span class="wo-table-sub">(Feb 10, 2027)</span></td></tr>
-        <tr data-month="mar"><th scope="row">March</th><td>Mar 13, 2027</td><td>25</td><td>7</td><td>2</td><td>42</td><td>17 <span class="wo-table-sub">(Mar 10, 2027)</span></td></tr>
-        <tr data-month="apr"><th scope="row">April</th><td>Apr 10, 2027</td><td>23</td><td>9</td><td>2</td><td>40</td><td>17 <span class="wo-table-sub">(Apr 7, 2027)</span></td></tr>
+        <tr data-month="nov"><th scope="row">November</th><td data-label="Sample Saturday">Nov 14, 2026</td><td data-label="Wineries open">26</td><td data-label="Call ahead">6</td><td data-label="Closed">2</td><td data-label="All venues open">44</td><td data-label="Wed open (wineries)">20 <span class="wo-table-sub">(Nov 11, 2026)</span></td></tr>
+        <tr data-month="dec"><th scope="row">December</th><td data-label="Sample Saturday">Dec 12, 2026</td><td data-label="Wineries open">26</td><td data-label="Call ahead">6</td><td data-label="Closed">2</td><td data-label="All venues open">44</td><td data-label="Wed open (wineries)">18 <span class="wo-table-sub">(Dec 9, 2026)</span></td></tr>
+        <tr data-month="jan"><th scope="row">January</th><td data-label="Sample Saturday">Jan 9, 2027</td><td data-label="Wineries open">25</td><td data-label="Call ahead">7</td><td data-label="Closed">2</td><td data-label="All venues open">42</td><td data-label="Wed open (wineries)">16 <span class="wo-table-sub">(Jan 6, 2027)</span></td></tr>
+        <tr data-month="feb"><th scope="row">February</th><td data-label="Sample Saturday">Feb 13, 2027</td><td data-label="Wineries open">25</td><td data-label="Call ahead">7</td><td data-label="Closed">2</td><td data-label="All venues open">42</td><td data-label="Wed open (wineries)">16 <span class="wo-table-sub">(Feb 10, 2027)</span></td></tr>
+        <tr data-month="mar"><th scope="row">March</th><td data-label="Sample Saturday">Mar 13, 2027</td><td data-label="Wineries open">25</td><td data-label="Call ahead">7</td><td data-label="Closed">2</td><td data-label="All venues open">42</td><td data-label="Wed open (wineries)">17 <span class="wo-table-sub">(Mar 10, 2027)</span></td></tr>
+        <tr data-month="apr"><th scope="row">April</th><td data-label="Sample Saturday">Apr 10, 2027</td><td data-label="Wineries open">23</td><td data-label="Call ahead">9</td><td data-label="Closed">2</td><td data-label="All venues open">40</td><td data-label="Wed open (wineries)">17 <span class="wo-table-sub">(Apr 7, 2027)</span></td></tr>
         </tbody>
       </table>
+      </div>
+      <div class="wo-month-cards" aria-label="Winter month snapshot cards">
+        <article class="wo-month-card" data-month="nov"><h3 class="wo-month-card-title">November</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Nov 14, 2026</dd></div><div><dt>Wineries open</dt><dd>26</dd></div><div><dt>Call ahead</dt><dd>6</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>44</dd></div><div><dt>Wed open (wineries)</dt><dd>20 <span class="wo-table-sub">(Nov 11, 2026)</span></dd></div></dl></article>
+        <article class="wo-month-card" data-month="dec"><h3 class="wo-month-card-title">December</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Dec 12, 2026</dd></div><div><dt>Wineries open</dt><dd>26</dd></div><div><dt>Call ahead</dt><dd>6</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>44</dd></div><div><dt>Wed open (wineries)</dt><dd>18 <span class="wo-table-sub">(Dec 9, 2026)</span></dd></div></dl></article>
+        <article class="wo-month-card" data-month="jan"><h3 class="wo-month-card-title">January</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Jan 9, 2027</dd></div><div><dt>Wineries open</dt><dd>25</dd></div><div><dt>Call ahead</dt><dd>7</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>42</dd></div><div><dt>Wed open (wineries)</dt><dd>16 <span class="wo-table-sub">(Jan 6, 2027)</span></dd></div></dl></article>
+        <article class="wo-month-card" data-month="feb"><h3 class="wo-month-card-title">February</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Feb 13, 2027</dd></div><div><dt>Wineries open</dt><dd>25</dd></div><div><dt>Call ahead</dt><dd>7</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>42</dd></div><div><dt>Wed open (wineries)</dt><dd>16 <span class="wo-table-sub">(Feb 10, 2027)</span></dd></div></dl></article>
+        <article class="wo-month-card" data-month="mar"><h3 class="wo-month-card-title">March</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Mar 13, 2027</dd></div><div><dt>Wineries open</dt><dd>25</dd></div><div><dt>Call ahead</dt><dd>7</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>42</dd></div><div><dt>Wed open (wineries)</dt><dd>17 <span class="wo-table-sub">(Mar 10, 2027)</span></dd></div></dl></article>
+        <article class="wo-month-card" data-month="apr"><h3 class="wo-month-card-title">April</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Apr 10, 2027</dd></div><div><dt>Wineries open</dt><dd>23</dd></div><div><dt>Call ahead</dt><dd>9</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>40</dd></div><div><dt>Wed open (wineries)</dt><dd>17 <span class="wo-table-sub">(Apr 7, 2027)</span></dd></div></dl></article>
       </div>
       <p class="winter-open-counts-note">“All venues open” includes cideries and breweries. Wednesday counts use the Wednesday of the same sample week. Always confirm before you go.</p>
       <!-- winter-open-counts:end -->
@@ -551,7 +572,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
       </div>
     </div>
     <div class="itin-stop">
-      <div class="itin-time">Sun 10am</div>
+      <div class="itin-time">Sun 12pm</div>
       <div class="itin-detail">
         <h4>L. Mawby (if open) + Shady Lane Cellars</h4>
         <p>Start the second day on the sparkling trail. Confirm L. Mawby's winter hours for that Sunday, then Shady Lane for serious dry whites in the gorgeous fieldstone tasting room.</p>

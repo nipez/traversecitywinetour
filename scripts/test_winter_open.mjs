@@ -146,7 +146,11 @@ function statusFor(slug, iso) {
   assert(page.includes("BreadcrumbList"), "BreadcrumbList JSON-LD");
   assert(page.includes("winter-open-counts:start"), "counts markers");
   assert(page.includes("winter-open-table") || page.includes("comparison-table"), "month counts table");
-  assert(/<td>26<\/td>/.test(page), "Dec winery open count baked in");
+  assert(page.includes("wo-month-cards"), "mobile month snapshot cards");
+  assert(/Wineries open[^<]*<\/dt><dd>26<\/dd>/.test(page) || /data-label="Wineries open">26</.test(page), "Dec winery open count baked in");
+  assert(!page.includes("min-width:640px"), "no fixed 640px table min-width");
+  assert(page.includes("Sun 12pm"), "Mawby Sunday starts at noon");
+  assert(!page.includes("Sun 10am"), "no Mawby Sunday 10am");
   assert(page.includes("Article"), "Article JSON-LD");
   assert(page.includes("Why Winter Is Actually"), "editorial why-winter restored");
   assert(!page.includes("verified wineries"), "no verified-wineries process wording");

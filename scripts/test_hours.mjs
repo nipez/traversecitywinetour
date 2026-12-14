@@ -277,7 +277,7 @@ function assertEq(a, b, msg) {
 {
   assertEq(
     H.formatCheckedNote("2026-12-08"),
-    "Hours verified December 2026",
+    "Hours checked December 2026",
     "checked note format"
   );
   assertEq(

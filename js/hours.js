@@ -754,11 +754,11 @@
         when = months[mo] + " " + parts[0];
       }
     }
-    // Only call hours "verified" when we actually trust the schedule.
+    // Prefer "checked" over "verified" in visitor-facing copy.
     if (hoursStatus === "call-ahead" || hoursStatus === "closed-season") {
       return "Last checked " + when;
     }
-    return "Hours verified " + when;
+    return "Hours checked " + when;
   }
 
   function reportWrongHoursUrl(venueName, slug) {
