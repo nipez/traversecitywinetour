@@ -125,7 +125,7 @@
   function statusBadge(status) {
     if (status === "open") return { cls: "open", label: "Open" };
     if (status === "closed") return { cls: "closed", label: "Closed" };
-    return { cls: "unknown", label: "Call ahead" };
+    return { cls: "unknown", label: "Call ahead — hours not confirmed for winter" };
   }
 
   function kindLabel(kind) {
@@ -412,7 +412,7 @@
           key === "open"
             ? "Open this day"
             : key === "unknown"
-              ? "Call ahead"
+              ? "Call ahead — hours not confirmed for winter"
               : "Closed this day";
         html +=
           '<div class="wo-section-label">' +

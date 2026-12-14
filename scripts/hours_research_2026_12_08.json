@@ -867,7 +867,7 @@
       "hoursStatus": "call-ahead",
       "hoursSource": null,
       "hours": "",
-      "hoursNote": "Official domain is parked; winter hours unverified.",
+      "hoursNote": "Official domain is parked; winter hours not confirmed.",
       "hoursSchedules": [],
       "holidayClosures": []
     },
@@ -875,7 +875,7 @@
       "hoursStatus": "call-ahead",
       "hoursSource": null,
       "hours": "",
-      "hoursNote": "Official domain does not resolve; winter hours unverified.",
+      "hoursNote": "Official domain does not resolve; winter hours not confirmed.",
       "hoursSchedules": [],
       "holidayClosures": []
     },
@@ -883,7 +883,7 @@
       "hoursStatus": "call-ahead",
       "hoursSource": null,
       "hours": "",
-      "hoursNote": "Official domain does not resolve; winter hours unverified.",
+      "hoursNote": "Official domain does not resolve; winter hours not confirmed.",
       "hoursSchedules": [],
       "holidayClosures": []
     },

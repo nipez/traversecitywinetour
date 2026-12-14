@@ -11,50 +11,139 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Are Traverse City Wineries Open in Winter? | Winter Wine Trail Guide</title>
-<meta name="description" content="Yes — many Traverse City wineries stay open in winter with quieter tasting rooms, cozy hours, and ice wine. Plan your winter wine trail.">
+<title>Traverse City Wineries Open in Winter (2026–27): Month-by-Month Guide</title>
+<meta name="description" content="Are Traverse City wineries open in winter and January? Month-by-month open counts for 2026–27, a date picker for Old Mission and Leelanau, and a winter tasting-day plan.">
 <link rel="canonical" href="https://traversecitywinetour.com/journal/winter-wine-trail">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/logo.svg">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Are Traverse City Wineries Open in Winter? | Winter Wine Trail Guide">
-<meta property="og:description" content="Yes — many Traverse City wineries stay open in winter with quieter tasting rooms, cozy hours, and ice wine. Plan your winter wine trail.">
+<meta property="og:title" content="Traverse City Wineries Open in Winter (2026–27): Month-by-Month Guide">
+<meta property="og:description" content="Month-by-month open counts and a date picker for Traverse City wineries open in winter 2026–27.">
 <meta property="og:url" content="https://traversecitywinetour.com/journal/winter-wine-trail">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Are Traverse City Wineries Open in Winter? | Winter Wine Trail Guide">
-<meta name="twitter:description" content="Yes — many Traverse City wineries stay open in winter with quieter tasting rooms, cozy hours, and ice wine. Plan your winter wine trail.">
+<meta name="twitter:title" content="Traverse City Wineries Open in Winter (2026–27)">
+<meta name="twitter:description" content="Month-by-month winter hours for Traverse City wineries, plus a date picker for your tasting day.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{--burgundy:#4A0E1B;--wine:#722F37;--gold:#C9A96E;--gold-light:#D4BC8B;--cream:#F5F0E8;--cream-dark:#EDE6D8;--charcoal:#2C2420;--text:#3A3330;--text-light:#7A7068;--white:#FEFCF9;}
-body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);}
+:root{
+  --burgundy:#4A0E1B;--wine:#722F37;--merlot:#8B3A3A;
+  --gold:#C9A96E;--gold-light:#D4BC8B;
+  --cream:#F5F0E8;--cream-dark:#EDE6D8;
+  --charcoal:#2C2420;--text:#3A3330;--text-light:#7A7068;--white:#FEFCF9;
+  --pine:#1F3A2E;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
 svg{flex-shrink:0;}
 .top-bar{background:var(--burgundy);color:var(--gold-light);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;padding:8px 0;text-align:center;}
-nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid rgba(74,14,27,0.08);}
+nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid rgba(74,14,27,0.08);transition:box-shadow 0.3s;}
+nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .nav-inner{max-width:1340px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:80px;}
-.logo{display:flex;flex-direction:column;line-height:1;text-decoration:none;}
-.logo-main{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:600;color:var(--burgundy);}
-.logo-sub{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:2px;}
 .nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
-.nav-links a{text-decoration:none;font-size:0.82rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;color:var(--text);transition:color 0.3s;}
+.nav-links a{text-decoration:none;font-size:0.82rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;color:var(--text);position:relative;padding:4px 0;transition:color 0.3s;}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--gold);transition:width 0.3s;}
 .nav-links a:hover{color:var(--burgundy);}
-.nav-cta{background:var(--burgundy)!important;color:var(--cream)!important;padding:10px 24px!important;border-radius:4px;font-size:0.78rem!important;}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:var(--burgundy)!important;color:var(--cream)!important;padding:10px 24px!important;border-radius:4px;font-size:0.78rem!important;letter-spacing:0.06em!important;transition:background 0.3s!important;}
+.nav-cta:hover{background:var(--wine)!important;}
+.nav-cta::after{display:none!important;}
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;}
-.article-hero{background:linear-gradient(135deg,#0a1a2a,#1a2a3a,#2C2420);padding:80px 40px;text-align:center;}
-.article-cat{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
-.article-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:500;color:var(--cream);line-height:1.15;max-width:800px;margin:0 auto 20px;}
-.article-meta{font-size:0.78rem;color:rgba(245,240,232,0.5);letter-spacing:0.04em;}
-.breadcrumbs{max-width:800px;margin:0 auto;padding:20px 40px;}
-.breadcrumbs a{font-size:0.78rem;color:var(--text-light);text-decoration:none;}
+.page-hero{position:relative;min-height:68vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.page-hero-bg{position:absolute;inset:0;background-image:url('/vineyard.jpg');background-size:cover;background-position:center;transform:scale(1.03);animation:heroDrift 20s ease-in-out infinite alternate;}
+.page-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(31,58,46,0.78) 0%,rgba(74,14,27,0.72) 48%,rgba(44,36,32,0.8) 100%);}
+@keyframes heroDrift{from{transform:scale(1.02) translateY(0);}to{transform:scale(1.07) translateY(-1.5%);}}
+.page-hero-content{position:relative;z-index:2;max-width:820px;padding:0 40px;}
+.page-hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;opacity:0;animation:fadeUp .8s .15s forwards;}
+.page-hero-tag::before,.page-hero-tag::after{content:'';width:40px;height:1px;background:var(--gold);}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.3rem,5.2vw,3.8rem);font-weight:500;line-height:1.1;color:var(--cream);opacity:0;animation:fadeUp .8s .35s forwards;}
+.page-hero h1 em{font-style:italic;color:var(--gold-light);}
+.page-hero-desc{font-family:'Cormorant Garamond',serif;font-size:clamp(1.12rem,2vw,1.35rem);line-height:1.55;color:rgba(245,240,232,0.82);margin:16px auto 0;max-width:620px;opacity:0;animation:fadeUp .8s .55s forwards;}
+.hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px;opacity:0;animation:fadeUp .8s .75s forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.breadcrumbs{max-width:1340px;margin:0 auto;padding:20px 40px;}
+.breadcrumbs a{font-size:0.78rem;color:var(--text-light);text-decoration:none;transition:color 0.3s;}
+.breadcrumbs a:hover{color:var(--burgundy);}
 .breadcrumbs span{font-size:0.78rem;color:var(--text-light);margin:0 8px;}
-.breadcrumbs .current{color:var(--burgundy);font-weight:500;}
+.breadcrumbs .current{font-size:0.78rem;color:var(--burgundy);font-weight:500;}
+.section-tag{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:500;color:var(--burgundy);line-height:1.15;}
+.section-divider{width:60px;height:1.5px;background:var(--gold);margin:18px 0 0;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--burgundy);padding:14px 28px;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border:none;border-radius:4px;cursor:pointer;transition:all .3s;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--cream);padding:14px 28px;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(245,240,232,0.35);border-radius:4px;transition:all .3s;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-burgundy{display:inline-flex;align-items:center;gap:8px;background:var(--burgundy);color:var(--cream);padding:14px 28px;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;border:none;border-radius:4px;cursor:pointer;transition:background .3s;}
+.btn-burgundy:hover{background:var(--wine);}
+.btn-outline-dark{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--burgundy);padding:14px 28px;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--burgundy);border-radius:4px;cursor:pointer;transition:all .3s;}
+.btn-outline-dark:hover{background:var(--burgundy);color:var(--cream);}
+.body-link{color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);}
+.body-link:hover{color:var(--wine);}
+.answer-section{padding:56px 40px 24px;background:var(--white);}
+.answer-inner{max-width:860px;margin:0 auto;}
+.answer-inner p{font-size:1.02rem;line-height:1.85;color:var(--text);margin-bottom:16px;}
+.winter-open-counts{margin:28px 0 8px;padding:22px 24px;background:linear-gradient(135deg,rgba(31,58,46,0.06),rgba(201,169,110,0.1));border:1px solid rgba(74,14,27,0.08);border-radius:10px;}
+.winter-open-counts h2{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--burgundy);margin-bottom:12px;}
+.winter-open-counts-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.winter-open-counts-list li{font-size:0.92rem;line-height:1.6;color:var(--text);}
+.winter-open-counts-note{margin-top:14px;font-size:0.82rem;color:var(--text-light);line-height:1.55;}
+.tool-section{padding:24px 40px 72px;background:var(--cream);}
+.tool-inner{max-width:1100px;margin:0 auto;}
+.tool-intro{max-width:760px;margin-bottom:24px;}
+.tool-intro p{font-size:0.95rem;line-height:1.7;color:var(--text-light);margin-top:12px;}
+#answer,#month-counts,#winterOpenTool,#winter-open-tool,#faq,#seasonal-routes{scroll-margin-top:100px;}
+@media(max-width:768px){#answer,#month-counts,#winterOpenTool,#winter-open-tool,#faq,#seasonal-routes{scroll-margin-top:230px;}}
+.cta-band{padding:56px 40px;background:linear-gradient(120deg,var(--pine),var(--burgundy));}
+.cta-band-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;}
+.cta-band h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--cream);font-weight:500;max-width:26rem;}
+.cta-band p{font-size:0.92rem;color:rgba(245,240,232,0.72);margin-top:10px;max-width:28rem;line-height:1.6;}
+.cta-actions{display:flex;flex-wrap:wrap;gap:12px;}
+.faq-section{padding:72px 40px;background:var(--white);}
+.faq-inner{max-width:860px;margin:0 auto;}
+.faq-item{border-bottom:1px solid rgba(74,14,27,0.1);padding:22px 0;}
+.faq-item h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;}
+.faq-item p{margin:0;line-height:1.75;color:var(--text);font-size:0.95rem;}
+.newsletter{padding:80px 40px;background:var(--burgundy);}
+.newsletter-inner{max-width:600px;margin:0 auto;text-align:center;}
+.newsletter h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:500;color:var(--cream);margin-bottom:12px;}
+.newsletter p{font-size:1rem;color:rgba(245,240,232,0.65);margin-bottom:32px;line-height:1.6;}
+.newsletter-form{display:flex;gap:12px;}
+.newsletter-form input{flex:1;padding:14px 20px;border:1px solid rgba(201,169,110,0.25);border-radius:4px;background:rgba(255,255,255,0.05);color:var(--cream);font-family:'Outfit',sans-serif;font-size:0.9rem;}
+.newsletter-form input::placeholder{color:rgba(245,240,232,0.4);}
+.newsletter-form input:focus{outline:none;border-color:var(--gold);}
+.newsletter-form button{padding:14px 28px;background:var(--gold);color:var(--burgundy);font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border:none;border-radius:4px;cursor:pointer;white-space:nowrap;transition:background 0.3s;}
+.newsletter-form button:hover{background:var(--gold-light);}
+footer{background:var(--charcoal);padding:64px 40px 32px;}
+.footer-inner{max-width:1340px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-brand p{font-size:0.88rem;color:rgba(245,240,232,0.4);line-height:1.7;margin-top:16px;}
+.footer-brand .logo-main{color:var(--cream);font-size:1.3rem;font-family:'Playfair Display',serif;font-weight:600;}
+.footer-brand .logo-sub{color:var(--gold);font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;display:block;margin-top:2px;}
+.footer-col h4{font-size:0.72rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col a{font-size:0.88rem;color:rgba(245,240,232,0.4);text-decoration:none;transition:color 0.3s;}
+.footer-col a:hover{color:var(--gold-light);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;}
+.footer-bottom span{color:rgba(245,240,232,0.25);}
+.footer-bottom a{color:rgba(245,240,232,0.25);text-decoration:none;}
+@media(max-width:1024px){.footer-grid{grid-template-columns:1fr 1fr;gap:40px;}}
+@media(max-width:768px){
+  .nav-links{display:none;}.nav-links.show{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:var(--white);padding:20px 24px 28px;border-bottom:1px solid rgba(74,14,27,0.08);gap:18px;}
+  .nav-toggle{display:block;}
+  .page-hero{min-height:58vh;}
+  .page-hero-content,.breadcrumbs,.answer-section,.tool-section,.cta-band,.faq-section{padding-left:16px;padding-right:16px;}
+  .newsletter-form{flex-direction:column;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center;}
+  .cta-band-inner{flex-direction:column;align-items:flex-start;}
+}
 .article-body{max-width:760px;margin:0 auto;padding:60px 40px 100px;}
 .article-body p{font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:24px;}
 .article-body h2{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--burgundy);margin:48px 0 16px;}
@@ -94,58 +183,52 @@ nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px 
 .cta-box{background:linear-gradient(135deg,var(--burgundy),#2C2420);border-radius:10px;padding:36px;margin:48px 0;text-align:center;}
 .cta-box p{color:rgba(245,240,232,0.75);font-size:0.9rem;margin-bottom:20px;}
 .cta-box a{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--burgundy);padding:12px 28px;border-radius:4px;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;}
-footer{background:var(--charcoal);padding:48px 40px 32px;}
-.footer-inner{max-width:1340px;margin:0 auto;}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
-.footer-brand p{font-size:0.88rem;color:rgba(245,240,232,0.4);line-height:1.7;margin-top:16px;}
-.footer-brand .logo-main{color:var(--cream);font-size:1.3rem;}
-.footer-brand .logo-sub{color:var(--gold);}
-.footer-col h4{font-size:0.72rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
-.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
-.footer-col a{font-size:0.88rem;color:rgba(245,240,232,0.4);text-decoration:none;transition:color 0.3s;}
-.footer-col a:hover{color:var(--gold-light);}
-.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:28px;display:flex;justify-content:space-between;font-size:0.78rem;}
-.footer-bottom span,.footer-bottom a{color:rgba(245,240,232,0.25);text-decoration:none;}
-@media(max-width:768px){.nav-links{display:none;}.nav-toggle{display:block;}.footer-grid{grid-template-columns:1fr;}.article-body{padding:40px 20px 80px;}.season-grid{grid-template-columns:1fr;}}
 
-/* ============================================================
-   ACCESSIBILITY: LARGER TEXT FOR 55+ READERS
-   ============================================================ */
-html { font-size: 18px !important; scroll-behavior: smooth; }
-body { font-size: 1rem; line-height: 1.7; }
-p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
-.winery-desc, .exp-card p, .plan-card p, .journal-card p,
-.pen-desc, .section-desc, .footer-brand p,
-.article-body p, .article-body li { font-size: 1rem; line-height: 1.75; }
-.winery-type, .winery-detail, .winery-link, .pen-stat, .pen-link, .pen-label,
-.journal-card-cat, .journal-card-meta, .section-tag, .stat-label, .top-bar,
-.footer-col a, .footer-bottom, .plan-card-link, .quote-attr,
-.hero-tag, .hero-scroll span, .winery-badge, .winery-peninsula-tag { font-size: 0.875rem; line-height: 1.6; }
-.nav-links a, .nav-cta { font-size: 0.9rem !important; }
-.btn-primary, .btn-outline, .btn-outline-dark, .btn-burgundy { font-size: 0.9rem; }
-.winery-name { font-size: 1.25rem; }
-.newsletter-form input, .newsletter-form button { font-size: 1rem; padding: 16px 24px; }
-.hero-desc { line-height: 1.75; }
-.pen-card::after { background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 55%, transparent 75%) !important; }
-.hero-bg-photo { opacity: 0.18 !important; }
-.quote-text { color: var(--cream) !important; opacity: 1 !important; }
-.footer-brand p, .footer-col a { color: rgba(245,240,232,0.72) !important; }
-.footer-bottom { color: rgba(245,240,232,0.65) !important; }
-.section-desc { line-height: 1.75; font-size: 1.1rem; }
-.winery-detail { font-size: 0.9rem; line-height: 1.6; }
+.comparison-table{width:100%;border-collapse:collapse;margin:12px 0 8px;table-layout:fixed;}
+.comparison-table th{font-family:'Playfair Display',serif;font-size:0.82rem;padding:8px 6px;text-align:left;border-bottom:2px solid var(--gold);color:var(--burgundy);white-space:normal;line-height:1.25;hyphens:auto;}
+.comparison-table td,.comparison-table th[scope="row"]{padding:8px 6px;font-size:0.82rem;line-height:1.35;border-bottom:1px solid rgba(74,14,27,0.07);vertical-align:top;word-break:break-word;}
+.comparison-table th[scope="row"]{font-family:'Outfit',sans-serif;font-weight:600;color:var(--burgundy);}
+.comparison-table tr:nth-child(even) td,.comparison-table tr:nth-child(even) th[scope="row"]{background:rgba(245,240,232,0.4);}
+.winter-open-table{min-width:0;}
+.wo-table-wrap{overflow-x:visible;margin:8px 0 4px;max-width:100%;}
+.wo-table-sub{display:block;font-size:0.7rem;color:var(--text-light);font-weight:400;}
+.wo-month-cards{display:none;}
+.wo-month-card{background:rgba(245,240,232,0.55);border:1px solid rgba(74,14,27,0.1);border-radius:8px;padding:14px 16px;margin:0 0 12px;}
+.wo-month-card-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--burgundy);margin:0 0 10px;font-weight:600;}
+.wo-month-card-dl{margin:0;display:grid;gap:8px;}
+.wo-month-card-dl > div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:8px;align-items:baseline;font-size:0.84rem;line-height:1.4;}
+.wo-month-card-dl dt{margin:0;color:var(--text-light);font-weight:500;}
+.wo-month-card-dl dd{margin:0;color:var(--burgundy);font-weight:600;text-align:right;}
+.body-link{color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);}
+.body-link:hover{opacity:0.8;}
+#editorial{scroll-margin-top:100px;}
+@media(max-width:768px){
+  #editorial{scroll-margin-top:230px;}
+  .wo-table-wrap{display:none;}
+  .wo-month-cards{display:block;}
+  .winter-open-counts{padding:18px 16px;}
+}
 
 </style>
-</head>
-<body>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://traversecitywinetour.com/journal/winter-wine-trail",
+      "url": "https://traversecitywinetour.com/journal/winter-wine-trail",
+      "name": "Traverse City Wineries Open in Winter (2026–27): Month-by-Month Guide",
+      "description": "Are Traverse City wineries open in winter and January? Month-by-month open counts for 2026–27, a date picker, and a winter tasting-day plan.",
+      "isPartOf": {
+        "@id": "https://traversecitywinetour.com/#website"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://traversecitywinetour.com/journal/winter-wine-trail#article",
-      "headline": "Winter Wine Trail",
-      "description": "Why winter may be the best time for a Traverse City wine trail: quieter tasting rooms, cozy hours, and ice wine from the vine.",
+      "headline": "Traverse City Wineries Open in Winter (2026–27): Month-by-Month Guide",
+      "description": "Why winter may be the best time for a Traverse City wine trail: quieter tasting rooms, published winter hours, and ice wine from the vine.",
       "mainEntityOfPage": "https://traversecitywinetour.com/journal/winter-wine-trail",
       "image": "https://traversecitywinetour.com/vineyard.jpg",
       "author": {
@@ -179,11 +262,58 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "item": "https://traversecitywinetour.com/journal/winter-wine-trail"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://traversecitywinetour.com/journal/winter-wine-trail#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are Traverse City wineries open in December?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — many rooms publish December hours. On a mid-December Saturday, 26 wineries are listed as open, with cideries and breweries on top of that. Use the date picker for your exact day; holidays and storms still deserve a call."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Traverse City wineries open in January?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. January stays quieter, but about 25 wineries publish Saturday open hours, with a few more call-ahead listings than December. Shorter daylight means three solid stops beat five rushed ones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Traverse City wineries open in February?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "February tracks close to January — roughly 25 wineries publish open hours on a mid-month Saturday. If ice wine was made that vintage, ask while you are in the room."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about Christmas, New Year’s, and other holidays?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Closures are venue-specific. Some listings include Christmas Day or New Year’s Day closures; others keep winter hours or shortened holiday windows. Pick the holiday date in the planner, then confirm by phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do weather and “call ahead” statuses matter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Published hours can still change after a storm. Call ahead means hours are not confirmed for winter. Use the winery map and Plan Your Day once you have a short open list."
+          }
+        }
+      ]
     }
   ]
 }
 </script>
-
+</head>
+<body>
 <div class="top-bar">Michigan's #1 Wine Destination &nbsp;·&nbsp; 40+ Wineries on Two Peninsulas &nbsp;·&nbsp; Start Planning Today</div>
 <nav id="mainNav">
   <div class="nav-inner">
@@ -196,33 +326,120 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <li><a href="/plan-your-day">Plan Your Day</a></li>
       <li><a href="/wine-tours" class="nav-cta">Book a Tour</a></li>
     </ul>
-    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Menu">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
     </button>
   </div>
 </nav>
 
-<div class="article-hero">
-  <div class="article-cat">Seasonal Guide</div>
-  <h1>The Winter Wine Trail: Traverse City Wineries in the Off-Season</h1>
-  <div class="article-meta">8 min read &nbsp;·&nbsp; Wine Country Journal &nbsp;·&nbsp; 2026</div>
+<section class="page-hero">
+  <div class="page-hero-bg" role="img" aria-label="Vineyard rows in Traverse City wine country"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-tag">Winter planner</div>
+    <h1>Wineries open <em>this winter</em></h1>
+    <p class="page-hero-desc">Pick a date. See which Old Mission and Leelanau tasting rooms publish open hours — then add stops to your day.</p>
+    <div class="hero-buttons">
+      <a class="btn-primary" href="#winter-open-tool">Check today's list</a>
+      <a class="btn-outline" href="/plan-your-day">Plan Your Day</a>
+    </div>
+  </div>
+</section>
+
+<div class="breadcrumbs">
+  <a href="/">Home</a><span>›</span>
+  <a href="/journal/">Journal</a><span>›</span>
+  <span class="current">Winter Wine Trail</span>
 </div>
-<div class="breadcrumbs"><a href="/">Home</a><span>›</span><a href="/journal/">Journal</a><span>›</span><span class="current">Seasonal Guide</span></div>
 
-<div class="article-body">
+<section class="answer-section" id="answer">
+  <div class="answer-inner">
+    <span class="section-tag">Direct answer</span>
+    <h2 class="section-title">Are Traverse City wineries open in winter?</h2>
+    <div class="section-divider"></div>
+    <p style="margin-top:22px;"><strong>Yes — including January.</strong> A large core of Traverse City wineries on Old Mission and Leelanau stay open through winter with shorter or weekend-leaning hours. Some rooms are appointment-only or closed for the season; a few need a call because published winter hours were not confirmed.</p>
+    <p>Use the planner below for a specific day, or scan the month summaries (mid-month Saturday counts, plus weekday notes). Quieter rooms, ice wine when available, and easier parking are the winter upside.</p>
+    <div class="winter-open-counts" id="month-counts">
+      <h2>Winter month snapshot</h2>
+      <!-- winter-open-counts:start -->
+      <div class="wo-table-wrap">
+      <table class="comparison-table winter-open-table">
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">Sample Saturday</th>
+            <th scope="col">Wineries open</th>
+            <th scope="col">Call ahead</th>
+            <th scope="col">Closed</th>
+            <th scope="col">All venues open</th>
+            <th scope="col">Wed open (wineries)</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr data-month="nov"><th scope="row">November</th><td data-label="Sample Saturday">Nov 14, 2026</td><td data-label="Wineries open">26</td><td data-label="Call ahead">6</td><td data-label="Closed">2</td><td data-label="All venues open">44</td><td data-label="Wed open (wineries)">20 <span class="wo-table-sub">(Nov 11, 2026)</span></td></tr>
+        <tr data-month="dec"><th scope="row">December</th><td data-label="Sample Saturday">Dec 12, 2026</td><td data-label="Wineries open">26</td><td data-label="Call ahead">6</td><td data-label="Closed">2</td><td data-label="All venues open">44</td><td data-label="Wed open (wineries)">18 <span class="wo-table-sub">(Dec 9, 2026)</span></td></tr>
+        <tr data-month="jan"><th scope="row">January</th><td data-label="Sample Saturday">Jan 9, 2027</td><td data-label="Wineries open">25</td><td data-label="Call ahead">7</td><td data-label="Closed">2</td><td data-label="All venues open">42</td><td data-label="Wed open (wineries)">16 <span class="wo-table-sub">(Jan 6, 2027)</span></td></tr>
+        <tr data-month="feb"><th scope="row">February</th><td data-label="Sample Saturday">Feb 13, 2027</td><td data-label="Wineries open">25</td><td data-label="Call ahead">7</td><td data-label="Closed">2</td><td data-label="All venues open">42</td><td data-label="Wed open (wineries)">16 <span class="wo-table-sub">(Feb 10, 2027)</span></td></tr>
+        <tr data-month="mar"><th scope="row">March</th><td data-label="Sample Saturday">Mar 13, 2027</td><td data-label="Wineries open">25</td><td data-label="Call ahead">7</td><td data-label="Closed">2</td><td data-label="All venues open">42</td><td data-label="Wed open (wineries)">17 <span class="wo-table-sub">(Mar 10, 2027)</span></td></tr>
+        <tr data-month="apr"><th scope="row">April</th><td data-label="Sample Saturday">Apr 10, 2027</td><td data-label="Wineries open">23</td><td data-label="Call ahead">9</td><td data-label="Closed">2</td><td data-label="All venues open">40</td><td data-label="Wed open (wineries)">17 <span class="wo-table-sub">(Apr 7, 2027)</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="wo-month-cards" aria-label="Winter month snapshot cards">
+        <article class="wo-month-card" data-month="nov"><h3 class="wo-month-card-title">November</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Nov 14, 2026</dd></div><div><dt>Wineries open</dt><dd>26</dd></div><div><dt>Call ahead</dt><dd>6</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>44</dd></div><div><dt>Wed open (wineries)</dt><dd>20 <span class="wo-table-sub">(Nov 11, 2026)</span></dd></div></dl></article>
+        <article class="wo-month-card" data-month="dec"><h3 class="wo-month-card-title">December</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Dec 12, 2026</dd></div><div><dt>Wineries open</dt><dd>26</dd></div><div><dt>Call ahead</dt><dd>6</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>44</dd></div><div><dt>Wed open (wineries)</dt><dd>18 <span class="wo-table-sub">(Dec 9, 2026)</span></dd></div></dl></article>
+        <article class="wo-month-card" data-month="jan"><h3 class="wo-month-card-title">January</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Jan 9, 2027</dd></div><div><dt>Wineries open</dt><dd>25</dd></div><div><dt>Call ahead</dt><dd>7</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>42</dd></div><div><dt>Wed open (wineries)</dt><dd>16 <span class="wo-table-sub">(Jan 6, 2027)</span></dd></div></dl></article>
+        <article class="wo-month-card" data-month="feb"><h3 class="wo-month-card-title">February</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Feb 13, 2027</dd></div><div><dt>Wineries open</dt><dd>25</dd></div><div><dt>Call ahead</dt><dd>7</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>42</dd></div><div><dt>Wed open (wineries)</dt><dd>16 <span class="wo-table-sub">(Feb 10, 2027)</span></dd></div></dl></article>
+        <article class="wo-month-card" data-month="mar"><h3 class="wo-month-card-title">March</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Mar 13, 2027</dd></div><div><dt>Wineries open</dt><dd>25</dd></div><div><dt>Call ahead</dt><dd>7</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>42</dd></div><div><dt>Wed open (wineries)</dt><dd>17 <span class="wo-table-sub">(Mar 10, 2027)</span></dd></div></dl></article>
+        <article class="wo-month-card" data-month="apr"><h3 class="wo-month-card-title">April</h3><dl class="wo-month-card-dl"><div><dt>Sample Saturday</dt><dd>Apr 10, 2027</dd></div><div><dt>Wineries open</dt><dd>23</dd></div><div><dt>Call ahead</dt><dd>9</dd></div><div><dt>Closed</dt><dd>2</dd></div><div><dt>All venues open</dt><dd>40</dd></div><div><dt>Wed open (wineries)</dt><dd>17 <span class="wo-table-sub">(Apr 7, 2027)</span></dd></div></dl></article>
+      </div>
+      <p class="winter-open-counts-note">“All venues open” includes cideries and breweries. Wednesday counts use the Wednesday of the same sample week. Always confirm before you go.</p>
+      <!-- winter-open-counts:end -->
+      <p style="margin-top:14px;font-size:0.82rem;color:var(--text-light);line-height:1.55;">Call ahead means hours are not confirmed for winter. See also the <a class="body-link" href="/journal/traverse-city-wineries-winter-guide">how winter tasting works</a> guide, <a class="body-link" href="/valentines-wine-tour">Valentine’s Day wine tours</a>, and <a class="body-link" href="/winter-date-night-wine-tour">winter date-night routes</a>.</p>
+    </div>
+  </div>
+</section>
 
-  <p>Planning stops? Start with our directory of <a href="/wineries/" class="winery-ref">Traverse City wineries</a> on Old Mission and Leelanau.</p>
-  <p>Everyone comes to Traverse City in July. The bay is warm, the tasting rooms are buzzing, the patios are packed with weekend visitors from Detroit and Chicago, and the wine — fresh, fruit-forward, golden in the afternoon light — tastes like summer itself. It's genuinely spectacular. It is also, for a certain kind of traveler, not the best time to visit.</p>
+<section class="tool-section">
+  <div class="tool-inner">
+    <div class="tool-intro">
+      <span class="section-tag">Day planner</span>
+      <h2 class="section-title">Which tasting rooms are open on your day?</h2>
+      <div class="section-divider"></div>
+      <p>Default is today (America/Detroit). Jump to November–April for a mid-month Saturday, or type any date. Add open stops to My Day, then open <a class="body-link" href="/plan-your-day">Plan Your Day</a> for map order and a driver quote.</p>
+    </div>
+    <div id="winterOpenTool"></div>
+  </div>
+</section>
 
-  <p>The best time, if you want our honest opinion, is January through March.</p>
+<section class="cta-band">
+  <div class="cta-band-inner">
+    <div>
+      <h2>Turn open rooms into a winter route</h2>
+      <p>Save stops with Add to my day, refine the order on Plan Your Day, or request a driver quote.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn-primary" href="/plan-your-day">Open Plan Your Day</a>
+      <button type="button" class="btn-outline-dark" style="border-color:rgba(245,240,232,0.45);color:var(--cream);" data-tour-quote data-tour-interest="Winter wine day" data-tour-label="Winter wine day planner">Get a driver quote</button>
+      <a class="btn-outline" href="/wine-tours">Browse wine tours</a>
+    </div>
+  </div>
+</section>
 
-  <p>That's not contrarianism. The case for winter wine touring in northern Michigan is real and compelling: no lines at tasting rooms, unhurried conversations with winemakers who actually have time to talk, snow-covered vineyard landscapes that are frankly more beautiful than anything July has to offer, and the one thing you absolutely cannot experience in any other season — ice wine, fresh from the vine, in the very place where it was made.</p>
 
-  <p>This guide is for the traveler willing to pack a good coat and drive north when everyone else has stayed home. You won't regret it.</p>
+<section class="answer-section" id="seasonal-routes" style="padding-top:24px;">
+  <div class="answer-inner">
+    <span class="section-tag">February ideas</span>
+    <h2 class="section-title">Valentine’s Day and winter date nights</h2>
+    <div class="section-divider"></div>
+    <p style="margin-top:22px;">Planning a February tasting day? Valentine’s Day 2027 falls on Sunday, Feb 14 — start with rooms that publish open Sunday hours, or use Saturday the 13th for longer windows.</p>
+    <p><a class="body-link" href="/valentines-wine-tour">Valentine’s Day wine tour guide</a> · <a class="body-link" href="/winter-date-night-wine-tour">Winter date-night wine tour</a> · <a class="body-link" href="/bachelorette">Bachelorette wine tours (2026–27)</a></p>
+  </div>
+</section>
 
-  <blockquote><p>There's something about tasting a wine in the landscape where it was grown — in the cold and the quiet, with snow on the vines outside the window — that makes the wine taste like something more than wine. It tastes like a place.</p></blockquote>
 
-  <h2>Why Winter Is Actually a Great Time to Visit</h2>
+<section class="answer-section" id="editorial" style="padding-top:8px;">
+  <div class="article-body" style="padding-top:24px;padding-bottom:40px;">
+<h2>Why Winter Is Actually a Great Time to Visit</h2>
 
   <p>The conventional wisdom about wine touring in cold climates is that you visit in summer, when everything is open and the scenery is at its most photogenic. This wisdom is not wrong — but it ignores some genuine advantages that winter offers.</p>
 
@@ -278,8 +495,8 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 
   <h2>Which Wineries Are Open in Winter?</h2>
 
-  <p>This is the practical question, and it requires some planning. Not all Traverse City wineries stay open year-round, and those that do often operate on reduced winter hours — typically Friday through Sunday, sometimes Thursday through Sunday. Calling ahead or checking websites before you visit is essential in winter in a way it isn't in July.</p>
-  <p style="margin:24px 0;padding:16px 20px;border-left:3px solid var(--gold);background:rgba(201,169,110,0.08);"><strong>Who is open on your winter day?</strong> Use the <a href="/wineries-open-in-winter" class="winery-ref">Wineries open in winter</a> planner to pick a date (or November–April) and see verified open rooms — or filter <a href="/wineries/?day=today#open-this-week" class="winery-ref">Open this week</a> on the directory. Call ahead; winter hours change.</p>
+  <p>This is the practical question, and it requires some planning. Not all Traverse City wineries stay open year-round, and those that do often run shorter winter windows — weekends lean longer, and some rooms close midweek. Calling ahead or checking websites before you visit is essential in winter in a way it isn't in July.</p>
+  <p style="margin:24px 0;padding:16px 20px;border-left:3px solid var(--gold);background:rgba(201,169,110,0.08);"><strong>Who is open on your winter day?</strong> Use the <a href="#winterOpenTool" class="winery-ref">date picker above</a> for a specific day, or filter <a href="/wineries/?day=today#open-this-week" class="winery-ref">Open this week</a> on the directory. Call ahead; winter hours change.</p>
 
   <p>That said, a core group of wineries on both peninsulas maintain winter hours reliably, and these alone constitute a serious wine touring experience.</p>
 
@@ -303,14 +520,14 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 
   <div class="winery-winter-card">
     <h3><a href="/wineries/peninsula-cellars" class="winery-ref">Peninsula Cellars</a></h3>
-    <span class="status weekend">● Weekends in Winter</span>
-    <p>The beloved schoolhouse tasting room operates on reduced winter hours — typically Friday through Sunday — but is well worth including in a winter itinerary. The intimate space feels cozier than ever in cold weather, and the staff here is among the most knowledgeable and welcoming in the region.</p>
+    <span class="status open">● Publishes winter hours</span>
+    <p>The beloved schoolhouse tasting room stays on the winter list with published open hours (including Sundays). The intimate space feels cozier than ever in cold weather, and the staff here is among the most knowledgeable and welcoming in the region. Confirm the day you plan to go.</p>
   </div>
 
   <div class="winery-winter-card">
     <h3><a href="/wineries/l-mawby" class="winery-ref">L. Mawby Wines</a></h3>
-    <span class="status weekend">● Weekends in Winter</span>
-    <p>Michigan's finest sparkling wine producer maintains weekend hours through the off-season. There is something specifically appropriate about tasting méthode champenoise sparkling wine in a quiet, snow-covered tasting room in January — the effervescence, the fine bubbles, the toasty brioche notes feel even more festive against the winter backdrop. Call ahead to confirm hours.</p>
+    <span class="status weekend">● Winter hours (closed Tue–Wed)</span>
+    <p>Michigan's finest sparkling wine producer publishes winter hours Sunday–Monday and Thursday–Friday (12–5pm) and Saturday (12–6pm), with Tuesday–Wednesday closed. There is something specifically appropriate about tasting méthode traditionnelle sparkling wine in a quiet, snow-covered tasting room in January — the fine bubbles feel even more festive against the winter backdrop. Reservations are strongly encouraged.</p>
   </div>
 
   <h2>A Perfect Winter Wine Weekend Itinerary</h2>
@@ -355,10 +572,10 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </div>
     </div>
     <div class="itin-stop">
-      <div class="itin-time">Sun 10am</div>
+      <div class="itin-time">Sun 12pm</div>
       <div class="itin-detail">
         <h4>L. Mawby (if open) + Shady Lane Cellars</h4>
-        <p>Start the second day on the sparkling trail. L. Mawby's winter hours are Friday–Sunday; call ahead. Then Shady Lane for serious dry whites in the gorgeous fieldstone tasting room.</p>
+        <p>Start the second day on the sparkling trail. Confirm L. Mawby's winter hours for that Sunday, then Shady Lane for serious dry whites in the gorgeous fieldstone tasting room.</p>
       </div>
     </div>
     <div class="itin-stop">
@@ -396,33 +613,74 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   <p><strong>Ice fishing on the bay.</strong> For a quintessentially northern Michigan experience, ice fishing on Grand Traverse Bay when it freezes — surrounded by the same landscape that produces the wines you've been tasting — is hard to beat as a way to feel the full depth of the place.</p>
 
   <div class="cta-box">
-    <p>Planning a winter wine trip? Use our interactive planner to map open tasting rooms, get realistic winter drive times between stops, and build a two-day itinerary that makes the most of the off-season.</p>
+    <p>Planning a winter wine trip? Use the date picker above to map open tasting rooms, then open Plan Your Day for drive times and a two-day itinerary that makes the most of the off-season.</p>
     <a href="/plan-your-day">Plan Your Winter Route <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </div>
 
   <p>The Traverse City wine region in winter is a different place than the Traverse City wine region in summer — quieter, more intimate, more honest about what it is. The wines taste the same, but the experience of tasting them feels more real somehow, more connected to the cold landscape and the long growing season and the strange, unlikely fact that world-class wine grows here at the 45th parallel in northern Michigan. Come in summer if you must. Come in winter if you can.</p>
+  </div>
+</section>
 
-</div>
+<section class="faq-section" id="faq">
+  <div class="faq-inner">
+    <span class="section-tag">FAQ</span>
+    <h2 class="section-title">Winter hours questions</h2>
+    <div class="section-divider"></div>
+    
+    <div class="faq-item">
+      <h3>Are Traverse City wineries open in December?</h3>
+      <p>Yes — many rooms publish December hours. On a mid-December Saturday, 26 wineries are listed as open, with cideries and breweries on top of that. Use the date picker for your exact day; holidays and storms still deserve a call.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are Traverse City wineries open in January?</h3>
+      <p>Yes. January stays quieter, but about 25 wineries publish Saturday open hours, with a few more call-ahead listings than December. Shorter daylight means three solid stops beat five rushed ones.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are Traverse City wineries open in February?</h3>
+      <p>February tracks close to January — roughly 25 wineries publish open hours on a mid-month Saturday. If ice wine was made that vintage, ask while you are in the room.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What about Christmas, New Year’s, and other holidays?</h3>
+      <p>Closures are venue-specific. Some listings include Christmas Day or New Year’s Day closures; others keep winter hours or shortened holiday windows. Pick the holiday date in the planner, then confirm by phone.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Do weather and “call ahead” statuses matter?</h3>
+      <p>Yes. Published hours can still change after a storm. Call ahead means hours are not confirmed for winter. Use the winery map and Plan Your Day once you have a short open list.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <h2>Stay Connected to Wine Country</h2>
+    <p>Seasonal hour updates, winter trail notes, and Traverse City tasting-day tips.</p>
+    <form class="newsletter-form"><input type="email" name="email" placeholder="Enter your email address" required autocomplete="email"><button type="submit">Subscribe</button></form>
+  </div>
+</section>
 
 <footer>
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
-        <p>Your complete guide to exploring Michigan's premier wine region.</p>
+        <p>Your complete guide to exploring Michigan's premier wine region. Discover wineries, plan tours, and experience the best of Traverse City wine country.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="/wineries/">All Wineries</a></li>
+        <li><a href="/journal/winter-wine-trail">Open in Winter</a></li>
         <li><a href="/old-mission-peninsula">Old Mission Peninsula</a></li>
         <li><a href="/leelanau-peninsula">Leelanau Peninsula</a></li>
         <li><a href="/journal/">Wine Country Journal</a></li>
         <li><a href="/events">Events Calendar</a></li>
+        <li><a href="/plan-your-day">Plan Your Day</a></li>
       </ul></div>
       <div class="footer-col"><h4>Plan Your Trip</h4><ul>
         <li><a href="/wine-tours">Wine Tours</a></li>
-        <li><a href="/where-to-stay">Hotels & Lodging</a></li>
+        <li><a href="/winery-map">Winery Map</a></li>
+        <li><a href="/where-to-stay">Hotels &amp; Lodging</a></li>
         <li><a href="/plan-your-visit">Visitor Guide</a></li>
-        <li><a href="/plan-your-day">Plan Your Day</a></li>
+        <li><a href="/about">About Us</a></li>
       </ul></div>
       <div class="footer-col"><h4>Resources</h4><ul>
         <li><a href="/advertise">Advertise With Us</a></li>
@@ -433,14 +691,21 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 TraverseCityWineTours.com &middot; All Rights Reserved &middot; Built by <a href="https://solutionstud.io/" target="_blank" rel="noopener">Solution Studio</a></span>
-      <a href="/privacy">Privacy</a> · <a href="/sitemap">Sitemap</a>
+      <div style="display:flex;gap:24px;"><a href="/privacy">Privacy</a><a href="/sitemap">Sitemap</a></div>
     </div>
   </div>
 </footer>
+
 <script>
-const nav=document.getElementById('mainNav');
-window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
+  window.addEventListener('scroll', function() {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+  });
 </script>
+<script src="/js/venue-hours-data.js" defer></script>
+<script src="/js/hours.js" defer></script>
+<script src="/js/winter-open-venues.js" defer></script>
+<script src="/js/my-day.js" defer></script>
 <script src="/js/leads.js" defer></script>
+<script src="/js/winter-open.js" defer></script>
 </body>
 </html>

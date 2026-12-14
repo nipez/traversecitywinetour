@@ -45,7 +45,7 @@
   };
 
   var MISSING_LABEL = "Hours not listed — check with the winery";
-  var CALL_AHEAD_LABEL = "Call ahead — hours not verified for this season";
+  var CALL_AHEAD_LABEL = "Call ahead — hours not confirmed for winter";
   var CLOSED_SEASON_LABEL = "Closed for the season";
   var SEASONAL_NOTE =
     "Hours change seasonally — call ahead to confirm before you go.";
@@ -754,11 +754,11 @@
         when = months[mo] + " " + parts[0];
       }
     }
-    // Only call hours "verified" when we actually trust the schedule.
+    // Prefer "checked" over "verified" in visitor-facing copy.
     if (hoursStatus === "call-ahead" || hoursStatus === "closed-season") {
       return "Last checked " + when;
     }
-    return "Hours verified " + when;
+    return "Hours checked " + when;
   }
 
   function reportWrongHoursUrl(venueName, slug) {

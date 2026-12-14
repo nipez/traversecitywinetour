@@ -1,7 +1,7 @@
 /**
- * Build helpers for /wineries-open-in-winter:
+ * Build helpers for winter open hours (/journal/winter-wine-trail):
  *  - js/winter-open-venues.js (slug/name/area/path/kind only — hours stay in venue-hours-data.js)
- *  - Inject month Saturday open counts into wineries-open-in-winter.html markers
+ *  - Inject month Saturday open counts into journal/winter-wine-trail.html markers
  *
  * Usage:
  *   node scripts/build_winter_open.mjs
@@ -158,38 +158,95 @@ function countsForDate(H, hoursBySlug, venues, iso, kinds = null) {
   return tallies;
 }
 
+function fmtIso(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${months[m - 1]} ${d}, ${y}`;
+}
+
 function buildCountsHtml(samples, winerySat, allSat, wineryWed) {
+  const colLabels = [
+    "Sample Saturday",
+    "Wineries open",
+    "Call ahead",
+    "Closed",
+    "All venues open",
+    "Wed open (wineries)",
+  ];
+
   const rows = samples
     .map((s, i) => {
       const w = winerySat[i];
       const a = allSat[i];
+      const wed = wineryWed[i];
+      const [y, m, d] = s.iso.split("-").map(Number);
+      const wedDate = new Date(y, m - 1, d - 3);
+      const wedIso = `${wedDate.getFullYear()}-${String(wedDate.getMonth() + 1).padStart(2, "0")}-${String(wedDate.getDate()).padStart(2, "0")}`;
+      const cells = [
+        fmtIso(s.iso),
+        String(w.open),
+        String(w.unknown),
+        String(w.closed),
+        String(a.open),
+        `${wed.open} <span class="wo-table-sub">(${fmtIso(wedIso)})</span>`,
+      ];
+      const tds = cells
+        .map(
+          (val, idx) =>
+            `<td data-label="${colLabels[idx]}">${val}</td>`
+        )
+        .join("");
+      return `<tr data-month="${s.key}"><th scope="row">${s.label}</th>${tds}</tr>`;
+    })
+    .join("\n        ");
+
+  const cards = samples
+    .map((s, i) => {
+      const w = winerySat[i];
+      const a = allSat[i];
+      const wed = wineryWed[i];
+      const [y, m, d] = s.iso.split("-").map(Number);
+      const wedDate = new Date(y, m - 1, d - 3);
+      const wedIso = `${wedDate.getFullYear()}-${String(wedDate.getMonth() + 1).padStart(2, "0")}-${String(wedDate.getDate()).padStart(2, "0")}`;
       return (
-        `<li data-month="${s.key}">` +
-        `<strong>${s.label}</strong> — on a mid-month Saturday ` +
-        `(${s.iso}), <strong>${w.open} verified wineries</strong> publish open hours` +
-        (w.unknown ? ` · ${w.unknown} call-ahead` : "") +
-        (w.closed ? ` · ${w.closed} closed` : "") +
-        `. Including cideries and breweries: <strong>${a.open} open</strong>` +
-        (a.unknown ? `, ${a.unknown} call-ahead` : "") +
-        (a.closed ? `, ${a.closed} closed` : "") +
-        `.</li>`
+        `<article class="wo-month-card" data-month="${s.key}">` +
+        `<h3 class="wo-month-card-title">${s.label}</h3>` +
+        `<dl class="wo-month-card-dl">` +
+        `<div><dt>Sample Saturday</dt><dd>${fmtIso(s.iso)}</dd></div>` +
+        `<div><dt>Wineries open</dt><dd>${w.open}</dd></div>` +
+        `<div><dt>Call ahead</dt><dd>${w.unknown}</dd></div>` +
+        `<div><dt>Closed</dt><dd>${w.closed}</dd></div>` +
+        `<div><dt>All venues open</dt><dd>${a.open}</dd></div>` +
+        `<div><dt>Wed open (wineries)</dt><dd>${wed.open} <span class="wo-table-sub">(${fmtIso(wedIso)})</span></dd></div>` +
+        `</dl></article>`
       );
     })
     .join("\n        ");
 
-  const dec = samples.findIndex((s) => s.key === "dec");
-  const jan = samples.findIndex((s) => s.key === "jan");
-  const weekdayNote =
-    dec >= 0 && jan >= 0
-      ? `<p class="winter-open-counts-note">Weekdays are quieter: a mid-December Wednesday shows ${wineryWed[dec].open} verified wineries open (vs ${winerySat[dec].open} on Saturday); mid-January Wednesday shows ${wineryWed[jan].open}. Hours last checked against venue sites — always confirm before you go.</p>`
-      : "";
-
   return (
     `<!-- winter-open-counts:start -->\n` +
-    `      <ul class="winter-open-counts-list">\n` +
+    `      <div class="wo-table-wrap">\n` +
+    `      <table class="comparison-table winter-open-table">\n` +
+    `        <thead>\n` +
+    `          <tr>\n` +
+    `            <th scope="col">Month</th>\n` +
+    `            <th scope="col">Sample Saturday</th>\n` +
+    `            <th scope="col">Wineries open</th>\n` +
+    `            <th scope="col">Call ahead</th>\n` +
+    `            <th scope="col">Closed</th>\n` +
+    `            <th scope="col">All venues open</th>\n` +
+    `            <th scope="col">Wed open (wineries)</th>\n` +
+    `          </tr>\n` +
+    `        </thead>\n` +
+    `        <tbody>\n` +
     `        ${rows}\n` +
-    `      </ul>\n` +
-    `      ${weekdayNote}\n` +
+    `        </tbody>\n` +
+    `      </table>\n` +
+    `      </div>\n` +
+    `      <div class="wo-month-cards" aria-label="Winter month snapshot cards">\n` +
+    `        ${cards}\n` +
+    `      </div>\n` +
+    `      <p class="winter-open-counts-note">“All venues open” includes cideries and breweries. Wednesday counts use the Wednesday of the same sample week. Always confirm before you go.</p>\n` +
     `      <!-- winter-open-counts:end -->`
   );
 }
@@ -236,14 +293,18 @@ function main() {
     });
   }
 
-  const pagePath = join(root, "wineries-open-in-winter.html");
+  const block = buildCountsHtml(samples, winerySat, allSat, wineryWed);
+  const pagePath = join(root, "journal", "winter-wine-trail.html");
   if (existsSync(pagePath)) {
     const html = readFileSync(pagePath, "utf8");
-    const block = buildCountsHtml(samples, winerySat, allSat, wineryWed);
-    writeFileSync(pagePath, injectCounts(html, block));
-    console.log("✓ wineries-open-in-winter.html counts refreshed");
+    if (/<!-- winter-open-counts:start -->/.test(html)) {
+      writeFileSync(pagePath, injectCounts(html, block));
+      console.log("✓ journal/winter-wine-trail.html counts refreshed");
+    } else {
+      console.log("• Missing winter-open-counts markers in journal page");
+    }
   } else {
-    console.log("• HTML page not found yet — venues JS written; re-run after creating the page");
+    console.log("• journal/winter-wine-trail.html not found yet — venues JS written");
   }
 
   // Export for tests

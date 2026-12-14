@@ -209,7 +209,7 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
   .gift-season-banner-cta { white-space: normal; }
   .gift-season-banner-wrap { padding-left: 20px !important; padding-right: 20px !important; }
 }
-@media (max-width: 768px) { .nav-links { display: none; } .nav-toggle { display: block; } .winery-grid { grid-template-columns: 1fr; } .newsletter-form { flex-direction: column; } .footer-grid { grid-template-columns: 1fr; gap: 32px; } .footer-bottom { flex-direction: column; gap: 12px; text-align: center; } .page-hero { height: 35vh; min-height: 280px; } }
+@media (max-width: 768px) { #seasonal-wine-tours > div[style*="grid"] { grid-template-columns: 1fr !important; } .nav-links { display: none; } .nav-toggle { display: block; } .winery-grid { grid-template-columns: 1fr; } .newsletter-form { flex-direction: column; } .footer-grid { grid-template-columns: 1fr; gap: 32px; } .footer-bottom { flex-direction: column; gap: 12px; text-align: center; } .page-hero { height: 35vh; min-height: 280px; } }
 
 
 .tour-card { background: var(--white); border-radius: 8px; padding: 36px; border: 1px solid rgba(74,14,27,0.06); transition: transform 0.3s, box-shadow 0.3s; }
@@ -414,6 +414,31 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   </div>
   <p style="font-size:1rem;line-height:1.75;color:var(--text);margin-bottom:16px;">Searches for “Traverse City wine tours” used to split across the homepage, this page, and the <a href="/wine-tour-guides/" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">wine tour guides hub</a>. This page is the primary landing: operator styles, sourced price ranges, Old Mission vs Leelanau, and links into specific <a href="/tours/" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">bookable tour days</a>. The guides hub stays the deep 21-company directory; the homepage keeps the overview and quote modal.</p>
   <p style="font-size:0.95rem;line-height:1.7;color:var(--text-light);margin:0;">We do not invent rates. Figures below are published on operator sites already cited in our guides — always reconfirm before you deposit. Tasting fees are usually paid separately at each winery. Prefer a quick planning range for your group? Use the <a href="#cost-estimator" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">cost estimator</a> first, then request an exact quote.</p>
+</section>
+
+
+<section style="padding: 20px 40px 40px; max-width: 1000px; margin: 0 auto;" id="seasonal-wine-tours">
+  <div class="section-tag">Seasonal wine tours</div>
+  <h2 class="section-title">Valentine’s, date nights &amp; winter hours</h2>
+  <p class="section-desc" style="margin-top:12px;max-width:720px;">Cold-weather tasting days need shorter routes and published winter hours. Start here, then request a driver quote when you are ready.</p>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px;">
+    <a href="/valentines-wine-tour" style="display:block;padding:20px 22px;background:var(--cream);border:1px solid rgba(74,14,27,0.08);border-radius:8px;text-decoration:none;color:inherit;">
+      <strong style="color:var(--burgundy);">Valentine’s Day wine tour</strong>
+      <span style="display:block;margin-top:8px;font-size:0.9rem;color:var(--text-light);line-height:1.55;">Sunday, Feb 14, 2027 routes with open rooms and a driver quote.</span>
+    </a>
+    <a href="/winter-date-night-wine-tour" style="display:block;padding:20px 22px;background:var(--cream);border:1px solid rgba(74,14,27,0.08);border-radius:8px;text-decoration:none;color:inherit;">
+      <strong style="color:var(--burgundy);">Winter date-night tasting</strong>
+      <span style="display:block;margin-top:8px;font-size:0.9rem;color:var(--text-light);line-height:1.55;">Late-afternoon stops with closing times and dinner after.</span>
+    </a>
+    <a href="/journal/winter-wine-trail" style="display:block;padding:20px 22px;background:var(--cream);border:1px solid rgba(74,14,27,0.08);border-radius:8px;text-decoration:none;color:inherit;">
+      <strong style="color:var(--burgundy);">Wineries open in winter</strong>
+      <span style="display:block;margin-top:8px;font-size:0.9rem;color:var(--text-light);line-height:1.55;">Month-by-month open counts and a date picker for your day.</span>
+    </a>
+    <a href="/bachelorette" style="display:block;padding:20px 22px;background:var(--cream);border:1px solid rgba(74,14,27,0.08);border-radius:8px;text-decoration:none;color:inherit;">
+      <strong style="color:var(--burgundy);">Bachelorette wine tours</strong>
+      <span style="display:block;margin-top:8px;font-size:0.9rem;color:var(--text-light);line-height:1.55;">2026–27 group planning, buses, and winter options.</span>
+    </a>
+  </div>
 </section>
 
 <section id="cost-estimator" style="padding: 28px 40px 10px; max-width: 1000px; margin: 0 auto;">
@@ -670,6 +695,9 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         <li><a href="/wine-tours">Wine Tours</a></li>
         <li><a href="/gift-a-wine-tour">Gift a Wine Tour</a></li>
         <li><a href="/bachelorette">Bachelorette Parties</a></li>
+        <li><a href="/valentines-wine-tour">Valentine’s Day Wine Tour</a></li>
+        <li><a href="/winter-date-night-wine-tour">Winter Date Night</a></li>
+        <li><a href="/journal/winter-wine-trail">Wineries Open in Winter</a></li>
         <li><a href="/where-to-stay">Hotels & Lodging</a></li>
         <li><a href="/plan-your-visit">Visitor Guide</a></li>
         <li><a href="/about">About Us</a></li>

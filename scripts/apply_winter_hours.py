@@ -45,7 +45,7 @@ def apply_to_list(items: list, research: dict, checked_at: str) -> tuple[int, li
             v["hoursStatus"] = "call-ahead"
             v["hoursCheckedAt"] = checked_at
             v["hoursSource"] = None
-            v["hoursNote"] = "Winter hours not verified — call ahead."
+            v["hoursNote"] = "Winter hours not confirmed — call ahead."
             v["hoursSchedules"] = []
             v["holidayClosures"] = []
             v["hours"] = ""
@@ -256,7 +256,7 @@ def patch_html_attrs() -> None:
                 # Update hours-raw text if present
                 html = re.sub(
                     r'(<div class="hours-raw">)[^<]*(</div>)',
-                    rf"\1{_esc_html(hours or 'Call ahead — hours not verified for this season')}\2",
+                    rf"\1{_esc_html(hours or 'Call ahead — hours not confirmed for winter')}\2",
                     html,
                     count=1,
                 )
