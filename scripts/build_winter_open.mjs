@@ -1,7 +1,7 @@
 /**
- * Build helpers for /wineries-open-in-winter:
+ * Build helpers for winter open hours (/journal/winter-wine-trail):
  *  - js/winter-open-venues.js (slug/name/area/path/kind only — hours stay in venue-hours-data.js)
- *  - Inject month Saturday open counts into wineries-open-in-winter.html markers
+ *  - Inject month Saturday open counts into journal/winter-wine-trail.html markers
  *
  * Usage:
  *   node scripts/build_winter_open.mjs
@@ -236,14 +236,22 @@ function main() {
     });
   }
 
-  const pagePath = join(root, "wineries-open-in-winter.html");
-  if (existsSync(pagePath)) {
+  const block = buildCountsHtml(samples, winerySat, allSat, wineryWed);
+  const pagePaths = [
+    join(root, "journal", "winter-wine-trail.html"),
+    join(root, "wineries-open-in-winter.html"),
+  ];
+  let injected = 0;
+  for (const pagePath of pagePaths) {
+    if (!existsSync(pagePath)) continue;
     const html = readFileSync(pagePath, "utf8");
-    const block = buildCountsHtml(samples, winerySat, allSat, wineryWed);
+    if (!/<!-- winter-open-counts:start -->/.test(html)) continue;
     writeFileSync(pagePath, injectCounts(html, block));
-    console.log("✓ wineries-open-in-winter.html counts refreshed");
-  } else {
-    console.log("• HTML page not found yet — venues JS written; re-run after creating the page");
+    console.log("✓", pagePath.replace(root + "/", ""), "counts refreshed");
+    injected++;
+  }
+  if (!injected) {
+    console.log("• No winter counts page found yet — venues JS written; re-run after creating the page");
   }
 
   // Export for tests

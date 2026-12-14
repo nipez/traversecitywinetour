@@ -139,8 +139,9 @@ function statusFor(slug, iso) {
 
 // Page + sitemap presence + review copy / FAQ schema
 {
-  assert(existsSync(join(root, "wineries-open-in-winter.html")), "page exists");
-  const page = readFileSync(join(root, "wineries-open-in-winter.html"), "utf8");
+  const journalPath = join(root, "journal", "winter-wine-trail.html");
+  assert(existsSync(journalPath), "journal winter page exists");
+  const page = readFileSync(journalPath, "utf8");
   assert(page.includes("FAQPage"), "FAQPage JSON-LD");
   assert(page.includes("BreadcrumbList"), "BreadcrumbList JSON-LD");
   assert(page.includes("winter-open-counts:start"), "counts markers");
@@ -158,7 +159,7 @@ function statusFor(slug, iso) {
   assert(!page.includes("for trip narrative"), "no trip-narrative note");
   assert(!page.includes("Prefer Old Mission when the forecast looks messy"), "no Old Mission weather tip");
   assert(
-    page.includes('scroll-margin-top:96px'),
+    /scroll-margin-top:\s*\d+px/.test(page),
     "scroll-margin for tool jump target"
   );
 
@@ -171,8 +172,26 @@ function statusFor(slug, iso) {
 
   const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
   assert(
-    sitemap.includes("https://traversecitywinetour.com/wineries-open-in-winter"),
-    "sitemap includes winter open page"
+    sitemap.includes("https://traversecitywinetour.com/journal/winter-wine-trail"),
+    "sitemap includes winter journal page"
+  );
+  assert(
+    !sitemap.includes("https://traversecitywinetour.com/wineries-open-in-winter"),
+    "sitemap omits redirected winter open URL"
+  );
+  assert(
+    sitemap.includes("https://traversecitywinetour.com/valentines-wine-tour"),
+    "sitemap includes Valentine’s page"
+  );
+  assert(
+    sitemap.includes("https://traversecitywinetour.com/winter-date-night-wine-tour"),
+    "sitemap includes date-night page"
+  );
+
+  const redirects = readFileSync(join(root, "_redirects"), "utf8");
+  assert(
+    redirects.includes("/wineries-open-in-winter /journal/winter-wine-trail 301"),
+    "301 redirect for winter open URL"
   );
 
   const woJs = readFileSync(join(root, "js/winter-open.js"), "utf8");
@@ -205,7 +224,7 @@ function statusFor(slug, iso) {
     TCWT_VENUE_HOURS: hours,
     TCWT_WINTER_OPEN_VENUES: venues,
     document: documentStub,
-    location: { pathname: "/wineries-open-in-winter", search: "", hash: "" },
+    location: { pathname: "/journal/winter-wine-trail", search: "", hash: "" },
     history: { replaceState() {} },
     URLSearchParams,
   };
