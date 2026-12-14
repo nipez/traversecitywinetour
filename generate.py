@@ -565,7 +565,7 @@ for w in wineries:
     seo_title = (w.get("seo_title") or "").strip() or _winery_seo_title(w["name"])
     seo_desc = (w.get("seo_description") or "").strip() or _winery_seo_desc(w["name"], w["peninsula"])
     hours_fallback = (
-        "Call ahead — hours not verified for this season"
+        "Call ahead — hours not confirmed for winter"
         if hours_status == "call-ahead"
         else ("Closed for the season" if hours_status == "closed-season" else "Hours not listed — check with the winery")
     )

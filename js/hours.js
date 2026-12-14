@@ -45,7 +45,7 @@
   };
 
   var MISSING_LABEL = "Hours not listed — check with the winery";
-  var CALL_AHEAD_LABEL = "Call ahead — hours not verified for this season";
+  var CALL_AHEAD_LABEL = "Call ahead — hours not confirmed for winter";
   var CLOSED_SEASON_LABEL = "Closed for the season";
   var SEASONAL_NOTE =
     "Hours change seasonally — call ahead to confirm before you go.";

@@ -314,7 +314,7 @@
   </url>
   <url>
     <loc>https://traversecitywinetour.com/journal/winter-wine-trail</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -813,12 +813,14 @@
 
   <url>
     <loc>https://traversecitywinetour.com/valentines-wine-tour</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
 
   <url>
     <loc>https://traversecitywinetour.com/winter-date-night-wine-tour</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>

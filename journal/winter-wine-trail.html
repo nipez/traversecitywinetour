@@ -144,6 +144,58 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
   .footer-bottom{flex-direction:column;gap:12px;text-align:center;}
   .cta-band-inner{flex-direction:column;align-items:flex-start;}
 }
+.article-body{max-width:760px;margin:0 auto;padding:60px 40px 100px;}
+.article-body p{font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:24px;}
+.article-body h2{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--burgundy);margin:48px 0 16px;}
+.article-body h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--burgundy);margin:32px 0 12px;}
+.article-body ul{margin:0 0 24px 0;padding-left:0;list-style:none;}
+.article-body ul li{font-size:1rem;line-height:1.75;color:var(--text);padding:6px 0 6px 22px;position:relative;}
+.article-body ul li::before{content:'—';position:absolute;left:0;color:var(--gold);font-weight:600;}
+.article-body blockquote{border-left:3px solid var(--gold);padding:16px 24px;margin:32px 0;background:var(--cream);border-radius:0 4px 4px 0;}
+.article-body blockquote p{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;color:var(--burgundy);margin:0;}
+.winery-ref{display:inline-flex;align-items:center;gap:6px;color:var(--burgundy);text-decoration:none;font-weight:600;border-bottom:1px solid var(--gold);padding-bottom:1px;transition:opacity 0.2s;}
+.winery-ref:hover{opacity:0.75;}
+.season-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:32px 0;}
+.season-card{border-radius:10px;padding:24px 26px;border:1px solid rgba(74,14,27,0.1);}
+.season-card.winter{background:linear-gradient(135deg,rgba(10,26,42,0.06),rgba(26,42,60,0.04));border-color:rgba(100,140,180,0.2);}
+.season-card.summer{background:linear-gradient(135deg,rgba(201,169,110,0.08),rgba(74,14,27,0.04));}
+.season-card h4{font-family:'Playfair Display',serif;font-size:1rem;color:var(--burgundy);margin-bottom:10px;}
+.season-card ul{margin:0;padding:0;}
+.season-card ul li{font-size:0.82rem;line-height:1.6;padding:4px 0 4px 18px;}
+.season-card ul li::before{font-size:0.65rem;}
+.tip-box{background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.25);border-radius:10px;padding:24px 28px;margin:32px 0;display:flex;gap:16px;align-items:flex-start;}
+.tip-box-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px;}
+.tip-box p{font-size:0.88rem;line-height:1.7;margin:0;color:var(--text);}
+.tip-box strong{color:var(--burgundy);}
+.winery-winter-card{border-radius:10px;border:1px solid rgba(74,14,27,0.08);padding:24px 28px;margin:20px 0;background:var(--white);}
+.winery-winter-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin-bottom:4px;}
+.winery-winter-card .status{display:inline-flex;align-items:center;gap:6px;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:10px;}
+.winery-winter-card .status.open{background:rgba(45,90,61,0.1);color:#2D5A3D;}
+.winery-winter-card .status.weekend{background:rgba(201,169,110,0.15);color:#8a6a2a;}
+.winery-winter-card p{font-size:0.87rem;line-height:1.65;color:var(--text-light);margin:0;}
+.itinerary{background:var(--cream);border-radius:12px;padding:32px;margin:40px 0;}
+.itinerary h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--burgundy);margin-bottom:20px;}
+.itin-stop{display:flex;gap:16px;margin-bottom:20px;}
+.itin-stop:last-child{margin-bottom:0;}
+.itin-time{font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap;padding-top:2px;min-width:70px;}
+.itin-detail h4{font-size:0.9rem;font-weight:600;color:var(--burgundy);margin-bottom:3px;}
+.itin-detail p{font-size:0.8rem;color:var(--text-light);line-height:1.5;margin:0;}
+.cta-box{background:linear-gradient(135deg,var(--burgundy),#2C2420);border-radius:10px;padding:36px;margin:48px 0;text-align:center;}
+.cta-box p{color:rgba(245,240,232,0.75);font-size:0.9rem;margin-bottom:20px;}
+.cta-box a{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--burgundy);padding:12px 28px;border-radius:4px;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;}
+
+.comparison-table{width:100%;border-collapse:collapse;margin:12px 0 8px;min-width:640px;}
+.comparison-table th{font-family:'Playfair Display',serif;font-size:0.95rem;padding:12px 14px;text-align:left;border-bottom:2px solid var(--gold);color:var(--burgundy);white-space:nowrap;}
+.comparison-table td,.comparison-table th[scope="row"]{padding:10px 14px;font-size:0.88rem;line-height:1.45;border-bottom:1px solid rgba(74,14,27,0.07);vertical-align:top;}
+.comparison-table th[scope="row"]{font-family:'Outfit',sans-serif;font-weight:600;color:var(--burgundy);}
+.comparison-table tr:nth-child(even) td,.comparison-table tr:nth-child(even) th[scope="row"]{background:rgba(245,240,232,0.4);}
+.wo-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px;}
+.wo-table-sub{display:block;font-size:0.72rem;color:var(--text-light);font-weight:400;}
+.body-link{color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);}
+.body-link:hover{opacity:0.8;}
+#editorial{scroll-margin-top:100px;}
+@media(max-width:768px){#editorial{scroll-margin-top:230px;}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -158,6 +210,21 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
       }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://traversecitywinetour.com/journal/winter-wine-trail#article",
+      "headline": "Traverse City Wineries Open in Winter (2026–27): Month-by-Month Guide",
+      "description": "Why winter may be the best time for a Traverse City wine trail: quieter tasting rooms, published winter hours, and ice wine from the vine.",
+      "mainEntityOfPage": "https://traversecitywinetour.com/journal/winter-wine-trail",
+      "image": "https://traversecitywinetour.com/vineyard.jpg",
+      "author": {
+        "@id": "https://traversecitywinetour.com/#org"
+      },
+      "publisher": {
+        "@id": "https://traversecitywinetour.com/#org"
+      },
+      "inLanguage": "en-US"
     },
     {
       "@type": "BreadcrumbList",
@@ -178,7 +245,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Wineries Open in Winter",
+          "name": "Winter Wine Trail",
           "item": "https://traversecitywinetour.com/journal/winter-wine-trail"
         }
       ]
@@ -192,7 +259,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
           "name": "Are Traverse City wineries open in December?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — many rooms publish December hours. On a mid-December Saturday our verified set shows 26 wineries open, with cideries and breweries on top of that. Use the date picker for your exact day; holidays and storms still deserve a call."
+            "text": "Yes — many rooms publish December hours. On a mid-December Saturday, 26 wineries are listed as open, with cideries and breweries on top of that. Use the date picker for your exact day; holidays and storms still deserve a call."
           }
         },
         {
@@ -200,7 +267,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
           "name": "Are Traverse City wineries open in January?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. January stays quieter, but about 25 verified wineries publish Saturday open hours in our data, with a few more call-ahead listings than December. Shorter daylight means three solid stops beat five rushed ones."
+            "text": "Yes. January stays quieter, but about 25 wineries publish Saturday open hours, with a few more call-ahead listings than December. Shorter daylight means three solid stops beat five rushed ones."
           }
         },
         {
@@ -208,7 +275,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
           "name": "Are Traverse City wineries open in February?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "February tracks close to January in the current hours set — roughly 25 verified wineries open on a mid-month Saturday. If ice wine was made that vintage, ask while you are in the room."
+            "text": "February tracks close to January — roughly 25 wineries publish open hours on a mid-month Saturday. If ice wine was made that vintage, ask while you are in the room."
           }
         },
         {
@@ -224,7 +291,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
           "name": "Do weather and “call ahead” statuses matter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Verified hours can still change after a storm. Call-ahead means we will not mark the room open for filtering. Use the winery map and Plan Your Day once you have a short open list."
+            "text": "Yes. Published hours can still change after a storm. Call ahead means hours are not confirmed for winter. Use the winery map and Plan Your Day once you have a short open list."
           }
         }
       ]
@@ -234,7 +301,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
 </script>
 </head>
 <body>
-<div class="top-bar">Winter hours planner &nbsp;·&nbsp; Nov–Apr tasting rooms &nbsp;·&nbsp; Verified seasonal data</div>
+<div class="top-bar">Michigan's #1 Wine Destination &nbsp;·&nbsp; 40+ Wineries on Two Peninsulas &nbsp;·&nbsp; Start Planning Today</div>
 <nav id="mainNav">
   <div class="nav-inner">
     <a href="/" class="logo"><img src="/logo.svg" alt="Traverse City Wine Guide" height="44" style="display:block;"></a>
@@ -267,8 +334,8 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
 
 <div class="breadcrumbs">
   <a href="/">Home</a><span>›</span>
-  <a href="/wineries/">Wineries</a><span>›</span>
-  <span class="current">Open in Winter</span>
+  <a href="/journal/">Journal</a><span>›</span>
+  <span class="current">Winter Wine Trail</span>
 </div>
 
 <section class="answer-section" id="answer">
@@ -279,19 +346,34 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     <p style="margin-top:22px;"><strong>Yes — including January.</strong> A large core of Traverse City wineries on Old Mission and Leelanau stay open through winter with shorter or weekend-leaning hours. Some rooms are appointment-only or closed for the season; a few need a call because published winter hours were not confirmed.</p>
     <p>Use the planner below for a specific day, or scan the month summaries (mid-month Saturday counts, plus weekday notes). Quieter rooms, ice wine when available, and easier parking are the winter upside.</p>
     <div class="winter-open-counts" id="month-counts">
-      <h2>Winter month snapshot (from verified hours)</h2>
+      <h2>Winter month snapshot</h2>
       <!-- winter-open-counts:start -->
-      <ul class="winter-open-counts-list">
-        <li data-month="nov"><strong>November</strong> — on a mid-month Saturday (2026-11-14), <strong>26 verified wineries</strong> publish open hours · 6 call-ahead · 2 closed. Including cideries and breweries: <strong>44 open</strong>, 9 call-ahead, 2 closed.</li>
-        <li data-month="dec"><strong>December</strong> — on a mid-month Saturday (2026-12-12), <strong>26 verified wineries</strong> publish open hours · 6 call-ahead · 2 closed. Including cideries and breweries: <strong>44 open</strong>, 9 call-ahead, 2 closed.</li>
-        <li data-month="jan"><strong>January</strong> — on a mid-month Saturday (2027-01-09), <strong>25 verified wineries</strong> publish open hours · 7 call-ahead · 2 closed. Including cideries and breweries: <strong>42 open</strong>, 11 call-ahead, 2 closed.</li>
-        <li data-month="feb"><strong>February</strong> — on a mid-month Saturday (2027-02-13), <strong>25 verified wineries</strong> publish open hours · 7 call-ahead · 2 closed. Including cideries and breweries: <strong>42 open</strong>, 11 call-ahead, 2 closed.</li>
-        <li data-month="mar"><strong>March</strong> — on a mid-month Saturday (2027-03-13), <strong>25 verified wineries</strong> publish open hours · 7 call-ahead · 2 closed. Including cideries and breweries: <strong>42 open</strong>, 11 call-ahead, 2 closed.</li>
-        <li data-month="apr"><strong>April</strong> — on a mid-month Saturday (2027-04-10), <strong>23 verified wineries</strong> publish open hours · 9 call-ahead · 2 closed. Including cideries and breweries: <strong>40 open</strong>, 13 call-ahead, 2 closed.</li>
-      </ul>
-      <p class="winter-open-counts-note">Weekdays are quieter: a mid-December Wednesday shows 18 verified wineries open (vs 26 on Saturday); mid-January Wednesday shows 16. Hours last checked against venue sites — always confirm before you go.</p>
+      <div class="wo-table-wrap">
+      <table class="comparison-table winter-open-table">
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">Sample Saturday</th>
+            <th scope="col">Wineries open</th>
+            <th scope="col">Call ahead</th>
+            <th scope="col">Closed</th>
+            <th scope="col">All venues open</th>
+            <th scope="col">Wed open (wineries)</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr data-month="nov"><th scope="row">November</th><td>Nov 14, 2026</td><td>26</td><td>6</td><td>2</td><td>44</td><td>20 <span class="wo-table-sub">(Nov 11, 2026)</span></td></tr>
+        <tr data-month="dec"><th scope="row">December</th><td>Dec 12, 2026</td><td>26</td><td>6</td><td>2</td><td>44</td><td>18 <span class="wo-table-sub">(Dec 9, 2026)</span></td></tr>
+        <tr data-month="jan"><th scope="row">January</th><td>Jan 9, 2027</td><td>25</td><td>7</td><td>2</td><td>42</td><td>16 <span class="wo-table-sub">(Jan 6, 2027)</span></td></tr>
+        <tr data-month="feb"><th scope="row">February</th><td>Feb 13, 2027</td><td>25</td><td>7</td><td>2</td><td>42</td><td>16 <span class="wo-table-sub">(Feb 10, 2027)</span></td></tr>
+        <tr data-month="mar"><th scope="row">March</th><td>Mar 13, 2027</td><td>25</td><td>7</td><td>2</td><td>42</td><td>17 <span class="wo-table-sub">(Mar 10, 2027)</span></td></tr>
+        <tr data-month="apr"><th scope="row">April</th><td>Apr 10, 2027</td><td>23</td><td>9</td><td>2</td><td>40</td><td>17 <span class="wo-table-sub">(Apr 7, 2027)</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="winter-open-counts-note">“All venues open” includes cideries and breweries. Wednesday counts use the Wednesday of the same sample week. Always confirm before you go.</p>
       <!-- winter-open-counts:end -->
-      <p style="margin-top:14px;font-size:0.82rem;color:var(--text-light);line-height:1.55;">“Call ahead” means we do not treat the venue as open for filtering. See also the <a class="body-link" href="/journal/traverse-city-wineries-winter-guide">winter wineries planning guide</a>, <a class="body-link" href="/valentines-wine-tour">Valentine’s Day wine tours</a>, and <a class="body-link" href="/winter-date-night-wine-tour">winter date-night routes</a>.</p>
+      <p style="margin-top:14px;font-size:0.82rem;color:var(--text-light);line-height:1.55;">Call ahead means hours are not confirmed for winter. See also the <a class="body-link" href="/journal/traverse-city-wineries-winter-guide">how winter tasting works</a> guide, <a class="body-link" href="/valentines-wine-tour">Valentine’s Day wine tours</a>, and <a class="body-link" href="/winter-date-night-wine-tour">winter date-night routes</a>.</p>
     </div>
   </div>
 </section>
@@ -328,8 +410,193 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     <span class="section-tag">February ideas</span>
     <h2 class="section-title">Valentine’s Day and winter date nights</h2>
     <div class="section-divider"></div>
-    <p style="margin-top:22px;">Planning a February tasting day? Start with rooms that publish open Saturday hours, then keep the route short.</p>
+    <p style="margin-top:22px;">Planning a February tasting day? Valentine’s Day 2027 falls on Sunday, Feb 14 — start with rooms that publish open Sunday hours, or use Saturday the 13th for longer windows.</p>
     <p><a class="body-link" href="/valentines-wine-tour">Valentine’s Day wine tour guide</a> · <a class="body-link" href="/winter-date-night-wine-tour">Winter date-night wine tour</a> · <a class="body-link" href="/bachelorette">Bachelorette wine tours (2026–27)</a></p>
+  </div>
+</section>
+
+
+<section class="answer-section" id="editorial" style="padding-top:8px;">
+  <div class="article-body" style="padding-top:24px;padding-bottom:40px;">
+<h2>Why Winter Is Actually a Great Time to Visit</h2>
+
+  <p>The conventional wisdom about wine touring in cold climates is that you visit in summer, when everything is open and the scenery is at its most photogenic. This wisdom is not wrong — but it ignores some genuine advantages that winter offers.</p>
+
+  <p><strong>You get the winemakers, not the pour staff.</strong> In July, the busiest Traverse City tasting rooms are staffed by a rotating team of trained hospitality workers who can answer your questions but may not have made the wine. In January, you are frequently poured by the winemaker themselves, or by the owner, or by the vineyard manager who walked the rows where this Riesling was grown. The conversation that unfolds over a glass of estate Pinot Noir during a quiet Tuesday in February is categorically different from what you get on a Saturday afternoon in peak season.</p>
+
+  <p><strong>The views are extraordinary.</strong> Snow-covered vineyard rows sloping down to a frozen or deeply blue bay, bare vines traced with ice, the low winter sun cutting sideways through the tasting room windows — this is genuinely beautiful in a way that summer greenery sometimes isn't. Several Traverse City wineries have floor-to-ceiling windows specifically designed to take advantage of the winter landscape.</p>
+
+  <p><strong>Prices and availability improve dramatically.</strong> Many wineries offer winter tasting fees at reduced rates, bottle discounts, and case deals that aren't available during peak season. Hotels in Traverse City drop to a fraction of their summer rates. Restaurants that are booked solid in July have tables available.</p>
+
+  <p><strong>Ice wine.</strong> More on this below, but the short version: the rarest and most expensive wine made in this region is produced only in winter, only when temperatures fall below 17°F, and can only be tasted in the tasting rooms that made it. This alone is worth a winter trip.</p>
+
+  <div class="season-grid">
+    <div class="season-card winter">
+      <h4>❄️ Winter Advantages</h4>
+      <ul>
+        <li>No crowds, no waits</li>
+        <li>Winemakers often pour personally</li>
+        <li>Dramatic snow-covered vineyard views</li>
+        <li>Ice wine available fresh</li>
+        <li>Hotel rates 40–60% lower</li>
+        <li>Unhurried, intimate atmosphere</li>
+        <li>Library vintages more available</li>
+      </ul>
+    </div>
+    <div class="season-card summer">
+      <h4>☀️ Summer Advantages</h4>
+      <ul>
+        <li>All 40+ tasting rooms open</li>
+        <li>Outdoor patios and bay views</li>
+        <li>Harvest festivals and events</li>
+        <li>Widest selection of current releases</li>
+        <li>Swimming, sailing, beach visits</li>
+        <li>Peak social atmosphere</li>
+        <li>Food trucks, live music, events</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Ice Wine: The Reason to Visit in January</h2>
+
+  <p>Ice wine — Eiswein in German, the tradition from which Michigan's version descends — is made from grapes that are left on the vine long after the normal harvest, through the first hard freezes of autumn and into the deep cold of winter. When temperatures drop below 17°F (-8°C), the water inside the grapes freezes while the sugar and flavor compounds remain liquid. The frozen grapes are harvested by hand, usually in the pre-dawn hours when temperatures are at their lowest, and pressed immediately. The result is an intensely concentrated juice — perhaps a tenth the volume of a normal pressing — that ferments into a wine of extraordinary sweetness, complexity, and balancing acidity.</p>
+
+  <p>True ice wine is expensive to produce and labor-intensive to make. The yields are tiny — a single vine might produce only a few ounces of ice wine — and the harvest window is unpredictable and narrow. Some years the temperatures don't cooperate and no ice wine is made at all. When it does happen, the wine that results is among the most remarkable things you can put in a glass.</p>
+
+  <p><a href="/wineries/chateau-grand-traverse" class="winery-ref">Chateau Grand Traverse</a> is the region's pioneer in ice wine production, having made their first vintage in 1983. Their Johannisberg Riesling Ice Wine — when available — is a gold-colored, honeyed, intensely aromatic wine with notes of apricot, orange blossom, and tropical fruit, balanced by the grape's characteristic steely acidity. It is extraordinary. A 375ml bottle costs $50–80 at the winery and significantly more if you find it at retail.</p>
+
+  <p><a href="/wineries/chateau-chantal" class="winery-ref">Chateau Chantal</a> also produces ice wine in suitable vintages, as does <a href="/wineries/peninsula-cellars" class="winery-ref">Peninsula Cellars</a>. If you're visiting in January or February, call ahead to ask whether ice wine was made that vintage and whether it's available for tasting. The answer, when it's yes, is worth the trip north by itself.</p>
+
+  <div class="tip-box">
+    <div class="tip-box-icon">🌡️</div>
+    <p><strong>Ice Wine Harvest Timing:</strong> The freeze necessary for ice wine harvest typically happens sometime between late December and mid-February in northern Michigan. Some years it doesn't happen at all. Check with wineries directly, or follow Chateau Grand Traverse on social media — they typically announce ice wine harvests in real time, and it's one of the more exciting events in the regional wine calendar.</p>
+  </div>
+
+  <h2>Which Wineries Are Open in Winter?</h2>
+
+  <p>This is the practical question, and it requires some planning. Not all Traverse City wineries stay open year-round, and those that do often run shorter winter windows — weekends lean longer, and some rooms close midweek. Calling ahead or checking websites before you visit is essential in winter in a way it isn't in July.</p>
+  <p style="margin:24px 0;padding:16px 20px;border-left:3px solid var(--gold);background:rgba(201,169,110,0.08);"><strong>Who is open on your winter day?</strong> Use the <a href="#winterOpenTool" class="winery-ref">date picker above</a> for a specific day, or filter <a href="/wineries/?day=today#open-this-week" class="winery-ref">Open this week</a> on the directory. Call ahead; winter hours change.</p>
+
+  <p>That said, a core group of wineries on both peninsulas maintain winter hours reliably, and these alone constitute a serious wine touring experience.</p>
+
+  <div class="winery-winter-card">
+    <h3><a href="/wineries/chateau-grand-traverse" class="winery-ref">Chateau Grand Traverse</a></h3>
+    <span class="status open">● Open Year-Round</span>
+    <p>The region's anchor winery stays open daily through winter, making it the most reliable destination on Old Mission Peninsula. Winter visits here feel genuinely special — the tasting room is warm and well-lit, the bay views through the windows are dramatic in snow, and the staff is relaxed and generous with pours. This is the place to try ice wine if the vintage allowed it.</p>
+  </div>
+
+  <div class="winery-winter-card">
+    <h3><a href="/wineries/chateau-chantal" class="winery-ref">Chateau Chantal</a></h3>
+    <span class="status open">● Open Year-Round</span>
+    <p>The B&B and estate winery at the top of Old Mission Peninsula keeps its tasting room open through winter. Guests staying at the inn have access to private tastings and cellar tours not available to walk-ins — making this the single best option for a winter overnight wine experience in the region. Waking up to snow-covered vineyard rows and bay views with breakfast and a morning tasting is genuinely one of the finer wine travel experiences in the Midwest.</p>
+  </div>
+
+  <div class="winery-winter-card">
+    <h3><a href="/wineries/black-star-farms" class="winery-ref">Black Star Farms</a></h3>
+    <span class="status open">● Open Year-Round</span>
+    <p>Leelanau's flagship estate operates its tasting room year-round and is particularly inviting in winter. The rustic agricultural setting — fieldstone buildings, working farm, snow-covered fields — feels made for cold weather. The inn is a wonderful winter retreat, and the restaurant sources heavily from the estate even in the off-season. Try the aged hard cider alongside the estate Pinot Noir.</p>
+  </div>
+
+  <div class="winery-winter-card">
+    <h3><a href="/wineries/peninsula-cellars" class="winery-ref">Peninsula Cellars</a></h3>
+    <span class="status open">● Publishes winter hours</span>
+    <p>The beloved schoolhouse tasting room stays on the winter list with published open hours (including Sundays). The intimate space feels cozier than ever in cold weather, and the staff here is among the most knowledgeable and welcoming in the region. Confirm the day you plan to go.</p>
+  </div>
+
+  <div class="winery-winter-card">
+    <h3><a href="/wineries/l-mawby" class="winery-ref">L. Mawby Wines</a></h3>
+    <span class="status weekend">● Winter hours (closed Tue–Wed)</span>
+    <p>Michigan's finest sparkling wine producer publishes winter hours Sunday–Monday and Thursday–Friday (12–5pm) and Saturday (12–6pm), with Tuesday–Wednesday closed. There is something specifically appropriate about tasting méthode traditionnelle sparkling wine in a quiet, snow-covered tasting room in January — the fine bubbles feel even more festive against the winter backdrop. Reservations are strongly encouraged.</p>
+  </div>
+
+  <h2>A Perfect Winter Wine Weekend Itinerary</h2>
+
+  <p>Two days is the ideal length for a winter wine weekend in Traverse City. Here's a suggested itinerary built around the most reliably open winter tasting rooms and the best non-wine experiences that complement them.</p>
+
+  <div class="itinerary">
+    <h3>❄️ Sample Winter Wine Weekend</h3>
+    <div class="itin-stop">
+      <div class="itin-time">Fri 4pm</div>
+      <div class="itin-detail">
+        <h4>Check in to Chateau Chantal Inn</h4>
+        <p>Arrive in time to catch the late afternoon light on the snow-covered bay. Settle in, then visit the tasting room before dinner for a private evening pour.</p>
+      </div>
+    </div>
+    <div class="itin-stop">
+      <div class="itin-time">Sat 10am</div>
+      <div class="itin-detail">
+        <h4>Old Mission Peninsula: Chateau Grand Traverse</h4>
+        <p>Start south and work north. Ask specifically about ice wine — if it was a harvest year, this is your moment. Allow 60–90 minutes.</p>
+      </div>
+    </div>
+    <div class="itin-stop">
+      <div class="itin-time">Sat 12pm</div>
+      <div class="itin-detail">
+        <h4>Peninsula Cellars (if open) or Mari Vineyards</h4>
+        <p>Peninsula Cellars for approachable winter whites; Mari for serious Pinot Noir and panoramic snow views from the tip of the peninsula.</p>
+      </div>
+    </div>
+    <div class="itin-stop">
+      <div class="itin-time">Sat 2pm</div>
+      <div class="itin-detail">
+        <h4>Drive to Leelanau — lunch in Suttons Bay</h4>
+        <p>Stop at one of Suttons Bay's year-round restaurants for whitefish chowder or a charcuterie board before crossing to Leelanau's wine trail.</p>
+      </div>
+    </div>
+    <div class="itin-stop">
+      <div class="itin-time">Sat 3:30pm</div>
+      <div class="itin-detail">
+        <h4>Black Star Farms</h4>
+        <p>Anchor the afternoon at Black Star. The agricultural estate setting is especially atmospheric in winter. Try the late harvest whites alongside the aged farmstead cheddar.</p>
+      </div>
+    </div>
+    <div class="itin-stop">
+      <div class="itin-time">Sun 10am</div>
+      <div class="itin-detail">
+        <h4>L. Mawby (if open) + Shady Lane Cellars</h4>
+        <p>Start the second day on the sparkling trail. Confirm L. Mawby's winter hours for that Sunday, then Shady Lane for serious dry whites in the gorgeous fieldstone tasting room.</p>
+      </div>
+    </div>
+    <div class="itin-stop">
+      <div class="itin-time">Sun 1pm</div>
+      <div class="itin-detail">
+        <h4>Drive home via Traverse City</h4>
+        <p>Stop in downtown TC for lunch and a visit to one of the wine shops carrying hard-to-find local bottles. The Traverse City Film Festival runs January events worth checking.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>What to Wear and Practical Logistics</h2>
+
+  <p>Northern Michigan winters are real winters. January temperatures average in the low 20s°F with frequent lake-effect snow from Lake Michigan. The peninsulas themselves get slightly less snow than the mainland thanks to the moderating effect of Grand Traverse Bay, but the roads can be icy and the temperatures genuinely cold. Plan accordingly.</p>
+
+  <p>For clothing: dress in proper winter layers. Good waterproof boots are non-negotiable if there's snow on the ground — the parking lots at rural wineries are not always cleared to pavement. A warm coat, gloves, and a hat are obvious. The tasting rooms themselves are warm and sometimes quite cozy, so layering allows you to shed appropriately once inside.</p>
+
+  <p>For driving: the peninsula roads are maintained and generally passable in normal winter conditions, but if a significant snowstorm is forecast, adjust your plans. The scenery is beautiful in snow, but not if you're sliding into a ditch. A four-wheel-drive or all-wheel-drive vehicle is helpful, and having good winter tires makes a meaningful difference. Always check road conditions before heading out on the peninsulas after a storm.</p>
+
+  <div class="tip-box">
+    <div class="tip-box-icon">📞</div>
+    <p><strong>Always call ahead in winter.</strong> Even wineries that list winter hours on their websites sometimes close for private events, winemaker travel, or particularly bad weather. A two-minute phone call saves you a 20-minute drive to a locked door. Most winery staff are genuinely happy to hear from visitors planning winter trips — you're a welcome break from the February quiet.</p>
+  </div>
+
+  <h2>Beyond the Tasting Rooms: Winter Activities Near Traverse City</h2>
+
+  <p>A winter wine weekend in Traverse City works best when you weave in other cold-weather activities between tasting room visits. The region is not a one-note summer destination — there's genuinely good stuff to do in the snow.</p>
+
+  <p><strong>Cross-country skiing at Sleeping Bear Dunes.</strong> The Sleeping Bear Dunes National Lakeshore — one of the most dramatic landscapes in the Midwest — maintains groomed cross-country ski trails through winter. Skiing through the dune forests with Lake Michigan visible through the trees, then warming up at a Leelanau winery afterward, is an exceptional winter day.</p>
+
+  <p><strong>Downhill skiing at Crystal Mountain.</strong> About 45 minutes south of Traverse City, Crystal Mountain is a full ski resort with downhill runs, Nordic trails, and a spa. Pairing a morning of skiing with an afternoon of wine tasting is a combination that takes some planning but rewards the effort considerably.</p>
+
+  <p><strong>Downtown Traverse City.</strong> The city's downtown Front Street stays lively year-round with good restaurants, independent shops, and the Traverse City Film Festival (January) and other winter events. Several excellent wine bars serve Traverse City wines by the glass — a good option for evenings when you want to keep tasting without driving.</p>
+
+  <p><strong>Ice fishing on the bay.</strong> For a quintessentially northern Michigan experience, ice fishing on Grand Traverse Bay when it freezes — surrounded by the same landscape that produces the wines you've been tasting — is hard to beat as a way to feel the full depth of the place.</p>
+
+  <div class="cta-box">
+    <p>Planning a winter wine trip? Use the date picker above to map open tasting rooms, then open Plan Your Day for drive times and a two-day itinerary that makes the most of the off-season.</p>
+    <a href="/plan-your-day">Plan Your Winter Route <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+
+  <p>The Traverse City wine region in winter is a different place than the Traverse City wine region in summer — quieter, more intimate, more honest about what it is. The wines taste the same, but the experience of tasting them feels more real somehow, more connected to the cold landscape and the long growing season and the strange, unlikely fact that world-class wine grows here at the 45th parallel in northern Michigan. Come in summer if you must. Come in winter if you can.</p>
   </div>
 </section>
 
@@ -338,17 +605,18 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     <span class="section-tag">FAQ</span>
     <h2 class="section-title">Winter hours questions</h2>
     <div class="section-divider"></div>
+    
     <div class="faq-item">
       <h3>Are Traverse City wineries open in December?</h3>
-      <p>Yes — many rooms publish December hours. On a mid-December Saturday our verified set shows 26 wineries open, with cideries and breweries on top of that. Use the date picker for your exact day; holidays and storms still deserve a call.</p>
+      <p>Yes — many rooms publish December hours. On a mid-December Saturday, 26 wineries are listed as open, with cideries and breweries on top of that. Use the date picker for your exact day; holidays and storms still deserve a call.</p>
     </div>
     <div class="faq-item">
       <h3>Are Traverse City wineries open in January?</h3>
-      <p>Yes. January stays quieter, but about 25 verified wineries publish Saturday open hours in our data, with a few more call-ahead listings than December. Shorter daylight means three solid stops beat five rushed ones.</p>
+      <p>Yes. January stays quieter, but about 25 wineries publish Saturday open hours, with a few more call-ahead listings than December. Shorter daylight means three solid stops beat five rushed ones.</p>
     </div>
     <div class="faq-item">
       <h3>Are Traverse City wineries open in February?</h3>
-      <p>February tracks close to January in the current hours set — roughly 25 verified wineries open on a mid-month Saturday. If ice wine was made that vintage, ask while you are in the room.</p>
+      <p>February tracks close to January — roughly 25 wineries publish open hours on a mid-month Saturday. If ice wine was made that vintage, ask while you are in the room.</p>
     </div>
     <div class="faq-item">
       <h3>What about Christmas, New Year’s, and other holidays?</h3>
@@ -356,8 +624,9 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     </div>
     <div class="faq-item">
       <h3>Do weather and “call ahead” statuses matter?</h3>
-      <p>Yes. Verified hours can still change after a storm. Call-ahead means we will not mark the room open for filtering. Use the <a class="body-link" href="/winery-map">winery map</a> and Plan Your Day once you have a short open list.</p>
+      <p>Yes. Published hours can still change after a storm. Call ahead means hours are not confirmed for winter. Use the winery map and Plan Your Day once you have a short open list.</p>
     </div>
+
   </div>
 </section>
 

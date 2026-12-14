@@ -145,7 +145,13 @@ function statusFor(slug, iso) {
   assert(page.includes("FAQPage"), "FAQPage JSON-LD");
   assert(page.includes("BreadcrumbList"), "BreadcrumbList JSON-LD");
   assert(page.includes("winter-open-counts:start"), "counts markers");
-  assert(page.includes("26 verified wineries"), "Dec count baked in");
+  assert(page.includes("winter-open-table") || page.includes("comparison-table"), "month counts table");
+  assert(/<td>26<\/td>/.test(page), "Dec winery open count baked in");
+  assert(page.includes("Article"), "Article JSON-LD");
+  assert(page.includes("Why Winter Is Actually"), "editorial why-winter restored");
+  assert(!page.includes("verified wineries"), "no verified-wineries process wording");
+  assert(!page.includes("for filtering"), "no filtering process wording");
+  assert(!existsSync(join(root, "wineries-open-in-winter.html")), "dead winter planner page removed");
   assert(page.includes('id="winterOpenTool"'), "tool mount");
   assert(
     page.includes('aria-label="Vineyard rows in Traverse City wine country"'),
