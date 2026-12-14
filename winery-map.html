@@ -257,7 +257,8 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 <section class="map-section">
   <div class="map-wrapper">
     <div id="openThisWeek" data-otw-scope="map"></div>
-    <p style="max-width:1340px;margin:0 auto 12px;padding:0 40px;font-size:0.82rem;color:var(--text-light);line-height:1.55;">Planning a cold-weather day? See <a href="/wineries-open-in-winter" style="color:var(--burgundy);font-weight:600;">wineries open in winter</a> for a full November–April date picker built from the same hours data.</p>
+    <div id="wineStyleFilter" data-wsf-scope="map"></div>
+    <p style="max-width:1340px;margin:0 auto 12px;padding:0 40px;font-size:0.82rem;color:var(--text-light);line-height:1.55;">Planning a cold-weather day? See <a href="/wineries-open-in-winter" style="color:var(--burgundy);font-weight:600;">wineries open in winter</a> for a full November–April date picker built from the same hours data. Prefer a grape style? Start with <a href="/wineries/riesling" style="color:var(--burgundy);font-weight:600;">Michigan Riesling</a> or <a href="/wineries/sparkling" style="color:var(--burgundy);font-weight:600;">sparkling wine</a>.</p>
     <div class="map-toolbar">
       <div class="map-filters">
         <button class="filter-btn active" data-filter="all">All Wineries</button>
@@ -618,7 +619,7 @@ function draw() {
   drawLabel('Lake Leelanau', 44.910, -85.720, { font: `italic 300 ${Math.max(7, 8 * scale)}px 'Cormorant Garamond', serif`, color: 'rgba(100,130,155,0.4)' });
   drawLabel('45th Parallel', 45.003, -85.370, { font: `italic 300 ${Math.max(7, 9 * scale)}px 'Cormorant Garamond', serif`, color: 'rgba(201,169,110,0.45)', align: 'left' });
 
-  // Winery pins (peninsula filter + optional "open this week" day filter)
+  // Winery pins (peninsula + open-this-week + wine-style filters)
   function otwOk(w) {
     if (typeof window.otwOnlyOpen === 'undefined' || !window.otwOnlyOpen) return true;
     if (!window.TCWT_HOURS) return true;
@@ -638,7 +639,11 @@ function draw() {
     }
     return TCWT_HOURS.dayStatus(w._parsed, window.otwDayIndex ?? TCWT_HOURS.todayDayIndex()) === 'open';
   }
-  const filtered = wineries.filter(w => (activeFilter === 'all' || w.peninsula === activeFilter) && otwOk(w));
+  function styleOk(w) {
+    if (!window.TCWT_matchesWineStyle) return true;
+    return window.TCWT_matchesWineStyle(w.slug || '', window.wineStyleFilter || 'all');
+  }
+  const filtered = wineries.filter(w => (activeFilter === 'all' || w.peninsula === activeFilter) && otwOk(w) && styleOk(w));
   const unfiltered = wineries.filter(w => !filtered.includes(w));
 
   unfiltered.forEach(w => {
@@ -659,6 +664,7 @@ function getHovered(mx, my) {
   const hr = Math.max(14, 18 / scale);
   wineries.forEach(w => {
     if (activeFilter !== 'all' && w.peninsula !== activeFilter) return;
+    if (window.TCWT_matchesWineStyle && !window.TCWT_matchesWineStyle(w.slug || '', window.wineStyleFilter || 'all')) return;
     if (typeof window.otwOnlyOpen !== 'undefined' && window.otwOnlyOpen && window.TCWT_HOURS) {
       if (!w._parsed) {
         var meta2 = (w.slug && TCWT_HOURS.lookupVenueMeta && TCWT_HOURS.lookupVenueMeta(w.slug)) || {
@@ -799,10 +805,17 @@ resize();
 <script src="/js/venue-hours-data.js" defer></script>
 <script src="/js/hours.js" defer></script>
 <script src="/js/open-this-week.js" defer></script>
+<script src="/js/wine-styles-data.js" defer></script>
+<script src="/js/wine-styles.js" defer></script>
 <script>
+window.wineStyleFilter = 'all';
 document.addEventListener('tcwt:open-day', function(e){
   window.otwDayIndex = e.detail.day;
   window.otwOnlyOpen = !!e.detail.onlyOpen;
+  if (typeof draw === 'function') draw();
+});
+document.addEventListener('tcwt:wine-style', function(e){
+  window.wineStyleFilter = (e.detail && e.detail.style) || 'all';
   if (typeof draw === 'function') draw();
 });
 </script>

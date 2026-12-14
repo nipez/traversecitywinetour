@@ -77,7 +77,40 @@
           "hours": "Sun–Wed 10am–7pm · Thu–Sat 10am–9pm"
         }
       ],
-      "holidayClosures": []
+      "holidayClosures": [],
+      "wineStyles": [
+        "dry-riesling",
+        "semi-dry-riesling",
+        "ice-dessert",
+        "rose",
+        "reds"
+      ],
+      "wineStyleSource": "https://shop.cgtwines.com/search?q=riesling",
+      "wineStyleNotes": {
+        "dry-riesling": [
+          "Dry Riesling"
+        ],
+        "semi-dry-riesling": [
+          "Semidry Riesling"
+        ],
+        "ice-dessert": [
+          "Late Harvest Riesling",
+          "Riesling Ice Wine"
+        ],
+        "rose": [
+          "Vin Gris Rosé"
+        ],
+        "reds": [
+          "Gamay Noir Reserve"
+        ]
+      },
+      "wineStyleSources": [
+        "https://shop.cgtwines.com/products/dry-riesling",
+        "https://shop.cgtwines.com/products/semidry-riesling",
+        "https://shop.cgtwines.com/products/late-harvest-riesling",
+        "https://shop.cgtwines.com/search?q=riesling",
+        "https://www.cgtwines.com/"
+      ]
     },
     {
       "name": "Black Star Farms",
@@ -147,7 +180,24 @@
           "hours": "Sun–Thu 11am–5:30pm · Fri–Sat 11am–6pm"
         }
       ],
-      "holidayClosures": []
+      "holidayClosures": [],
+      "wineStyles": [
+        "dry-riesling",
+        "semi-dry-riesling"
+      ],
+      "wineStyleSource": "https://blackstarfarms.com/?s=riesling",
+      "wineStyleNotes": {
+        "dry-riesling": [
+          "Arcturos Dry Riesling"
+        ],
+        "semi-dry-riesling": [
+          "Arcturos Semi-Dry Riesling"
+        ]
+      },
+      "wineStyleSources": [
+        "https://blackstarfarms.com/?s=riesling",
+        "https://blackstarfarms.com/shop/"
+      ]
     },
     {
       "name": "Peninsula Cellars",
@@ -246,6 +296,37 @@
           "monthDay": "12-31",
           "hours": "Daily 10am–3pm"
         }
+      ],
+      "wineStyles": [
+        "dry-riesling",
+        "semi-dry-riesling",
+        "ice-dessert",
+        "reds",
+        "cider"
+      ],
+      "wineStyleSource": "https://www.peninsulacellars.com/peninsula-cellars-wines/",
+      "wineStyleNotes": {
+        "dry-riesling": [
+          "2023 Dry Riesling"
+        ],
+        "semi-dry-riesling": [
+          "2021 Semidry Riesling"
+        ],
+        "ice-dessert": [
+          "Late Harvest Riesling"
+        ],
+        "reds": [
+          "Pinot Noir Reserve",
+          "Cabernet Franc Reserve"
+        ],
+        "cider": [
+          "Kingston Black hard cider"
+        ]
+      },
+      "wineStyleSources": [
+        "https://www.peninsulacellars.com/peninsula-cellars-wines/",
+        "https://www.peninsulacellars.com/peninsula-cellars-wines/2023-dry-riesling/",
+        "https://www.peninsulacellars.com/peninsula-cellars-wines/2021-semidry-riesling/"
       ]
     },
     {
@@ -315,7 +396,50 @@
           "hours": "Daily 11am–5pm"
         }
       ],
-      "holidayClosures": []
+      "holidayClosures": [],
+      "wineStyles": [
+        "dry-riesling",
+        "semi-dry-riesling",
+        "sparkling",
+        "ice-dessert",
+        "rose",
+        "reds",
+        "cider"
+      ],
+      "wineStyleSource": "https://www.chateauchantal.com/wp-content/uploads/2026/06/Tasting-Room-Menu-2026.pdf",
+      "wineStyleNotes": {
+        "dry-riesling": [
+          "Reserve Riesling"
+        ],
+        "semi-dry-riesling": [
+          "Semi Dry Riesling"
+        ],
+        "sparkling": [
+          "Tonight",
+          "Celebrate",
+          "Spark",
+          "Bubbly Cherry"
+        ],
+        "ice-dessert": [
+          "Late Harvest Riesling",
+          "Estate Ice Wine",
+          "Cabernet Franc Ice Wine"
+        ],
+        "rose": [
+          "Dry Rosé"
+        ],
+        "reds": [
+          "Pinot Noir",
+          "Cabernet Franc Reserve"
+        ],
+        "cider": [
+          "Naughty Cherry cider"
+        ]
+      },
+      "wineStyleSources": [
+        "https://www.chateauchantal.com/wp-content/uploads/2026/06/Tasting-Room-Menu-2026.pdf",
+        "https://www.chateauchantal.com/wp-content/uploads/2026/01/Tasting-Room-Menu-2026.pdf"
+      ]
     },
     {
       "name": "Brys Estate Vineyard & Winery",
@@ -518,6 +642,20 @@
           "monthDay": "01-01",
           "hours": "Daily 12–4pm"
         }
+      ],
+      "wineStyles": [
+        "reds"
+      ],
+      "wineStyleSource": "https://www.bowersharbor.com/",
+      "wineStyleNotes": {
+        "reds": [
+          "Pinot Noir",
+          "Merlot",
+          "Cabernet Franc"
+        ]
+      },
+      "wineStyleSources": [
+        "https://www.bowersharbor.com/"
       ]
     },
     {
@@ -651,7 +789,24 @@
           "hours": "Daily 9am–5pm"
         }
       ],
-      "holidayClosures": []
+      "holidayClosures": [],
+      "wineStyles": [
+        "sparkling",
+        "rose"
+      ],
+      "wineStyleSource": "https://www.marivineyards.com/visit/",
+      "wineStyleNotes": {
+        "sparkling": [
+          "Simplicissimus Sparkling Riesling"
+        ],
+        "rose": [
+          "Rosé"
+        ]
+      },
+      "wineStyleSources": [
+        "https://www.marivineyards.com/wp-content/uploads/2026/02/Mari-Vineyards-Event-Booklet-2025.pdf",
+        "https://www.marivineyards.com/visit/"
+      ]
     },
     {
       "name": "Bonobo Winery",
@@ -775,7 +930,42 @@
           "hours": "Sun–Mon 12–6pm · Tue–Sat 12–7pm"
         }
       ],
-      "holidayClosures": []
+      "holidayClosures": [],
+      "wineStyles": [
+        "dry-riesling",
+        "semi-dry-riesling",
+        "sparkling",
+        "ice-dessert",
+        "cider",
+        "reds"
+      ],
+      "wineStyleSource": "https://www.leftfootcharley.com/wine-cider/media-and-wholesale/",
+      "wineStyleNotes": {
+        "dry-riesling": [
+          "Dry Riesling"
+        ],
+        "semi-dry-riesling": [
+          "2023 Longcore Riesling"
+        ],
+        "sparkling": [
+          "Sparkling Gitali",
+          "IV Sparkling Pinot Blanc"
+        ],
+        "ice-dessert": [
+          "Late Harvest Riesling"
+        ],
+        "cider": [
+          "Hard cider"
+        ],
+        "reds": [
+          "Blaufränkisch"
+        ]
+      },
+      "wineStyleSources": [
+        "https://www.leftfootcharley.com/wine-cider/media-and-wholesale/",
+        "https://www.leftfootcharley.com/wp-content/uploads/2024/12/2023-Longcore-Riesling.pdf",
+        "https://www.leftfootcharley.com/"
+      ]
     },
     {
       "name": "L. Mawby",
@@ -862,6 +1052,22 @@
           "id": "easter",
           "name": "Easter"
         }
+      ],
+      "wineStyles": [
+        "sparkling"
+      ],
+      "wineStyleSource": "https://mawby.wine/",
+      "wineStyleNotes": {
+        "sparkling": [
+          "Talismøn Brut Estate Cuvée",
+          "Sex Brut Rosé",
+          "Blanc Brut"
+        ]
+      },
+      "wineStyleSources": [
+        "https://mawby.wine/",
+        "https://mawby.wine/discover-mawby-sparkling-wines",
+        "https://mawby.wine/winemaking"
       ]
     },
     {
@@ -1020,6 +1226,23 @@
           "monthDay": "12-30",
           "hours": "Daily 12–5pm"
         }
+      ],
+      "wineStyles": [
+        "dry-riesling",
+        "ice-dessert"
+      ],
+      "wineStyleSource": "https://www.goodharbor.com/blog/what-is-riesling",
+      "wineStyleNotes": {
+        "dry-riesling": [
+          "Dry Riesling"
+        ],
+        "ice-dessert": [
+          "Late Harvest Riesling"
+        ]
+      },
+      "wineStyleSources": [
+        "https://www.goodharbor.com/product/2022-dry-riesling",
+        "https://www.goodharbor.com/blog/what-is-riesling"
       ]
     },
     {
@@ -1081,7 +1304,40 @@
           "hours": "Sun–Thu 12–5pm · Fri–Sat 12–6pm"
         }
       ],
-      "holidayClosures": []
+      "holidayClosures": [],
+      "wineStyles": [
+        "dry-riesling",
+        "semi-dry-riesling",
+        "ice-dessert",
+        "sparkling",
+        "cider"
+      ],
+      "wineStyleSource": "https://fortyfivenorth.com/menu/",
+      "wineStyleNotes": {
+        "dry-riesling": [
+          "2024 Dry Riesling"
+        ],
+        "semi-dry-riesling": [
+          "2023 Medium Sweet Riesling"
+        ],
+        "ice-dessert": [
+          "2024 Select Harvest Riesling",
+          "Northpor+ dessert wine"
+        ],
+        "sparkling": [
+          "Sparkling Fruit"
+        ],
+        "cider": [
+          "Fresh Coast",
+          "Singletrack",
+          "Oakayzie",
+          "45 RPM"
+        ]
+      },
+      "wineStyleSources": [
+        "https://fortyfivenorth.com/menu/",
+        "https://fortyfivenorth.com/ciders/"
+      ]
     },
     {
       "name": "Shady Lane Cellars",
@@ -1187,6 +1443,22 @@
           "through": "01-01",
           "name": "Dec 24–Jan 1"
         }
+      ],
+      "wineStyles": [
+        "sparkling",
+        "reds"
+      ],
+      "wineStyleSource": "https://shadylanecellars.com/faq/",
+      "wineStyleNotes": {
+        "sparkling": [
+          "Sparkling Riesling"
+        ],
+        "reds": [
+          "Blaufränkisch"
+        ]
+      },
+      "wineStyleSources": [
+        "https://shadylanecellars.com/faq/"
       ]
     },
     {
@@ -1537,6 +1809,18 @@
           "monthDay": "12-31",
           "hours": "Daily 12–3pm"
         }
+      ],
+      "wineStyles": [
+        "reds"
+      ],
+      "wineStyleSource": "https://www.verterrawinery.com/",
+      "wineStyleNotes": {
+        "reds": [
+          "Pinot Noir"
+        ]
+      },
+      "wineStyleSources": [
+        "https://www.verterrawinery.com/"
       ]
     },
     {
@@ -1570,7 +1854,43 @@
           "hours": "Sun–Thu 11am–6pm · Fri–Sat 11am–7pm"
         }
       ],
-      "holidayClosures": []
+      "holidayClosures": [],
+      "wineStyles": [
+        "dry-riesling",
+        "semi-dry-riesling",
+        "ice-dessert",
+        "rose",
+        "reds",
+        "cider"
+      ],
+      "wineStyleSource": "https://www.hawthornevineyards.com/",
+      "wineStyleNotes": {
+        "dry-riesling": [
+          "Dry Riesling"
+        ],
+        "semi-dry-riesling": [
+          "Medium Dry Riesling"
+        ],
+        "ice-dessert": [
+          "Select Harvest Riesling",
+          "Ice Wine"
+        ],
+        "rose": [
+          "Rosé"
+        ],
+        "reds": [
+          "Pinot Noir",
+          "Merlot / Cab Franc",
+          "Lemberger"
+        ],
+        "cider": [
+          "Splendid Cider"
+        ]
+      },
+      "wineStyleSources": [
+        "https://www.hawthornevineyards.com/",
+        "https://www.hawthornevineyards.com/shop/"
+      ]
     },
     {
       "name": "Tabone Vineyards",
@@ -1638,6 +1958,36 @@
           "name": "New Year's Day",
           "monthDay": "01-01"
         }
+      ],
+      "wineStyles": [
+        "dry-riesling",
+        "semi-dry-riesling",
+        "sparkling",
+        "rose",
+        "ice-dessert"
+      ],
+      "wineStyleSource": "https://tabonevineyards.com/our-wines/",
+      "wineStyleNotes": {
+        "dry-riesling": [
+          "2021 Estate Dry Riesling"
+        ],
+        "semi-dry-riesling": [
+          "2020 Estate Semi-Sweet Riesling",
+          "2022 Estate Riesling"
+        ],
+        "sparkling": [
+          "2023 Renell Sparkling Rosé of Pinot Meunier",
+          "2022 Bubbly Chardonnay"
+        ],
+        "rose": [
+          "2022 Rosé of Pinot Meunier"
+        ],
+        "ice-dessert": [
+          "2021 Estate Sweet Harvest Riesling"
+        ]
+      },
+      "wineStyleSources": [
+        "https://tabonevineyards.com/our-wines/"
       ]
     },
     {
@@ -1930,7 +2280,20 @@
           "hours": "Daily 12–3pm"
         }
       ],
-      "hoursNote": "Dec 21–31 open daily 12–5pm (including Tue/Wed); New Year's Eve 12–3pm."
+      "hoursNote": "Dec 21–31 open daily 12–5pm (including Tue/Wed); New Year's Eve 12–3pm.",
+      "wineStyles": [
+        "sparkling"
+      ],
+      "wineStyleSource": "https://www.chateaufontaine.com/",
+      "wineStyleNotes": {
+        "sparkling": [
+          "Cows on the Beach",
+          "Boutain"
+        ]
+      },
+      "wineStyleSources": [
+        "https://www.chateaufontaine.com/"
+      ]
     },
     {
       "name": "Raftshol Vineyards",
