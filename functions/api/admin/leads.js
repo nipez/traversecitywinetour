@@ -1,4 +1,5 @@
-import { isAllowedOrigin, jsonResponse, timingSafeEqual } from "../../_shared/leads.js";
+import { authorizeAdmin } from "../../_shared/admin-auth.js";
+import { isAllowedOrigin, jsonResponse } from "../../_shared/leads.js";
 import {
   buildLeadWhere,
   leadsToCsv,
@@ -16,7 +17,7 @@ export async function onRequestGet(context) {
   if (!isAllowedOrigin(request)) {
     return jsonResponse({ error: "Forbidden" }, 403);
   }
-  if (!authorize(request, env)) {
+  if (!authorizeAdmin(request, env)) {
     return jsonResponse({ error: "Unauthorized" }, 401, corsHeaders(request));
   }
   if (!env.DB) {
@@ -111,7 +112,7 @@ export async function onRequestPatch(context) {
   if (!isAllowedOrigin(request)) {
     return jsonResponse({ error: "Forbidden" }, 403);
   }
-  if (!authorize(request, env)) {
+  if (!authorizeAdmin(request, env)) {
     return jsonResponse({ error: "Unauthorized" }, 401, corsHeaders(request));
   }
   if (!env.DB) {
@@ -174,14 +175,6 @@ export async function onRequestOptions(context) {
     return jsonResponse({ error: "Forbidden" }, 403);
   }
   return new Response(null, { status: 204, headers: corsHeaders(context.request) });
-}
-
-function authorize(request, env) {
-  const expected = env.ADMIN_TOKEN;
-  if (!expected) return false;
-  const header = request.headers.get("Authorization") || "";
-  const token = header.startsWith("Bearer ") ? header.slice(7) : header;
-  return timingSafeEqual(token, expected);
 }
 
 function mapLead(row) {

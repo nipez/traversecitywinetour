@@ -25,13 +25,14 @@ npm run db:migrate:local
 npm run dev
 ```
 
-`wrangler pages dev` serves the site and `/api/leads`. Open the printed URL, then review submissions at `/admin/leads` with the token from `.dev.vars`.
+`wrangler pages dev` serves the site and `/api/leads`. Open the printed URL, then review submissions at `/admin/leads` with the token from `.dev.vars`. `/admin` and `/admin/` redirect to `/admin/leads`.
 
 The production D1 database is `tcwinetour-leads`. After connecting this repo to the `tcwinetours` Pages project, bind that database as `DB` and set:
 
 ```bash
 npx wrangler pages secret put ADMIN_TOKEN
 npx wrangler pages secret put RESEND_API_KEY
+npx wrangler pages secret put DIGEST_TOKEN
 ```
 
 Also set (Pages dashboard env vars, or secrets if you prefer):
@@ -39,11 +40,23 @@ Also set (Pages dashboard env vars, or secrets if you prefer):
 | Variable | Required | Purpose |
 |---|---|---|
 | `ADMIN_TOKEN` | yes | Bearer token for `/admin/leads` and `/api/admin/leads` |
-| `RESEND_API_KEY` | yes (for email) | Resend API key — operator notify + submitter confirmation on each new lead insert |
+| `DIGEST_TOKEN` | no | Bearer token for `POST /api/admin/digest` (falls back to `ADMIN_TOKEN` if unset) |
+| `RESEND_API_KEY` | yes (for email) | Resend API key — operator notify, submitter confirmation, and daily new-lead digest |
 | `NOTIFY_EMAIL` | no | Operator inbox (default `nickperez@gmail.com`); also Reply-To on confirmation emails |
-| `NOTIFY_FROM_EMAIL` | no | Defaults to `Traverse City Wine Tour <onboarding@resend.dev>` |
-| `PUBLIC_SITE_URL` | no | Canonical site used in confirmation email links (default `https://traversecitywinetour.com`) |
+| `NOTIFY_FROM_EMAIL` | no | Defaults to `Traverse City Wine Tour <leads@elementlongevity.com>` (verified Resend sender) |
+| `PUBLIC_SITE_URL` | no | Canonical site used in confirmation/digest/admin links (default `https://traversecitywinetour.com`) |
 | `NOTIFY_WEBHOOK_URL` | no | Optional POST webhook fallback if email is unavailable |
+
+### Daily new-lead digest
+
+Pages Functions have no cron, so `.github/workflows/lead-digest.yml` POSTs `/api/admin/digest` daily at **13:00 UTC** (~8:00 AM America/Detroit in EST). The endpoint emails `NOTIFY_EMAIL` a list of every lead still in status `new` (or sends nothing when the list is empty). Use `?dry_run=1` to return the would-be email as JSON without sending.
+
+GitHub repo secrets for the workflow:
+
+| Secret | Value |
+|---|---|
+| `DIGEST_URL` | `https://traversecitywinetour.com` |
+| `DIGEST_TOKEN` | Same value as the Pages `DIGEST_TOKEN` (or `ADMIN_TOKEN` if you did not set a dedicated digest token) |
 
 Apply D1 migrations after deploy (or whenever a new file lands under `migrations/`). Production has no `d1_migrations` table (older files were applied with `wrangler d1 execute --file`), so apply each new SQL file individually:
 
@@ -73,6 +86,7 @@ Operator notify and submitter confirmation are best-effort: a failed or missing 
 - `js/tour-cost-ranges.js` — editable planning dollar bands for the group cost estimator
 - `js/tour-cost-estimator.js` — “What will our wine tour cost?” UI (mounts on `[data-cost-estimator]`)
 - `functions/api/leads.js` — Pages Function that writes leads to D1, best-effort emails Nick, and confirms to the submitter
+- `functions/api/admin/digest.js` — token-gated daily digest of leads still marked `new` (called by GitHub Actions)
 - `functions/_shared/notify.js` — Resend + optional webhook operator notify
 - `functions/_shared/confirm.js` — Resend submitter confirmation (type-specific copy; Reply-To = `NOTIFY_EMAIL`)
 - `admin/leads.html` — token-gated lead pipeline (status/notes, confirmation status, filters, detail, CSV; not in the sitemap)

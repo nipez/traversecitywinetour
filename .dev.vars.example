@@ -2,21 +2,26 @@
 # In production (Cloudflare Pages → tcwinetours → Settings → Environment variables / Secrets):
 #   npx wrangler pages secret put ADMIN_TOKEN
 #   npx wrangler pages secret put RESEND_API_KEY
+#   npx wrangler pages secret put DIGEST_TOKEN   # optional; falls back to ADMIN_TOKEN
 # Plain vars can also be set in the Pages dashboard: NOTIFY_EMAIL, NOTIFY_FROM_EMAIL, NOTIFY_WEBHOOK_URL, PUBLIC_SITE_URL
 
 ADMIN_TOKEN=change-me-in-production
 
-# Resend API key (required for operator notify + submitter confirmation emails)
+# Optional dedicated token for POST /api/admin/digest (GitHub Actions).
+# If unset, the digest endpoint accepts ADMIN_TOKEN instead.
+# DIGEST_TOKEN=change-me-digest-only
+
+# Resend API key (required for operator notify + submitter confirmation + digest emails)
 RESEND_API_KEY=
 
 # Operator inbox (defaults to nickperez@gmail.com if unset).
 # Also used as Reply-To on submitter confirmation emails so customer replies reach the business.
 NOTIFY_EMAIL=nickperez@gmail.com
 
-# From address — Resend onboarding domain works until a verified sender exists
-NOTIFY_FROM_EMAIL=Traverse City Wine Tour <onboarding@resend.dev>
+# From address — verified Resend sender (required for delivering to anyone but the account owner)
+NOTIFY_FROM_EMAIL=Traverse City Wine Tour <leads@elementlongevity.com>
 
-# Optional canonical site URL used in confirmation email links (defaults to https://traversecitywinetour.com)
+# Optional canonical site URL used in confirmation/digest email links (defaults to https://traversecitywinetour.com)
 # PUBLIC_SITE_URL=https://traversecitywinetour.com
 
 # Optional webhook fallback (Slack/Make/etc.) if you also want a non-email ping
