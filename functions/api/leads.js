@@ -135,10 +135,16 @@ export async function onRequest(context) {
   return jsonResponse({ error: "Method not allowed" }, 405, corsHeaders(context.request));
 }
 
+function publicOrigin(env, request) {
+  const fromEnv = (env.PUBLIC_SITE_URL || "").trim().replace(/\/$/, "");
+  if (fromEnv) return fromEnv;
+  return new URL(request.url).origin;
+}
+
 async function notifyLeadBestEffort(env, request, lead) {
   try {
-    const origin = new URL(request.url).origin;
-    const adminUrl = `${origin}/admin/leads`;
+    // Prefer PUBLIC_SITE_URL so preview/pages.dev origins don't ship broken admin links.
+    const adminUrl = `${publicOrigin(env, request)}/admin/leads`;
     const result = await notifyOperator(env, formatLeadNotify(lead, adminUrl));
     const notifiedAt =
       result.emailed || result.webhooked

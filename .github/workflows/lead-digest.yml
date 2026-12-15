@@ -1,0 +1,60 @@
+# Daily digest of leads still marked `new`.
+# Calls the token-protected Pages Function (Pages has no cron).
+# Schedule: 13:00 UTC ≈ 8:00 AM America/Detroit (EST); 9:00 AM during EDT.
+name: Daily new-lead digest
+
+on:
+  schedule:
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run — return would-be email JSON without sending"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    name: Send new-lead digest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call /api/admin/digest
+        env:
+          DIGEST_URL: ${{ secrets.DIGEST_URL }}
+          DIGEST_TOKEN: ${{ secrets.DIGEST_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${DIGEST_URL:-}" ] || [ -z "${DIGEST_TOKEN:-}" ]; then
+            echo "Missing DIGEST_URL and/or DIGEST_TOKEN repo secrets."
+            echo "Set DIGEST_URL to https://traversecitywinetour.com"
+            echo "Set DIGEST_TOKEN to the same value as the Pages DIGEST_TOKEN (or ADMIN_TOKEN)."
+            exit 1
+          fi
+          base="${DIGEST_URL%/}"
+          url="${base}/api/admin/digest"
+          if [ "${DRY_RUN}" = "true" ]; then
+            url="${url}?dry_run=1"
+            echo "Dry run: GET-equivalent POST ${url}"
+          else
+            echo "POST ${url}"
+          fi
+          # Do not echo the token. Capture body for the Actions log.
+          response="$(curl -sS -X POST \
+            -H "Authorization: Bearer ${DIGEST_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -w "\n%{http_code}" \
+            "${url}")"
+          http_code="$(echo "${response}" | tail -n1)"
+          body="$(echo "${response}" | sed '$d')"
+          echo "HTTP ${http_code}"
+          echo "${body}"
+          if [ "${http_code}" != "200" ]; then
+            echo "Digest endpoint returned ${http_code}"
+            exit 1
+          fi

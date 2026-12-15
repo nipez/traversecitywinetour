@@ -5,7 +5,7 @@
 
 import { escapeHtml } from "./notify.js";
 
-const DEFAULT_FROM = "Traverse City Wine Tour <onboarding@resend.dev>";
+const DEFAULT_FROM = "Traverse City Wine Tour <leads@elementlongevity.com>";
 const DEFAULT_SITE = "https://traversecitywinetour.com";
 const DEFAULT_REPLY_TO = "nickperez@gmail.com";
 
