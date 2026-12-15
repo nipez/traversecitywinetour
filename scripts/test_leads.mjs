@@ -62,6 +62,30 @@ const lodging = parseLeadBody(JSON.stringify({
 assert.equal(lodging.lead.payload.property_name, "Bay Inn");
 assert.equal(lodging.lead.payload.notes, "lake view");
 
+const wineWeekend = parseLeadBody(JSON.stringify({
+  type: "lodging",
+  email: "guest@example.com",
+  name: "Sam",
+  consent: true,
+  payload: {
+    intent: "wine_weekend",
+    property_name: "Chateau Chantal Bed & Breakfast",
+    location: "Old Mission Peninsula",
+    property_type: "bb",
+    tier: "inquiry",
+    preferred_date: "mid-September",
+    party_size: "2",
+    itinerary: "1. Chateau Chantal",
+    itinerary_stops: "chateau-chantal",
+    planner_url: "https://traversecitywinetour.com/plan-your-day?stops=chateau-chantal",
+    notes: "Anniversary trip",
+  },
+}));
+assert.equal(wineWeekend.lead.payload.intent, "wine_weekend");
+assert.equal(wineWeekend.lead.payload.property_name, "Chateau Chantal Bed & Breakfast");
+assert.equal(wineWeekend.lead.payload.itinerary_stops, "chateau-chantal");
+assert.equal(wineWeekend.lead.payload.planner_url.includes("plan-your-day"), true);
+
 const tour = parseLeadBody(JSON.stringify({
   type: "tour",
   email: "guest@example.com",
@@ -913,6 +937,74 @@ assert.match(giftNotify.text, /Source page: \/gift-a-wine-tour/);
   assert.match(operatorConfirm.text, /Magic Shuttle Bus/);
   assert.match(operatorConfirm.text, /Claim this listing/);
   assert.match(operatorConfirm.text, /tour-companies\/magic-shuttle-bus\//);
+}
+
+{
+  const weekendConfirm = formatLeadConfirmation({
+    type: "lodging",
+    email: "guest@example.com",
+    name: "Sam",
+    payload: {
+      intent: "wine_weekend",
+      property_name: "The Inn at Black Star Farms",
+      location: "Leelanau Peninsula",
+      preferred_date: "October weekend",
+      party_size: "2",
+      itinerary: "Black Star Farms → L. Mawby",
+      itinerary_stops: "black-star-farms,l-mawby",
+    },
+  });
+  assert.match(weekendConfirm.subject, /wine weekend request/i);
+  assert.match(weekendConfirm.text, /Preferred stay: The Inn at Black Star Farms/);
+  assert.match(weekendConfirm.text, /My Day stops: Black Star Farms → L\. Mawby/);
+  assert.ok(!/My Day stops: black-star-farms,l-mawby/.test(weekendConfirm.text));
+  assert.match(weekendConfirm.html, /where-to-stay/);
+
+  const weekendFallback = formatLeadConfirmation({
+    type: "lodging",
+    email: "guest2@example.com",
+    name: "Sam",
+    payload: {
+      intent: "wine_weekend",
+      property_name: "No preference yet",
+      location: "Other (specify in notes)",
+      itinerary_stops: "chateau-chantal",
+    },
+  });
+  assert.match(weekendFallback.text, /My Day stops: chateau-chantal/);
+
+  const listingConfirm = formatLeadConfirmation({
+    type: "lodging",
+    email: "host@example.com",
+    name: "Jane",
+    payload: {
+      property_name: "Bay Inn",
+      property_type: "bb",
+      location: "Old Mission Peninsula",
+      tier: "featured",
+    },
+  });
+  assert.match(listingConfirm.subject, /lodging listing request/i);
+  assert.match(listingConfirm.text, /asking to be listed/i);
+}
+
+{
+  const weekendNotify = formatLeadNotify(
+    {
+      id: "lead-ww-1",
+      type: "lodging",
+      email: "guest@example.com",
+      name: "Sam",
+      payload: {
+        intent: "wine_weekend",
+        property_name: "Chateau Chantal Bed & Breakfast",
+        location: "Old Mission Peninsula",
+      },
+    },
+    "https://example.com/admin/leads"
+  );
+  assert.match(weekendNotify.text, /Intent: wine_weekend/);
+  assert.match(weekendNotify.text, /Location: Old Mission Peninsula/);
 }
 
 assert.equal(

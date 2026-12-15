@@ -19,7 +19,22 @@ export const OPERATOR_LISTING_REQUEST_TYPES = new Set([
 
 export const PAYLOAD_FIELDS = {
   newsletter: [],
-  lodging: ["property_name", "website", "property_type", "location", "tier", "notes"],
+  // intent=wine_weekend is the visitor "Plan a wine weekend" CTA on
+  // /where-to-stay; listing requests omit intent (or use listing).
+  lodging: [
+    "property_name",
+    "website",
+    "property_type",
+    "location",
+    "tier",
+    "notes",
+    "intent",
+    "preferred_date",
+    "party_size",
+    "itinerary",
+    "itinerary_stops",
+    "planner_url",
+  ],
   bach_kit: ["bride_name", "weekend", "group_size", "vibe"],
   advertise: ["company", "budget", "message"],
   // topic + message required; business_name/website for listing requests;
@@ -158,9 +173,17 @@ export async function hashIp(ip) {
     .slice(0, 32);
 }
 
-function cleanText(value, max) {
+function cleanText(value, max, { preserveNewlines = false } = {}) {
   if (value == null) return "";
-  return String(value).replace(/\s+/g, " ").trim().slice(0, max);
+  const raw = String(value);
+  const normalized = preserveNewlines
+    ? raw
+        .replace(/\r\n/g, "\n")
+        .replace(/[^\S\n]+/g, " ")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim()
+    : raw.replace(/\s+/g, " ").trim();
+  return normalized.slice(0, max);
 }
 
 export function parseLeadBody(text) {
@@ -226,7 +249,9 @@ export function parseLeadBody(text) {
       field === "event_details"
         ? MAX_NOTES
         : MAX_FIELD;
-    const value = cleanText(payloadIn[field] ?? raw[field], max);
+    const value = cleanText(payloadIn[field] ?? raw[field], max, {
+      preserveNewlines: field === "itinerary",
+    });
     if (value) payload[field] = value;
   }
 

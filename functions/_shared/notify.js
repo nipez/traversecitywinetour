@@ -11,7 +11,7 @@ const DEFAULT_FROM = "Traverse City Wine Tour <leads@elementlongevity.com>";
 
 const TYPE_LABELS = {
   newsletter: "Newsletter signup",
-  lodging: "Lodging listing request",
+  lodging: "Lodging request",
   bach_kit: "Bachelorette planning kit",
   advertise: "Advertise inquiry",
   contact: "Contact message",
@@ -122,7 +122,17 @@ export function formatLeadNotify(lead, adminUrl) {
   const label = TYPE_LABELS[lead.type] || lead.type;
   const payload = lead.payload && typeof lead.payload === "object" ? lead.payload : {};
   // Prefer human-readable order for contact + tour/itinerary leads.
+  // Human labels for lodging fields that otherwise look like raw keys.
+  const fieldLabels = {
+    intent: "Intent",
+    location: "Location",
+  };
   const orderedKeys = [
+    "intent",
+    "property_name",
+    "property_type",
+    "location",
+    "tier",
     "topic",
     "message",
     "business_name",
@@ -168,12 +178,14 @@ export function formatLeadNotify(lead, adminUrl) {
   const payloadLines = [];
   for (const key of orderedKeys) {
     if (payload[key] == null || String(payload[key]).trim() === "") continue;
-    payloadLines.push(`${key}: ${payload[key]}`);
+    const label = fieldLabels[key] || key;
+    payloadLines.push(`${label}: ${payload[key]}`);
     seen.add(key);
   }
   for (const [k, v] of Object.entries(payload)) {
     if (seen.has(k) || v == null || String(v).trim() === "") continue;
-    payloadLines.push(`${k}: ${v}`);
+    const label = fieldLabels[k] || k;
+    payloadLines.push(`${label}: ${v}`);
   }
 
   const lines = [
@@ -203,6 +215,11 @@ export function formatLeadNotify(lead, adminUrl) {
   } else if (lead.type === "operator_listing" && (company || requestType)) {
     const detail = [company, requestType].filter(Boolean).join(" · ");
     subject = `${label} (${detail}): ${lead.email}`;
+  } else if (lead.type === "lodging" && String(payload.intent || "").trim() === "wine_weekend") {
+    const stay = payload.property_name ? String(payload.property_name).trim() : "";
+    subject = stay
+      ? `Wine weekend plan (${stay}): ${lead.email}`
+      : `Wine weekend plan: ${lead.email}`;
   }
 
   return {

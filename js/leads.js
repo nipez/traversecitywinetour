@@ -221,7 +221,9 @@
       .tour-quote-form .form-group.full { grid-column:1 / -1; }
       .tour-quote-form label { display:block; font-size:0.72rem; font-weight:600; letter-spacing:0.04em; margin-bottom:5px; color:#3A3330; }
       .tour-quote-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+      .tour-quote-form select,
       .tour-quote-form textarea { width:100%; padding:10px 12px; border:1px solid rgba(74,14,27,0.15); border-radius:6px; font:inherit; font-size:0.9rem; background:#fff; color:#3A3330; }
+      .tour-quote-form select { cursor:pointer; }
       .tour-quote-form input[type="checkbox"] { width:auto; min-width:16px; margin-top:3px; accent-color:#4A0E1B; }
       .tour-quote-form textarea { min-height:72px; resize:vertical; }
       .tour-quote-form .form-submit { width:100%; margin-top:4px; padding:12px 20px; background:#4A0E1B; color:#F5F0E8; border:none; border-radius:6px; font-family:'Outfit',sans-serif; font-size:0.82rem; font-weight:600; letter-spacing:0.04em; cursor:pointer; }
@@ -482,6 +484,8 @@
   // Used by js/tour-cost-estimator.js and data-tour-quote triggers.
   window.openTourQuoteModal = openTourQuoteModal;
   window.closeTourQuoteModal = closeTourQuoteModal;
+  // Used by js/lodging-finder.js for the wine-weekend lodging modal.
+  window.TCWT_wireLeadForm = wireLeadForm;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

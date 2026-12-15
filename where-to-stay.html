@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Where to Stay for Wine Tours | TC Inns &amp; Hotels</title>
-<meta name="description" content="Best places to stay for Traverse City wine tours: vineyard inns like Chateau Chantal and Black Star Farms, downtown hotels, and tips for pairing lodging with tasting days.">
+<title>Michigan Wineries with Lodging | Traverse City Winery Inns &amp; Hotels</title>
+<meta name="description" content="Find Traverse City wineries with lodging on Old Mission and Leelanau — Chateau Chantal, The Inn at Chateau Grand Traverse, Black Star Farms — plus hotels near the wine trails.">
 <link rel="canonical" href="https://traversecitywinetour.com/where-to-stay">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -20,15 +20,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Where to Stay for Wine Tours | TC Inns &amp; Hotels">
-<meta property="og:description" content="Best places to stay for Traverse City wine tours: vineyard inns like Chateau Chantal and Black Star Farms, downtown hotels, and tips for pairing lodging with tasting days.">
+<meta property="og:title" content="Michigan Wineries with Lodging | Traverse City Winery Inns &amp; Hotels">
+<meta property="og:description" content="Find Traverse City wineries with lodging on Old Mission and Leelanau — vineyard inns, B&amp;Bs, and hotels near the wine trails.">
 <meta property="og:url" content="https://traversecitywinetour.com/where-to-stay">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Where to Stay for Wine Tours | TC Inns &amp; Hotels">
-<meta name="twitter:description" content="Best places to stay for Traverse City wine tours: vineyard inns like Chateau Chantal and Black Star Farms, downtown hotels, and tips for pairing lodging with tasting days.">
+<meta name="twitter:title" content="Michigan Wineries with Lodging | Traverse City Winery Inns &amp; Hotels">
+<meta name="twitter:description" content="Find Traverse City wineries with lodging on Old Mission and Leelanau — vineyard inns, B&amp;Bs, and hotels near the wine trails.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -277,6 +278,88 @@ footer { background: var(--charcoal); padding: 60px 0 0; }
   .list-inner { padding: 0 20px; }
 }
 
+
+/* ── STAY FINDER ── */
+.stay-intro { padding: 48px 0 24px; }
+.stay-intro-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+.stay-intro-actions .btn-burgundy, .stay-intro-actions .btn-outline-dark {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:14px 22px; border-radius:4px; font-family:'Outfit',sans-serif;
+  font-size:0.78rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+  text-decoration:none; cursor:pointer; border:1px solid transparent;
+}
+.btn-burgundy { background:var(--burgundy); color:var(--cream); border-color:var(--burgundy); }
+.btn-burgundy:hover { background:var(--wine); }
+.btn-outline-dark { background:transparent; color:var(--burgundy); border-color:rgba(74,14,27,0.25); }
+.btn-outline-dark:hover { border-color:var(--burgundy); }
+
+.stay-finder { padding: 20px 0 72px; scroll-margin-top: 100px; }
+.stay-filter-bar { display:flex; flex-direction:column; gap:12px; margin-bottom:24px; }
+.stay-filter-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.stay-finder-count { font-size:0.78rem; color:var(--text-light); margin-bottom:16px; }
+.stay-finder-layout { display:grid; grid-template-columns: minmax(0,1.05fr) minmax(280px,0.95fr); gap:28px; align-items:start; }
+.stay-map-wrap { position:sticky; top:100px; border-radius:12px; overflow:hidden; border:1px solid rgba(74,14,27,0.08); background:var(--cream); min-height:420px; }
+#stayFinderMap { height:420px; width:100%; }
+.stay-finder-grid { display:flex; flex-direction:column; gap:16px; min-width:0; }
+.stay-card { background:var(--white); border:1px solid rgba(74,14,27,0.08); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:16px; transition:border-color 0.25s, box-shadow 0.25s, transform 0.25s; }
+.stay-card:hover, .stay-card.is-selected { border-color:rgba(201,169,110,0.45); box-shadow:0 8px 28px rgba(74,14,27,0.08); }
+.stay-card-type { font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:6px; }
+.stay-card-name { font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--burgundy); font-weight:600; line-height:1.2; margin-bottom:8px; }
+.stay-card-summary { font-size:0.9rem; color:var(--text-light); line-height:1.65; }
+.stay-card-meta { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin-top:12px; }
+.stay-chip { font-size:0.65rem; letter-spacing:0.06em; text-transform:uppercase; font-weight:600; padding:5px 10px; border-radius:4px; background:var(--cream); color:var(--text-light); border:1px solid rgba(74,14,27,0.08); }
+.stay-chip-on { background:rgba(201,169,110,0.12); color:var(--burgundy); border-color:rgba(201,169,110,0.3); }
+.stay-card-address { font-size:0.75rem; color:var(--text-light); }
+.stay-card-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding-top:4px; }
+.stay-card-book, .stay-card-plan {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 16px; border-radius:4px; font-family:'Outfit',sans-serif;
+  font-size:0.7rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+  text-decoration:none; cursor:pointer; border:1px solid transparent;
+}
+.stay-card-book { background:var(--burgundy); color:var(--cream); }
+.stay-card-book:hover { background:var(--wine); }
+.stay-card-plan { background:transparent; color:var(--burgundy); border-color:rgba(74,14,27,0.2); }
+.stay-card-plan:hover { border-color:var(--burgundy); }
+.stay-card-winery { font-size:0.72rem; color:var(--burgundy); text-decoration:none; font-weight:500; }
+.stay-card-winery:hover { text-decoration:underline; }
+.stay-finder-empty, .stay-finder-error { font-size:0.9rem; color:var(--text-light); padding:24px; border:1px dashed rgba(74,14,27,0.15); border-radius:10px; }
+
+.stay-pin { position:relative; width:24px; height:24px; }
+.stay-pin .pin-tooltip { position:absolute; bottom:120%; left:50%; transform:translateX(-50%); background:var(--charcoal); color:var(--cream); padding:8px 10px; border-radius:6px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity 0.2s; z-index:5; }
+.stay-pin:hover .pin-tooltip { opacity:1; }
+.stay-pin .tt-name { font-size:0.72rem; font-weight:600; }
+.stay-pin .tt-sub { font-size:0.62rem; color:rgba(245,240,232,0.7); margin-top:2px; }
+.stay-pin-dot { width:14px; height:14px; border-radius:50%; margin:5px auto 0; border:2px solid var(--white); box-shadow:0 2px 8px rgba(44,36,32,0.25); }
+.stay-pin-dot.om { background:var(--burgundy); }
+.stay-pin-dot.ll { background:var(--green); }
+.stay-pin-dot.town { background:var(--gold); }
+.stay-pin-dot.active { transform:scale(1.25); }
+
+.stay-faq { padding:72px 0; background:var(--cream); border-top:1px solid rgba(74,14,27,0.06); }
+.stay-faq-list { max-width:900px; display:flex; flex-direction:column; gap:14px; }
+.stay-faq-item { background:var(--white); border:1px solid rgba(74,14,27,0.08); border-radius:10px; padding:20px 22px; }
+.stay-faq-item h3 { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--burgundy); margin-bottom:8px; }
+.stay-faq-item p { font-size:0.92rem; color:var(--text-light); line-height:1.7; }
+.stay-faq-item a { color:var(--burgundy); }
+
+.leaflet-control-zoom { border:none !important; box-shadow:0 2px 12px rgba(74,14,27,0.1) !important; border-radius:8px !important; overflow:hidden; }
+.leaflet-control-zoom a { background:var(--white) !important; color:var(--burgundy) !important; font-family:'Outfit',sans-serif !important; font-weight:600 !important; width:36px !important; height:36px !important; line-height:36px !important; font-size:16px !important; border:none !important; border-bottom:1px solid rgba(74,14,27,0.06) !important; }
+.leaflet-control-zoom a:hover { background:var(--burgundy) !important; color:var(--cream) !important; }
+.leaflet-control-attribution { font-size:0.6rem !important; }
+
+@media (max-width: 980px) {
+  .stay-finder-layout { grid-template-columns:1fr; }
+  .stay-map-wrap { position:static; order:-1; min-height:0; }
+  .stay-finder-grid { order:1; }
+}
+@media (max-width: 768px) {
+  #stayFinderMap { height:300px; }
+  .stay-map-wrap { min-height:0; }
+  .stay-card-actions { flex-direction:column; align-items:stretch; }
+  .stay-card-book, .stay-card-plan { width:100%; }
+}
+
 /* ============================================================
    ACCESSIBILITY: LARGER TEXT FOR 55+ READERS
    ============================================================ */
@@ -312,12 +395,15 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://traversecitywinetour.com/where-to-stay",
+      "@id": "https://traversecitywinetour.com/where-to-stay#webpage",
       "url": "https://traversecitywinetour.com/where-to-stay",
-      "name": "Where to Stay | Traverse City Wine Country",
-      "description": "Find hotels, vineyard B&Bs, and downtown inns for a Traverse City wine-country trip, including stays at Chateau Chantal and Black Star Farms.",
+      "name": "Michigan Wineries with Lodging | Traverse City Winery Inns & Hotels",
+      "description": "Find Traverse City wineries with lodging on Old Mission and Leelanau — vineyard inns, B&Bs, and hotels near the wine trails.",
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
+      },
+      "about": {
+        "@id": "https://traversecitywinetour.com/where-to-stay#lodging-list"
       }
     },
     {
@@ -335,6 +421,220 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "position": 2,
           "name": "Where to Stay",
           "item": "https://traversecitywinetour.com/where-to-stay"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://traversecitywinetour.com/where-to-stay#lodging-list",
+      "name": "Traverse City winery lodging and nearby hotels",
+      "numberOfItems": 8,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "LodgingBusiness",
+            "name": "Chateau Chantal Bed & Breakfast",
+            "url": "https://www.chateauchantal.com/stay/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "15900 Rue de Vin",
+              "addressLocality": "Traverse City",
+              "addressRegion": "MI",
+              "postalCode": "49686",
+              "addressCountry": "US"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 44.91964,
+              "longitude": -85.50202
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "LodgingBusiness",
+            "name": "The Inn at Chateau Grand Traverse",
+            "url": "https://cgtwines.com/stay/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "12239 Center Road",
+              "addressLocality": "Traverse City",
+              "addressRegion": "MI",
+              "postalCode": "49686",
+              "addressCountry": "US"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 44.86489,
+              "longitude": -85.52002
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "LodgingBusiness",
+            "name": "Brys Estate Guesthouse",
+            "url": "https://brysestate.com/visit_guesthouse/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "3309 Blue Water Road",
+              "addressLocality": "Traverse City",
+              "addressRegion": "MI",
+              "postalCode": "49686",
+              "addressCountry": "US"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 44.88659,
+              "longitude": -85.50987
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "LodgingBusiness",
+            "name": "The Inn at Black Star Farms",
+            "url": "https://blackstarfarms.com/inn/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "10844 E Revold Road",
+              "addressLocality": "Suttons Bay",
+              "addressRegion": "MI",
+              "postalCode": "49682",
+              "addressCountry": "US"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 44.93268,
+              "longitude": -85.6364
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "LodgingBusiness",
+            "name": "Old Mission Inn",
+            "url": "https://oldmissioninn.com/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "18599 Mission Road",
+              "addressLocality": "Traverse City",
+              "addressRegion": "MI",
+              "postalCode": "49686",
+              "addressCountry": "US"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 44.95904,
+              "longitude": -85.49114
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "LodgingBusiness",
+            "name": "Grand Traverse Resort and Spa",
+            "url": "https://www.grandtraverseresort.com/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "100 Grand Traverse Village Blvd",
+              "addressLocality": "Acme",
+              "addressRegion": "MI",
+              "postalCode": "49610",
+              "addressCountry": "US"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 44.77882,
+              "longitude": -85.48767
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "LodgingBusiness",
+            "name": "Park Place Hotel",
+            "url": "https://park-place-hotel.com/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "300 E State Street",
+              "addressLocality": "Traverse City",
+              "addressRegion": "MI",
+              "postalCode": "49684",
+              "addressCountry": "US"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 44.76253,
+              "longitude": -85.61781
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "LodgingBusiness",
+            "name": "The Homestead",
+            "url": "https://www.thehomesteadresort.com/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "1 Wood Ridge Road",
+              "addressLocality": "Glen Arbor",
+              "addressRegion": "MI",
+              "postalCode": "49636",
+              "addressCountry": "US"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 44.91346,
+              "longitude": -85.96435
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://traversecitywinetour.com/where-to-stay#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which Traverse City wineries have lodging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On Old Mission: Chateau Chantal, The Inn at Chateau Grand Traverse, and Brys Estate Guesthouse. On Leelanau: The Inn at Black Star Farms. Book on each property’s official site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a bed and breakfast at a Traverse City winery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Chateau Chantal runs a bed & breakfast on Old Mission, and Black Star Farms operates a bed & breakfast inn on its Suttons Bay estate. Chateau Grand Traverse also offers an adult-only inn on site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where should I stay for an Old Mission or Leelanau wine weekend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose an on-site winery inn if you want tastings at your door, Old Mission Inn for a peninsula base without a winery attached, or downtown / Acme hotels when you want both wine trails from one base. Use the filters above, then tap Plan a wine weekend on any stay — your My Day stops come along."
+          }
         }
       ]
     }
@@ -361,12 +661,58 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 <section class="page-hero">
   <div class="page-hero-bg" style="background-image: url('/vineyard.jpg');"></div>
   <div class="page-hero-content">
-    <div class="page-hero-tag">Accommodations</div>
-    <h1>Where to Stay for <em>Winery Tours</em></h1>
-    <p class="page-hero-desc">Vineyard inns, downtown hotels, and wine-country bases for Old Mission and Leelanau tasting days.</p>
+    <div class="page-hero-tag">Winery lodging</div>
+    <h1>Stay at a <em>Traverse City</em> Winery</h1>
+    <p class="page-hero-desc">On-site inns and B&amp;Bs on Old Mission and Leelanau, plus a few hotels near the wine trails.</p>
   </div>
 </section>
 <div class="breadcrumbs"><a href="/">Home</a><span>›</span><span class="current">Where to Stay</span></div>
+
+
+<!-- STAY INTRO -->
+<section class="stay-intro">
+  <div class="section-wrap">
+    <div class="section-head">
+      <span class="section-tag">Stay Finder</span>
+      <h2 class="section-title">Michigan wineries with <em>lodging</em></h2>
+      <p class="section-desc">Details come from each property&rsquo;s official website — book there for current rates and availability.</p>
+    </div>
+    <div class="stay-intro-actions">
+      <button type="button" class="btn-burgundy" id="planWineWeekendCta">Plan a wine weekend</button>
+      <a class="btn-outline-dark" href="#list-your-place">List your property</a>
+    </div>
+  </div>
+</section>
+
+<!-- STAY FINDER -->
+<section class="stay-finder" id="winery-stays">
+  <div class="section-wrap">
+    <div class="stay-filter-bar">
+      <div class="stay-filter-row" data-stay-filter-group="peninsula" role="group" aria-label="Filter by peninsula">
+        <span class="filter-label">Peninsula</span>
+        <button type="button" class="filter-btn active" data-stay-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-stay-filter="old-mission" aria-pressed="false">Old Mission</button>
+        <button type="button" class="filter-btn" data-stay-filter="leelanau" aria-pressed="false">Leelanau</button>
+        <button type="button" class="filter-btn" data-stay-filter="in-town" aria-pressed="false">In town</button>
+      </div>
+      <div class="stay-filter-row" data-stay-filter-group="type" role="group" aria-label="Filter by lodging type">
+        <span class="filter-label">Type</span>
+        <button type="button" class="filter-btn active" data-stay-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-stay-filter="winery_inn" aria-pressed="false">Winery inn</button>
+        <button type="button" class="filter-btn" data-stay-filter="trail_inn" aria-pressed="false">Inn / B&amp;B near the wine trail</button>
+        <button type="button" class="filter-btn" data-stay-filter="hotel_resort" aria-pressed="false">Hotel / resort</button>
+      </div>
+    </div>
+    <div class="stay-finder-count" id="stayFinderCount">Loading stays…</div>
+    <div class="stay-finder-layout">
+      <div class="stay-finder-grid" id="stayFinderGrid" aria-live="polite"></div>
+      <div class="stay-map-wrap" aria-label="Map of lodging near Traverse City wine trails">
+        <div id="stayFinderMap"></div>
+      </div>
+    </div>
+    <p class="stay-finder-empty" id="stayFinderEmpty" hidden>No stays match those filters. Try another peninsula or type.</p>
+  </div>
+</section>
 
 <!-- FEATURED LISTINGS -->
 <section class="featured-section">
@@ -581,6 +927,32 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         </div>
       </a>
 
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="stay-faq" id="stay-faq">
+  <div class="section-wrap">
+    <div class="section-head">
+      <span class="section-tag">FAQ</span>
+      <h2 class="section-title">Winery lodging <em>questions</em></h2>
+      <p class="section-desc">Short answers about the properties listed above.</p>
+    </div>
+    <div class="stay-faq-list">
+      <div class="stay-faq-item">
+        <h3>Which Traverse City wineries have lodging?</h3>
+        <p>On Old Mission: <a href="/wineries/chateau-chantal">Chateau Chantal</a>, <a href="/wineries/chateau-grand-traverse">The Inn at Chateau Grand Traverse</a>, and <a href="/wineries/brys-estate">Brys Estate Guesthouse</a>. On Leelanau: <a href="/wineries/black-star-farms">The Inn at Black Star Farms</a>. Book on each property&rsquo;s official site.</p>
+      </div>
+      <div class="stay-faq-item">
+        <h3>Is there a bed and breakfast at a Traverse City winery?</h3>
+        <p>Yes. Chateau Chantal runs a bed &amp; breakfast on Old Mission, and Black Star Farms operates a bed &amp; breakfast inn on its Suttons Bay estate. Chateau Grand Traverse also offers an adult-only inn on site.</p>
+      </div>
+      <div class="stay-faq-item">
+        <h3>Where should I stay for an Old Mission or Leelanau wine weekend?</h3>
+        <p>Choose an on-site winery inn if you want tastings at your door, Old Mission Inn for a peninsula base without a winery attached, or downtown / Acme hotels when you want both wine trails from one base. Use the filters above, then tap Plan a wine weekend on any stay — your My Day stops come along.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -801,15 +1173,13 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 </footer>
 
 <script>
-// Nav scroll
 const nav = document.getElementById('mainNav');
 window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 10); });
 
-// Filter
 function filterStay(type, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.filter-section .filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  document.querySelectorAll('.dir-card').forEach(card => {
+  document.querySelectorAll('#directoryGrid .dir-card').forEach(card => {
     if (type === 'all') {
       card.style.display = '';
     } else {
@@ -819,17 +1189,21 @@ function filterStay(type, btn) {
   });
 }
 
-// Scroll animations
 const obs = new IntersectionObserver(entries => {
   entries.forEach(x => {
     if (x.isIntersecting) { x.target.style.opacity = '1'; x.target.style.transform = 'translateY(0)'; }
   });
 }, { threshold: 0.08 });
-document.querySelectorAll('.featured-card, .dir-card, .tier-card').forEach(el => {
+document.querySelectorAll('.tier-card, .stay-faq-item, .featured-card, .dir-card').forEach(el => {
   el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
   obs.observe(el);
 });
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/js/map-basemap.js"></script>
+<script src="/js/winery-map-data.js"></script>
+<script src="/js/my-day.js" defer></script>
 <script src="/js/leads.js" defer></script>
+<script src="/js/lodging-finder.js" defer></script>
 </body>
 </html>
