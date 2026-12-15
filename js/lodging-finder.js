@@ -1,13 +1,13 @@
 /**
  * Winery-stay finder for /where-to-stay.
  * Loads data-lodging.json, filters by peninsula/type, draws Leaflet pins,
- * and opens a lodging lead form prefilled with property + My Day stops.
+ * and opens a lodging lead form (tour-quote modal classes) with property + My Day.
  */
 (function (global) {
   var DATA_URL = "/data-lodging.json";
+  var NO_PREF = "__none__";
   var state = {
     properties: [],
-    checked: "",
     peninsula: "all",
     type: "all",
     map: null,
@@ -23,25 +23,28 @@
       .replace(/"/g, "&quot;");
   }
 
-  function peninsulaLabel(value) {
-    if (value === "old-mission") return "Old Mission";
-    if (value === "leelanau") return "Leelanau";
-    if (value === "in-town") return "In town";
-    return value || "";
-  }
-
   function typeLeadValue(prop) {
     if (!prop) return "bb";
     if (prop.type === "hotel_resort") return "hotel";
+    if (prop.type === "trail_inn") return "bb";
     return "bb";
   }
 
   function locationLeadValue(prop) {
-    if (!prop) return "Downtown Traverse City";
+    if (!prop) return "Other (specify in notes)";
     if (prop.peninsula === "old-mission") return "Old Mission Peninsula";
     if (prop.peninsula === "leelanau") return "Leelanau Peninsula";
     if (prop.peninsula === "in-town") return "Downtown Traverse City";
     return "Other (specify in notes)";
+  }
+
+  function findProp(id) {
+    if (!id || id === NO_PREF) return null;
+    return (
+      state.properties.find(function (p) {
+        return p.id === id;
+      }) || null
+    );
   }
 
   function filtered() {
@@ -60,12 +63,11 @@
       stops = (data && data.stops) || [];
       start = (data && data.start) || "";
     }
-    var names = stops.map(function (slug, i) {
+    var names = stops.map(function (slug) {
       var winery =
         (global.TCWT_STOP_BY_SLUG && global.TCWT_STOP_BY_SLUG[slug]) ||
         (global.TCWT_WINERY_MAP && global.TCWT_WINERY_MAP[slug]);
-      var label = winery && winery.n ? winery.n : slug;
-      return i + 1 + ". " + label;
+      return winery && winery.n ? winery.n : slug;
     });
     var planner = "/plan-your-day";
     if (stops.length) {
@@ -79,10 +81,12 @@
       }
     }
     return {
-      itinerary: names.join("\n"),
+      // Join with arrows so cleanText can collapse whitespace safely.
+      itinerary: names.join(" → "),
       itinerary_stops: stops.join(","),
       planner_url: planner,
       stop_count: stops.length,
+      names: names,
     };
   }
 
@@ -101,9 +105,7 @@
     if (!grid) return;
     var list = filtered();
     if (countEl) {
-      countEl.textContent =
-        list.length + " stay" + (list.length === 1 ? "" : "s") +
-        (state.checked ? " · facts checked " + state.checked : "");
+      countEl.textContent = list.length + " stay" + (list.length === 1 ? "" : "s");
     }
     grid.innerHTML = "";
     if (!list.length) {
@@ -118,6 +120,7 @@
       card.className = "stay-card";
       card.id = "stay-" + prop.id;
       card.setAttribute("data-stay-id", prop.id);
+      if (prop.id === state.selectedId) card.classList.add("is-selected");
 
       var wineryLink = prop.winery_slug
         ? '<a class="stay-card-winery" href="/wineries/' +
@@ -135,7 +138,7 @@
         " · " +
         esc(prop.peninsula_label) +
         "</div>" +
-        "<h3 class=\"stay-card-name\">" +
+        '<h3 class="stay-card-name">' +
         esc(prop.name) +
         "</h3>" +
         '<p class="stay-card-summary">' +
@@ -156,9 +159,6 @@
         '<button type="button" class="stay-card-plan" data-plan-weekend="' +
         esc(prop.id) +
         '">Plan a wine weekend</button>' +
-        '<a class="stay-card-source" href="' +
-        esc(prop.source_url) +
-        '" target="_blank" rel="noopener">Source</a>' +
         "</div>";
 
       card.addEventListener("mouseenter", function () {
@@ -213,6 +213,19 @@
     return state.map;
   }
 
+  function focusCard(propertyId) {
+    state.selectedId = propertyId || null;
+    document.querySelectorAll(".stay-card.is-selected").forEach(function (el) {
+      el.classList.remove("is-selected");
+    });
+    var card = propertyId ? document.getElementById("stay-" + propertyId) : null;
+    if (card) {
+      card.classList.add("is-selected");
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    syncMap();
+  }
+
   function syncMap() {
     var map = ensureMap();
     if (!map) return;
@@ -231,18 +244,16 @@
         iconAnchor: [12, 12],
       });
       var marker = global.L.marker([prop.lat, prop.lng], { icon: icon });
+      marker.bindPopup(
+        '<strong>' +
+          esc(prop.name) +
+          "</strong><br><span style=\"font-size:0.78rem;color:#7A7068\">" +
+          esc(prop.type_label) +
+          "</span>"
+      );
       marker.on("click", function () {
-        state.selectedId = prop.id;
-        var card = document.getElementById("stay-" + prop.id);
-        if (card) {
-          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          card.classList.add("is-selected");
-          setTimeout(function () {
-            card.classList.remove("is-selected");
-          }, 1600);
-        }
-        openWeekendModal(prop.id);
-        syncMap();
+        focusCard(prop.id);
+        marker.openPopup();
       });
       marker.addTo(map);
       state.markers[prop.id] = marker;
@@ -257,10 +268,8 @@
 
   function highlightMarker(id, on) {
     var marker = state.markers[id];
-    var prop = state.properties.find(function (p) {
-      return p.id === id;
-    });
-    if (!marker || !prop) return;
+    var prop = findProp(id);
+    if (!marker || !prop || !global.L) return;
     marker.setIcon(
       global.L.divIcon({
         className: "",
@@ -271,36 +280,77 @@
     );
   }
 
+  function fillPropertySelect(select, preferredId) {
+    if (!select) return;
+    var options =
+      '<option value="' + NO_PREF + '">No preference yet</option>';
+    state.properties.forEach(function (prop) {
+      options +=
+        '<option value="' +
+        esc(prop.id) +
+        '">' +
+        esc(prop.name) +
+        " · " +
+        esc(prop.peninsula_label) +
+        "</option>";
+    });
+    select.innerHTML = options;
+    var value = preferredId && findProp(preferredId) ? preferredId : NO_PREF;
+    select.value = value;
+  }
+
+  function applyPropertyChoice(form, propertyId) {
+    var prop = findProp(propertyId);
+    var labelEl = document.getElementById("wineWeekendPropertyLabel");
+    var label = prop ? prop.name : "No preference yet";
+    if (labelEl) labelEl.textContent = label;
+
+    form.querySelector("#wineWeekendProperty").value = prop
+      ? prop.name
+      : "No preference yet";
+    form.querySelector("#wineWeekendWebsite").value = prop
+      ? prop.booking_url || ""
+      : "";
+    form.querySelector("#wineWeekendType").value = typeLeadValue(prop);
+    form.querySelector("#wineWeekendLocation").value = prop
+      ? locationLeadValue(prop)
+      : "Other (specify in notes)";
+  }
+
   function ensureWeekendModal() {
     var existing = document.getElementById("wineWeekendOverlay");
     if (existing) return existing;
 
     var overlay = document.createElement("div");
     overlay.id = "wineWeekendOverlay";
-    overlay.className = "wine-weekend-overlay";
+    overlay.className = "tour-quote-overlay";
     overlay.setAttribute("role", "presentation");
     overlay.innerHTML =
-      '<div class="wine-weekend-modal" role="dialog" aria-modal="true" aria-labelledby="wineWeekendTitle">' +
-      '<div class="wine-weekend-top">' +
+      '<div class="tour-quote-modal" role="dialog" aria-modal="true" aria-labelledby="wineWeekendTitle">' +
+      '<div class="tour-quote-top">' +
       '<h2 id="wineWeekendTitle">Plan a wine weekend</h2>' +
-      '<button type="button" class="wine-weekend-close" aria-label="Close">' +
+      '<button type="button" class="tour-quote-close" aria-label="Close">' +
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
       "</button></div>" +
-      '<div class="wine-weekend-summary">' +
-      '<div class="wine-weekend-summary-label">Preferred stay</div>' +
-      '<div class="wine-weekend-summary-name" id="wineWeekendPropertyLabel"></div>' +
-      '<p class="wine-weekend-myday" id="wineWeekendMyDay"></p>' +
+      '<div class="tour-quote-summary">' +
+      '<div class="tour-quote-summary-label">Preferred stay</div>' +
+      '<div class="tour-quote-summary-name" id="wineWeekendPropertyLabel">No preference yet</div>' +
+      '<p class="tour-quote-summary-note" id="wineWeekendMyDay" style="margin:8px 0 0;font-size:0.78rem;color:#7A7068;line-height:1.5;"></p>' +
       "</div>" +
-      '<form class="wine-weekend-form" id="wineWeekendForm" data-lead-form="lodging" data-success="wineWeekendSuccess">' +
+      '<form class="tour-quote-form" id="wineWeekendForm" data-lead-form="lodging" data-success="wineWeekendSuccess">' +
       '<input type="hidden" name="intent" id="wineWeekendIntent" value="wine_weekend">' +
-      '<input type="hidden" name="property_name" id="wineWeekendProperty" value="">' +
+      '<input type="hidden" name="property_name" id="wineWeekendProperty" value="No preference yet">' +
       '<input type="hidden" name="website" id="wineWeekendWebsite" value="">' +
       '<input type="hidden" name="property_type" id="wineWeekendType" value="bb">' +
-      '<input type="hidden" name="location" id="wineWeekendLocation" value="">' +
+      '<input type="hidden" name="location" id="wineWeekendLocation" value="Other (specify in notes)">' +
       '<input type="hidden" name="tier" value="inquiry">' +
       '<input type="hidden" name="itinerary" id="wineWeekendItinerary" value="">' +
       '<input type="hidden" name="itinerary_stops" id="wineWeekendStops" value="">' +
       '<input type="hidden" name="planner_url" id="wineWeekendPlanner" value="">' +
+      '<div class="form-group full">' +
+      '<label for="wineWeekendPropertySelect">Preferred stay</label>' +
+      '<select id="wineWeekendPropertySelect"></select>' +
+      "</div>" +
       '<div class="form-row">' +
       '<div class="form-group"><label for="wine-weekend-name">Name</label>' +
       '<input type="text" id="wine-weekend-name" name="name" required autocomplete="name"></div>' +
@@ -313,12 +363,12 @@
       '<div class="form-group"><label for="wine-weekend-party">Group size</label>' +
       '<input type="number" id="wine-weekend-party" name="party_size" min="1" max="50" placeholder="e.g. 2"></div>' +
       "</div>" +
-      '<div class="form-group"><label for="wine-weekend-notes">Anything else?</label>' +
+      '<div class="form-group full"><label for="wine-weekend-notes">Anything else?</label>' +
       '<textarea id="wine-weekend-notes" name="notes" placeholder="Occasion, peninsula preference, need a driver…"></textarea></div>' +
       '<p class="form-note">We\'ll help you pair lodging with tasting stops. No payment is collected here — book rooms on the property\'s official site.</p>' +
       '<button type="submit" class="form-submit">Send wine weekend plan</button>' +
       "</form>" +
-      '<div class="wine-weekend-success" id="wineWeekendSuccess">' +
+      '<div class="tour-quote-success" id="wineWeekendSuccess">' +
       "<h3>Request received</h3>" +
       "<p>Thanks — we received your wine weekend request and will follow up shortly.</p>" +
       '<button type="button" id="wineWeekendSuccessClose">Close</button>' +
@@ -332,11 +382,16 @@
       form.dataset.wired = "1";
     }
 
+    var select = overlay.querySelector("#wineWeekendPropertySelect");
+    select.addEventListener("change", function () {
+      applyPropertyChoice(form, select.value);
+    });
+
     function close() {
       overlay.classList.remove("show");
       document.body.style.overflow = "";
     }
-    overlay.querySelector(".wine-weekend-close").addEventListener("click", close);
+    overlay.querySelector(".tour-quote-close").addEventListener("click", close);
     overlay.querySelector("#wineWeekendSuccessClose").addEventListener("click", close);
     overlay.addEventListener("click", function (event) {
       if (event.target === overlay) close();
@@ -348,10 +403,6 @@
   }
 
   function openWeekendModal(propertyId) {
-    var prop =
-      state.properties.find(function (p) {
-        return p.id === propertyId;
-      }) || null;
     var overlay = ensureWeekendModal();
     var form = overlay.querySelector("#wineWeekendForm");
     var success = overlay.querySelector("#wineWeekendSuccess");
@@ -360,24 +411,20 @@
     form.reset();
 
     var day = myDayPayload();
-    var label = prop ? prop.name : "Traverse City wine country";
-    var area = prop ? locationLeadValue(prop) : "Downtown Traverse City";
+    var select = form.querySelector("#wineWeekendPropertySelect");
+    fillPropertySelect(select, propertyId || null);
+    applyPropertyChoice(form, select.value);
 
-    overlay.querySelector("#wineWeekendPropertyLabel").textContent = label;
     var myDayEl = overlay.querySelector("#wineWeekendMyDay");
     if (day.stop_count) {
       myDayEl.textContent =
-        "My Day stops included (" + day.stop_count + "): " + day.itinerary_stops.replace(/,/g, ", ");
+        "My Day stops included (" + day.stop_count + "): " + day.itinerary;
     } else {
       myDayEl.textContent =
         "No My Day stops saved yet — add tasting rooms from winery pages, then reopen this form.";
     }
 
     form.querySelector("#wineWeekendIntent").value = "wine_weekend";
-    form.querySelector("#wineWeekendProperty").value = label;
-    form.querySelector("#wineWeekendWebsite").value = prop ? prop.booking_url || "" : "";
-    form.querySelector("#wineWeekendType").value = typeLeadValue(prop);
-    form.querySelector("#wineWeekendLocation").value = area;
     form.querySelector("#wineWeekendItinerary").value = day.itinerary;
     form.querySelector("#wineWeekendStops").value = day.itinerary_stops;
     form.querySelector("#wineWeekendPlanner").value = day.planner_url;
@@ -387,7 +434,10 @@
       form.dataset.wired = "1";
     }
 
-    state.selectedId = propertyId || null;
+    if (propertyId && findProp(propertyId)) {
+      state.selectedId = propertyId;
+    }
+
     overlay.classList.add("show");
     document.body.style.overflow = "hidden";
     var nameInput = form.querySelector("#wine-weekend-name");
@@ -411,37 +461,13 @@
     var globalCta = document.getElementById("planWineWeekendCta");
     if (globalCta) {
       globalCta.addEventListener("click", function () {
-        openWeekendModal(state.selectedId || (filtered()[0] && filtered()[0].id) || null);
+        // Never silently default to the first property.
+        openWeekendModal(null);
       });
     }
   }
 
-  function injectModalStyles() {
-    if (document.getElementById("stay-finder-modal-styles")) return;
-    var style = document.createElement("style");
-    style.id = "stay-finder-modal-styles";
-    style.textContent =
-      ".wine-weekend-overlay{position:fixed;inset:0;z-index:220;background:rgba(44,36,32,0.55);display:none;align-items:center;justify-content:center;padding:20px;}" +
-      ".wine-weekend-overlay.show{display:flex;}" +
-      ".wine-weekend-modal{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:var(--white,#FEFCF9);border-radius:12px;box-shadow:0 24px 60px rgba(44,36,32,0.25);}" +
-      ".wine-weekend-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px 8px;}" +
-      ".wine-weekend-top h2{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--burgundy,#4A0E1B);margin:0;}" +
-      ".wine-weekend-close{background:none;border:none;cursor:pointer;color:var(--text-light,#7A7068);padding:6px;}" +
-      ".wine-weekend-summary{margin:0 24px 8px;padding:14px 16px;background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);border-radius:8px;}" +
-      ".wine-weekend-summary-label{font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold,#C9A96E);font-weight:600;margin-bottom:4px;}" +
-      ".wine-weekend-summary-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--burgundy,#4A0E1B);}" +
-      ".wine-weekend-myday{margin:8px 0 0;font-size:0.78rem;color:var(--text-light,#7A7068);line-height:1.5;}" +
-      ".wine-weekend-form{padding:16px 24px 24px;}" +
-      ".wine-weekend-form .form-note{font-size:0.75rem;color:var(--text-light,#7A7068);line-height:1.5;margin:4px 0 12px;}" +
-      ".wine-weekend-success{display:none;padding:40px 28px;text-align:center;}" +
-      ".wine-weekend-success h3{font-family:'Playfair Display',serif;color:var(--burgundy,#4A0E1B);margin-bottom:10px;}" +
-      ".wine-weekend-success p{color:var(--text-light,#7A7068);margin-bottom:20px;}" +
-      ".wine-weekend-success button{padding:12px 20px;border:none;border-radius:4px;background:var(--burgundy,#4A0E1B);color:var(--cream,#F5F0E8);font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;}";
-    document.head.appendChild(style);
-  }
-
   async function init() {
-    injectModalStyles();
     wireFilters();
     setActiveFilter("peninsula", "all");
     setActiveFilter("type", "all");
@@ -454,14 +480,7 @@
       if (!res.ok) throw new Error("Could not load lodging data");
       var data = await res.json();
       state.properties = Array.isArray(data.properties) ? data.properties : [];
-      state.checked = data.checked || "";
-      var checkedNote = document.getElementById("stayFinderChecked");
-      if (checkedNote && state.checked) {
-        checkedNote.textContent =
-          "Property facts checked against official sites on " + state.checked + ".";
-      }
       renderCards();
-      // Leaflet needs a visible container size
       setTimeout(function () {
         if (state.map) state.map.invalidateSize();
       }, 80);

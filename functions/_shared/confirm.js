@@ -308,6 +308,9 @@ function confirmationCopy(type, payload, site, firstName) {
 
     case "lodging": {
       const isWeekend = String(payload.intent || "").trim() === "wine_weekend";
+      const myDayLine = String(payload.itinerary || "").trim()
+        ? "itinerary"
+        : "itinerary_stops";
       const recap = pickRecap(
         payload,
         isWeekend
@@ -316,7 +319,7 @@ function confirmationCopy(type, payload, site, firstName) {
               ["location", "Area"],
               ["preferred_date", "Dates"],
               ["party_size", "Group size"],
-              ["itinerary_stops", "My Day stops"],
+              [myDayLine, "My Day stops"],
               ["planner_url", "Plan link"],
               ["notes", "Notes"],
             ]

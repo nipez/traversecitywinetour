@@ -119,7 +119,17 @@ export function formatLeadNotify(lead, adminUrl) {
   const label = TYPE_LABELS[lead.type] || lead.type;
   const payload = lead.payload && typeof lead.payload === "object" ? lead.payload : {};
   // Prefer human-readable order for contact + tour/itinerary leads.
+  // Human labels for lodging fields that otherwise look like raw keys.
+  const fieldLabels = {
+    intent: "Intent",
+    location: "Location",
+  };
   const orderedKeys = [
+    "intent",
+    "property_name",
+    "property_type",
+    "location",
+    "tier",
     "topic",
     "message",
     "business_name",
@@ -165,12 +175,14 @@ export function formatLeadNotify(lead, adminUrl) {
   const payloadLines = [];
   for (const key of orderedKeys) {
     if (payload[key] == null || String(payload[key]).trim() === "") continue;
-    payloadLines.push(`${key}: ${payload[key]}`);
+    const label = fieldLabels[key] || key;
+    payloadLines.push(`${label}: ${payload[key]}`);
     seen.add(key);
   }
   for (const [k, v] of Object.entries(payload)) {
     if (seen.has(k) || v == null || String(v).trim() === "") continue;
-    payloadLines.push(`${k}: ${v}`);
+    const label = fieldLabels[k] || k;
+    payloadLines.push(`${label}: ${v}`);
   }
 
   const lines = [

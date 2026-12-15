@@ -173,9 +173,17 @@ export async function hashIp(ip) {
     .slice(0, 32);
 }
 
-function cleanText(value, max) {
+function cleanText(value, max, { preserveNewlines = false } = {}) {
   if (value == null) return "";
-  return String(value).replace(/\s+/g, " ").trim().slice(0, max);
+  const raw = String(value);
+  const normalized = preserveNewlines
+    ? raw
+        .replace(/\r\n/g, "\n")
+        .replace(/[^\S\n]+/g, " ")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim()
+    : raw.replace(/\s+/g, " ").trim();
+  return normalized.slice(0, max);
 }
 
 export function parseLeadBody(text) {
@@ -241,7 +249,9 @@ export function parseLeadBody(text) {
       field === "event_details"
         ? MAX_NOTES
         : MAX_FIELD;
-    const value = cleanText(payloadIn[field] ?? raw[field], max);
+    const value = cleanText(payloadIn[field] ?? raw[field], max, {
+      preserveNewlines: field === "itinerary",
+    });
     if (value) payload[field] = value;
   }
 

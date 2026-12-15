@@ -942,13 +942,28 @@ assert.match(giftNotify.text, /Source page: \/gift-a-wine-tour/);
       location: "Leelanau Peninsula",
       preferred_date: "October weekend",
       party_size: "2",
+      itinerary: "Black Star Farms → L. Mawby",
       itinerary_stops: "black-star-farms,l-mawby",
     },
   });
   assert.match(weekendConfirm.subject, /wine weekend request/i);
   assert.match(weekendConfirm.text, /Preferred stay: The Inn at Black Star Farms/);
-  assert.match(weekendConfirm.text, /My Day stops: black-star-farms,l-mawby/);
+  assert.match(weekendConfirm.text, /My Day stops: Black Star Farms → L\. Mawby/);
+  assert.ok(!/My Day stops: black-star-farms,l-mawby/.test(weekendConfirm.text));
   assert.match(weekendConfirm.html, /where-to-stay/);
+
+  const weekendFallback = formatLeadConfirmation({
+    type: "lodging",
+    email: "guest2@example.com",
+    name: "Sam",
+    payload: {
+      intent: "wine_weekend",
+      property_name: "No preference yet",
+      location: "Other (specify in notes)",
+      itinerary_stops: "chateau-chantal",
+    },
+  });
+  assert.match(weekendFallback.text, /My Day stops: chateau-chantal/);
 
   const listingConfirm = formatLeadConfirmation({
     type: "lodging",
@@ -963,6 +978,25 @@ assert.match(giftNotify.text, /Source page: \/gift-a-wine-tour/);
   });
   assert.match(listingConfirm.subject, /lodging listing request/i);
   assert.match(listingConfirm.text, /asking to be listed/i);
+}
+
+{
+  const weekendNotify = formatLeadNotify(
+    {
+      id: "lead-ww-1",
+      type: "lodging",
+      email: "guest@example.com",
+      name: "Sam",
+      payload: {
+        intent: "wine_weekend",
+        property_name: "Chateau Chantal Bed & Breakfast",
+        location: "Old Mission Peninsula",
+      },
+    },
+    "https://example.com/admin/leads"
+  );
+  assert.match(weekendNotify.text, /Intent: wine_weekend/);
+  assert.match(weekendNotify.text, /Location: Old Mission Peninsula/);
 }
 
 assert.equal(
