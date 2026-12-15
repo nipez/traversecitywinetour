@@ -213,7 +213,23 @@
     return state.map;
   }
 
+  function setMarkerActive(id, active) {
+    var marker = state.markers[id];
+    var prop = findProp(id);
+    if (!marker || !prop || !global.L) return;
+    // Update icon in place — do not remove/rebuild markers (that closes popups).
+    marker.setIcon(
+      global.L.divIcon({
+        className: "",
+        html: pinHtml(prop, !!active),
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
+      })
+    );
+  }
+
   function focusCard(propertyId) {
+    var prev = state.selectedId;
     state.selectedId = propertyId || null;
     document.querySelectorAll(".stay-card.is-selected").forEach(function (el) {
       el.classList.remove("is-selected");
@@ -223,7 +239,8 @@
       card.classList.add("is-selected");
       card.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-    syncMap();
+    if (prev && prev !== state.selectedId) setMarkerActive(prev, false);
+    if (state.selectedId) setMarkerActive(state.selectedId, true);
   }
 
   function syncMap() {
@@ -245,15 +262,15 @@
       });
       var marker = global.L.marker([prop.lat, prop.lng], { icon: icon });
       marker.bindPopup(
-        '<strong>' +
+        "<strong>" +
           esc(prop.name) +
-          "</strong><br><span style=\"font-size:0.78rem;color:#7A7068\">" +
+          '</strong><br><span style="font-size:0.78rem;color:#7A7068">' +
           esc(prop.type_label) +
           "</span>"
       );
       marker.on("click", function () {
+        // Highlight card/pin without rebuilding markers so the popup stays open.
         focusCard(prop.id);
-        marker.openPopup();
       });
       marker.addTo(map);
       state.markers[prop.id] = marker;
@@ -267,17 +284,8 @@
   }
 
   function highlightMarker(id, on) {
-    var marker = state.markers[id];
-    var prop = findProp(id);
-    if (!marker || !prop || !global.L) return;
-    marker.setIcon(
-      global.L.divIcon({
-        className: "",
-        html: pinHtml(prop, on || id === state.selectedId),
-        iconSize: [24, 24],
-        iconAnchor: [12, 12],
-      })
-    );
+    if (id === state.selectedId && !on) return;
+    setMarkerActive(id, on || id === state.selectedId);
   }
 
   function fillPropertySelect(select, preferredId) {
