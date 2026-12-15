@@ -307,14 +307,41 @@ function confirmationCopy(type, payload, site, firstName) {
     }
 
     case "lodging": {
-      const recap = pickRecap(payload, [
-        ["property_name", "Property"],
-        ["property_type", "Type"],
-        ["location", "Location"],
-        ["tier", "Tier"],
-        ["website", "Website"],
-        ["notes", "Notes"],
-      ]);
+      const isWeekend = String(payload.intent || "").trim() === "wine_weekend";
+      const recap = pickRecap(
+        payload,
+        isWeekend
+          ? [
+              ["property_name", "Preferred stay"],
+              ["location", "Area"],
+              ["preferred_date", "Dates"],
+              ["party_size", "Group size"],
+              ["itinerary_stops", "My Day stops"],
+              ["planner_url", "Plan link"],
+              ["notes", "Notes"],
+            ]
+          : [
+              ["property_name", "Property"],
+              ["property_type", "Type"],
+              ["location", "Location"],
+              ["tier", "Tier"],
+              ["website", "Website"],
+              ["notes", "Notes"],
+            ]
+      );
+      if (isWeekend) {
+        return {
+          subject: "We received your wine weekend request",
+          headline: "Wine weekend request received",
+          greeting: hi,
+          intro:
+            "Thanks for asking for help planning a Traverse City wine weekend. We've got your preferred stay and any My Day stops you saved.",
+          recap,
+          next: "Expect a reply within 1–2 business days with lodging and tasting-day ideas. Book rooms directly on each property's official site.",
+          ctaLabel: "Where to stay",
+          ctaUrl: `${site}/where-to-stay`,
+        };
+      }
       return {
         subject: "We received your lodging listing request",
         headline: "Listing request received",

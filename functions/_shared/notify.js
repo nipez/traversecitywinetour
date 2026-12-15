@@ -8,7 +8,7 @@ const DEFAULT_FROM = "Traverse City Wine Tour <onboarding@resend.dev>";
 
 const TYPE_LABELS = {
   newsletter: "Newsletter signup",
-  lodging: "Lodging listing request",
+  lodging: "Lodging request",
   bach_kit: "Bachelorette planning kit",
   advertise: "Advertise inquiry",
   contact: "Contact message",
@@ -200,6 +200,11 @@ export function formatLeadNotify(lead, adminUrl) {
   } else if (lead.type === "operator_listing" && (company || requestType)) {
     const detail = [company, requestType].filter(Boolean).join(" · ");
     subject = `${label} (${detail}): ${lead.email}`;
+  } else if (lead.type === "lodging" && String(payload.intent || "").trim() === "wine_weekend") {
+    const stay = payload.property_name ? String(payload.property_name).trim() : "";
+    subject = stay
+      ? `Wine weekend plan (${stay}): ${lead.email}`
+      : `Wine weekend plan: ${lead.email}`;
   }
 
   return {

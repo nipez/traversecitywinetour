@@ -19,7 +19,22 @@ export const OPERATOR_LISTING_REQUEST_TYPES = new Set([
 
 export const PAYLOAD_FIELDS = {
   newsletter: [],
-  lodging: ["property_name", "website", "property_type", "location", "tier", "notes"],
+  // intent=wine_weekend is the visitor "Plan a wine weekend" CTA on
+  // /where-to-stay; listing requests omit intent (or use listing).
+  lodging: [
+    "property_name",
+    "website",
+    "property_type",
+    "location",
+    "tier",
+    "notes",
+    "intent",
+    "preferred_date",
+    "party_size",
+    "itinerary",
+    "itinerary_stops",
+    "planner_url",
+  ],
   bach_kit: ["bride_name", "weekend", "group_size", "vibe"],
   advertise: ["company", "budget", "message"],
   // topic + message required; business_name/website for listing requests;

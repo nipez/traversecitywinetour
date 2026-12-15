@@ -482,6 +482,8 @@
   // Used by js/tour-cost-estimator.js and data-tour-quote triggers.
   window.openTourQuoteModal = openTourQuoteModal;
   window.closeTourQuoteModal = closeTourQuoteModal;
+  // Used by js/lodging-finder.js for the wine-weekend lodging modal.
+  window.TCWT_wireLeadForm = wireLeadForm;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
