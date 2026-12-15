@@ -10,6 +10,14 @@ import {
   formatLeadNotify,
   notifyOperator,
 } from "../functions/_shared/notify.js";
+import {
+  formatNewLeadDigest,
+  listNewLeads,
+  requestedDateFromPayload,
+} from "../functions/_shared/digest.js";
+import { authorizeDigest } from "../functions/_shared/admin-auth.js";
+import { onRequestPost as leadsOnRequestPost } from "../functions/api/leads.js";
+import { onRequestPost as digestOnRequestPost } from "../functions/api/admin/digest.js";
 
 function expectError(body, message) {
   const result = parseLeadBody(JSON.stringify(body));
@@ -984,4 +992,304 @@ assert.equal(looksInvalidEmail("ok@example.com"), false);
   }
 }
 
-console.log("lead validation + notify + confirmation tests passed");
+// --- notifyOperator default FROM uses verified sender (not onboarding@resend.dev) ---
+{
+  const originalFetch = globalThis.fetch;
+  let called = null;
+  globalThis.fetch = async (url, init) => {
+    called = { url, init };
+    return new Response(JSON.stringify({ id: "re_default_from" }), { status: 200 });
+  };
+  try {
+    const result = await notifyOperator(
+      { RESEND_API_KEY: "re_test_key" },
+      { kind: "lead", subject: "Lead: default-from", text: "body" }
+    );
+    assert.equal(result.emailed, true);
+    const body = JSON.parse(called.init.body);
+    assert.deepEqual(body.to, ["nickperez@gmail.com"]);
+    assert.match(body.from, /leads@elementlongevity\.com/);
+    assert.doesNotMatch(body.from, /onboarding@resend\.dev/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+// --- digest helpers ---
+{
+  assert.equal(
+    requestedDateFromPayload({ preferred_date: "2026-10-17", weekend: "October 2026" }),
+    "2026-10-17"
+  );
+  assert.equal(requestedDateFromPayload({ weekend: "October 2026" }), "October 2026");
+  assert.equal(requestedDateFromPayload({}), "");
+
+  const digest = formatNewLeadDigest(
+    [
+      {
+        id: "lead-d1",
+        type: "tour",
+        email: "guest@example.com",
+        name: "Riley",
+        created_at: "2026-09-28T14:24:45.591Z",
+        payload: { preferred_date: "2026-10-03", operator: "TASTE TC" },
+      },
+      {
+        id: "lead-d2",
+        type: "bach_kit",
+        email: "moh@example.com",
+        name: "Alex",
+        created_at: "2026-08-28T16:35:31.192Z",
+        payload: { weekend: "October 2026", bride_name: "Sam" },
+      },
+    ],
+    "https://traversecitywinetour.com/admin/leads"
+  );
+  assert.match(digest.subject, /2 new leads/);
+  assert.match(digest.text, /guest@example.com/);
+  assert.match(digest.text, /Requested date: 2026-10-03/);
+  assert.match(digest.text, /Requested date: October 2026/);
+  assert.match(digest.text, /https:\/\/traversecitywinetour.com\/admin\/leads/);
+  assert.match(digest.html, /<table/);
+  assert.match(digest.html, /Riley/);
+}
+
+{
+  assert.equal(
+    authorizeDigest(
+      new Request("https://example.com", {
+        headers: { Authorization: "Bearer digest-secret" },
+      }),
+      { DIGEST_TOKEN: "digest-secret", ADMIN_TOKEN: "admin-secret" }
+    ),
+    true
+  );
+  assert.equal(
+    authorizeDigest(
+      new Request("https://example.com", {
+        headers: { Authorization: "Bearer admin-secret" },
+      }),
+      { DIGEST_TOKEN: "digest-secret", ADMIN_TOKEN: "admin-secret" }
+    ),
+    true
+  );
+  assert.equal(
+    authorizeDigest(
+      new Request("https://example.com", {
+        headers: { Authorization: "Bearer nope" },
+      }),
+      { DIGEST_TOKEN: "digest-secret" }
+    ),
+    false
+  );
+}
+
+// --- digest endpoint dry_run (mocked D1, no Resend call) ---
+{
+  const originalFetch = globalThis.fetch;
+  let fetchCalled = false;
+  globalThis.fetch = async () => {
+    fetchCalled = true;
+    return new Response("should not send", { status: 500 });
+  };
+  try {
+    const db = {
+      prepare(sql) {
+        return {
+          all: async () => ({
+            results: [
+              {
+                id: "lead-dry-1",
+                type: "tour",
+                email: "dry@example.com",
+                name: "Dry Run",
+                created_at: "2026-10-01T12:00:00.000Z",
+                status: "new",
+                payload: JSON.stringify({ preferred_date: "2026-10-20" }),
+              },
+            ],
+          }),
+          bind() {
+            return this;
+          },
+        };
+      },
+    };
+    const response = await digestOnRequestPost({
+      request: new Request("https://traversecitywinetour.com/api/admin/digest?dry_run=1", {
+        method: "POST",
+        headers: { Authorization: "Bearer digest-test" },
+      }),
+      env: {
+        DB: db,
+        DIGEST_TOKEN: "digest-test",
+        NOTIFY_EMAIL: "nickperez@gmail.com",
+        PUBLIC_SITE_URL: "https://traversecitywinetour.com",
+        RESEND_API_KEY: "re_should_not_be_used",
+      },
+    });
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.dry_run, true);
+    assert.equal(body.count, 1);
+    assert.equal(body.sent, false);
+    assert.match(body.subject, /1 new lead/);
+    assert.match(body.text, /dry@example.com/);
+    assert.equal(fetchCalled, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+// --- digest endpoint: zero new leads → nothing sent ---
+{
+  const originalFetch = globalThis.fetch;
+  let fetchCalled = false;
+  globalThis.fetch = async () => {
+    fetchCalled = true;
+    return new Response("nope", { status: 500 });
+  };
+  try {
+    const db = {
+      prepare() {
+        return {
+          all: async () => ({ results: [] }),
+          bind() {
+            return this;
+          },
+        };
+      },
+    };
+    const response = await digestOnRequestPost({
+      request: new Request("https://traversecitywinetour.com/api/admin/digest", {
+        method: "POST",
+        headers: { Authorization: "Bearer digest-test" },
+      }),
+      env: { DB: db, DIGEST_TOKEN: "digest-test", RESEND_API_KEY: "re_x" },
+    });
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.count, 0);
+    assert.equal(body.sent, false);
+    assert.equal(fetchCalled, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+{
+  const leads = await listNewLeads({
+    prepare() {
+      return {
+        all: async () => ({
+          results: [
+            {
+              id: "a",
+              type: "tour",
+              email: "a@example.com",
+              name: "A",
+              created_at: "2026-01-01T00:00:00.000Z",
+              status: "new",
+              payload: "{}",
+            },
+          ],
+        }),
+      };
+    },
+  });
+  assert.equal(leads.length, 1);
+  assert.deepEqual(leads[0].payload, {});
+}
+
+// --- mocked new-lead POST proves operator alert path is invoked ---
+{
+  const originalFetch = globalThis.fetch;
+  const sqlCalls = [];
+  let resendBodies = [];
+
+  globalThis.fetch = async (url, init) => {
+    if (String(url).includes("resend.com")) {
+      resendBodies.push(JSON.parse(init.body));
+      return new Response(JSON.stringify({ id: "re_alert" }), { status: 200 });
+    }
+    return new Response("unexpected", { status: 500 });
+  };
+
+  const db = {
+    prepare(sql) {
+      const call = { sql, binds: null };
+      sqlCalls.push(call);
+      return {
+        bind(...args) {
+          call.binds = args;
+          return {
+            async first() {
+              if (/COUNT\(\*\)/.test(sql)) return { count: 0 };
+              return null;
+            },
+            async run() {
+              return { meta: { changes: 1 } };
+            },
+          };
+        },
+      };
+    },
+  };
+
+  try {
+    const response = await leadsOnRequestPost({
+      request: new Request("https://traversecitywinetour.com/api/leads", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          type: "tour",
+          email: "alert-proof@example.com",
+          name: "Alert Proof",
+          consent: true,
+          source_page: "/wine-tours",
+          payload: {
+            operator: "TASTE TC",
+            party_size: "4",
+            preferred_date: "2026-10-03",
+            message: "Mocked alert-path proof — do not email businesses",
+          },
+        }),
+      }),
+      env: {
+        DB: db,
+        RESEND_API_KEY: "re_test_key",
+        NOTIFY_EMAIL: "nickperez@gmail.com",
+        NOTIFY_FROM_EMAIL: "Traverse City Wine Tour <leads@elementlongevity.com>",
+        PUBLIC_SITE_URL: "https://traversecitywinetour.com",
+      },
+    });
+
+    assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.ok(body.id);
+
+    // Operator notify + submitter confirmation both hit Resend.
+    assert.ok(resendBodies.length >= 1, "Resend should be called for operator alert");
+    const operatorMail = resendBodies.find((b) =>
+      Array.isArray(b.to) && b.to.includes("nickperez@gmail.com")
+    );
+    assert.ok(operatorMail, "operator alert must email nickperez@gmail.com");
+    assert.match(operatorMail.subject, /Tour inquiry/);
+    assert.match(operatorMail.text, /alert-proof@example.com/);
+    assert.match(operatorMail.text, /https:\/\/traversecitywinetour.com\/admin\/leads/);
+    assert.match(operatorMail.from, /leads@elementlongevity\.com/);
+
+    const notifyUpdate = sqlCalls.find(
+      (c) => /UPDATE leads SET notified_at/.test(c.sql) && /notify_status/.test(c.sql)
+    );
+    assert.ok(notifyUpdate, "notify_status column must be updated after alert");
+    assert.equal(notifyUpdate.binds[1], "emailed");
+    assert.equal(notifyUpdate.binds[2], body.id);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+console.log("lead validation + notify + confirmation + digest tests passed");

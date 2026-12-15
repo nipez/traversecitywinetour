@@ -4,7 +4,10 @@
  */
 
 const DEFAULT_TO = "nickperez@gmail.com";
-const DEFAULT_FROM = "Traverse City Wine Tour <onboarding@resend.dev>";
+// Verified Resend domain — onboarding@resend.dev only delivers to the
+// Resend account owner and silently failed real lead alerts when
+// NOTIFY_FROM_EMAIL was unset in Pages.
+const DEFAULT_FROM = "Traverse City Wine Tour <leads@elementlongevity.com>";
 
 const TYPE_LABELS = {
   newsletter: "Newsletter signup",
