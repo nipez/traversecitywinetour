@@ -174,12 +174,18 @@
       var countEl = qs("#wsfCount");
       if (countEl && Array.isArray(window.wineries)) {
         var n = window.wineries.filter(function (w) {
+          if (
+            window.TCWT_mapKindEnabled &&
+            !window.TCWT_mapKindEnabled(w.kind || "winery")
+          ) {
+            return false;
+          }
           var slug = w.slug || "";
           return window.TCWT_matchesWineStyle(slug, state.style);
         }).length;
         countEl.textContent =
           state.style === "all"
-            ? "Showing all map pins"
+            ? "Showing filtered map pins"
             : n + " winer" + (n === 1 ? "y" : "ies") + " match";
       }
       return;
