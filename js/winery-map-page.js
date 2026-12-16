@@ -283,7 +283,7 @@
         }
       });
       updateCount(visible);
-      if (!suppressMapFilterEvent && !(opts && opts.silent)) {
+      if (!(opts && opts.silent)) {
         try {
           document.dispatchEvent(new CustomEvent("tcwt:map-filter-change"));
         } catch (err) {

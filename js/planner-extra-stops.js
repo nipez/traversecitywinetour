@@ -33,20 +33,20 @@
 
     // Breweries
     { id: "rare-bird-brewpub", slug: "rare-bird-brewpub", n: "Rare Bird Brewpub", p: "old-mission", kind: "brewery", lat: 44.7648, lng: -85.6225, hrs: "Mon–Thu 3–11pm · Fri 12–12am · Sat 11am–12am · Sun 11am–10pm", close: 24, open: 11 },
-    { id: "right-brain-brewery", slug: "right-brain-brewery", n: "Right Brain Brewery", p: "old-mission", kind: "brewery", lat: 44.7508, lng: -85.6112, hrs: "Mon–Thu 3–11pm · Fri 12–12am · Sat 12–12am · Sun 12–10pm", close: 24, open: 12 },
+    { id: "right-brain-brewery", slug: "right-brain-brewery", n: "Right Brain Brewery", p: "old-mission", kind: "brewery", lat: 44.7495064, lng: -85.6195125, hrs: "Mon–Thu 3–11pm · Fri 12–12am · Sat 12–12am · Sun 12–10pm", close: 24, open: 12 },
     { id: "workshop-brewing-company", slug: "workshop-brewing-company", n: "The Workshop Brewing Company", p: "old-mission", kind: "brewery", lat: 44.7618, lng: -85.6244, hrs: "Mon–Thu 3–11pm · Fri 12–12am · Sat 12–12am · Sun 12–10pm", close: 24, open: 12 },
-    { id: "filling-station-microbrewery", slug: "filling-station-microbrewery", n: "The Filling Station Microbrewery", p: "old-mission", kind: "brewery", lat: 44.7524, lng: -85.6098, hrs: "Mon–Thu 11am–11pm · Fri–Sat 11am–12am · Sun 10am–10pm", close: 24, open: 10 },
+    { id: "filling-station-microbrewery", slug: "filling-station-microbrewery", n: "The Filling Station Microbrewery", p: "old-mission", kind: "brewery", lat: 44.7579934, lng: -85.6086151, hrs: "Mon–Thu 11am–11pm · Fri–Sat 11am–12am · Sun 10am–10pm", close: 24, open: 10 },
     { id: "north-peak-brewing", slug: "north-peak-brewing", n: "North Peak Brewing Company", p: "old-mission", kind: "brewery", lat: 44.7658, lng: -85.6271, hrs: "Sun–Thu 11:30am–10pm · Fri–Sat 11:30am–11pm", close: 23, open: 11.5 },
     { id: "middlecoast-brewing", slug: "middlecoast-brewing", n: "Middle Coast Brewing", p: "old-mission", kind: "brewery", lat: 44.7635, lng: -85.6195, hrs: "Mon–Thu 3–10pm · Fri 12–11pm · Sat 11am–11pm · Sun 11am–9pm", close: 23, open: 11 },
-    { id: "brewery-ferment", slug: "brewery-ferment", n: "Brewery Ferment", p: "old-mission", kind: "brewery", lat: 44.7712, lng: -85.6148, hrs: "Tue–Thu 3–9pm · Fri 2–10pm · Sat 12–10pm · Sun 12–7pm", close: 22, open: 12 },
+    { id: "brewery-ferment", slug: "brewery-ferment", n: "Brewery Ferment", p: "old-mission", kind: "brewery", lat: 44.7686056, lng: -85.6365831, hrs: "Tue–Thu 3–9pm · Fri 2–10pm · Sat 12–10pm · Sun 12–7pm", close: 22, open: 12 },
     { id: "brewery-terra-firma", slug: "brewery-terra-firma", n: "Brewery Terra Firma", p: "old-mission", kind: "brewery", lat: 44.7441, lng: -85.5892, hrs: "Mon 12–8pm · Tue–Sat 12–10pm · Sun 12–9pm", close: 22, open: 12 },
     { id: "earthen-ales", slug: "earthen-ales", n: "Earthen Ales", p: "old-mission", kind: "brewery", lat: 44.7561, lng: -85.6093, hrs: "Daily 12–9pm (hours vary by location)", close: 21, open: 12 },
     { id: "hop-lot-brewing", slug: "hop-lot-brewing", n: "Hop Lot Brewing", p: "leelanau", kind: "brewery", lat: 44.9498, lng: -85.6441, hrs: "Mon–Sat 12–9pm · Sun 12–8pm", close: 21, open: 12 },
-    { id: "jolly-pumpkin", slug: "jolly-pumpkin", n: "Jolly Pumpkin", p: "old-mission", kind: "brewery", lat: 44.8102, lng: -85.4981, hrs: "Sun–Thu 11:30am–9pm · Fri–Sat 11:30am–10pm", close: 22, open: 11.5 },
+    { id: "jolly-pumpkin", slug: "jolly-pumpkin", n: "Jolly Pumpkin", p: "old-mission", kind: "brewery", lat: 44.8861783, lng: -85.5285906, hrs: "Sun–Thu 11:30am–9pm · Fri–Sat 11:30am–10pm", close: 22, open: 11.5 },
     { id: "lake-ann-brewing", slug: "lake-ann-brewing", n: "Lake Ann Brewing", p: "leelanau", kind: "brewery", lat: 44.7263, lng: -85.8492, hrs: "Thu–Fri 3–9pm · Sat 12–9pm · Sun 12–6pm", close: 21, open: 12 },
     { id: "silver-spruce-brewing", slug: "silver-spruce-brewing", n: "Silver Spruce Brewing Company", p: "old-mission", kind: "brewery", lat: 44.7558, lng: -85.6078, hrs: "Daily 12–9pm (hours vary by location)", close: 21, open: 12 },
     { id: "shorts-brewing-bellaire", slug: "shorts-brewing-bellaire", n: "Short's Brewing — Bellaire Pub", p: "leelanau", kind: "brewery", lat: 44.9779, lng: -85.2012, hrs: "Sun–Thu 11am–10pm · Fri–Sat 11am–11pm", close: 23, open: 11 },
-    { id: "shorts-brewing-elk-rapids", slug: "shorts-brewing-elk-rapids", n: "Short's Brewing — Elk Rapids Pull Barn", p: "old-mission", kind: "brewery", lat: 44.9998, lng: -85.4152, hrs: "Mon–Thu 2–8pm · Fri 11am–9pm · Sat–Sun 11am–8pm", close: 21, open: 11 }
+    { id: "shorts-brewing-elk-rapids", slug: "shorts-brewing-elk-rapids", n: "Short's Brewing — Elk Rapids Pull Barn", p: "old-mission", kind: "brewery", lat: 44.9036244, lng: -85.4067875, hrs: "Mon–Thu 2–8pm · Fri 11am–9pm · Sat–Sun 11am–8pm", close: 21, open: 11 }
   ];
 
   function mergePlannerExtras(wineryList, wineryMap, bySlug) {
