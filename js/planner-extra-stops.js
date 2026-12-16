@@ -29,7 +29,7 @@
     { id: "taproot-cider-house", slug: "taproot-cider-house", n: "Taproot Cider House", p: "old-mission", kind: "cidery", lat: 44.764, lng: -85.6206, hrs: "Mon–Thu 3–10pm · Fri 12–11pm · Sat 11am–11pm · Sun 11am–9pm", close: 23, open: 11 },
     { id: "northern-natural-cider-house", slug: "northern-natural-cider-house", n: "Northern Natural Cider House", p: "old-mission", kind: "cidery", lat: 44.7645, lng: -85.6198, hrs: "Mon–Sat 12–8pm · Sun 12–6pm", close: 20, open: 12 },
     { id: "bel-lago-cidery", slug: "bel-lago-cidery", n: "Bel Lago Winery & Cidery", p: "leelanau", kind: "cidery", lat: 44.945, lng: -85.795, hrs: "Daily 11am–6pm (seasonal hours vary)", close: 18, open: 11 },
-    { id: "left-foot-charley-cider", slug: "left-foot-charley-cider", n: "Left Foot Charley Cider", p: "old-mission", kind: "cidery", lat: 44.75629, lng: -85.64522, hrs: "Mon–Thu 12–7pm · Fri–Sat 12–8pm · Sun 12–6pm", close: 20, open: 12 },
+    { id: "left-foot-charley-cider", slug: "left-foot-charley-cider", n: "Left Foot Charley Cider", p: "old-mission", kind: "cidery", lat: 44.756288, lng: -85.645216, hrs: "Mon–Thu 12–7pm · Fri–Sat 12–8pm · Sun 12–6pm", close: 20, open: 12 },
 
     // Breweries
     { id: "rare-bird-brewpub", slug: "rare-bird-brewpub", n: "Rare Bird Brewpub", p: "old-mission", kind: "brewery", lat: 44.7648, lng: -85.6225, hrs: "Mon–Thu 3–11pm · Fri 12–12am · Sat 11am–12am · Sun 11am–10pm", close: 24, open: 11 },
@@ -40,12 +40,12 @@
     { id: "middlecoast-brewing", slug: "middlecoast-brewing", n: "Middle Coast Brewing", p: "old-mission", kind: "brewery", lat: 44.7635, lng: -85.6195, hrs: "Mon–Thu 3–10pm · Fri 12–11pm · Sat 11am–11pm · Sun 11am–9pm", close: 23, open: 11 },
     { id: "brewery-ferment", slug: "brewery-ferment", n: "Brewery Ferment", p: "old-mission", kind: "brewery", lat: 44.7686056, lng: -85.6365831, hrs: "Tue–Thu 3–9pm · Fri 2–10pm · Sat 12–10pm · Sun 12–7pm", close: 22, open: 12 },
     { id: "brewery-terra-firma", slug: "brewery-terra-firma", n: "Brewery Terra Firma", p: "old-mission", kind: "brewery", lat: 44.7441, lng: -85.5892, hrs: "Mon 12–8pm · Tue–Sat 12–10pm · Sun 12–9pm", close: 22, open: 12 },
-    { id: "earthen-ales", slug: "earthen-ales", n: "Earthen Ales", p: "old-mission", kind: "brewery", lat: 44.7561, lng: -85.6093, hrs: "Daily 12–9pm (hours vary by location)", close: 21, open: 12 },
+    { id: "earthen-ales", slug: "earthen-ales", n: "Earthen Ales", p: "old-mission", kind: "brewery", lat: 44.7552047, lng: -85.6457385, hrs: "Daily 12–9pm (hours vary by location)", close: 21, open: 12 },
     { id: "hop-lot-brewing", slug: "hop-lot-brewing", n: "Hop Lot Brewing", p: "leelanau", kind: "brewery", lat: 44.9498, lng: -85.6441, hrs: "Mon–Sat 12–9pm · Sun 12–8pm", close: 21, open: 12 },
     { id: "jolly-pumpkin", slug: "jolly-pumpkin", n: "Jolly Pumpkin", p: "old-mission", kind: "brewery", lat: 44.8861783, lng: -85.5285906, hrs: "Sun–Thu 11:30am–9pm · Fri–Sat 11:30am–10pm", close: 22, open: 11.5 },
     { id: "lake-ann-brewing", slug: "lake-ann-brewing", n: "Lake Ann Brewing", p: "leelanau", kind: "brewery", lat: 44.7263, lng: -85.8492, hrs: "Thu–Fri 3–9pm · Sat 12–9pm · Sun 12–6pm", close: 21, open: 12 },
     { id: "silver-spruce-brewing", slug: "silver-spruce-brewing", n: "Silver Spruce Brewing Company", p: "old-mission", kind: "brewery", lat: 44.7558, lng: -85.6078, hrs: "Daily 12–9pm (hours vary by location)", close: 21, open: 12 },
-    { id: "shorts-brewing-bellaire", slug: "shorts-brewing-bellaire", n: "Short's Brewing — Bellaire Pub", p: "leelanau", kind: "brewery", lat: 44.9779, lng: -85.2012, hrs: "Sun–Thu 11am–10pm · Fri–Sat 11am–11pm", close: 23, open: 11 },
+    { id: "shorts-brewing-bellaire", slug: "shorts-brewing-bellaire", n: "Short's Brewing — Bellaire Pub", p: "leelanau", kind: "brewery", lat: 44.9761989, lng: -85.2103337, hrs: "Sun–Thu 11am–10pm · Fri–Sat 11am–11pm", close: 23, open: 11 },
     { id: "shorts-brewing-elk-rapids", slug: "shorts-brewing-elk-rapids", n: "Short's Brewing — Elk Rapids Pull Barn", p: "old-mission", kind: "brewery", lat: 44.9036244, lng: -85.4067875, hrs: "Mon–Thu 2–8pm · Fri 11am–9pm · Sat–Sun 11am–8pm", close: 21, open: 11 }
   ];
 
