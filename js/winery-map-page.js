@@ -141,7 +141,9 @@
     if (!window.TCWT_matchesWineStyle) return true;
     var style = state.wineStyle || "all";
     if (!style || style === "all") return true;
-    if (v.kind !== "winery") return false;
+    // Wine-style tags only exist on winery pages. Keep cideries/breweries
+    // visible when their type toggle is on — style chips filter wineries only.
+    if (v.kind && v.kind !== "winery") return true;
     return window.TCWT_matchesWineStyle(v.slug || "", style);
   }
 
@@ -254,13 +256,14 @@
     visible.forEach(function (v) {
       byKind[v.kind] = (byKind[v.kind] || 0) + 1;
     });
-    if (state.kinds.winery) parts.push(byKind.winery + " wineries");
-    if (state.kinds.cidery) parts.push(byKind.cidery + " cideries");
-    if (state.kinds.brewery) parts.push(byKind.brewery + " breweries");
+    function plural(n, one, many) {
+      return n + " " + (n === 1 ? one : many);
+    }
+    if (state.kinds.winery) parts.push(plural(byKind.winery, "winery", "wineries"));
+    if (state.kinds.cidery) parts.push(plural(byKind.cidery, "cidery", "cideries"));
+    if (state.kinds.brewery) parts.push(plural(byKind.brewery, "brewery", "breweries"));
     el.textContent =
-      visible.length +
-      " pin" +
-      (visible.length === 1 ? "" : "s") +
+      plural(visible.length, "pin", "pins") +
       (parts.length ? " · " + parts.join(" · ") : "");
   }
 

@@ -321,8 +321,8 @@
       "Food Friendly",
       "Farm Setting"
     ],
-    "lat": 44.7441,
-    "lng": -85.5892,
+    "lat": 44.715407892681,
+    "lng": -85.63492219865,
     "hoursStatus": "call-ahead",
     "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://breweryterrafirma.com",
@@ -397,8 +397,8 @@
       "Family Friendly",
       "M-22"
     ],
-    "lat": 44.9498,
-    "lng": -85.6441,
+    "lat": 44.968311,
+    "lng": -85.6478424,
     "hoursStatus": "verified",
     "hoursCheckedAt": "2026-12-08",
     "hoursSource": "https://hoplotbrewing.com",

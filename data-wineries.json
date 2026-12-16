@@ -1096,8 +1096,8 @@
         "Gift Shop"
       ],
       "photo_filter": "sepia(0.1) brightness(1.0)",
-      "lat": 44.9734,
-      "lng": -85.7312,
+      "lat": 44.906833419582,
+      "lng": -85.64860498661,
       "wine_club": {
         "name": "Ciccone Wine Club",
         "tiers": [
@@ -1666,8 +1666,8 @@
         "Picnic Area"
       ],
       "photo_filter": "brightness(1.02) saturate(1.08)",
-      "lat": 44.9523,
-      "lng": -85.7678,
+      "lat": 44.883908,
+      "lng": -85.725219,
       "wine_club": {
         "name": "Bel Lago Wine Club",
         "tiers": [
@@ -2337,8 +2337,8 @@
       ],
       "slug": "willow-vineyard",
       "featured": false,
-      "lat": 44.9923,
-      "lng": -85.7512,
+      "lat": 44.906743792594,
+      "lng": -85.640468339834,
       "seo_title": "Willow Vineyard | Hillside Tasting Above Suttons Bay",
       "seo_description": "Willow Vineyard pours estate Pinot Noir, Chardonnay, and sparkling from a wind-swept Suttons Bay hillside with West Bay views. Hours and visitor tips.",
       "description": "Willow Vineyard occupies a spectacular wind-swept hillside above Suttons Bay, established in 1992 by John and Jo Crampton as a labor of love that has grown into one of Leelanau Peninsula's most distinctive boutique operations.",
@@ -2425,8 +2425,8 @@
       ],
       "slug": "good-neighbor-organic",
       "featured": false,
-      "lat": 45.0312,
-      "lng": -85.7456,
+      "lat": 45.033184,
+      "lng": -85.6752342,
       "description": "Good Neighbor Organic Winery holds a unique position on Leelanau Peninsula as one of the only certified organic producers in the Traverse City wine region.",
       "hoursStatus": "call-ahead",
       "hoursCheckedAt": "2026-12-08",
@@ -2439,8 +2439,8 @@
       "name": "Longview Winery",
       "peninsula": "Leelanau",
       "type": "Boutique Estate Winery",
-      "address": "5975 N. West Bay Shore Dr, Northport, MI 49670",
-      "phone": "(231) 386-5562",
+      "address": "8697 Good Harbor Trail, Cedar, MI 49621",
+      "phone": "(231) 228-2880",
       "website": "https://www.longviewwinery.com",
       "hours": "",
       "known_for": [
@@ -2451,8 +2451,8 @@
       ],
       "slug": "longview-winery",
       "featured": false,
-      "lat": 45.1234,
-      "lng": -85.8312,
+      "lat": 44.853140002728,
+      "lng": -85.793120739638,
       "description": "Longview Winery occupies the quieter northern end of Leelanau Peninsula near Northport, a location that rewards visitors willing to drive the extra miles with both exceptional wines and a genuine sense of off-the-beaten-path discovery.",
       "hoursStatus": "call-ahead",
       "hoursCheckedAt": "2026-12-08",

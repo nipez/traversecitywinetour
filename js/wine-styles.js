@@ -180,13 +180,16 @@
           ) {
             return false;
           }
+          var kind = w.kind || "winery";
+          // Style chips filter wineries; cideries/breweries stay in scope.
+          if (kind !== "winery") return true;
           var slug = w.slug || "";
           return window.TCWT_matchesWineStyle(slug, state.style);
         }).length;
         countEl.textContent =
           state.style === "all"
-            ? "Showing filtered map pins"
-            : n + " winer" + (n === 1 ? "y" : "ies") + " match";
+            ? "Showing all map pins"
+            : n + " venue" + (n === 1 ? "" : "s") + " match";
       }
       return;
     }
