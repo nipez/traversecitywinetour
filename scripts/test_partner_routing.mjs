@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  formatPartnerLeadEmail,
   namedPartnerHint,
   ROUTABLE_LEAD_TYPES,
   selectPartnersForLead,
@@ -96,8 +97,50 @@ assert.equal(rr.partners[0].slug, "grand-traverse-tours", "NULL last_routed_at w
 const none = selectPartnersForLead([], { type: "tour", payload: {} }, {});
 assert.equal(none.partners.length, 0);
 
+// Named company that is NOT an active partner must not fall through to
+// broadcast/round_robin competitors — Nick handles manually.
+const namedNonPartner = selectPartnersForLead(
+  partners.filter((p) => p.active === 1),
+  {
+    type: "tour",
+    payload: { operator: "TC Wine Girl" },
+  },
+  { PARTNER_ROUTING_MODE: "broadcast" }
+);
+assert.equal(namedNonPartner.routingMode, "named");
+assert.equal(namedNonPartner.partners.length, 0);
+
+const namedNonPartnerRr = selectPartnersForLead(
+  partners.filter((p) => p.active === 1),
+  {
+    type: "tour",
+    payload: { operator_slug: "tc-wine-girl" },
+  },
+  { PARTNER_ROUTING_MODE: "round_robin" }
+);
+assert.equal(namedNonPartnerRr.routingMode, "named");
+assert.equal(namedNonPartnerRr.partners.length, 0);
+
 assert.equal(namedPartnerHint({ payload: { operator: "Homepage quote" } }), "");
 assert.equal(namedPartnerHint({ payload: { company_slug: "taste-tc" } }), "taste-tc");
+assert.equal(namedPartnerHint({ payload: { operator: "TC Wine Girl" } }), "TC Wine Girl");
+
+const partnerMail = formatPartnerLeadEmail(
+  {
+    id: "lead-p1",
+    type: "tour",
+    email: "guest@example.com",
+    name: "Riley",
+    source_page: "/wine-tours",
+    payload: { party_size: "6", preferred_date: "2027-06-12" },
+  },
+  partners[0],
+  "broadcast"
+);
+assert.equal(partnerMail.replyTo, "guest@example.com");
+assert.match(partnerMail.text, /Reply to the guest directly/);
+assert.equal(/admin\/leads/.test(partnerMail.text), false);
+assert.equal(/Operator review/.test(partnerMail.text), false);
 
 const bachQuote = parseLeadBody(
   JSON.stringify({

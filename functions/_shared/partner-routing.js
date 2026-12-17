@@ -149,14 +149,21 @@ export function selectPartnersForLead(allActive, lead, env) {
   const eligible = (allActive || []).filter(
     (p) => Number(p.active) === 1 && partnerCoversType(p, type)
   );
-  if (!eligible.length) {
-    return { partners: [], routingMode: "broadcast" };
-  }
 
   const hint = namedPartnerHint(lead);
-  const named = matchNamedPartner(eligible, hint);
-  if (named) {
-    return { partners: [named], routingMode: "named" };
+  // Named pick: route only to that active partner. If the guest named a
+  // specific company that is NOT an active partner, skip auto-routing
+  // entirely (Nick handles manually) — never fall through to competitors.
+  if (hint) {
+    const named = matchNamedPartner(eligible, hint);
+    if (named) {
+      return { partners: [named], routingMode: "named" };
+    }
+    return { partners: [], routingMode: "named" };
+  }
+
+  if (!eligible.length) {
+    return { partners: [], routingMode: "broadcast" };
   }
 
   const mode = routingModeFromEnv(env);
@@ -174,7 +181,11 @@ export function selectPartnersForLead(allActive, lead, env) {
   return { partners: eligible, routingMode: "broadcast" };
 }
 
-function formatPartnerLeadEmail(lead, partner, routingMode, adminUrl) {
+/**
+ * Partner-facing lead alert copy. Never include /admin/leads — that stays
+ * on Nick's internal notify email only.
+ */
+export function formatPartnerLeadEmail(lead, partner, routingMode) {
   const payload = lead.payload && typeof lead.payload === "object" ? lead.payload : {};
   const detailLines = Object.entries(payload)
     .filter(([, v]) => v != null && String(v).trim() !== "")
@@ -200,13 +211,13 @@ function formatPartnerLeadEmail(lead, partner, routingMode, adminUrl) {
     ...detailLines,
     "",
     "Reply to the guest directly to quote. This lead was shared with consent.",
-    adminUrl ? `Operator review: ${adminUrl}` : null,
   ].filter((l) => l != null);
 
   return {
     kind: "partner_lead",
     subject: `${typeLabel} — ${lead.name || lead.email}`,
     text: lines.join("\n"),
+    replyTo: String(lead.email || "").trim() || undefined,
   };
 }
 
@@ -238,7 +249,8 @@ async function sendPartnerEmail(env, partner, emailPayload) {
   const from =
     (env.NOTIFY_FROM_EMAIL || "").trim() ||
     "Traverse City Wine Tour <leads@elementlongevity.com>";
-  const replyTo = (env.NOTIFY_EMAIL || "").trim() || undefined;
+  // Reply goes to the guest so partners can quote them directly.
+  const replyTo = String(emailPayload.replyTo || "").trim() || undefined;
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -304,7 +316,10 @@ export async function routeLeadToPartnersBestEffort(env, lead, adminUrl) {
 
     let sent = 0;
     for (const partner of partners) {
-      const emailPayload = formatPartnerLeadEmail(lead, partner, routingMode, adminUrl);
+      // adminUrl is intentionally unused here — partner emails must not
+      // include /admin/leads (that link stays on Nick's internal notify).
+      void adminUrl;
+      const emailPayload = formatPartnerLeadEmail(lead, partner, routingMode);
       const result = await sendPartnerEmail(env, partner, emailPayload);
       if (result.ok) {
         sent += 1;
