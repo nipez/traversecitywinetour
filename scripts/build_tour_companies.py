@@ -211,12 +211,14 @@ def chrome_bottom() -> str:
       <div class="footer-col"><h4>Resources</h4><ul>
         <li><a href="/advertise">Advertise With Us</a></li>
         <li><a href="/contact">Contact</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
         <li><a href="/privacy">Privacy Policy</a></li>
         <li><a href="/sitemap">Sitemap</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 TraverseCityWineTour.com &middot; All Rights Reserved &middot; Built by <a href="https://solutionstud.io/" target="_blank" rel="noopener">Solution Studio</a></span>
+      <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
     </div>
   </div>
@@ -427,7 +429,8 @@ def build_index(companies: list[dict]) -> str:
 <div class="content">
 <div class="intro">
   <p>This directory turns the comparison cards from the <a href="/wine-tour-guides/">wine tour guides hub</a> into one page per company. Facts here come from pages already published on this site or from each operator’s own public website. We do not invent prices, ratings, reviews, or contact details.</p>
-  <p>Looking for a shortlist with bookable products first? Start on <a href="/wine-tours">/wine-tours</a>. Running a tour company listed here? Open your profile to claim, correct, or request featured placement — or visit the <a href="/advertise#operator-listings">operator section on Advertise</a>.</p>
+  <p>Looking for a shortlist with bookable products first? Start on <a href="/wine-tours">/wine-tours</a>.</p>
+  <p><strong>Tour operators:</strong> Claim or correct your listing from your profile page, or apply for <a href="/advertise#advertise-inquiry">Preferred Lead Partner</a> access — priority routing of unbranded tour, group, itinerary, and bachelorette quote requests (capped at three partners per season). Package details live on <a href="/advertise">Advertise</a>.</p>
 </div>
 <div class="section-tag">Directory</div>
 <h2 class="section-title">All Traverse City wine tour companies</h2>
@@ -455,7 +458,7 @@ def claim_form(company: dict) -> str:
     return f"""
 <div class="claim-card" id="claim-listing">
   <h2>Own this business?</h2>
-  <p>Claim this listing, send a correction, or ask about featured placement. Requests are reviewed manually — nothing auto-publishes.</p>
+  <p>Claim this listing, send a correction, ask about featured placement, or apply for <a class="body-link" href="/advertise#advertise-inquiry">Preferred Lead Partner</a> access. Requests are reviewed manually — nothing auto-publishes.</p>
   <div class="inquiry-form-card">
     <form data-lead-form="operator_listing" data-success="{esc(success_id)}">
       <input type="hidden" name="company" value="{esc(name)}">
@@ -482,6 +485,7 @@ def claim_form(company: dict) -> str:
             <option value="Claim this listing">Claim this listing</option>
             <option value="Correct listing info">Correct listing info</option>
             <option value="Featured placement">Featured placement</option>
+            <option value="Preferred Lead Partner">Preferred Lead Partner</option>
           </select>
         </div>
       </div>
@@ -490,7 +494,7 @@ def claim_form(company: dict) -> str:
         <textarea id="op-message-{esc(slug)}" name="message" placeholder="What should we update, verify, or feature?" required></textarea>
       </div>
       <button type="submit" class="form-submit">Send request</button>
-      <p class="form-note">Same privacy and honeypot protections as our other forms. We’ll confirm by email when the request is received.</p>
+      <p class="form-note">By submitting you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>. We’ll confirm by email when the request is received. Prefer package details first? See <a href="/advertise">Advertise</a>.</p>
     </form>
     <div class="form-success" id="{esc(success_id)}">
       <h4>Request received</h4>
@@ -654,9 +658,10 @@ def build_profile(company: dict) -> str:
     </div>
     <div class="sidebar-card">
       <h3>Own this business?</h3>
-      <p>Claim, correct, or request featured placement for this listing.</p>
+      <p>Claim or correct this listing, or apply for Preferred Lead Partner access for priority quote routing.</p>
       <div class="btn-row">
         <a class="btn-outline-dark" href="#claim-listing">Claim or feature</a>
+        <a class="btn-outline-dark" href="/advertise#advertise-inquiry">Preferred Partner</a>
       </div>
     </div>
   </aside>

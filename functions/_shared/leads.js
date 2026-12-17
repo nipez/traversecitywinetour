@@ -15,7 +15,74 @@ export const OPERATOR_LISTING_REQUEST_TYPES = new Set([
   "Claim this listing",
   "Correct listing info",
   "Featured placement",
+  "Preferred Lead Partner",
 ]);
+
+/** Obvious directory-catalog spam markers (domains / fake phones). */
+export const DIRECTORY_SPAM_MARKERS = [
+  "tourist-network.com",
+  "touristsun.com",
+  "touristsector.com",
+];
+
+/** Digit-normalized fake phones used by directory-catalog spam. */
+export const DIRECTORY_SPAM_PHONES = new Set([
+  "1000000000",
+  "0000000000",
+]);
+
+function normalizePhoneDigits(value) {
+  return String(value || "").replace(/\D+/g, "");
+}
+
+export function isDirectorySpamPhone(value) {
+  const digits = normalizePhoneDigits(value);
+  if (!digits) return false;
+  if (DIRECTORY_SPAM_PHONES.has(digits)) return true;
+  // US-style leading country code: 1-000-000-0000 → 10000000000 → 0000000000
+  if (
+    digits.length === 11 &&
+    digits.startsWith("1") &&
+    DIRECTORY_SPAM_PHONES.has(digits.slice(1))
+  ) {
+    return true;
+  }
+  return false;
+}
+
+export function looksLikeDirectorySpam(raw) {
+  if (!raw || typeof raw !== "object") return false;
+  const chunks = [];
+  const push = (value) => {
+    if (value == null) return;
+    chunks.push(String(value));
+  };
+  push(raw.email);
+  push(raw.name);
+  push(raw.hp);
+  push(raw.company_url);
+  const payload =
+    raw.payload && typeof raw.payload === "object" && !Array.isArray(raw.payload)
+      ? raw.payload
+      : raw;
+  for (const key of [
+    "message",
+    "notes",
+    "company",
+    "website",
+    "business_name",
+    "property_name",
+  ]) {
+    push(payload[key]);
+    push(raw[key]);
+  }
+  const haystack = chunks.join(" ").toLowerCase();
+  if (DIRECTORY_SPAM_MARKERS.some((marker) => haystack.includes(marker))) {
+    return true;
+  }
+  if (isDirectorySpamPhone(payload.phone ?? raw.phone)) return true;
+  return false;
+}
 
 export const PAYLOAD_FIELDS = {
   newsletter: [],
@@ -204,6 +271,11 @@ export function parseLeadBody(text) {
   // Honeypot: treat as success without storing. Do not use "website" —
   // the lodging form collects a real booking URL under that name.
   if (cleanText(raw.hp, 80) || cleanText(raw.company_url, 80)) {
+    return { honeypot: true };
+  }
+
+  // Silent-drop obvious directory-catalog spam (same UX as honeypot).
+  if (looksLikeDirectorySpam(raw)) {
     return { honeypot: true };
   }
 

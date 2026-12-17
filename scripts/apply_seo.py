@@ -30,6 +30,7 @@ PAGE_TITLES = {
     "leelanau-peninsula.html": "Leelanau Peninsula Wineries | Traverse City",
     "about.html": "About | Traverse City Wine Tour",
     "privacy.html": "Privacy Policy | Traverse City Wine Tour",
+    "terms.html": "Terms of Service | Traverse City Wine Tour",
     "contact.html": "Contact | Traverse City Wine Tour",
     "events.html": "Wine Country Seasons | Traverse City Events Guide",
     "advertise.html": "Advertise | Traverse City Wine Tour",
@@ -70,6 +71,7 @@ PAGE_DESCS = {
     "leelanau-peninsula.html": "Explore Leelanau Peninsula wineries near Traverse City. Tasting rooms from Suttons Bay to Northport, plus hours and visitor tips.",
     "about.html": "Traverse City Wine Tour is an independent guide to wineries, cideries, and breweries on Old Mission and Leelanau Peninsulas.",
     "privacy.html": "How Traverse City Wine Tour collects, stores, and uses emails and form submissions for newsletters, lodging listings, and planning kits.",
+    "terms.html": "Terms of Service for Traverse City Wine Tour — an independent local guide, directory, and referral service covering Preferred Partners, affiliates, and third-party operators.",
     "contact.html": "Contact Traverse City Wine Tour for listing updates, advertising, and visitor questions about Michigan wine country.",
     "events.html": "A seasonal guide to Traverse City wine country: blossom trail, cherry festival, harvest tastings, and winter wine rooms on Old Mission and Leelanau.",
     "advertise.html": "Advertise on Traverse City Wine Tour. Reach visitors planning Michigan wine-country trips with enhanced listings and sponsored profiles.",
@@ -818,7 +820,7 @@ def write_sitemap() -> None:
             pri, freq = "0.8", "monthly"
         elif rel.startswith(("wineries/", "breweries/", "cideries/")):
             pri, freq = "0.7", "monthly"
-        elif rel in {"about.html", "contact.html", "advertise.html", "sitemap.html", "privacy.html"}:
+        elif rel in {"about.html", "contact.html", "advertise.html", "sitemap.html", "privacy.html", "terms.html"}:
             pri, freq = "0.4", "yearly"
         else:
             pri, freq = "0.6", "monthly"
