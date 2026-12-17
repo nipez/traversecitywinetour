@@ -38,10 +38,21 @@ def apply_to_list(items: list, research: dict, checked_at: str) -> tuple[int, li
     updated = 0
     for v in items:
         slug = v["slug"]
+        # Archived historical listings keep their closed status; research may still
+        # refresh notes but must not resurrect them as call-ahead active stops.
+        if str(v.get("listingStatus") or "active").lower() == "archived":
+            rec = research.get(slug) or {}
+            if rec.get("hoursStatus") == "closed-season":
+                for key in ("hoursStatus", "hoursNote", "hoursSource", "hoursSchedules", "holidayClosures"):
+                    if key in rec:
+                        v[key] = rec[key]
+                v["hours"] = ""
+                v["hoursCheckedAt"] = rec.get("hoursCheckedAt") or checked_at
+            updated += 1
+            continue
         rec = research.get(slug)
         if not rec:
             missing.append(slug)
-            # Mark call-ahead if no research entry
             v["hoursStatus"] = "call-ahead"
             v["hoursCheckedAt"] = checked_at
             v["hoursSource"] = None
