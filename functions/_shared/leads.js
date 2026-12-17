@@ -15,7 +15,60 @@ export const OPERATOR_LISTING_REQUEST_TYPES = new Set([
   "Claim this listing",
   "Correct listing info",
   "Featured placement",
+  "Preferred Lead Partner",
 ]);
+
+/** Obvious directory-catalog spam markers (domains / fake phones). */
+export const DIRECTORY_SPAM_MARKERS = [
+  "tourist-network.com",
+  "touristsun.com",
+  "touristsector.com",
+];
+
+export const DIRECTORY_SPAM_PHONES = new Set([
+  "1000000000",
+  "1-000-000-0000",
+  "1000-000-000",
+]);
+
+export function looksLikeDirectorySpam(raw) {
+  if (!raw || typeof raw !== "object") return false;
+  const chunks = [];
+  const push = (value) => {
+    if (value == null) return;
+    chunks.push(String(value));
+  };
+  push(raw.email);
+  push(raw.name);
+  push(raw.hp);
+  push(raw.company_url);
+  const payload =
+    raw.payload && typeof raw.payload === "object" && !Array.isArray(raw.payload)
+      ? raw.payload
+      : raw;
+  for (const key of [
+    "message",
+    "notes",
+    "company",
+    "phone",
+    "website",
+    "business_name",
+    "property_name",
+  ]) {
+    push(payload[key]);
+    push(raw[key]);
+  }
+  const haystack = chunks.join(" ").toLowerCase();
+  if (DIRECTORY_SPAM_MARKERS.some((marker) => haystack.includes(marker))) {
+    return true;
+  }
+  const phoneDigits = haystack.replace(/\D+/g, "");
+  if (phoneDigits.includes("1000000000")) return true;
+  // Also catch bare fake phone fields that normalize to ten zeros after a leading 1.
+  const phoneRaw = String(payload.phone || raw.phone || "").replace(/\D+/g, "");
+  if (phoneRaw === "1000000000" || phoneRaw === "0000000000") return true;
+  return false;
+}
 
 export const PAYLOAD_FIELDS = {
   newsletter: [],
@@ -204,6 +257,11 @@ export function parseLeadBody(text) {
   // Honeypot: treat as success without storing. Do not use "website" —
   // the lodging form collects a real booking URL under that name.
   if (cleanText(raw.hp, 80) || cleanText(raw.company_url, 80)) {
+    return { honeypot: true };
+  }
+
+  // Silent-drop obvious directory-catalog spam (same UX as honeypot).
+  if (looksLikeDirectorySpam(raw)) {
     return { honeypot: true };
   }
 

@@ -5,6 +5,10 @@
     return "/privacy";
   }
 
+  function termsHref() {
+    return "/terms";
+  }
+
   function utm() {
     const params = new URLSearchParams(window.location.search);
     return {
@@ -33,8 +37,10 @@
     wrap.innerHTML =
       '<input type="checkbox" name="consent" value="true" required>' +
       "<span>I agree to the <a href=\"" +
+      termsHref() +
+      '">Terms</a> and <a href="' +
       privacyHref() +
-      '">Privacy Policy</a> and to being contacted about this request.</span>';
+      '">Privacy Policy</a>, and that we may share this request with vetted or Preferred local tour operators or hospitality partners for quotes and availability.</span>';
     const button = form.querySelector('button[type="submit"], .form-submit');
     if (!button) {
       form.appendChild(wrap);
@@ -310,7 +316,7 @@
             <label for="tour-quote-message">Notes <span style="font-weight:400;color:#7A7068;">(optional)</span></label>
             <textarea id="tour-quote-message" name="message" placeholder="Hotel pickup, occasion, other stops…"></textarea>
           </div>
-          <p class="form-note">We’ll match you with a local wine-tour operator. No payment is collected here.</p>
+          <p class="form-note">By submitting you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>, and that we may share this request with vetted or Preferred local tour operators for quotes and availability. No payment is collected here.</p>
           <button type="submit" class="form-submit">Request a driver quote</button>
         </form>
         <div class="tour-quote-success" id="tourQuoteSuccess">

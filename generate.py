@@ -295,6 +295,7 @@ def footer_section(prefix=""):
       <div class="footer-col"><h4>Resources</h4><ul>
         <li><a href="{prefix}advertise">Advertise With Us</a></li>
         <li><a href="{prefix}contact">Contact</a></li>
+        <li><a href="{prefix}terms">Terms of Service</a></li>
         <li><a href="{prefix}privacy">Privacy Policy</a></li>
         <li><a href="{prefix}sitemap">Sitemap</a></li>
       </ul></div>
@@ -302,6 +303,7 @@ def footer_section(prefix=""):
     <div class="footer-bottom">
       <span>&copy; 2026 TraverseCityWineTours.com &middot; All Rights Reserved &middot; Built by <a href="https://solutionstud.io/" target="_blank" rel="noopener">Solution Studio</a></span>
       <div style="display: flex; gap: 24px;">
+        <a href="{prefix}terms">Terms</a>
         <a href="{prefix}privacy">Privacy</a>
         <a href="{prefix}sitemap">Sitemap</a>
       </div>

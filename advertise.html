@@ -71,7 +71,7 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .audience-card{background:var(--cream);border-radius:10px;padding:28px 24px;}
 .audience-card h4{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--burgundy);margin-bottom:10px;}
 .audience-card p{font-size:0.88rem;color:var(--text-light);line-height:1.65;}
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:56px;}
+.pricing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-bottom:56px;}
 .pricing-card{background:var(--white);border:1px solid rgba(74,14,27,0.1);border-radius:12px;padding:36px;display:flex;flex-direction:column;}
 .pricing-card.featured{border-color:var(--gold);background:linear-gradient(160deg,rgba(201,169,110,0.07),var(--white));}
 .pricing-badge{display:inline-block;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;background:var(--gold);color:var(--burgundy);padding:4px 12px;border-radius:12px;margin-bottom:16px;font-weight:600;width:fit-content;}
@@ -271,7 +271,7 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
   <div style="margin-bottom:16px;">
     <div class="section-label">Advertising Options</div>
     <h2 class="section-title">Simple, Transparent Pricing</h2>
-    <p class="section-desc">Three clear tiers. No hidden fees, no complicated minimums. All placements include a do-follow link to your website for SEO benefit.</p>
+    <p class="section-desc">Clear packages for directory visibility, sponsored profiles, and priority lead access. No hidden fees. Directory placements include a do-follow link to your website for SEO benefit.</p>
   </div>
 
   <div class="pricing-grid">
@@ -295,8 +295,7 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
       <a href="#advertise-inquiry" class="cta-btn outline" data-interest="Enhanced Listing (~$300/year)">Get Started</a>
     </div>
 
-    <div class="pricing-card featured">
-      <div class="pricing-badge">Most Popular</div>
+    <div class="pricing-card">
       <div class="pricing-tier">Sponsor</div>
       <h3>Sponsored Profile</h3>
       <p class="tagline">A fully custom, prominently featured profile that tells your story — built to convert visitors into guests.</p>
@@ -314,7 +313,28 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
         <li>Inclusion in relevant journal article CTAs</li>
         <li class="note">Best for: Wineries, tour companies, inns wanting a flagship presence</li>
       </ul>
-      <a href="#advertise-inquiry" class="cta-btn gold" data-interest="Sponsored Profile (~$150/month)">Get Started</a>
+      <a href="#advertise-inquiry" class="cta-btn outline" data-interest="Sponsored Profile (~$150/month)">Get Started</a>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Tour Operators</div>
+      <div class="pricing-tier">Leads</div>
+      <h3>Preferred Lead Partner</h3>
+      <p class="tagline">Priority routing of unbranded tour, group, itinerary, and bachelorette quote requests — capped at three operators per season.</p>
+      <div class="price-line">
+        <div class="price-main">$300<span class="price-period">/month</span></div>
+        <div class="price-alt">$3,000/year · Free 30-day pilot to prove ROI</div>
+      </div>
+      <ul class="features-list">
+        <li>Priority routing of unbranded tour &amp; group quote requests</li>
+        <li>Itinerary driver and bachelorette planning lead access</li>
+        <li>“Preferred Partner” badge + top placement on /wine-tours and /tour-companies/</li>
+        <li>Monthly lead summary from our inquiry pipeline</li>
+        <li>Capped at 3 Preferred operators per season</li>
+        <li>Optional free 30-day pilot before a paid season</li>
+        <li class="note">Best for: Licensed local tour operators who want first look at inbound quote demand</li>
+      </ul>
+      <a href="#advertise-inquiry" class="cta-btn gold" data-interest="Preferred Lead Partner ($300/month)">Apply for Preferred Access</a>
     </div>
 
     <div class="pricing-card">
@@ -355,7 +375,7 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
       <div class="who-icon">🚌</div>
       <div>
         <h4>Wine Tour Companies</h4>
-        <p>Visitors searching for guided wine tours, shuttle services, and chauffeured experiences. Content Partnership includes placement in the Plan Your Day itinerary planner.</p>
+        <p>Visitors searching for guided wine tours, shuttle services, and chauffeured experiences. Preferred Lead Partner adds priority quote routing; Content Partnership includes Plan Your Day placement.</p>
       </div>
     </div>
     <div class="who-card">
@@ -397,7 +417,7 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
 
   <div class="contact-block" id="operator-listings" style="margin-bottom:48px;">
     <h2>Wine Tour Operators</h2>
-    <p>Already in the <a href="/tour-companies/" style="color:var(--gold-light);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(201,169,110,0.4);">tour company directory</a>? Claim your profile, send a correction, or ask about featured placement. These requests are reviewed manually and use the same lead pipeline as our other forms.</p>
+    <p>Already in the <a href="/tour-companies/" style="color:var(--gold-light);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(201,169,110,0.4);">tour company directory</a>? Claim your profile, send a correction, ask about featured placement, or apply for Preferred Lead Partner access. These requests are reviewed manually and use the same lead pipeline as our other forms.</p>
     <div class="inquiry-form-card">
       <form data-lead-form="operator_listing" data-success="operatorListingFormSuccess">
         <div class="form-row">
@@ -427,6 +447,7 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
             <option value="Claim this listing">Claim this listing</option>
             <option value="Correct listing info">Correct listing info</option>
             <option value="Featured placement">Featured placement</option>
+            <option value="Preferred Lead Partner">Preferred Lead Partner</option>
           </select>
         </div>
         <div class="form-group">
@@ -434,7 +455,7 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
           <textarea id="op-message" name="message" placeholder="What should we update, verify, or feature?" required></textarea>
         </div>
         <button type="submit" class="form-submit">Send Operator Request</button>
-        <p class="form-note">Prefer to start from your profile page? Open <a href="/tour-companies/">/tour-companies/</a> and use “Own this business?” there — source page is recorded either way.</p>
+        <p class="form-note">By submitting you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>. Prefer to start from your profile page? Open <a href="/tour-companies/">/tour-companies/</a> and use “Own this business?” there.</p>
       </form>
       <div class="form-success" id="operatorListingFormSuccess">
         <h4>Request received</h4>
@@ -469,6 +490,7 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
               <option value="">Select an option…</option>
               <option>Enhanced Listing (~$300/year)</option>
               <option>Sponsored Profile (~$150/month)</option>
+              <option>Preferred Lead Partner ($300/month)</option>
               <option>Content Partnership (~$400/month)</option>
               <option>Not sure yet — want to discuss</option>
             </select>
@@ -521,6 +543,7 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
         <li><a href="/journal/">Wine Country Journal</a></li>
         <li><a href="/advertise">Advertise With Us</a></li>
         <li><a href="/contact">Contact</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
         <li><a href="/privacy">Privacy Policy</a></li>
         <li><a href="/sitemap">Sitemap</a></li>
       </ul></div>
@@ -528,6 +551,7 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
     <div class="footer-bottom">
       <span>&copy; 2026 TraverseCityWineTour.com &middot; All Rights Reserved &middot; Built by <a href="https://solutionstud.io/" target="_blank" rel="noopener">Solution Studio</a></span>
       <div style="display: flex; gap: 24px;">
+        <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
         <a href="/sitemap">Sitemap</a>
       </div>

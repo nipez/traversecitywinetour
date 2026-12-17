@@ -37,6 +37,38 @@ const honey = parseLeadBody(JSON.stringify({
 }));
 assert.equal(honey.honeypot, true);
 
+for (const domain of ["tourist-network.com", "touristsun.com", "touristsector.com"]) {
+  const spamMsg = parseLeadBody(JSON.stringify({
+    type: "tour",
+    email: `spam@${domain}`,
+    name: "Directory Bot",
+    consent: true,
+    message: `Please add us — see https://www.${domain}/listing`,
+  }));
+  assert.equal(spamMsg.honeypot, true, `should drop spam domain ${domain}`);
+}
+
+const spamPhone = parseLeadBody(JSON.stringify({
+  type: "tour",
+  email: "guest@example.com",
+  name: "Directory Bot",
+  consent: true,
+  phone: "1000000000",
+  message: "Please list our company",
+}));
+assert.equal(spamPhone.honeypot, true, "should drop fake phone 1000000000");
+
+const legitTour = parseLeadBody(JSON.stringify({
+  type: "tour",
+  email: "guest@example.com",
+  name: "Riley",
+  consent: true,
+  phone: "231-555-0142",
+  message: "Looking for a Saturday Old Mission tour for 6",
+}));
+assert.equal(legitTour.lead?.type, "tour");
+assert.equal(legitTour.honeypot, undefined);
+
 const ok = parseLeadBody(JSON.stringify({
   type: "bach_kit",
   email: "moh@example.com",
