@@ -28,15 +28,15 @@
     { id: "bsf", slug: "black-star-farms", n: "Black Star Farms", p: "leelanau", lat: 44.93268, lng: -85.6364, hrs: "10am–6pm", close: 18, open: 10 },
     { id: "45n", slug: "forty-five-north", n: "45 North Vineyard", p: "leelanau", lat: 45.0006, lng: -85.68311, hrs: "11am–6pm", close: 18, open: 11 },
     { id: "lm", slug: "l-mawby", n: "L. Mawby", p: "leelanau", lat: 44.91379, lng: -85.65228, hrs: "12–5pm", close: 17, open: 12 },
-    { id: "cic", slug: "ciccone-vineyard", n: "Ciccone Vineyard", p: "leelanau", lat: 44.925, lng: -85.665, hrs: "12–5pm", close: 17, open: 12 },
+    { id: "cic", slug: "ciccone-vineyard", n: "Ciccone Vineyard", p: "leelanau", lat: 44.906833419582, lng: -85.64860498661, hrs: "12–5pm", close: 17, open: 12 },
     { id: "gp", slug: "gills-pier", n: "Gill's Pier Winery", p: "leelanau", lat: 45.118, lng: -85.62, hrs: "12–5pm", close: 17, open: 12 },
     { id: "lc", slug: "leelanau-cellars", n: "Leelanau Cellars", p: "leelanau", lat: 45.05523, lng: -85.58838, hrs: "10am–6pm", close: 18, open: 10 },
-    { id: "bl", slug: "bel-lago", n: "Bel Lago Vineyard", p: "leelanau", lat: 44.945, lng: -85.795, hrs: "12–5pm", close: 17, open: 12 },
+    { id: "bl", slug: "bel-lago", n: "Bel Lago Vineyard", p: "leelanau", lat: 44.883908, lng: -85.725219, hrs: "12–5pm", close: 17, open: 12 },
     { id: "sl", slug: "shady-lane-cellars", n: "Shady Lane Cellars", p: "leelanau", lat: 44.89181, lng: -85.66247, hrs: "11am–6pm", close: 18, open: 11 },
     { id: "vt", slug: "verterra-winery", n: "Verterra Winery", p: "leelanau", lat: 45.02303, lng: -85.75952, hrs: "11am–6pm", close: 18, open: 11 },
     { id: "bb", slug: "brengman-brothers", n: "Brengman Brothers", p: "leelanau", lat: 44.83649, lng: -85.66735, hrs: "11am–7pm", close: 19, open: 11 },
     { id: "rv", slug: "raftshol-vineyards", n: "Raftshol Vineyards", p: "leelanau", lat: 45.00869, lng: -85.61908, hrs: "12–6pm", close: 18, open: 12 },
-    { id: "wv", slug: "willow-vineyard", n: "Willow Vineyards", p: "leelanau", lat: 44.93, lng: -85.668, hrs: "12–5pm", close: 17, open: 12 },
+    { id: "wv", slug: "willow-vineyard", n: "Willow Vineyards", p: "leelanau", lat: 44.906743792594, lng: -85.640468339834, hrs: "12–5pm", close: 17, open: 12 },
     { id: "gh", slug: "good-harbor-vineyards", n: "Good Harbor Vineyards", p: "leelanau", lat: 44.975, lng: -85.715, hrs: "11am–5pm", close: 17, open: 11 },
   ];
 

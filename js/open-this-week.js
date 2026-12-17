@@ -160,6 +160,12 @@
 
     if (mapScope && Array.isArray(window.wineries)) {
       window.wineries.forEach(function (w) {
+        if (
+          window.TCWT_mapKindEnabled &&
+          !window.TCWT_mapKindEnabled(w.kind || "winery")
+        ) {
+          return;
+        }
         var meta =
           (w.slug && H.lookupVenueMeta && H.lookupVenueMeta(w.slug)) ||
           (w.name &&
@@ -195,11 +201,13 @@
           unknown +
           " call ahead";
       }
-      document.dispatchEvent(
-        new CustomEvent("tcwt:open-day", {
-          detail: { day: state.day, onlyOpen: state.onlyOpen },
-        })
-      );
+      if (!state._skipOpenDayEvent) {
+        document.dispatchEvent(
+          new CustomEvent("tcwt:open-day", {
+            detail: { day: state.day, onlyOpen: state.onlyOpen },
+          })
+        );
+      }
       return;
     }
 
@@ -426,6 +434,16 @@
         applyDirectory(state);
       };
     }
+
+    // /winery-map type toggles change which pins (and counts) are in scope
+    document.addEventListener("tcwt:map-filter-change", function () {
+      state._skipOpenDayEvent = true;
+      try {
+        applyDirectory(state);
+      } finally {
+        state._skipOpenDayEvent = false;
+      }
+    });
 
     // Deep links: keep the bar clear of the sticky nav
     if (
