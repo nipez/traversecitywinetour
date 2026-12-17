@@ -12,15 +12,14 @@
   var EXTRA = [
     // Unmapped winery detail pages
     { id: "tabone-vineyards", slug: "tabone-vineyards", n: "Tabone Vineyards", p: "old-mission", kind: "winery", lat: 44.904596, lng: -85.514392, hrs: "Mon 12–5pm · Thu 12–5pm · Fri 11am–5pm · Sat 11am–5pm · Sun 12–5pm", close: 17, open: 11 },
-    { id: "aurora-cellars", slug: "aurora-cellars", n: "Aurora Cellars", p: "leelanau", kind: "winery", lat: 45.015071, lng: -85.697599, hrs: "Mon–Fri 12–6pm · Sat–Sun 12–7pm", close: 19, open: 12 },
+    { id: "aurora-cellars", slug: "aurora-cellars", n: "Aurora Cellars", p: "leelanau", kind: "winery", lat: 45.0150714, lng: -85.697599, hrs: "Mon, Thu, Fri 12–5pm · Sat–Sun 12–6pm", close: 18, open: 12 },
     { id: "blustone-vineyards", slug: "blustone-vineyards", n: "Blustone Vineyards", p: "leelanau", kind: "winery", lat: 44.993732, lng: -85.692426, hrs: "Thu–Fri 12–5pm · Sat 12–6pm · Sun–Mon 12–5pm", close: 18, open: 12 },
-    { id: "boathouse-vineyards", slug: "boathouse-vineyards", n: "Boathouse Vineyards", p: "leelanau", kind: "winery", lat: 44.981167, lng: -85.713461, hrs: "Sun–Thu 12–5pm · Fri–Sat 12–6pm", close: 18, open: 12 },
+    { id: "boathouse-vineyards", slug: "boathouse-vineyards", n: "Boathouse Vineyards", p: "leelanau", kind: "winery", lat: 44.9814605, lng: -85.7134689, hrs: "Sun–Thu 12–5pm · Fri–Sat 12–6pm", close: 18, open: 12 },
     { id: "rove-estate", slug: "rove-estate", n: "Rove Estate", p: "leelanau", kind: "winery", lat: 44.77835, lng: -85.716996, hrs: "Mon–Thu 12–6pm · Fri–Sat 12–7pm · Sun 12–5pm", close: 19, open: 12 },
     { id: "chateau-fontaine", slug: "chateau-fontaine", n: "Chateau Fontaine", p: "leelanau", kind: "winery", lat: 44.947521, lng: -85.755196, hrs: "Daily 12–5pm", close: 17, open: 12 },
     { id: "silver-leaf-vineyard", slug: "silver-leaf-vineyard", n: "Silver Leaf Vineyard & Winery", p: "leelanau", kind: "winery", lat: 45.024356, lng: -85.62881, hrs: "Call ahead", close: 17, open: 11 },
     { id: "chateau-de-leelanau", slug: "chateau-de-leelanau", n: "Chateau de Leelanau", p: "leelanau", kind: "winery", lat: 44.906517, lng: -85.632344, hrs: "Call ahead", close: 17, open: 11 },
     { id: "good-neighbor-organic", slug: "good-neighbor-organic", n: "Good Neighbor Organic Winery", p: "leelanau", kind: "winery", lat: 45.033184, lng: -85.6752342, hrs: "Call ahead", close: 17, open: 11 },
-    { id: "longview-winery", slug: "longview-winery", n: "Longview Winery", p: "leelanau", kind: "winery", lat: 44.853140002728, lng: -85.793120739638, hrs: "Call ahead", close: 17, open: 11 },
     { id: "laurentide-winery", slug: "laurentide-winery", n: "Laurentide Winery", p: "leelanau", kind: "winery", lat: 44.981373, lng: -85.735603, hrs: "Fri–Tue 12–5pm", close: 17, open: 12 },
 
     // Cideries
@@ -38,7 +37,6 @@
     { id: "filling-station-microbrewery", slug: "filling-station-microbrewery", n: "The Filling Station Microbrewery", p: "old-mission", kind: "brewery", lat: 44.7579934, lng: -85.6086151, hrs: "Mon–Thu 11am–11pm · Fri–Sat 11am–12am · Sun 10am–10pm", close: 24, open: 10 },
     { id: "north-peak-brewing", slug: "north-peak-brewing", n: "North Peak Brewing Company", p: "old-mission", kind: "brewery", lat: 44.7658, lng: -85.6271, hrs: "Sun–Thu 11:30am–10pm · Fri–Sat 11:30am–11pm", close: 23, open: 11.5 },
     { id: "middlecoast-brewing", slug: "middlecoast-brewing", n: "Middle Coast Brewing", p: "old-mission", kind: "brewery", lat: 44.7635, lng: -85.6195, hrs: "Mon–Thu 3–10pm · Fri 12–11pm · Sat 11am–11pm · Sun 11am–9pm", close: 23, open: 11 },
-    { id: "brewery-ferment", slug: "brewery-ferment", n: "Brewery Ferment", p: "old-mission", kind: "brewery", lat: 44.7686056, lng: -85.6365831, hrs: "Tue–Thu 3–9pm · Fri 2–10pm · Sat 12–10pm · Sun 12–7pm", close: 22, open: 12 },
     { id: "brewery-terra-firma", slug: "brewery-terra-firma", n: "Brewery Terra Firma", p: "old-mission", kind: "brewery", lat: 44.715407892681, lng: -85.63492219865, hrs: "Mon 12–8pm · Tue–Sat 12–10pm · Sun 12–9pm", close: 22, open: 12 },
     { id: "earthen-ales", slug: "earthen-ales", n: "Earthen Ales", p: "old-mission", kind: "brewery", lat: 44.7552047, lng: -85.6457385, hrs: "Daily 12–9pm (hours vary by location)", close: 21, open: 12 },
     { id: "hop-lot-brewing", slug: "hop-lot-brewing", n: "Hop Lot Brewing", p: "leelanau", kind: "brewery", lat: 44.968311, lng: -85.6478424, hrs: "Mon–Sat 12–9pm · Sun 12–8pm", close: 21, open: 12 },

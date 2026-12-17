@@ -591,15 +591,51 @@
   "gills-pier": {
     "slug": "gills-pier",
     "name": "Gill's Pier Vineyard & Winery",
-    "hours": "",
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-12-08",
+    "hours": "Closed for the season",
+    "hoursStatus": "closed-season",
+    "hoursCheckedAt": "2026-12-17",
     "hoursSource": null,
-    "hoursNote": "Official gillspier.com domain is for sale; winter hours could not be verified.",
+    "hoursNote": "Archived/closed venue — not an active tasting stop.",
     "hoursSchedules": [],
     "holidayClosures": [],
     "holidayHours": [],
     "holidayRanges": []
+  },
+  "dune-bird-winery": {
+    "slug": "dune-bird-winery",
+    "name": "Dune Bird Winery",
+    "hours": "Fri–Sun 12–7pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-17",
+    "hoursSource": "https://dunebirdwinery.com/visit",
+    "hoursNote": "Winter: Fri–Sun 12–7pm; Mon–Thu closed. Holiday hours vary — confirm on official visit page.",
+    "hoursSchedules": [
+      {
+        "id": "winter",
+        "label": "Winter",
+        "validFrom": "11-01",
+        "validThrough": "04-30",
+        "hours": "Fri–Sun 12–7pm"
+      },
+      {
+        "id": "default",
+        "label": "Current",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Fri–Sun 12–7pm"
+      }
+    ],
+    "holidayClosures": [],
+    "holidayHours": [],
+    "holidayRanges": [
+      {
+        "id": "dec-21-25-2025",
+        "label": "Dec 21–25 closed",
+        "start": "2025-12-21",
+        "end": "2025-12-25",
+        "closed": true
+      }
+    ]
   },
   "bel-lago": {
     "slug": "bel-lago",
@@ -1053,11 +1089,11 @@
   "longview-winery": {
     "slug": "longview-winery",
     "name": "Longview Winery",
-    "hours": "",
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-12-08",
+    "hours": "Closed for the season",
+    "hoursStatus": "closed-season",
+    "hoursCheckedAt": "2026-12-17",
     "hoursSource": null,
-    "hoursNote": "Official domain does not resolve; winter hours not confirmed.",
+    "hoursNote": "Archived/closed venue — not an active tasting stop.",
     "hoursSchedules": [],
     "holidayClosures": [],
     "holidayHours": [],
@@ -1508,11 +1544,11 @@
   "brewery-ferment": {
     "slug": "brewery-ferment",
     "name": "Brewery Ferment",
-    "hours": "",
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-12-08",
+    "hours": "Closed for the season",
+    "hoursStatus": "closed-season",
+    "hoursCheckedAt": "2026-12-17",
     "hoursSource": null,
-    "hoursNote": "Official domain did not resolve; hours unverified.",
+    "hoursNote": "Archived/closed venue — not an active stop.",
     "hoursSchedules": [],
     "holidayClosures": [],
     "holidayHours": [],

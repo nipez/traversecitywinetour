@@ -56,12 +56,17 @@ function normalizeArea(raw, kind) {
   return "Nearby";
 }
 
+function isActive(v) {
+  return String(v.listingStatus || "active").toLowerCase() === "active";
+}
+
 function loadVenues() {
   const wineries = require(join(root, "data-wineries.json")).wineries;
   const cideries = require(join(root, "data-cideries.json"));
   const breweries = require(join(root, "data-breweries.json"));
   const out = [];
   for (const v of wineries) {
+    if (!isActive(v)) continue;
     out.push({
       slug: v.slug,
       name: v.name,
@@ -71,6 +76,7 @@ function loadVenues() {
     });
   }
   for (const v of cideries) {
+    if (!isActive(v)) continue;
     out.push({
       slug: v.slug,
       name: v.name,
@@ -80,6 +86,7 @@ function loadVenues() {
     });
   }
   for (const v of breweries) {
+    if (!isActive(v)) continue;
     out.push({
       slug: v.slug,
       name: v.name,
