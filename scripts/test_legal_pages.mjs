@@ -60,7 +60,7 @@ assert.match(leadsJs, /wine_weekend/);
 assert.doesNotMatch(leadsJs, /By submitting you agree/);
 
 const bach = read("bachelorette.html");
-assert.match(bach, /Free planning help — no spam/);
+assert.match(bach, /Free planning help\. No spam/);
 assert.doesNotMatch(bach, /By submitting you agree/);
 
 const wineTours = read("wine-tours.html");

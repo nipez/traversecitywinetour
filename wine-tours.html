@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Traverse City Wine Tours | Compare Operators, Prices &amp; Peninsulas</title>
-<meta name="description" content="Compare Traverse City wine tours: 21 local operators, published price ranges, Old Mission vs Leelanau, and bookable join-in or private days — then request a quote.">
+<meta name="description" content="Compare Traverse City wine tours: 21 local operators, published price ranges, Old Mission vs Leelanau, and bookable join-in or private days. Then request a quote.">
 <link rel="canonical" href="https://traversecitywinetour.com/wine-tours">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -21,16 +21,15 @@
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Traverse City Wine Tours | Compare Operators, Prices &amp; Peninsulas">
-<meta property="og:description" content="Compare Traverse City wine tours: 21 local operators, published price ranges, Old Mission vs Leelanau, and bookable join-in or private days — then request a quote.">
+<meta property="og:description" content="Compare Traverse City wine tours: 21 local operators, published price ranges, Old Mission vs Leelanau, and bookable join-in or private days. Then request a quote.">
 <meta property="og:url" content="https://traversecitywinetour.com/wine-tours">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Traverse City Wine Tours | Compare Operators, Prices &amp; Peninsulas">
-<meta name="twitter:description" content="Compare Traverse City wine tours: 21 local operators, published price ranges, Old Mission vs Leelanau, and bookable join-in or private days — then request a quote.">
+<meta name="twitter:description" content="Compare Traverse City wine tours: 21 local operators, published price ranges, Old Mission vs Leelanau, and bookable join-in or private days. Then request a quote.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <style>
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -41,7 +40,7 @@
   --charcoal: #2C2420; --text: #3A3330; --text-light: #7A7068; --white: #FEFCF9;
 }
 html { scroll-behavior: smooth; }
-body { font-family: 'Outfit', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
 svg { flex-shrink: 0; }
 
 /* TOP BAR */
@@ -52,8 +51,8 @@ nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-b
 nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-inner { max-width: 1340px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 80px; }
 .logo { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
-.logo-main { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 600; color: var(--burgundy); letter-spacing: -0.01em; }
-.logo-sub { font-family: 'Outfit', sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
+.logo-main { font-family: 'Inter', system-ui, sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--burgundy); letter-spacing: -0.01em; }
+.logo-sub { font-family: 'Inter', system-ui, sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
 .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
 .nav-links a { text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); position: relative; padding: 4px 0; transition: color 0.3s; }
 .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.3s; }
@@ -65,15 +64,16 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
 
 /* PAGE HERO */
-.page-hero { position: relative; height: 45vh; min-height: 360px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.page-hero { position: relative; height: 42vh; min-height: 320px; display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; overflow: hidden; }
 .page-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .page-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(74,14,27,0.82) 0%, rgba(44,36,32,0.65) 50%, rgba(74,14,27,0.5) 100%); }
-.page-hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 40px; }
+.page-hero-content { position: relative; z-index: 2; max-width: 720px; padding: 0 40px 48px; width: 100%; }
 .page-hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 20px; }
-.page-hero-tag::before, .page-hero-tag::after { content: ''; width: 40px; height: 1px; background: var(--gold); }
-.page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 500; line-height: 1.12; color: var(--cream); }
-.page-hero h1 em { font-style: italic; color: var(--gold-light); }
-.page-hero-desc { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.6; color: rgba(245,240,232,0.8); margin-top: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.page-hero-tag::before { content: ''; width: 28px; height: 1.5px; background: var(--gold); }
+.page-hero-tag::after { display: none; }
+.page-hero h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.12; color: var(--cream); }
+.page-hero h1 em { font-style: normal; font-weight: 800; color: var(--gold-light); }
+.page-hero-desc { font-family: 'Inter', system-ui, sans-serif; font-size: 1.1rem; line-height: 1.65; color: rgba(245,240,232,0.8); margin-top: 14px; max-width: 560px; }
 
 /* BREADCRUMBS */
 .breadcrumbs { max-width: 1340px; margin: 0 auto; padding: 20px 40px; }
@@ -83,23 +83,26 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .breadcrumbs .current { font-size: 0.78rem; color: var(--burgundy); font-weight: 500; }
 
 /* SECTION HEADERS */
-.section-header { text-align: center; margin-bottom: 60px; }
+.section-header { text-align: left; margin-bottom: 48px; max-width: 720px; }
 .section-tag { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-.section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; color: var(--burgundy); line-height: 1.15; }
-.section-divider { width: 60px; height: 1.5px; background: var(--gold); margin: 20px auto 0; }
+.section-title { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--burgundy); line-height: 1.15; }
+.section-divider { width: 48px; height: 2px; background: var(--gold); margin: 16px 0 0; }
 
 /* BUTTONS */
-.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--burgundy); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; border-radius: 4px; }
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--burgundy); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; border-radius: 4px; }
 .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-.btn-outline-dark { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--burgundy); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--burgundy); cursor: pointer; transition: all 0.3s; border-radius: 4px; }
+.btn-outline-dark { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--burgundy); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--burgundy); cursor: pointer; transition: all 0.3s; border-radius: 4px; }
 .btn-outline-dark:hover { background: var(--burgundy); color: var(--cream); }
-.btn-burgundy { display: inline-flex; align-items: center; gap: 8px; background: var(--burgundy); color: var(--cream); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: background 0.3s; }
+.btn-burgundy { display: inline-flex; align-items: center; gap: 8px; background: var(--burgundy); color: var(--cream); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: background 0.3s; }
 .btn-burgundy:hover { background: var(--wine); }
-.btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--cream); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(245,240,232,0.35); cursor: pointer; transition: all 0.3s; }
+.btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--cream); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(245,240,232,0.35); cursor: pointer; transition: all 0.3s; }
 .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
 
 /* WINERY CARDS */
-.winery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.winery-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+.winery-grid > *:nth-child(1) { grid-column: span 7; }
+.winery-grid > *:nth-child(2) { grid-column: span 5; }
+.winery-grid > *:nth-child(n+3) { grid-column: span 4; }
 .winery-card { background: var(--white); border-radius: 8px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; border: 1px solid rgba(74,14,27,0.06); text-decoration: none; color: inherit; display: block; }
 .winery-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(74,14,27,0.1); }
 .winery-img { height: 220px; background: var(--cream-dark); position: relative; overflow: hidden; }
@@ -108,7 +111,7 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .winery-badge { position: absolute; top: 16px; left: 16px; background: var(--burgundy); color: var(--gold-light); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: 3px; z-index: 2; }
 .winery-peninsula-tag { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.92); color: var(--burgundy); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 3px; z-index: 2; backdrop-filter: blur(6px); }
 .winery-info { padding: 28px; }
-.winery-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; color: var(--burgundy); margin-bottom: 6px; }
+.winery-name { font-family: 'Inter', system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--burgundy); margin-bottom: 6px; }
 .winery-type { font-size: 0.75rem; color: var(--text-light); letter-spacing: 0.04em; margin-bottom: 16px; }
 .winery-details { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(74,14,27,0.06); }
 .winery-detail { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--text-light); }
@@ -119,13 +122,13 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 /* NEWSLETTER */
 .newsletter { background: var(--burgundy); padding: 80px 40px; text-align: center; }
 .newsletter-inner { max-width: 600px; margin: 0 auto; }
-.newsletter h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500; color: var(--cream); margin-bottom: 12px; }
-.newsletter p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: rgba(245,240,232,0.7); margin-bottom: 32px; }
+.newsletter h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; font-weight: 700; color: var(--cream); margin-bottom: 12px; }
+.newsletter p { font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: rgba(245,240,232,0.7); margin-bottom: 32px; }
 .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
-.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.3); background: rgba(255,255,255,0.06); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.88rem; border-radius: 4px; outline: none; transition: border-color 0.3s; }
+.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.3); background: rgba(255,255,255,0.06); color: var(--cream); font-family: 'Inter', system-ui, sans-serif; font-size: 0.88rem; border-radius: 4px; outline: none; transition: border-color 0.3s; }
 .newsletter-form input::placeholder { color: rgba(245,240,232,0.4); }
 .newsletter-form input:focus { border-color: var(--gold); }
-.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
+.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
 .newsletter-form button:hover { background: var(--gold-light); }
 
 /* FOOTER */
@@ -145,14 +148,15 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
 .footer-bottom a:hover { color: var(--gold-light); }
 
 /* FILTER */
-.filter-btn { padding: 10px 24px; border: 1px solid var(--burgundy); background: transparent; color: var(--burgundy); font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: all 0.3s; }
+.filter-btn { padding: 10px 24px; border: 1px solid var(--burgundy); background: transparent; color: var(--burgundy); font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: all 0.3s; }
 .filter-btn.active, .filter-btn:hover { background: var(--burgundy); color: var(--cream); }
 
 /* ANIMATIONS */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
 /* RESPONSIVE */
-@media (max-width: 1024px) { .winery-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
+@media (max-width: 1024px) { .winery-grid { grid-template-columns: 1fr 1fr; }
+  .winery-grid > *:nth-child(n) { grid-column: span 1; } .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
 .gift-season-banner {
   display: flex;
   align-items: center;
@@ -177,7 +181,7 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
   margin-bottom: 8px;
 }
 .gift-season-banner-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1.35rem;
   font-weight: 500;
   color: #F5F0E8;
@@ -209,12 +213,13 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
   .gift-season-banner-cta { white-space: normal; }
   .gift-season-banner-wrap { padding-left: 20px !important; padding-right: 20px !important; }
 }
-@media (max-width: 768px) { #seasonal-wine-tours > div[style*="grid"] { grid-template-columns: 1fr !important; } .nav-links { display: none; } .nav-toggle { display: block; } .winery-grid { grid-template-columns: 1fr; } .newsletter-form { flex-direction: column; } .footer-grid { grid-template-columns: 1fr; gap: 32px; } .footer-bottom { flex-direction: column; gap: 12px; text-align: center; } .page-hero { height: 35vh; min-height: 280px; } }
+@media (max-width: 768px) { #seasonal-wine-tours > div[style*="grid"] { grid-template-columns: 1fr !important; } .nav-links { display: none; } .nav-toggle { display: block; } .winery-grid { grid-template-columns: 1fr; }
+  .winery-grid > *:nth-child(n) { grid-column: auto; } .newsletter-form { flex-direction: column; } .footer-grid { grid-template-columns: 1fr; gap: 32px; } .footer-bottom { flex-direction: column; gap: 12px; text-align: center; } .page-hero { height: 35vh; min-height: 280px; } }
 
 
 .tour-card { background: var(--white); border-radius: 8px; padding: 36px; border: 1px solid rgba(74,14,27,0.06); transition: transform 0.3s, box-shadow 0.3s; }
 .tour-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(74,14,27,0.08); }
-.tour-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 500; color: var(--burgundy); margin-bottom: 8px; }
+.tour-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.4rem; font-weight: 500; color: var(--burgundy); margin-bottom: 8px; }
 .tour-type { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
 .tour-card p { font-size: 0.92rem; color: var(--text-light); line-height: 1.65; margin-bottom: 20px; }
 .tour-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
@@ -273,8 +278,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 .winery-type, .winery-detail, .winery-link, .pen-stat, .pen-link, .pen-label,
 .journal-card-cat, .journal-card-meta, .section-tag, .stat-label, .top-bar,
 .footer-col a, .footer-bottom, .plan-card-link, .quote-attr,
-.hero-tag, .hero-scroll span, .winery-badge, .winery-peninsula-tag { font-size: 0.875rem; line-height: 1.6; }
-.nav-links a, .nav-cta { font-size: 0.9rem !important; }
+.hero-tag, .nav-links a, .nav-cta { font-size: 0.9rem !important; }
 .btn-primary, .btn-outline, .btn-outline-dark, .btn-burgundy { font-size: 0.9rem; }
 .winery-name { font-size: 1.25rem; }
 .newsletter-form input, .newsletter-form button { font-size: 1rem; padding: 16px 24px; }
@@ -296,18 +300,18 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 .compare-note { font-size: 0.85rem; color: var(--text-light); margin: 8px 0 0; }
 .pen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 28px 0; }
 .pen-box { background: var(--cream); border-radius: 8px; padding: 28px; }
-.pen-box h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--burgundy); margin-bottom: 10px; }
+.pen-box h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.25rem; color: var(--burgundy); margin-bottom: 10px; }
 .pen-box p { font-size: 0.92rem; color: var(--text); line-height: 1.7; margin: 0; }
 .pen-box a { color: var(--burgundy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
 .bookable-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0 8px; }
 .bookable-card { display: block; text-decoration: none; color: inherit; border: 1px solid rgba(74,14,27,0.1); border-radius: 8px; padding: 22px 24px; transition: transform 0.3s, box-shadow 0.3s; background: var(--white); }
 .bookable-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74,14,27,0.08); }
 .bookable-card .tag { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-.bookable-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--burgundy); margin-bottom: 8px; }
+.bookable-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: var(--burgundy); margin-bottom: 8px; }
 .bookable-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; margin: 0; }
 .faq-item { border-bottom: 1px solid rgba(74,14,27,0.08); padding: 22px 0; }
 .faq-item:last-child { border-bottom: none; }
-.faq-item h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--burgundy); margin: 0 0 10px; }
+.faq-item h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: var(--burgundy); margin: 0 0 10px; }
 .faq-item p { font-size: 0.95rem; line-height: 1.75; color: var(--text); margin: 0; }
 .faq-item a { color: var(--burgundy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
 @media (max-width: 768px) { .pen-grid, .bookable-grid { grid-template-columns: 1fr; } }
@@ -324,7 +328,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       "@id": "https://traversecitywinetour.com/wine-tours",
       "url": "https://traversecitywinetour.com/wine-tours",
       "name": "Traverse City Wine Tours | Compare Operators, Prices & Peninsulas",
-      "description": "Compare Traverse City wine tours: 21 local operators, published price ranges, Old Mission vs Leelanau, and bookable join-in or private days — then request a quote.",
+      "description": "Compare Traverse City wine tours: 21 local operators, published price ranges, Old Mission vs Leelanau, and bookable join-in or private days. Then request a quote.",
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
       }
@@ -356,7 +360,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "name": "How much do Traverse City wine tours cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Published ranges vary by style. Join-in seats often start around $79–$89 per person (Magic Shuttle Bus from $79; Movie Stars SUV join-in from $89; TC Brew Bus join-in $82 + tax). Private SUVs start near $375 for three hours (Grand Traverse Rides) or $420 for a four-hour Wagoneer package (Veer Charters). Private Sprinters and vans commonly run $499–$799 for four hours depending on operator and day. Tasting fees are usually extra — confirm live rates before you deposit."
+            "text": "Published ranges vary by style. Join-in seats often start around $79–$89 per person (Magic Shuttle Bus from $79; Movie Stars SUV join-in from $89; TC Brew Bus join-in $82 + tax). Private SUVs start near $375 for three hours (Grand Traverse Rides) or $420 for a four-hour Wagoneer package (Veer Charters). Private Sprinters and vans commonly run $499–$799 for four hours depending on operator and day. Tasting fees are usually extra. Confirm live rates before you deposit."
           }
         },
         {
@@ -372,7 +376,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "name": "What is the difference between a join-in tour and a private wine tour?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A join-in tour sells individual seats on a shared vehicle with a set itinerary and published per-person price. A private tour books the whole vehicle for your group, so you control pace, stops, and often peninsula choice — usually priced as a vehicle rate rather than per seat."
+            "text": "A join-in tour sells individual seats on a shared vehicle with a set itinerary and published per-person price. A private tour books the whole vehicle for your group, so you control pace, stops, and often peninsula choice. Usually priced as a vehicle rate rather than per seat."
           }
         },
         {
@@ -413,7 +417,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="section-divider"></div>
   </div>
   <p style="font-size:1rem;line-height:1.75;color:var(--text);margin-bottom:16px;">Searches for “Traverse City wine tours” used to split across the homepage, this page, and the <a href="/wine-tour-guides/" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">wine tour guides hub</a>. This page is the primary landing: operator styles, sourced price ranges, Old Mission vs Leelanau, and links into specific <a href="/tours/" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">bookable tour days</a>. The guides hub stays the deep 21-company directory; the homepage keeps the overview and quote modal.</p>
-  <p style="font-size:0.95rem;line-height:1.7;color:var(--text-light);margin:0;">We do not invent rates. Figures below are published on operator sites already cited in our guides — always reconfirm before you deposit. Tasting fees are usually paid separately at each winery. Prefer a quick planning range for your group? Use the <a href="#cost-estimator" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">cost estimator</a> first, then request an exact quote.</p>
+  <p style="font-size:0.95rem;line-height:1.7;color:var(--text-light);margin:0;">We do not invent rates. Figures below are published on operator sites already cited in our guides. Always reconfirm before you deposit. Tasting fees are usually paid separately at each winery. Prefer a quick planning range for your group? Use the <a href="#cost-estimator" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">cost estimator</a> first, then request an exact quote.</p>
 </section>
 
 
@@ -454,7 +458,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="gift-season-banner-copy">
       <div class="gift-season-banner-eyebrow">Holiday gift idea</div>
       <h3 class="gift-season-banner-title">Gift a Traverse City wine tour</h3>
-      <p class="gift-season-banner-desc">Print a gift announcement, leave the date open, and request a planning quote. Exact price comes with the quote — not a prepaid voucher.</p>
+      <p class="gift-season-banner-desc">Print a gift announcement, leave the date open, and request a planning quote. Exact price comes with the quote, not a prepaid voucher.</p>
     </div>
     <div class="gift-season-banner-cta">Gift a Tour →</div>
   </a>
@@ -503,7 +507,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         <tr>
           <td><a href="/tour-companies/designated-driver-tc/">Designated Driver TC</a> · your car</td>
           <td>Keep your own vehicle; they drive</td>
-          <td>From $59/hr (1–6 people), 5-hour minimum — confirm live</td>
+          <td>From $59/hr (1–6 people), 5-hour minimum. Confirm live</td>
           <td><a href="/tours/designated-driver-wine-tour">Designated driver</a></td>
         </tr>
         <tr>
@@ -521,7 +525,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </tbody>
     </table>
   </div>
-  <p class="compare-note">Sources: operator pages already cited on <a href="/wine-tour-guides/" style="color:var(--burgundy);">wine-tour-guides</a> and the linked <a href="/tours/" style="color:var(--burgundy);">/tours/</a> product pages. Rates change — confirm before you pay a deposit.</p>
+  <p class="compare-note">Sources: operator pages already cited on <a href="/wine-tour-guides/" style="color:var(--burgundy);">wine-tour-guides</a> and the linked <a href="/tours/" style="color:var(--burgundy);">/tours/</a> product pages. Rates change. Confirm before you pay a deposit.</p>
 </section>
 
 <section style="padding: 40px 40px 10px; max-width: 1000px; margin: 0 auto;">
@@ -608,7 +612,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   <div class="section-header" style="margin-bottom: 32px;">
     <div class="section-tag">Inquiry</div>
     <h2 class="section-title">Request a Tour</h2>
-    <p style="margin-top:16px;color:var(--text-light);max-width:640px;margin-left:auto;margin-right:auto;">Tell us which operator and date you have in mind. We pass the request along — the tour company confirms availability and pricing directly with you.</p>
+    <p style="margin-top:16px;color:var(--text-light);max-width:640px;margin-left:auto;margin-right:auto;">Tell us which operator and date you have in mind. We pass the request along. The tour company confirms availability and pricing directly with you.</p>
   </div>
   <form class="tour-inquiry-form" data-lead-form="tour">
     <div class="form-row">
@@ -659,7 +663,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   </div>
   <div class="faq-item">
     <h3>How much do Traverse City wine tours cost?</h3>
-    <p>Published ranges vary by style. Join-in seats often start around $79–$89 per person (Magic Shuttle Bus from $79; Movie Stars SUV join-in from $89; TC Brew Bus join-in $82 + tax). Private SUVs start near $375 for three hours (Grand Traverse Rides) or $420 for a four-hour Wagoneer package (Veer Charters). Private Sprinters and vans commonly run $499–$799 for four hours depending on operator and day. Tasting fees are usually extra — confirm live rates before you deposit.</p>
+    <p>Published ranges vary by style. Join-in seats often start around $79–$89 per person (Magic Shuttle Bus from $79; Movie Stars SUV join-in from $89; TC Brew Bus join-in $82 + tax). Private SUVs start near $375 for three hours (Grand Traverse Rides) or $420 for a four-hour Wagoneer package (Veer Charters). Private Sprinters and vans commonly run $499–$799 for four hours depending on operator and day. Tasting fees are usually extra. Confirm live rates before you deposit.</p>
   </div>
   <div class="faq-item">
     <h3>Should I book Old Mission or Leelanau for a wine tour?</h3>
@@ -667,7 +671,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   </div>
   <div class="faq-item">
     <h3>What is the difference between a join-in tour and a private wine tour?</h3>
-    <p>A join-in tour sells individual seats on a shared vehicle with a set itinerary and published per-person price. A private tour books the whole vehicle for your group, so you control pace, stops, and often peninsula choice — usually priced as a vehicle rate rather than per seat.</p>
+    <p>A join-in tour sells individual seats on a shared vehicle with a set itinerary and published per-person price. A private tour books the whole vehicle for your group, so you control pace, stops, and often peninsula choice. Usually priced as a vehicle rate rather than per seat.</p>
   </div>
   <div class="faq-item">
     <h3>Where should I start if I am searching for Traverse City wine tours?</h3>
@@ -685,7 +689,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
-        <p>Your complete guide to exploring Michigan's premier wine region. Discover wineries, plan tours, and experience the best of Traverse City wine country.</p>
+        <p>Practical guides to Traverse City wine country: wineries, tours, lodging, and day planning for Old Mission and Leelanau.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="/wineries/">All Wineries</a></li>

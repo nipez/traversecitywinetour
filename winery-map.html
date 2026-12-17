@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Traverse City Winery Map | Old Mission &amp; Leelanau</title>
-<meta name="description" content="Interactive map of Traverse City wineries on Old Mission and Leelanau — plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.">
+<meta name="description" content="Interactive map of Traverse City wineries on Old Mission and Leelanau, plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.">
 <link rel="canonical" href="https://traversecitywinetour.com/winery-map">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -21,16 +21,15 @@
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Traverse City Winery Map | Old Mission &amp; Leelanau">
-<meta property="og:description" content="Interactive map of Traverse City wineries on Old Mission and Leelanau — plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.">
+<meta property="og:description" content="Interactive map of Traverse City wineries on Old Mission and Leelanau, plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.">
 <meta property="og:url" content="https://traversecitywinetour.com/winery-map">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Traverse City Winery Map | Old Mission &amp; Leelanau">
-<meta name="twitter:description" content="Interactive map of Traverse City wineries on Old Mission and Leelanau — plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.">
+<meta name="twitter:description" content="Interactive map of Traverse City wineries on Old Mission and Leelanau, plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="/js/map-basemap.js"></script>
@@ -44,7 +43,7 @@
   --old-mission-color: #8B3A3A; --leelanau-color: #2D5A3D;
 }
 html { scroll-behavior: smooth; }
-body { font-family: 'Outfit', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
 svg { flex-shrink: 0; }
 
 .top-bar { background: var(--burgundy); color: var(--gold-light); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 0; text-align: center; }
@@ -52,8 +51,8 @@ nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-b
 nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-inner { max-width: 1340px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 80px; }
 .logo { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
-.logo-main { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 600; color: var(--burgundy); letter-spacing: -0.01em; }
-.logo-sub { font-family: 'Outfit', sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
+.logo-main { font-family: 'Inter', system-ui, sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--burgundy); letter-spacing: -0.01em; }
+.logo-sub { font-family: 'Inter', system-ui, sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
 .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
 .nav-links a { text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); position: relative; padding: 4px 0; transition: color 0.3s; }
 .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.3s; }
@@ -64,15 +63,16 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-cta::after { display: none !important; }
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
 
-.page-hero { position: relative; height: 32vh; min-height: 260px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.page-hero { position: relative; height: 32vh; min-height: 240px; display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; overflow: hidden; }
 .page-hero-bg { position: absolute; inset: 0; background: linear-gradient(160deg, #2a0a10 0%, #4A0E1B 30%, #3d1a1a 60%, #2C2420 100%); }
 .page-hero-bg::after { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A96E' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 0.5; }
-.page-hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 40px; }
+.page-hero-content { position: relative; z-index: 2; max-width: 720px; padding: 0 40px 48px; width: 100%; }
 .page-hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 20px; }
-.page-hero-tag::before, .page-hero-tag::after { content: ''; width: 40px; height: 1px; background: var(--gold); }
-.page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 500; line-height: 1.12; color: var(--cream); }
-.page-hero h1 em { font-style: italic; color: var(--gold-light); }
-.page-hero-desc { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.6; color: rgba(245,240,232,0.75); margin-top: 14px; max-width: 550px; margin-left: auto; margin-right: auto; }
+.page-hero-tag::before { content: ''; width: 28px; height: 1.5px; background: var(--gold); }
+.page-hero-tag::after { display: none; }
+.page-hero h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; line-height: 1.12; color: var(--cream); }
+.page-hero h1 em { font-style: normal; font-weight: 800; color: var(--gold-light); }
+.page-hero-desc { font-family: 'Inter', system-ui, sans-serif; font-size: 1.1rem; line-height: 1.65; color: rgba(245,240,232,0.78); margin-top: 14px; max-width: 560px; }
 
 .breadcrumbs { max-width: 1340px; margin: 0 auto; padding: 16px 40px; }
 .breadcrumbs a { font-size: 0.78rem; color: var(--text-light); text-decoration: none; transition: color 0.3s; }
@@ -93,13 +93,13 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .type-swatch.winery-ll { background: var(--leelanau-color); border-radius: 50%; }
 .type-swatch.cidery { background: #B86B2A; transform: rotate(45deg); }
 .type-swatch.brewery { background: #3D4F6F; border-radius: 2px; }
-.filter-btn { padding: 8px 18px; border: 1px solid rgba(74,14,27,0.15); background: transparent; color: var(--text); font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 20px; cursor: pointer; transition: all 0.3s; }
+.filter-btn { padding: 8px 18px; border: 1px solid rgba(74,14,27,0.15); background: transparent; color: var(--text); font-family: 'Inter', system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 20px; cursor: pointer; transition: all 0.3s; }
 .filter-btn.active { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
 .filter-btn:hover:not(.active) { border-color: var(--burgundy); color: var(--burgundy); }
 .filter-btn.old-mission.active { background: var(--old-mission-color); border-color: var(--old-mission-color); }
 .filter-btn.leelanau.active { background: var(--leelanau-color); border-color: var(--leelanau-color); }
 .map-zoom-controls { display: flex; gap: 4px; }
-.zoom-btn { width: 36px; height: 36px; border: 1px solid rgba(74,14,27,0.12); background: var(--white); color: var(--burgundy); font-size: 1.1rem; font-weight: 600; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-family: 'Outfit', sans-serif; }
+.zoom-btn { width: 36px; height: 36px; border: 1px solid rgba(74,14,27,0.12); background: var(--white); color: var(--burgundy); font-size: 1.1rem; font-weight: 600; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-family: 'Inter', system-ui, sans-serif; }
 .zoom-btn:hover { background: var(--burgundy); color: var(--cream); }
 .zoom-btn.reset { font-size: 0.65rem; width: auto; padding: 0 12px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; }
 #wineryMap { height: 650px; width: 100%; background: var(--cream-dark); }
@@ -121,7 +121,7 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .map-leaflet-popup .map-tooltip-peninsula.leelanau { color: var(--leelanau-color); }
 .map-leaflet-popup .map-tooltip-peninsula.in-town,
 .map-leaflet-popup .map-tooltip-peninsula.nearby { color: var(--text-light); }
-.map-leaflet-popup .map-tooltip-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--burgundy); line-height: 1.25; }
+.map-leaflet-popup .map-tooltip-name { font-family: 'Inter', system-ui, sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--burgundy); line-height: 1.25; }
 .map-leaflet-popup .map-tooltip-name a { color: inherit; text-decoration: none; }
 .map-leaflet-popup .map-tooltip-name a:hover { border-bottom: 1px solid var(--gold); }
 .map-leaflet-popup .map-tooltip-type { font-size: 0.72rem; color: var(--text-light); margin-top: 2px; }
@@ -132,7 +132,7 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .map-popup-hours-line { font-size: 0.75rem; color: var(--text-light); margin-top: 4px; }
 .map-popup-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(74,14,27,0.08); }
 .map-popup-link { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--burgundy); text-decoration: none; border-bottom: 1px solid var(--gold); }
-.my-day-add.map-popup-add { appearance: none; border: 1px solid var(--burgundy); background: var(--burgundy); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+.my-day-add.map-popup-add { appearance: none; border: 1px solid var(--burgundy); background: var(--burgundy); color: var(--cream); font-family: 'Inter', system-ui, sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
 .my-day-add.map-popup-add[aria-pressed="true"] { background: transparent; color: var(--burgundy); }
 .map-pin-count { font-size: 0.78rem; color: var(--burgundy); font-weight: 600; padding: 0 24px 12px; background: var(--white); }
 .map-legend { display: flex; align-items: center; gap: 20px; padding: 14px 24px; background: var(--white); border-top: 1px solid rgba(74,14,27,0.06); flex-wrap: wrap; }
@@ -146,13 +146,13 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 
 .newsletter { background: var(--burgundy); padding: 80px 40px; text-align: center; }
 .newsletter-inner { max-width: 600px; margin: 0 auto; }
-.newsletter h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500; color: var(--cream); margin-bottom: 12px; }
-.newsletter p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: rgba(245,240,232,0.7); margin-bottom: 32px; }
+.newsletter h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; font-weight: 700; color: var(--cream); margin-bottom: 12px; }
+.newsletter p { font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: rgba(245,240,232,0.7); margin-bottom: 32px; }
 .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
-.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.3); background: rgba(255,255,255,0.06); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.88rem; border-radius: 4px; outline: none; transition: border-color 0.3s; }
+.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.3); background: rgba(255,255,255,0.06); color: var(--cream); font-family: 'Inter', system-ui, sans-serif; font-size: 0.88rem; border-radius: 4px; outline: none; transition: border-color 0.3s; }
 .newsletter-form input::placeholder { color: rgba(245,240,232,0.4); }
 .newsletter-form input:focus { border-color: var(--gold); }
-.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
+.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
 .newsletter-form button:hover { background: var(--gold-light); }
 
 footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,240,232,0.6); }
@@ -197,8 +197,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 .winery-type, .winery-detail, .winery-link, .pen-stat, .pen-link, .pen-label,
 .journal-card-cat, .journal-card-meta, .section-tag, .stat-label, .top-bar,
 .footer-col a, .footer-bottom, .plan-card-link, .quote-attr,
-.hero-tag, .hero-scroll span, .winery-badge, .winery-peninsula-tag { font-size: 0.875rem; line-height: 1.6; }
-.nav-links a, .nav-cta { font-size: 0.9rem !important; }
+.hero-tag, .nav-links a, .nav-cta { font-size: 0.9rem !important; }
 .btn-primary, .btn-outline, .btn-outline-dark, .btn-burgundy { font-size: 0.9rem; }
 .winery-name { font-size: 1.25rem; }
 .newsletter-form input, .newsletter-form button { font-size: 1rem; padding: 16px 24px; }
@@ -1022,9 +1021,9 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 <section class="page-hero">
   <div class="page-hero-bg"></div>
   <div class="page-hero-content">
-    <div class="page-hero-tag">Interactive Experience</div>
+    <div class="page-hero-tag">Winery map</div>
     <h1>Traverse City <em>Winery Map</em>: Old Mission &amp; Leelanau</h1>
-    <p class="page-hero-desc">Map of Traverse City wineries on Old Mission and Leelanau — plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.</p>
+    <p class="page-hero-desc">Map of Traverse City wineries on Old Mission and Leelanau, plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.</p>
   </div>
 </section>
 
@@ -1077,7 +1076,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
-        <p>Your complete guide to exploring Michigan's premier wine region. Discover wineries, plan tours, and experience the best of Traverse City wine country.</p>
+        <p>Practical guides to Traverse City wine country: wineries, tours, lodging, and day planning for Old Mission and Leelanau.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="/wineries/">All Wineries</a></li>

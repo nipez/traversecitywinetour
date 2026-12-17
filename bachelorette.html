@@ -29,8 +29,7 @@
 <meta name="twitter:title" content="Traverse City Bachelorette | Winery Weekend Quotes">
 <meta name="twitter:description" content="Plan a Traverse City bachelorette at Michigan wineries: private buses, group tastings, lodging quotes, and a free maid-of-honor planning kit.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
@@ -41,7 +40,7 @@
   --blush: #E8C4C4; --rose: #C97A7A;
 }
 html { scroll-behavior: smooth; }
-body { font-family: 'Outfit', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
 svg { flex-shrink: 0; }
 
 /* TOP BAR */
@@ -52,8 +51,8 @@ nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-b
 nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-inner { max-width: 1340px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 80px; }
 .logo { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
-.logo-main { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 600; color: var(--burgundy); letter-spacing: -0.01em; }
-.logo-sub { font-family: 'Outfit', sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
+.logo-main { font-family: 'Inter', system-ui, sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--burgundy); letter-spacing: -0.01em; }
+.logo-sub { font-family: 'Inter', system-ui, sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
 .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
 .nav-links a { text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); position: relative; padding: 4px 0; transition: color 0.3s; }
 .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.3s; }
@@ -65,11 +64,11 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
 
 /* BUTTONS */
-.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--burgundy); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; border-radius: 4px; }
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--burgundy); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; border-radius: 4px; }
 .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-.btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--cream); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(245,240,232,0.35); cursor: pointer; transition: all 0.3s; border-radius: 4px; }
+.btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--cream); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(245,240,232,0.35); cursor: pointer; transition: all 0.3s; border-radius: 4px; }
 .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-.btn-outline-dark { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--burgundy); padding: 14px 28px; font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--burgundy); cursor: pointer; transition: all 0.3s; border-radius: 4px; }
+.btn-outline-dark { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--burgundy); padding: 14px 28px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--burgundy); cursor: pointer; transition: all 0.3s; border-radius: 4px; }
 .btn-outline-dark:hover { background: var(--burgundy); color: var(--cream); }
 
 /* BREADCRUMBS */
@@ -77,21 +76,21 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .breadcrumbs a { font-size: 0.78rem; color: var(--text-light); text-decoration: none; transition: color 0.3s; }
 .breadcrumbs a:hover { color: var(--burgundy); }
 .breadcrumbs span { font-size: 0.78rem; color: var(--text-light); margin: 0 8px; }
-.breadcrumbs .current { font-size: 0.78rem; color: var(--burgundy); font-weight: 500; }
+.breadcrumbs.current { font-size: 0.78rem; color: var(--burgundy); font-weight: 500; }
 
 /* SECTION HEADERS */
-.section-header { text-align: center; margin-bottom: 60px; }
+.section-header { text-align: left; margin-bottom: 48px; max-width: 720px; }
 .section-tag { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-.section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; color: var(--burgundy); line-height: 1.15; }
-.section-divider { width: 60px; height: 1.5px; background: var(--gold); margin: 20px auto 0; }
+.section-title { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--burgundy); line-height: 1.15; }
+.section-divider { width: 48px; height: 2px; background: var(--gold); margin: 16px 0 0; }
 
 /* ── HERO ── */
 .bach-hero {
   position: relative;
-  min-height: 88vh;
-  display: flex; align-items: center; justify-content: center;
-  text-align: center; overflow: hidden;
-  padding-bottom: 80px;
+  min-height: 78vh;
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  text-align: left; overflow: hidden;
+  padding-bottom: 64px;
 }
 .bach-hero-bg {
   position: absolute; inset: 0;
@@ -116,39 +115,40 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-20px) scale(1.03); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
-.bach-hero-content { position: relative; z-index: 2; max-width: 900px; padding: 0 40px; }
+.bach-hero-content { position: relative; z-index: 2; max-width: 700px; padding: 0 40px 24px; width: 100%; }
 .bach-hero-eyebrow {
-  display: inline-flex; align-items: center; gap: 14px;
-  font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold);
-  margin-bottom: 28px; opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 20px; opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
 }
-.bach-hero-eyebrow::before, .bach-hero-eyebrow::after { content: ''; width: 50px; height: 1px; background: var(--gold); opacity: 0.5; }
+.bach-hero-eyebrow::before { content: ''; width: 28px; height: 1.5px; background: var(--gold); opacity: 0.7; }
+.bach-hero-eyebrow::after { display: none; }
 .bach-hero h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: clamp(2.8rem, 6vw, 5rem);
-  font-weight: 500; line-height: 1.05; color: var(--cream);
+  font-weight: 800; line-height: 1.05; color: var(--cream);
   opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
 }
-.bach-hero h1 em { font-style: italic; color: var(--gold-light); }
+.bach-hero h1 em { font-style: normal; font-weight: 800; color: var(--gold-light); }
 .bach-hero-desc {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  line-height: 1.65; color: rgba(245,240,232,0.72);
-  margin: 24px auto 0; max-width: 640px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  line-height: 1.65; color: rgba(245,240,232,0.78);
+  margin: 20px 0 0; max-width: 560px;
   opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
 }
 .bach-hero-buttons {
-  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
-  margin-top: 44px; opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  display: flex; gap: 16px; justify-content: flex-start; flex-wrap: wrap;
+  margin-top: 36px; opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
 }
 .bach-hero-stats {
-  display: flex; gap: 48px; justify-content: center; flex-wrap: wrap;
+  display: flex; gap: 36px; justify-content: flex-start; flex-wrap: wrap;
   margin-top: 64px; padding-top: 48px; padding-bottom: 20px;
   border-top: 1px solid rgba(201,169,110,0.2);
   opacity: 0; animation: fadeUp 0.8s 1s forwards;
 }
 .bach-stat { text-align: center; }
-.bach-stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 500; color: var(--gold); line-height: 1; }
+.bach-stat-num { font-family: 'Inter', system-ui, sans-serif; font-size: 2.4rem; font-weight: 500; color: var(--gold); line-height: 1; }
 .bach-stat-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.5); margin-top: 8px; }
 
 /* ── JUMP NAV ── */
@@ -161,17 +161,17 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .why-tc { padding: 100px 40px; background: var(--white); }
 .why-tc-inner { max-width: 1340px; margin: 0 auto; }
 .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-.why-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 500; color: var(--burgundy); line-height: 1.15; margin-bottom: 24px; }
+.why-text h2 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 500; color: var(--burgundy); line-height: 1.15; margin-bottom: 24px; }
 .why-text h2 em { font-style: italic; color: var(--gold); }
 .why-text p { font-size: 1rem; line-height: 1.8; color: var(--text-light); margin-bottom: 20px; }
 .why-callout { background: var(--cream); border-left: 3px solid var(--gold); padding: 20px 24px; margin: 28px 0; border-radius: 0 4px 4px 0; }
-.why-callout p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: var(--burgundy); margin: 0; line-height: 1.6; }
+.why-callout p { font-family: 'Inter', system-ui, sans-serif; font-size: 1.05rem; font-style: normal; font-weight: 500; color: var(--burgundy); margin: 0; line-height: 1.6; }
 .why-visual { position: relative; }
 .why-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .why-card { background: var(--cream); border-radius: 8px; padding: 28px; border: 1px solid rgba(74,14,27,0.06); }
 .why-card-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--burgundy); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
 .why-card-icon svg { color: var(--gold); }
-.why-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--burgundy); margin-bottom: 8px; }
+.why-card h4 { font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; color: var(--burgundy); margin-bottom: 8px; }
 .why-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; }
 
 /* ── TRANSPORT (THE #1 PRIORITY) ── */
@@ -181,10 +181,10 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
   background: radial-gradient(ellipse 80% 60% at 20% 50%, rgba(201,169,110,0.06) 0%, transparent 60%);
 }
 .transport-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
-.transport-header { text-align: center; margin-bottom: 60px; }
-.transport-header .section-tag { color: var(--gold); }
-.transport-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; color: var(--cream); line-height: 1.15; }
-.transport-header p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: rgba(245,240,232,0.7); margin-top: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.transport-header { text-align: left; margin-bottom: 48px; max-width: 720px; }
+.transport-header.section-tag { color: var(--gold); }
+.transport-header h2 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; color: var(--cream); line-height: 1.15; }
+.transport-header p { font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; color: rgba(245,240,232,0.7); margin-top: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
 .transport-warning { display: flex; gap: 16px; align-items: flex-start; background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.25); border-radius: 8px; padding: 20px 24px; margin-bottom: 48px; }
 .transport-warning svg { color: var(--gold); flex-shrink: 0; margin-top: 2px; }
 .transport-warning p { font-size: 0.92rem; color: rgba(245,240,232,0.85); line-height: 1.6; }
@@ -195,27 +195,28 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .bus-card.featured { border-color: var(--gold); background: rgba(201,169,110,0.08); position: relative; }
 .bus-card.featured::before { content: 'Preferred Partner'; position: absolute; top: -12px; left: 24px; background: var(--gold); color: var(--burgundy); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 12px; }
 .bus-card-type { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
-.bus-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--cream); margin-bottom: 10px; }
+.bus-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.3rem; color: var(--cream); margin-bottom: 10px; }
 .bus-card p { font-size: 0.88rem; color: rgba(245,240,232,0.65); line-height: 1.65; margin-bottom: 20px; }
 .bus-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .bus-feature { padding: 5px 12px; background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.2); border-radius: 12px; font-size: 0.72rem; color: var(--gold-light); }
 .bus-card-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); text-decoration: none; transition: gap 0.3s; }
 .bus-card-cta:hover { gap: 12px; }
 .transport-cta-note { text-align: center; margin-top: 48px; }
-.transport-cta-note p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: rgba(245,240,232,0.6); }
+.transport-cta-note p { font-family: 'Inter', system-ui, sans-serif; font-size: 1.0rem; font-style: normal; color: rgba(245,240,232,0.65); }
 
 /* ── WINERIES FOR GROUPS ── */
 .group-wineries { padding: 100px 40px; background: var(--cream); }
 .group-wineries-inner { max-width: 1340px; margin: 0 auto; }
-.winery-bach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.winery-bach-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; }
+.winery-bach-grid > :first-child { grid-row: span 1; }
 .winery-bach-card { background: var(--white); border-radius: 8px; overflow: hidden; border: 1px solid rgba(74,14,27,0.06); transition: transform 0.3s, box-shadow 0.3s; text-decoration: none; color: inherit; display: block; }
 .winery-bach-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(74,14,27,0.1); }
 .winery-bach-img { height: 180px; position: relative; }
 .winery-bach-img-inner { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.5s; }
-.winery-bach-card:hover .winery-bach-img-inner { transform: scale(1.05); }
+.winery-bach-card:hover.winery-bach-img-inner { transform: scale(1.05); }
 .winery-bach-badge { position: absolute; top: 12px; left: 12px; background: var(--burgundy); color: var(--gold-light); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; }
 .winery-bach-body { padding: 24px; }
-.winery-bach-body h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--burgundy); margin-bottom: 8px; }
+.winery-bach-body h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: var(--burgundy); margin-bottom: 8px; }
 .winery-bach-body p { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; margin-bottom: 16px; }
 .winery-bach-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .winery-bach-tag { padding: 4px 10px; background: var(--cream); border-radius: 12px; font-size: 0.72rem; color: var(--text); }
@@ -230,13 +231,13 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .itinerary-panel.active { display: block; }
 .itinerary-day { margin-bottom: 48px; }
 .day-label { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-.day-num { width: 44px; height: 44px; border-radius: 50%; background: var(--burgundy); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold-light); font-weight: 600; flex-shrink: 0; }
-.day-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--burgundy); }
+.day-num { width: 44px; height: 44px; border-radius: 50%; background: var(--burgundy); display: flex; align-items: center; justify-content: center; font-family: 'Inter', system-ui, sans-serif; font-size: 1.1rem; color: var(--gold-light); font-weight: 600; flex-shrink: 0; }
+.day-title { font-family: 'Inter', system-ui, sans-serif; font-size: 1.4rem; color: var(--burgundy); }
 .timeline { display: flex; flex-direction: column; gap: 0; padding-left: 22px; border-left: 2px solid var(--cream-dark); }
 .timeline-item { display: grid; grid-template-columns: 100px 1fr; gap: 24px; padding: 0 0 32px 32px; position: relative; }
 .timeline-item::before { content: ''; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
 .timeline-time { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); padding-top: 2px; }
-.timeline-content h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--burgundy); margin-bottom: 6px; }
+.timeline-content h4 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.05rem; color: var(--burgundy); margin-bottom: 6px; }
 .timeline-content p { font-size: 0.88rem; color: var(--text-light); line-height: 1.65; }
 .timeline-tip { display: flex; gap: 10px; align-items: flex-start; background: var(--cream); border-radius: 4px; padding: 12px 14px; margin-top: 10px; }
 .timeline-tip svg { color: var(--gold); flex-shrink: 0; }
@@ -249,8 +250,8 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
   background: radial-gradient(ellipse 60% 80% at 80% 20%, rgba(201,169,110,0.06) 0%, transparent 60%);
 }
 .moh-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-.moh-text .section-tag { color: var(--gold); }
-.moh-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3vw, 2.8rem); color: var(--cream); font-weight: 500; line-height: 1.15; margin-bottom: 20px; }
+.moh-text.section-tag { color: var(--gold); }
+.moh-text h2 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2rem, 3vw, 2.8rem); color: var(--cream); font-weight: 500; line-height: 1.15; margin-bottom: 20px; }
 .moh-text h2 em { color: var(--gold-light); font-style: italic; }
 .moh-text p { font-size: 0.95rem; color: rgba(245,240,232,0.7); line-height: 1.8; margin-bottom: 16px; }
 .moh-checklist { list-style: none; margin: 28px 0; }
@@ -258,14 +259,14 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .moh-checklist li:last-child { border-bottom: none; }
 .moh-checklist li svg { color: var(--gold); flex-shrink: 0; margin-top: 2px; }
 .moh-form-card { background: var(--white); border-radius: 12px; padding: 48px; }
-.moh-form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--burgundy); margin-bottom: 8px; }
+.moh-form-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.6rem; color: var(--burgundy); margin-bottom: 8px; }
 .moh-form-card > p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 32px; line-height: 1.6; }
 .form-group { margin-bottom: 18px; }
 .form-group label { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin-bottom: 8px; }
-.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1px solid rgba(74,14,27,0.15); border-radius: 4px; font-family: 'Outfit', sans-serif; font-size: 0.9rem; color: var(--text); background: var(--white); transition: border-color 0.2s; }
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--burgundy); }
+.form-group input,.form-group select,.form-group textarea { width: 100%; padding: 12px 16px; border: 1px solid rgba(74,14,27,0.15); border-radius: 4px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.9rem; color: var(--text); background: var(--white); transition: border-color 0.2s; }
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus { outline: none; border-color: var(--burgundy); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.form-submit { width: 100%; padding: 16px; background: var(--burgundy); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s; margin-top: 8px; }
+.form-submit { width: 100%; padding: 16px; background: var(--burgundy); color: var(--cream); font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s; margin-top: 8px; }
 .form-submit:hover { background: var(--wine); }
 .form-note { font-size: 0.75rem; color: var(--text-light); text-align: center; margin-top: 12px; }
 .quote-checkboxes { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 8px; }
@@ -273,8 +274,8 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .quote-check input { margin-top: 3px; accent-color: var(--burgundy); flex: 0 0 auto; width: auto; min-width: 16px; }
 .bach-quote-section { padding: 100px 40px; background: var(--cream); }
 .bach-quote-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; }
-.bach-quote-copy .section-tag { margin-bottom: 12px; }
-.bach-quote-copy h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3vw, 2.6rem); color: var(--burgundy); font-weight: 500; line-height: 1.15; margin-bottom: 16px; }
+.bach-quote-copy.section-tag { margin-bottom: 12px; }
+.bach-quote-copy h2 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.9rem, 3vw, 2.6rem); color: var(--burgundy); font-weight: 500; line-height: 1.15; margin-bottom: 16px; }
 .bach-quote-copy h2 em { color: var(--wine); font-style: italic; }
 .bach-quote-copy > p { font-size: 1.05rem; color: var(--text-light); line-height: 1.7; margin-bottom: 24px; max-width: 480px; }
 .bach-quote-points { list-style: none; margin: 0; padding: 0; }
@@ -282,7 +283,7 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .bach-quote-points li:last-child { border-bottom: none; }
 .bach-quote-points svg { color: var(--gold); flex-shrink: 0; margin-top: 2px; }
 .bach-quote-card { background: var(--white); border-radius: 12px; padding: 40px; border: 1px solid rgba(74,14,27,0.06); }
-.bach-quote-card h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--burgundy); margin-bottom: 8px; }
+.bach-quote-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.45rem; color: var(--burgundy); margin-bottom: 8px; }
 .bach-quote-card > p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 28px; line-height: 1.6; }
 .bach-kit-next { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(74,14,27,0.08); }
 .bach-kit-next a { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 12px 18px; background: var(--burgundy); color: var(--cream); text-decoration: none; border-radius: 4px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -291,12 +292,12 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 /* ── EXTRAS ── */
 .extras { padding: 100px 40px; background: var(--cream); }
 .extras-inner { max-width: 1340px; margin: 0 auto; }
-.extras-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.extras-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 28px; }
 .extra-card { background: var(--white); border-radius: 8px; padding: 36px; border: 1px solid rgba(74,14,27,0.06); transition: transform 0.3s, box-shadow 0.3s; }
 .extra-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(74,14,27,0.08); }
 .extra-icon { width: 52px; height: 52px; border-radius: 10px; background: linear-gradient(135deg, var(--burgundy), var(--wine)); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
 .extra-icon svg { color: var(--gold-light); }
-.extra-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--burgundy); margin-bottom: 10px; }
+.extra-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: var(--burgundy); margin-bottom: 10px; }
 .extra-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.65; }
 .extra-card a { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--burgundy); text-decoration: none; transition: gap 0.3s; }
 .extra-card a:hover { gap: 10px; }
@@ -304,7 +305,7 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 /* ── SPONSOR CALLOUT ── */
 .sponsor-callout { background: var(--cream-dark); border-top: 1px solid rgba(74,14,27,0.08); padding: 60px 40px; }
 .sponsor-inner { max-width: 900px; margin: 0 auto; text-align: center; }
-.sponsor-inner h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--burgundy); margin-bottom: 12px; }
+.sponsor-inner h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.8rem; color: var(--burgundy); margin-bottom: 12px; }
 .sponsor-inner p { font-size: 0.95rem; color: var(--text-light); line-height: 1.7; margin-bottom: 28px; max-width: 600px; margin-left: auto; margin-right: auto; }
 .sponsor-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 32px; }
 .sponsor-tag { padding: 6px 16px; background: var(--white); border: 1px solid rgba(74,14,27,0.1); border-radius: 20px; font-size: 0.78rem; color: var(--text); }
@@ -312,13 +313,13 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 /* ── NEWSLETTER ── */
 .newsletter { padding: 80px 40px; background: var(--burgundy); }
 .newsletter-inner { max-width: 600px; margin: 0 auto; text-align: center; }
-.newsletter h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500; color: var(--cream); margin-bottom: 12px; }
-.newsletter > .newsletter-inner > p { font-size: 1rem; color: rgba(245,240,232,0.65); margin-bottom: 32px; line-height: 1.6; }
+.newsletter h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; font-weight: 700; color: var(--cream); margin-bottom: 12px; }
+.newsletter >.newsletter-inner > p { font-size: 1rem; color: rgba(245,240,232,0.65); margin-bottom: 32px; line-height: 1.6; }
 .newsletter-form { display: flex; gap: 12px; }
-.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.25); border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.9rem; }
+.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.25); border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--cream); font-family: 'Inter', system-ui, sans-serif; font-size: 0.9rem; }
 .newsletter-form input::placeholder { color: rgba(245,240,232,0.4); }
 .newsletter-form input:focus { outline: none; border-color: var(--gold); }
-.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; white-space: nowrap; transition: background 0.3s; }
+.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; white-space: nowrap; transition: background 0.3s; }
 .newsletter-form button:hover { background: var(--gold-light); }
 
 /* ── FOOTER ── */
@@ -326,8 +327,8 @@ footer { background: var(--charcoal); padding: 64px 40px 32px; }
 .footer-inner { max-width: 1340px; margin: 0 auto; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
 .footer-brand p { font-size: 0.88rem; color: rgba(245,240,232,0.4); line-height: 1.7; margin-top: 16px; }
-.footer-brand .logo-main { color: var(--cream); font-size: 1.3rem; }
-.footer-brand .logo-sub { color: var(--gold); }
+.footer-brand.logo-main { color: var(--cream); font-size: 1.3rem; }
+.footer-brand.logo-sub { color: var(--gold); }
 .footer-col h4 { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .footer-col a { font-size: 0.88rem; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.3s; }
@@ -338,20 +339,20 @@ footer { background: var(--charcoal); padding: 64px 40px 32px; }
 
 /* RESPONSIVE */
 @media (max-width: 1024px) {
-  .why-grid, .moh-inner, .bach-quote-inner { grid-template-columns: 1fr; gap: 48px; }
-  .bus-grid, .winery-bach-grid, .extras-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+ .why-grid,.moh-inner,.bach-quote-inner { grid-template-columns: 1fr; gap: 48px; }
+ .bus-grid,.winery-bach-grid,.extras-grid { grid-template-columns: repeat(2, 1fr); }
+ .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
 }
 @media (max-width: 768px) {
-  .nav-links { display: none; }
-  .nav-toggle { display: block; }
-  .bus-grid, .winery-bach-grid, .extras-grid, .why-cards { grid-template-columns: 1fr; }
-  .bach-hero-stats { gap: 28px; }
-  .timeline-item { grid-template-columns: 1fr; gap: 4px; }
-  .form-row { grid-template-columns: 1fr; }
-  .newsletter-form { flex-direction: column; }
-  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+ .nav-links { display: none; }
+ .nav-toggle { display: block; }
+ .bus-grid,.winery-bach-grid,.extras-grid,.why-cards { grid-template-columns: 1fr; }
+ .bach-hero-stats { gap: 28px; }
+ .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+ .form-row { grid-template-columns: 1fr; }
+ .newsletter-form { flex-direction: column; }
+ .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+ .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
 }
 
 /* ============================================================
@@ -360,22 +361,21 @@ footer { background: var(--charcoal); padding: 64px 40px 32px; }
 html { font-size: 18px !important; scroll-behavior: smooth; }
 body { font-size: 1rem; line-height: 1.7; }
 p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
-.winery-desc, .exp-card p, .plan-card p, .journal-card p,
-.pen-desc, .section-desc, .footer-brand p,
-.article-body p, .article-body li { font-size: 1rem; line-height: 1.75; }
-.winery-type, .winery-detail, .winery-link, .pen-stat, .pen-link, .pen-label,
-.journal-card-cat, .journal-card-meta, .section-tag, .stat-label, .top-bar,
-.footer-col a, .footer-bottom, .plan-card-link, .quote-attr,
-.hero-tag, .hero-scroll span, .winery-badge, .winery-peninsula-tag { font-size: 0.875rem; line-height: 1.6; }
-.nav-links a, .nav-cta { font-size: 0.9rem !important; }
-.btn-primary, .btn-outline, .btn-outline-dark, .btn-burgundy { font-size: 0.9rem; }
+.winery-desc,.exp-card p,.plan-card p,.journal-card p,
+.pen-desc,.section-desc,.footer-brand p,
+.article-body p,.article-body li { font-size: 1rem; line-height: 1.75; }
+.winery-type,.winery-detail,.winery-link,.pen-stat,.pen-link,.pen-label,
+.journal-card-cat,.journal-card-meta,.section-tag,.stat-label,.top-bar,
+.footer-col a,.footer-bottom,.plan-card-link,.quote-attr,
+.hero-tag,.nav-links a,.nav-cta { font-size: 0.9rem !important; }
+.btn-primary,.btn-outline,.btn-outline-dark,.btn-burgundy { font-size: 0.9rem; }
 .winery-name { font-size: 1.25rem; }
-.newsletter-form input, .newsletter-form button { font-size: 1rem; padding: 16px 24px; }
+.newsletter-form input,.newsletter-form button { font-size: 1rem; padding: 16px 24px; }
 .hero-desc { line-height: 1.75; }
 .pen-card::after { background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 55%, transparent 75%) !important; }
 .hero-bg-photo { opacity: 0.18 !important; }
 .quote-text { color: var(--cream) !important; opacity: 1 !important; }
-.footer-brand p, .footer-col a { color: rgba(245,240,232,0.72) !important; }
+.footer-brand p,.footer-col a { color: rgba(245,240,232,0.72) !important; }
 .footer-bottom { color: rgba(245,240,232,0.65) !important; }
 .section-desc { line-height: 1.75; font-size: 1.1rem; }
 .winery-detail { font-size: 0.9rem; line-height: 1.6; }
@@ -488,7 +488,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   <div class="bach-hero-content">
     <div class="bach-hero-eyebrow">Traverse City Bachelorette Weekends</div>
     <h1>Traverse City <em>Bachelorette</em><br>Winery Weekend</h1>
-    <p class="bach-hero-desc">Get free quotes for private wine-tour transport, group tastings, and lodging — or grab the maid-of-honor planning kit and build your Michigan winery weekend.</p>
+    <p class="bach-hero-desc">Get free quotes for private wine-tour transport, group tastings, and lodging, or grab the maid-of-honor planning kit and build your Michigan winery weekend.</p>
     <div class="bach-hero-buttons">
       <a href="#bach-quote" class="btn-primary">Get Free Quotes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       <a href="#planner" class="btn-outline">Free Planning Kit <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
@@ -547,12 +547,12 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="why-text">
         <div class="section-tag">Michigan's Bachelorette Capital</div>
         <h2>Why Every Bride is Choosing <em>Traverse City</em></h2>
-        <p>Forget Nashville. Forget Scottsdale. Traverse City has quietly become the Midwest's most coveted bachelorette destination — and wine country is the reason. Two scenic peninsulas, 34 wineries in our guide, lakeside views, and a downtown full of great restaurants and nightlife. It's the full package.</p>
-        <p>The 45th parallel runs right through Northern Michigan — the same latitude as Bordeaux and Burgundy — which is why the wines here are genuinely exceptional. Your group won't just be drinking; they'll be tasting some of the best Riesling, Pinot Noir, and sparkling wine in the country.</p>
+        <p>Forget Nashville. Forget Scottsdale. Traverse City has quietly become the Midwest's most coveted bachelorette destination, and wine country is the reason. Two scenic peninsulas, 34 wineries in our guide, lakeside views, and a downtown full of great restaurants and nightlife. It's the full package.</p>
+        <p>The 45th parallel runs right through Northern Michigan, the same latitude as Bordeaux and Burgundy. Which is why the wines here are genuinely exceptional. Your group won't just be drinking; they'll be tasting some of the best Riesling, Pinot Noir, and sparkling wine in the country.</p>
         <div class="why-callout">
-          <p>"Transportation is the biggest pain point for a bachelorette party in Traverse City. The wineries are 15–45 minutes from downtown on the peninsulas. You absolutely need a driver — do not rely on Lyft."</p>
+          <p>"Transportation is the biggest pain point for a bachelorette party in Traverse City. The wineries are 15–45 minutes from downtown on the peninsulas. You absolutely need a driver. Do not rely on Lyft."</p>
         </div>
-        <p>We've planned this out so you don't have to stress. A private bus, the right winery lineup, and a two-day itinerary — and the maid of honor gets to enjoy the weekend instead of managing logistics.</p>
+        <p>We've planned this out so you don't have to stress. A private bus, the right winery lineup, and a two-day itinerary, and the maid of honor gets to enjoy the weekend instead of managing logistics.</p>
       </div>
       <div class="why-visual">
         <div class="why-cards">
@@ -574,7 +574,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           <div class="why-card">
             <div class="why-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
             <h4>Instagrammable AF</h4>
-            <p>Rolling vineyards, lakeside views, Chateau-style architecture. The photos will be stunning.</p>
+            <p>Rolling vineyards, lakeside views, Chateau-style architecture. The photos will look great.</p>
           </div>
         </div>
       </div>
@@ -582,18 +582,18 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   </div>
 </section>
 
-<!-- TRANSPORT — #1 PRIORITY -->
+<!-- TRANSPORT. #1 PRIORITY -->
 <section class="transport" id="transport">
   <div class="transport-inner">
     <div class="transport-header">
       <div class="section-tag">The Most Important Decision You'll Make</div>
       <h2>Book Your Bus First. Everything Else Follows.</h2>
-      <p>Lyft and Uber are unreliable in TC wine country. A private bus or shuttle is not optional — it's what makes the weekend work. Here are our preferred partner tour operators who specialize in bachelorette groups.</p>
+      <p>Lyft and Uber are unreliable in TC wine country. A private bus or shuttle is not optional. It's what makes the weekend work. Here are our preferred partner tour operators who specialize in bachelorette groups.</p>
     </div>
 
     <div class="transport-warning">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      <p><strong>Heads up, MOH:</strong> Bus tours book out weeks in advance during summer and fall harvest season (September–October). Don't wait. As soon as you have a date and headcount, lock in your transportation first — wineries can be added later, but the bus is the bottleneck.</p>
+      <p><strong>Heads up, MOH:</strong> Bus tours book out weeks in advance during summer and fall harvest season (September–October). Don't wait. As soon as you have a date and headcount, lock in your transportation first. Wineries can be added later, but the bus is the bottleneck.</p>
     </div>
 
     <div class="bus-grid">
@@ -614,7 +614,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="bus-card featured">
         <div class="bus-card-type">Luxury Private Tours</div>
         <h3>Movie Stars Wine Tours</h3>
-        <p>Skip the party bus crowd. Private luxury SUV tours for groups up to 12 — arrive at every winery looking like a movie star. Wine connoisseur guides, VIP access, and the full peninsula experience without the loud bus vibes.</p>
+        <p>Skip the party bus crowd. Private luxury SUV tours for groups up to 12. Arrive at every winery looking like a movie star. Wine connoisseur guides, VIP access, and the full peninsula experience without the loud bus vibes.</p>
         <div class="bus-features">
           <span class="bus-feature">Up to 12 Guests</span>
           <span class="bus-feature">Private Luxury SUV</span>
@@ -628,7 +628,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="bus-card">
         <div class="bus-card-type">E-Bike Wine Tours</div>
         <h3>Riding Electric TC</h3>
-        <p>Something completely different. Cruise vineyard-to-vineyard on pedal-assist e-bikes along the Leelanau Trail. No biking experience needed — the motor does the work. A total show-stopper for bachelorette parties that want a unique memory.</p>
+        <p>Something completely different. Cruise vineyard-to-vineyard on pedal-assist e-bikes along the Leelanau Trail. No biking experience needed. The motor does the work. A total show-stopper for bachelorette parties that want a unique memory.</p>
         <div class="bus-features">
           <span class="bus-feature">Pedal-Assist E-Bikes</span>
           <span class="bus-feature">Leelanau Peninsula</span>
@@ -653,7 +653,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     </div>
 
     <div class="transport-cta-note">
-      <p>Not sure which operator is right for your group? <a href="#planner" style="color:var(--gold-light);">Fill out the planning form below</a> and we'll match you with the best fit — or <a href="#cost-estimator" style="color:var(--gold-light);">estimate the day cost</a> first.</p>
+      <p>Not sure which operator is right for your group? <a href="#planner" style="color:var(--gold-light);">Fill out the planning form below</a> and we'll match you with the best fit, or <a href="#cost-estimator" style="color:var(--gold-light);">estimate the day cost</a> first.</p>
     </div>
   </div>
 </section>
@@ -671,7 +671,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="section-tag">The Bachelorette-Approved List</div>
       <h2 class="section-title">Best Wineries for <em style="font-style:italic;color:var(--wine);">Bachelorette Groups</em></h2>
       <div class="section-divider"></div>
-      <p style="font-size:1rem;color:var(--text-light);margin-top:20px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.7;">Not every winery is set up for groups. These are the ones with the space, the vibe, and the staff that make a bachelorette visit feel like a celebration — not an imposition.</p>
+      <p style="font-size:1rem;color:var(--text-light);margin-top:20px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.7;">Not every winery is set up for groups. These are the ones with the space, the vibe, and the staff that make a bachelorette visit feel like a celebration, not an imposition.</p>
     </div>
 
     <div class="winery-bach-grid">
@@ -682,7 +682,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         </div>
         <div class="winery-bach-body">
           <h3>Chateau Chantal</h3>
-          <p>The full Traverse City winery experience. Stunning architecture, lakeside views, and 12 guest rooms for groups who want to stay the night. Sparkling wine is a specialty — perfect for toasting.</p>
+          <p>The full Traverse City winery experience. Distinctive architecture, lakeside views, and 12 guest rooms for groups who want to stay the night. Sparkling wine is a specialty. Perfect for toasting.</p>
           <div class="winery-bach-tags">
             <span class="winery-bach-tag">Group Tastings</span>
             <span class="winery-bach-tag">Overnight Stay</span>
@@ -699,7 +699,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         </div>
         <div class="winery-bach-body">
           <h3>Bonobo Winery</h3>
-          <p>Owned by Carter Oosterhouse and Amy Smart, Bonobo is the trendy, social winery with a massive outdoor deck and bay views. The vibe is relaxed and celebratory — a natural bachelorette stop.</p>
+          <p>Owned by Carter Oosterhouse and Amy Smart, Bonobo is the trendy, social winery with a massive outdoor deck and bay views. The vibe is relaxed and celebratory. A natural bachelorette stop.</p>
           <div class="winery-bach-tags">
             <span class="winery-bach-tag">Outdoor Deck</span>
             <span class="winery-bach-tag">Small Plates</span>
@@ -716,7 +716,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         </div>
         <div class="winery-bach-body">
           <h3>Black Star Farms</h3>
-          <p>A full estate experience — winery, inn, stables, and one of TC's most celebrated tasting rooms. 50+ wines, ciders, and brandies. Expert staff who know how to make a group feel welcome.</p>
+          <p>A full estate experience. Winery, inn, stables, and one of TC's most celebrated tasting rooms. 50+ wines, ciders, and brandies. Expert staff who know how to make a group feel welcome.</p>
           <div class="winery-bach-tags">
             <span class="winery-bach-tag">Estate Inn</span>
             <span class="winery-bach-tag">50+ Wines</span>
@@ -750,7 +750,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         </div>
         <div class="winery-bach-body">
           <h3>Chateau Grand Traverse</h3>
-          <p>Italian-style chateau famous for underground wine caves and stunning architecture. Incredibly Instagrammable — you'll want to shoot the caves. Michigan's oldest and most iconic winery.</p>
+          <p>Italian-style chateau famous for underground wine caves and standout architecture. The caves photograph well. Michigan's oldest and most iconic winery.</p>
           <div class="winery-bach-tags">
             <span class="winery-bach-tag">Wine Caves</span>
             <span class="winery-bach-tag">Iconic Architecture</span>
@@ -804,7 +804,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="itinerary-day">
         <div class="day-label">
           <div class="day-num">1</div>
-          <div class="day-title">Friday — Arrive, Settle In & First Sip</div>
+          <div class="day-title">Friday. Arrive, Settle In & First Sip</div>
         </div>
         <div class="timeline">
           <div class="timeline-item">
@@ -814,7 +814,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
               <p>Most TC accommodations check in at 2–3pm. Lakeside Airbnb rentals, boutique hotels like Hotel Indigo or Delamar, or a vineyard stay at Black Star Farms or Chateau Chantal.</p>
               <div class="timeline-tip">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <p><strong>MOH Tip:</strong> TC Decorating Co. can set up balloons, sashes, and a full bachelorette-themed welcome before you arrive. Book them ahead.</p>
+                <p><strong>MOH Tip:</strong> TC Decorating Co. Can set up balloons, sashes, and a full bachelorette-themed welcome before you arrive. Book them ahead.</p>
               </div>
             </div>
           </div>
@@ -832,7 +832,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
               <p>Trattoria Stella for upscale Italian, or Firefly for something more casual and group-friendly (tapas and sushi in a relaxed setting). Reserve well in advance for large groups.</p>
               <div class="timeline-tip">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <p><strong>MOH Tip:</strong> Most TC restaurants take groups of 6–10. For larger parties, call ahead — not everyone does OpenTable for large groups.</p>
+                <p><strong>MOH Tip:</strong> Most TC restaurants take groups of 6–10. For larger parties, call ahead, not everyone does OpenTable for large groups.</p>
               </div>
             </div>
           </div>
@@ -849,7 +849,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="itinerary-day">
         <div class="day-label">
           <div class="day-num">2</div>
-          <div class="day-title">Saturday — The Full Wine Trail</div>
+          <div class="day-title">Saturday. The Full Wine Trail</div>
         </div>
         <div class="timeline">
           <div class="timeline-item">
@@ -859,7 +859,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
               <p>Your party bus or private tour picks up at your accommodation. First stop: Chateau Grand Traverse for the underground wine caves and a proper kickoff tasting. Arrive looking like you mean it.</p>
               <div class="timeline-tip">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <p><strong>MOH Tip:</strong> Wear comfortable shoes — wedges work at wineries but heels on gravel paths are brutal. Tell the group.</p>
+                <p><strong>MOH Tip:</strong> Wear comfortable shoes. Wedges work at wineries but heels on gravel paths are brutal. Tell the group.</p>
               </div>
             </div>
           </div>
@@ -867,14 +867,14 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
             <div class="timeline-time">11:30 AM</div>
             <div class="timeline-content">
               <h4>Second Stop: Brys Estate</h4>
-              <p>Intimate, stunning Pinot Noir, and some of the most knowledgeable staff on the peninsula. Ask for the reserve tasting — worth the upgrade for a bachelorette group.</p>
+              <p>Intimate, standout Pinot Noir, and some of the most knowledgeable staff on the peninsula. Ask for the reserve tasting. Worth the upgrade for a bachelorette group.</p>
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-time">1:00 PM</div>
             <div class="timeline-content">
               <h4>Lunch & Champagne Toast at Bonobo</h4>
-              <p>Hit the outdoor deck for small plates and a mid-day toast to the bride-to-be. The bay views at this time of day are stunning. Great photo moment here.</p>
+              <p>Hit the outdoor deck for small plates and a mid-day toast to the bride-to-be. The bay views at this time of day are standout. Great photo moment here.</p>
             </div>
           </div>
           <div class="timeline-item">
@@ -895,7 +895,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
             <div class="timeline-time">7:00 PM</div>
             <div class="timeline-content">
               <h4>Sunset Dinner & Final Night Out</h4>
-              <p>Red Ginger for the sushi, or Sugar 2 Salt for something sweet to celebrate the bride. Then back out to downtown for the finale — the group decides where.</p>
+              <p>Red Ginger for the sushi, or Sugar 2 Salt for something sweet to celebrate the bride. Then back out to downtown for the finale. The group decides where.</p>
             </div>
           </div>
         </div>
@@ -907,17 +907,17 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="itinerary-day">
         <div class="day-label">
           <div class="day-num">1</div>
-          <div class="day-title">Friday — Arrive in Wine Country Gold</div>
+          <div class="day-title">Friday. Arrive in Wine Country Gold</div>
         </div>
         <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-time">2:00 PM</div>
             <div class="timeline-content">
-              <h4>Check In — Harvest Season Vibes</h4>
+              <h4>Check In. Harvest Season Vibes</h4>
               <p>Fall is THE season for TC wine country. The vineyards are turning gold and red, the air is crisp, and harvest celebrations are happening at wineries across both peninsulas. Pack a layer.</p>
               <div class="timeline-tip">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <p><strong>MOH Tip:</strong> Fall is the most popular time of year. Book everything — bus, restaurants, wineries — 6–8 weeks ahead. This season sells out.</p>
+                <p><strong>MOH Tip:</strong> Fall is the most popular time of year. Book everything. Bus, restaurants, wineries. 6–8 weeks ahead. This season sells out.</p>
               </div>
             </div>
           </div>
@@ -925,7 +925,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
             <div class="timeline-time">4:00 PM</div>
             <div class="timeline-content">
               <h4>First Harvest Tasting: Black Star Farms</h4>
-              <p>Leelanau Peninsula in the fall is magical. Start at Black Star Farms for their harvest-season releases — look for the late-harvest Riesling and their acclaimed estate Pinot Noir.</p>
+              <p>Leelanau Peninsula in the fall is magical. Start at Black Star Farms for their harvest-season releases. Look for the late-harvest Riesling and their acclaimed estate Pinot Noir.</p>
             </div>
           </div>
           <div class="timeline-item">
@@ -948,7 +948,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="itinerary-day">
         <div class="day-label">
           <div class="day-num">2</div>
-          <div class="day-title">Saturday — The Harvest Wine Trail</div>
+          <div class="day-title">Saturday. The Harvest Wine Trail</div>
         </div>
         <div class="timeline">
           <div class="timeline-item">
@@ -962,10 +962,10 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
             <div class="timeline-time">10:30 AM</div>
             <div class="timeline-content">
               <h4>Mari Vineyards: Underground Harvest Tasting</h4>
-              <p>Fall harvest wines at Mari are exceptional — their Italian varietals harvested at peak ripeness. The underground tasting rooms feel especially magical in this season.</p>
+              <p>Fall harvest wines at Mari are exceptional. Their Italian varietals harvested at peak ripeness. The underground tasting rooms feel especially magical in this season.</p>
               <div class="timeline-tip">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <p><strong>MOH Tip:</strong> Mari requires reservations. Don't skip this step — they're strict about it, especially during peak season.</p>
+                <p><strong>MOH Tip:</strong> Mari requires reservations. Don't skip this step. They're strict about it, especially during peak season.</p>
               </div>
             </div>
           </div>
@@ -973,7 +973,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
             <div class="timeline-time">12:30 PM</div>
             <div class="timeline-content">
               <h4>Chateau Grand Traverse: Harvest Lunch</h4>
-              <p>Their outdoor terrace surrounded by fall vines is a must-see. Ask about their harvest-season releases and the ice wine — some of the best you'll find anywhere.</p>
+              <p>Their outdoor terrace surrounded by fall vines is a must-see. Ask about their harvest-season releases and the ice wine. Some of the best you'll find anywhere.</p>
             </div>
           </div>
           <div class="timeline-item">
@@ -987,14 +987,14 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
             <div class="timeline-time">5:30 PM</div>
             <div class="timeline-content">
               <h4>Spa Hour (Optional)</h4>
-              <p>Grand Traverse Spa has bachelorette packages specifically designed for groups — massages, facials, and full pampering. Book 4–6 weeks in advance for the fall season.</p>
+              <p>Grand Traverse Spa has bachelorette packages specifically designed for groups. Massages, facials, and full pampering. Book 4–6 weeks in advance for the fall season.</p>
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-time">7:30 PM</div>
             <div class="timeline-content">
               <h4>Final Harvest Dinner & Celebration</h4>
-              <p>The last night is for the bride. Let her pick the restaurant. Spoil her. Toast everything. Traverse City wine country gave you the perfect backdrop — you handled the rest.</p>
+              <p>The last night is for the bride. Let her pick the restaurant. Spoil her. Toast everything. Traverse City wine country gave you the perfect backdrop. You handled the rest.</p>
             </div>
           </div>
         </div>
@@ -1009,7 +1009,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="moh-text">
       <div class="section-tag">For the Maid of Honor</div>
       <h2>Get the Free<br><em>Bach Weekend Planning Kit</em></h2>
-      <p>We'll send you everything you need to plan the perfect Traverse City bachelorette weekend — no stress, no spreadsheets, no "did I forget something" panic at 11pm.</p>
+      <p>We'll send you everything you need to plan the perfect Traverse City bachelorette weekend. No stress, no spreadsheets, no "did I forget something" panic at 11pm.</p>
       <ul class="moh-checklist">
         <li>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
@@ -1017,7 +1017,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         </li>
         <li>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-          Winery cheat sheet — group-friendly picks by peninsula
+          Winery cheat sheet. Group-friendly picks by peninsula
         </li>
         <li>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
@@ -1091,17 +1091,17 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           <label for="bach-vibe">Vibe (pick one)</label>
           <select id="bach-vibe" name="vibe">
             <option value="">What's your group's style?</option>
-            <option>Wine lovers — we take this seriously</option>
+            <option>Wine lovers. We take this seriously</option>
             <option>Party first, wine second</option>
-            <option>Mix of both — classy but fun</option>
+            <option>Mix of both. Classy but fun</option>
             <option>Relaxed and low-key</option>
           </select>
         </div>
         <button type="submit" class="form-submit">Send My Planning Kit <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-left:4px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-        <p class="form-note">Free planning help — no spam.</p>
+        <p class="form-note">Free planning help. No spam.</p>
       </form>
       <div class="form-success" id="bachFormSuccess" style="display:none;text-align:center;padding:24px 8px;">
-        <h4 style="font-family:'Playfair Display',serif;color:var(--burgundy);margin-bottom:8px;">Kit request received</h4>
+        <h4 style="font-family:'Inter',system-ui,sans-serif;color:var(--burgundy);margin-bottom:8px;">Kit request received</h4>
         <p>We'll email your Traverse City bachelorette planning kit shortly. If you don't see it, check spam or write us at <a href="mailto:hello@traversecitywinetour.com" style="color:var(--burgundy);">hello@traversecitywinetour.com</a>.</p>
         <div class="bach-kit-next">
           <p style="margin:0;font-size:0.92rem;color:var(--text);line-height:1.55;">Ready for real numbers? Request free quotes for private transport, group tastings, and lodging.</p>
@@ -1118,7 +1118,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="bach-quote-copy">
       <div class="section-tag">Weekend Quotes</div>
       <h2>Get Free Quotes for Your <em>Bachelorette Weekend</em></h2>
-      <p>Tell us what you need — private wine-tour transport, group winery tastings, lodging for the party, or all three — and we’ll follow up with options. No payment collected here.</p>
+      <p>Tell us what you need. Private wine-tour transport, group winery tastings, lodging for the party, or all three, and we’ll follow up with options. No payment collected here.</p>
       <ul class="bach-quote-points">
         <li>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
@@ -1202,11 +1202,11 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           <textarea id="bq-pickup" name="pickup_area" rows="3" placeholder="Hotel or Airbnb area, peninsula preference, must-visit wineries…"></textarea>
         </div>
         <button type="submit" class="form-submit">Request Free Quotes</button>
-        <p class="form-note">No payment collected here — partners reply with availability and pricing.</p>
+        <p class="form-note">No payment collected here. Partners reply with availability and pricing.</p>
       </form>
       <div class="form-success" id="bachQuoteSuccess" style="display:none;text-align:center;padding:24px 8px;">
-        <h4 style="font-family:'Playfair Display',serif;color:var(--burgundy);margin-bottom:8px;">Quote request received</h4>
-        <p>Thanks — we’ll follow up with transport, tasting, and/or lodging options for your weekend. Prefer to add details? Email <a href="mailto:hello@traversecitywinetour.com" style="color:var(--burgundy);">hello@traversecitywinetour.com</a>.</p>
+        <h4 style="font-family:'Inter',system-ui,sans-serif;color:var(--burgundy);margin-bottom:8px;">Quote request received</h4>
+        <p>Thanks. We’ll follow up with transport, tasting, and/or lodging options for your weekend. Prefer to add details? Email <a href="mailto:hello@traversecitywinetour.com" style="color:var(--burgundy);">hello@traversecitywinetour.com</a>.</p>
       </div>
     </div>
   </div>
@@ -1232,7 +1232,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="extra-card">
         <div class="extra-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
         <h3>Beach Days on the Bay</h3>
-        <p>Traverse City's beaches are stunning. Clinch Park is walkable from downtown. West End Beach is a party scene in summer. Bring leftover wine from the tour and a speaker.</p>
+        <p>Traverse City's beaches are standout. Clinch Park is walkable from downtown. West End Beach is a party scene in summer. Bring leftover wine from the tour and a speaker.</p>
         <a href="/plan-your-visit">Plan Your Beach Day <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
 
@@ -1276,7 +1276,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <h2 class="section-title">Winter bachelorette options</h2>
       <div class="section-divider"></div>
     </div>
-    <p style="max-width:720px;margin:0 auto 36px;text-align:center;color:var(--text-light);line-height:1.75;">Summer weekends book out first — winter still works if you pick rooms that publish open hours and keep the group on one peninsula. On a mid-February Saturday, 25 wineries publish open hours.</p>
+    <p style="max-width:720px;margin:0 auto 36px;text-align:center;color:var(--text-light);line-height:1.75;">Summer weekends book out first. Winter still works if you pick rooms that publish open hours and keep the group on one peninsula. On a mid-February Saturday, 25 wineries publish open hours.</p>
     <div class="extras-grid">
       <div class="extra-card">
         <h3>Check who is open</h3>
@@ -1285,12 +1285,12 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </div>
       <div class="extra-card">
         <h3>Short winter routes</h3>
-        <p>Borrow a two- or three-stop loop from our <a href="/valentines-wine-tour">Valentine’s Day wine tour</a> or <a href="/winter-date-night-wine-tour">winter date-night</a> guides — same February-open rooms, smaller groups.</p>
+        <p>Borrow a two- or three-stop loop from our <a href="/valentines-wine-tour">Valentine’s Day wine tour</a> or <a href="/winter-date-night-wine-tour">winter date-night</a> guides. Same February-open rooms, smaller groups.</p>
         <a href="/valentines-wine-tour">Valentine’s routes →</a>
       </div>
       <div class="extra-card">
         <h3>Still book the bus</h3>
-        <p>Winter roads and early dark make a private driver even more useful. Request a quote below — no payment is collected on this site.</p>
+        <p>Winter roads and early dark make a private driver even more useful. Request a quote below. No payment is collected on this site.</p>
         <a href="#bach-quote">Request weekend quotes →</a>
       </div>
     </div>
@@ -1306,19 +1306,19 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <div class="section-divider"></div>
     </div>
     <div class="faq-item" style="padding:22px 0;border-bottom:1px solid rgba(74,14,27,0.08);">
-      <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin-bottom:10px;">How many wineries should a Traverse City bachelorette visit?</h3>
-      <p style="font-size:0.95rem;color:var(--text);line-height:1.7;">Three to four stops is plenty for a tasting day. More than that usually means rushed pours and tired guests. Stay on Old Mission or Leelanau — not both in one afternoon.</p>
+      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin-bottom:10px;">How many wineries should a Traverse City bachelorette visit?</h3>
+      <p style="font-size:0.95rem;color:var(--text);line-height:1.7;">Three to four stops is plenty for a tasting day. More than that usually means rushed pours and tired guests. Stay on Old Mission or Leelanau, not both in one afternoon.</p>
     </div>
     <div class="faq-item" style="padding:22px 0;border-bottom:1px solid rgba(74,14,27,0.08);">
-      <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin-bottom:10px;">Do we need a private bus or can we Uber?</h3>
+      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin-bottom:10px;">Do we need a private bus or can we Uber?</h3>
       <p style="font-size:0.95rem;color:var(--text);line-height:1.7;">For groups of four or more, a private SUV or bus is the reliable option. Peninsula rideshares are sparse, especially later in the day, and tasting-room parking is not built for a fleet of separate cars.</p>
     </div>
     <div class="faq-item" style="padding:22px 0;border-bottom:1px solid rgba(74,14,27,0.08);">
-      <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin-bottom:10px;">Can we plan a winter bachelorette in 2026–27?</h3>
+      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin-bottom:10px;">Can we plan a winter bachelorette in 2026–27?</h3>
       <p style="font-size:0.95rem;color:var(--text);line-height:1.7;">Yes. Many tasting rooms publish winter hours. Start with the <a href="/journal/winter-wine-trail" style="color:var(--burgundy);font-weight:600;">winter wine trail guide</a>, keep the route short, and book transport early for holiday weekends.</p>
     </div>
     <div class="faq-item" style="padding:22px 0;border-bottom:1px solid rgba(74,14,27,0.08);">
-      <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin-bottom:10px;">When should the maid of honor book?</h3>
+      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin-bottom:10px;">When should the maid of honor book?</h3>
       <p style="font-size:0.95rem;color:var(--text);line-height:1.7;">For peak summer and fall foliage weekends, reserve lodging and a driver several months ahead. Shoulder season and winter dates are more flexible but still benefit from confirming tasting-room hours two weeks out.</p>
     </div>
   </div>
@@ -1357,7 +1357,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
-        <p>Your complete guide to exploring Michigan's premier wine region. Discover wineries, plan tours, and experience the best of Traverse City wine country.</p>
+        <p>Practical guides to Traverse City wine country: wineries, tours, lodging, and day planning for Old Mission and Leelanau.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="/wineries/">All Wineries</a></li>
@@ -1414,7 +1414,7 @@ const obs = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.08 });
 
-document.querySelectorAll('.bus-card, .winery-bach-card, .extra-card, .why-card, .timeline-item').forEach(el => {
+document.querySelectorAll('.bus-card,.winery-bach-card,.extra-card,.why-card,.timeline-item').forEach(el => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(20px)';
   el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
@@ -1422,7 +1422,7 @@ document.querySelectorAll('.bus-card, .winery-bach-card, .extra-card, .why-card,
 });
 
 // Smooth scroll for jump nav
-document.querySelectorAll('.jump-nav a, .bach-hero-buttons a').forEach(a => {
+document.querySelectorAll('.jump-nav a,.bach-hero-buttons a').forEach(a => {
   a.addEventListener('click', e => {
     const href = a.getAttribute('href');
     if (href && href.startsWith('#')) {

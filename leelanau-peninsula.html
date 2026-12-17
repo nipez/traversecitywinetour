@@ -29,21 +29,20 @@
 <meta name="twitter:title" content="Leelanau Peninsula Wineries | Traverse City">
 <meta name="twitter:description" content="Explore Leelanau Peninsula wineries near Traverse City. Tasting rooms from Suttons Bay to Northport, plus hours and visitor tips.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{--burgundy:#4A0E1B;--wine:#722F37;--merlot:#8B3A3A;--gold:#C9A96E;--gold-light:#D4BC8B;--cream:#F5F0E8;--cream-dark:#EDE6D8;--charcoal:#2C2420;--text:#3A3330;--text-light:#7A7068;--white:#FEFCF9;}
 html{scroll-behavior:smooth;}
-body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
 svg{flex-shrink:0;}
 .top-bar{background:var(--burgundy);color:var(--gold-light);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;padding:8px 0;text-align:center;}
 nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid rgba(74,14,27,0.08);transition:box-shadow 0.3s;}
 nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .nav-inner{max-width:1340px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:80px;}
 .logo{display:flex;flex-direction:column;line-height:1;text-decoration:none;}
-.logo-main{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:600;color:var(--burgundy);letter-spacing:-0.01em;}
-.logo-sub{font-family:'Outfit',sans-serif;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:2px;}
+.logo-main{font-family:'Inter',system-ui,sans-serif;font-size:1.55rem;font-weight:800;color:var(--burgundy);letter-spacing:-0.01em;}
+.logo-sub{font-family:'Inter',system-ui,sans-serif;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:2px;}
 .nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
 .nav-links a{text-decoration:none;font-size:0.82rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;color:var(--text);position:relative;padding:4px 0;transition:color 0.3s;}
 .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--gold);transition:width 0.3s;}
@@ -53,38 +52,38 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .nav-cta:hover{background:var(--wine)!important;}
 .nav-cta::after{display:none!important;}
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;}
-.page-hero{position:relative;height:45vh;min-height:360px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.page-hero{position:relative;height:42vh;min-height:320px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;overflow:hidden;}
 .page-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;}
 .page-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(74,14,27,0.82) 0%,rgba(44,36,32,0.65) 50%,rgba(74,14,27,0.5) 100%);}
-.page-hero-content{position:relative;z-index:2;max-width:800px;padding:0 40px;}
+.page-hero-content{position:relative;z-index:2;max-width:720px;padding:0 40px 48px;width:100%;}
 .page-hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;}
-.page-hero-tag::before,.page-hero-tag::after{content:'';width:40px;height:1px;background:var(--gold);}
-.page-hero-content h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:600;color:var(--white);line-height:1.15;margin-bottom:16px;}
-.page-hero-content h1 em{font-style:italic;color:var(--gold-light);}
-.page-hero-desc{font-size:1.05rem;color:rgba(255,255,255,0.82);line-height:1.6;max-width:560px;margin:0 auto;}
+.page-hero-tag::before{content:'';width:28px;height:1.5px;background:var(--gold);}.page-hero-tag::after{display:none;}
+.page-hero-content h1{font-family:'Inter',system-ui,sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:16px;}
+.page-hero-content h1 em{font-style:normal;font-weight:800;color:var(--gold-light);}
+.page-hero-desc{font-size:1.05rem;color:rgba(255,255,255,0.82);line-height:1.6;max-width:560px;margin:0;}
 .breadcrumbs{max-width:1340px;margin:0 auto;padding:16px 40px;display:flex;gap:8px;align-items:center;font-size:0.78rem;color:var(--text-light);}
 .breadcrumbs a{color:var(--text-light);text-decoration:none;}
 .breadcrumbs a:hover{color:var(--burgundy);}
 .breadcrumbs span{color:var(--text-light);}
-.breadcrumbs .current{color:var(--burgundy);font-weight:500;}
+.breadcrumbs.current{color:var(--burgundy);font-weight:500;}
 .winery-section{padding:60px 40px 120px;max-width:1340px;margin:0 auto;}
-.section-intro{max-width:800px;margin:0 auto 60px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.7;color:var(--text-light);}
-.winery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.section-intro{max-width:800px;margin:0 auto 60px;text-align:center;font-family:'Inter',system-ui,sans-serif;font-size:1.2rem;line-height:1.7;color:var(--text-light);}
+.winery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;}.winery-grid>*:nth-child(1){grid-column:span 7;}.winery-grid>*:nth-child(2){grid-column:span 5;}.winery-grid>*:nth-child(n+3){grid-column:span 4;}
 .winery-card{background:var(--white);border-radius:8px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;border:1px solid rgba(74,14,27,0.06);text-decoration:none;color:inherit;display:block;}
 .winery-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(74,14,27,0.1);}
 .winery-img{height:220px;background:var(--cream-dark);position:relative;overflow:hidden;}
 .winery-img-inner{width:100%;height:100%;background-size:cover;background-position:center;transition:transform 0.5s;}
-.winery-card:hover .winery-img-inner{transform:scale(1.05);}
+.winery-card:hover.winery-img-inner{transform:scale(1.05);}
 .winery-badge{position:absolute;top:14px;left:14px;background:var(--burgundy);color:var(--gold-light);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:4px 10px;border-radius:3px;font-weight:600;}
 .winery-info{padding:28px;}
-.winery-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:600;color:var(--burgundy);margin-bottom:6px;}
+.winery-name{font-family:'Inter',system-ui,sans-serif;font-size:1.25rem;font-weight:700;color:var(--burgundy);margin-bottom:6px;}
 .winery-type{font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
 .winery-details{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
 .winery-detail{display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--text-light);}
 .winery-link{display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--burgundy);}
 .newsletter{background:var(--burgundy);padding:80px 40px;text-align:center;}
 .newsletter-inner{max-width:560px;margin:0 auto;}
-.newsletter h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--white);margin-bottom:12px;}
+.newsletter h2{font-family:'Inter',system-ui,sans-serif;font-size:2rem;color:var(--white);margin-bottom:12px;}
 .newsletter p{color:rgba(255,255,255,0.7);margin-bottom:32px;line-height:1.6;}
 .newsletter-form{display:flex;gap:12px;max-width:420px;margin:0 auto;}
 .newsletter-form input{flex:1;padding:14px 18px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:var(--white);border-radius:4px;font-size:0.9rem;}
@@ -93,8 +92,8 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 footer{background:var(--charcoal);color:rgba(255,255,255,0.6);padding:60px 40px 30px;}
 .footer-inner{max-width:1340px;margin:0 auto;}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:50px;}
-.footer-brand .logo-main{color:var(--white);}
-.footer-brand .logo-sub{color:var(--gold);}
+.footer-brand.logo-main{color:var(--white);}
+.footer-brand.logo-sub{color:var(--gold);}
 .footer-brand p{margin-top:16px;font-size:0.85rem;line-height:1.7;}
 .footer-col h4{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:600;}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
@@ -112,22 +111,21 @@ footer{background:var(--charcoal);color:rgba(255,255,255,0.6);padding:60px 40px 
 html { font-size: 18px !important; scroll-behavior: smooth; }
 body { font-size: 1rem; line-height: 1.7; }
 p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
-.winery-desc, .exp-card p, .plan-card p, .journal-card p,
-.pen-desc, .section-desc, .footer-brand p,
-.article-body p, .article-body li { font-size: 1rem; line-height: 1.75; }
-.winery-type, .winery-detail, .winery-link, .pen-stat, .pen-link, .pen-label,
-.journal-card-cat, .journal-card-meta, .section-tag, .stat-label, .top-bar,
-.footer-col a, .footer-bottom, .plan-card-link, .quote-attr,
-.hero-tag, .hero-scroll span, .winery-badge, .winery-peninsula-tag { font-size: 0.875rem; line-height: 1.6; }
-.nav-links a, .nav-cta { font-size: 0.9rem !important; }
-.btn-primary, .btn-outline, .btn-outline-dark, .btn-burgundy { font-size: 0.9rem; }
+.winery-desc,.exp-card p,.plan-card p,.journal-card p,
+.pen-desc,.section-desc,.footer-brand p,
+.article-body p,.article-body li { font-size: 1rem; line-height: 1.75; }
+.winery-type,.winery-detail,.winery-link,.pen-stat,.pen-link,.pen-label,
+.journal-card-cat,.journal-card-meta,.section-tag,.stat-label,.top-bar,
+.footer-col a,.footer-bottom,.plan-card-link,.quote-attr,
+.hero-tag,.nav-links a,.nav-cta { font-size: 0.9rem !important; }
+.btn-primary,.btn-outline,.btn-outline-dark,.btn-burgundy { font-size: 0.9rem; }
 .winery-name { font-size: 1.25rem; }
-.newsletter-form input, .newsletter-form button { font-size: 1rem; padding: 16px 24px; }
+.newsletter-form input,.newsletter-form button { font-size: 1rem; padding: 16px 24px; }
 .hero-desc { line-height: 1.75; }
 .pen-card::after { background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 55%, transparent 75%) !important; }
 .hero-bg-photo { opacity: 0.18 !important; }
 .quote-text { color: var(--cream) !important; opacity: 1 !important; }
-.footer-brand p, .footer-col a { color: rgba(245,240,232,0.72) !important; }
+.footer-brand p,.footer-col a { color: rgba(245,240,232,0.72) !important; }
 .footer-bottom { color: rgba(245,240,232,0.65) !important; }
 .section-desc { line-height: 1.75; font-size: 1.1rem; }
 .winery-detail { font-size: 0.9rem; line-height: 1.6; }
@@ -375,7 +373,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   <span class="current">Leelanau Peninsula Peninsula</span>
 </div>
 <div class="winery-section">
-  <p class="section-intro">The Leelanau Peninsula wine trail winds through rolling hills, cherry orchards, and charming villages on Michigan's western coast. With diverse terroir influenced by Lake Michigan and inland lakes, the peninsula produces an impressive range of wines — from crisp whites and elegant sparklings to bold reds and celebrated ice wines.</p>
+  <p class="section-intro">The Leelanau Peninsula wine trail winds through rolling hills, cherry orchards, and charming villages on Michigan's western coast. With diverse terroir influenced by Lake Michigan and inland lakes, the peninsula produces an impressive range of wines. From crisp whites and elegant sparklings to bold reds and celebrated ice wines.</p>
   <div class="winery-grid">
 <a href="/wineries/black-star-farms" class="winery-card">
   <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/vineyard.jpg'); background-size: cover; background-position: center"></div><span class="winery-badge">Featured</span></div>
@@ -663,7 +661,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
-        <p>Your complete guide to exploring Michigan's premier wine region. Discover wineries, plan tours, and experience the best of Traverse City wine country.</p>
+        <p>Practical guides to Traverse City wine country: wineries, tours, lodging, and day planning for Old Mission and Leelanau.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="/wineries/">All Wineries</a></li>

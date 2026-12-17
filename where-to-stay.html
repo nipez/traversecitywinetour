@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Where to Stay in Traverse City Wine Country</title>
-<meta name="description" content="Where to stay for a Traverse City wine trip — winery inns on Old Mission and Leelanau, hotels near the trails, and lodging that pairs with tasting days.">
+<meta name="description" content="Where to stay for a Traverse City wine trip. winery inns on Old Mission and Leelanau, hotels near the trails, and lodging that pairs with tasting days.">
 <link rel="canonical" href="https://traversecitywinetour.com/where-to-stay">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -21,17 +21,16 @@
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Where to Stay in Traverse City Wine Country">
-<meta property="og:description" content="Where to stay for a Traverse City wine trip — winery inns on Old Mission and Leelanau, hotels near the trails, and lodging that pairs with tasting days.">
+<meta property="og:description" content="Where to stay for a Traverse City wine trip. winery inns on Old Mission and Leelanau, hotels near the trails, and lodging that pairs with tasting days.">
 <meta property="og:url" content="https://traversecitywinetour.com/where-to-stay">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Where to Stay in Traverse City Wine Country">
-<meta name="twitter:description" content="Where to stay for a Traverse City wine trip — winery inns on Old Mission and Leelanau, hotels near the trails, and lodging that pairs with tasting days.">
+<meta name="twitter:description" content="Where to stay for a Traverse City wine trip. winery inns on Old Mission and Leelanau, hotels near the trails, and lodging that pairs with tasting days.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <style>
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -43,7 +42,7 @@
   --green: #2D5A3D; --success: #3D7A4A;
 }
 html { scroll-behavior: smooth; }
-body { font-family: 'Outfit', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
 svg { flex-shrink: 0; }
 
 /* TOP BAR */
@@ -54,8 +53,8 @@ nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-b
 nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-inner { max-width: 1340px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 80px; }
 .logo { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
-.logo-main { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 600; color: var(--burgundy); letter-spacing: -0.01em; }
-.logo-sub { font-family: 'Outfit', sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
+.logo-main { font-family: 'Inter', system-ui, sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--burgundy); letter-spacing: -0.01em; }
+.logo-sub { font-family: 'Inter', system-ui, sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
 .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
 .nav-links a { text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); position: relative; padding: 4px 0; transition: color 0.3s; }
 .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.3s; }
@@ -67,15 +66,16 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
 
 /* PAGE HERO */
-.page-hero { position: relative; height: 45vh; min-height: 360px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.page-hero { position: relative; height: 42vh; min-height: 320px; display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; overflow: hidden; }
 .page-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .page-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(74,14,27,0.82) 0%, rgba(44,36,32,0.65) 50%, rgba(74,14,27,0.5) 100%); }
-.page-hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 40px; }
+.page-hero-content { position: relative; z-index: 2; max-width: 720px; padding: 0 40px 48px; width: 100%; }
 .page-hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 20px; }
-.page-hero-tag::before, .page-hero-tag::after { content: ''; width: 40px; height: 1px; background: var(--gold); }
-.page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 500; line-height: 1.12; color: var(--cream); }
-.page-hero h1 em { font-style: italic; color: var(--gold-light); }
-.page-hero-desc { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.6; color: rgba(245,240,232,0.8); margin-top: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.page-hero-tag::before { content: ''; width: 28px; height: 1.5px; background: var(--gold); }
+.page-hero-tag::after { display: none; }
+.page-hero h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.12; color: var(--cream); }
+.page-hero h1 em { font-style: normal; font-weight: 800; color: var(--gold-light); }
+.page-hero-desc { font-family: 'Inter', system-ui, sans-serif; font-size: 1.1rem; line-height: 1.65; color: rgba(245,240,232,0.8); margin-top: 14px; max-width: 560px; }
 
 /* BREADCRUMBS */
 .breadcrumbs { max-width: 1340px; margin: 0 auto; padding: 20px 40px; }
@@ -88,13 +88,13 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .section-wrap { max-width: 1340px; margin: 0 auto; padding: 0 40px; }
 .section-head { margin-bottom: 40px; }
 .section-tag { font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; display: block; margin-bottom: 10px; }
-.section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; color: var(--burgundy); line-height: 1.15; }
+.section-title { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; color: var(--burgundy); line-height: 1.15; }
 .section-title em { font-style: italic; color: var(--gold); }
 .section-desc { font-size: 0.92rem; color: var(--text-light); line-height: 1.7; margin-top: 10px; max-width: 600px; }
 
 /* ── FEATURED LISTINGS ── */
 .featured-section { padding: 60px 0 80px; background: var(--white); }
-.featured-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.featured-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; }
 
 .featured-card { background: var(--white); border-radius: 12px; overflow: hidden; border: 1px solid rgba(74,14,27,0.08); box-shadow: 0 4px 24px rgba(74,14,27,0.06); transition: transform 0.3s, box-shadow 0.3s; position: relative; display: flex; flex-direction: column; }
 .featured-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(74,14,27,0.12); }
@@ -113,11 +113,11 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 
 .featured-img-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .featured-img-label svg { opacity: 0.5; }
-.featured-img-label span { font-family: 'Playfair Display', serif; font-size: 1rem; color: rgba(245,240,232,0.5); }
+.featured-img-label span { font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; color: rgba(245,240,232,0.5); }
 
 .featured-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
 .featured-type { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
-.featured-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; color: var(--burgundy); margin-bottom: 8px; line-height: 1.2; }
+.featured-name { font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; font-weight: 600; color: var(--burgundy); margin-bottom: 8px; line-height: 1.2; }
 .featured-desc { font-size: 0.83rem; color: var(--text-light); line-height: 1.65; margin-bottom: 14px; flex: 1; }
 .featured-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .featured-tag { font-size: 0.62rem; padding: 4px 10px; border-radius: 20px; background: var(--cream); color: var(--text-light); border: 1px solid rgba(74,14,27,0.08); }
@@ -134,11 +134,11 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .sponsor-slot:hover { border-color: rgba(201,169,110,0.6); background: rgba(201,169,110,0.05); transform: translateY(-2px); }
 .sponsor-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(201,169,110,0.1); display: flex; align-items: center; justify-content: center; }
 .sponsor-eyebrow { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
-.sponsor-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--burgundy); font-weight: 600; }
+.sponsor-title { font-family: 'Inter', system-ui, sans-serif; font-size: 1.3rem; color: var(--burgundy); font-weight: 600; }
 .sponsor-desc { font-size: 0.78rem; color: var(--text-light); line-height: 1.6; max-width: 220px; }
 .sponsor-stats { display: flex; gap: 20px; justify-content: center; margin-top: 4px; }
 .sponsor-stat { text-align: center; }
-.sponsor-stat-val { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--burgundy); font-weight: 600; }
+.sponsor-stat-val { font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; color: var(--burgundy); font-weight: 600; }
 .sponsor-stat-label { font-size: 0.6rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.1em; }
 .sponsor-btn { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(201,169,110,0.4); padding: 9px 18px; border-radius: 4px; transition: all 0.25s; }
 .sponsor-slot:hover .sponsor-btn { background: var(--gold); color: var(--burgundy); }
@@ -147,20 +147,20 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .filter-section { background: var(--cream-dark); border-top: 1px solid rgba(74,14,27,0.06); border-bottom: 1px solid rgba(74,14,27,0.06); }
 .filter-inner { max-width: 1340px; margin: 0 auto; padding: 16px 40px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .filter-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-light); font-weight: 600; margin-right: 4px; white-space: nowrap; }
-.filter-btn { padding: 7px 16px; border-radius: 20px; border: 1px solid rgba(74,14,27,0.15); background: var(--white); font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 500; color: var(--text); cursor: pointer; transition: all 0.2s; }
+.filter-btn { padding: 7px 16px; border-radius: 20px; border: 1px solid rgba(74,14,27,0.15); background: var(--white); font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; font-weight: 500; color: var(--text); cursor: pointer; transition: all 0.2s; }
 .filter-btn:hover { border-color: var(--gold); color: var(--burgundy); }
 .filter-btn.active { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
 
 /* ── DIRECTORY ── */
 .directory-section { padding: 60px 0 40px; }
-.directory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.directory-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 
 .dir-card { background: var(--white); border-radius: 10px; border: 1px solid rgba(74,14,27,0.07); padding: 22px; display: flex; gap: 16px; align-items: flex-start; transition: all 0.25s; text-decoration: none; color: inherit; }
 .dir-card:hover { border-color: rgba(201,169,110,0.4); box-shadow: 0 6px 24px rgba(74,14,27,0.06); transform: translateY(-2px); }
 .dir-icon { width: 44px; height: 44px; border-radius: 8px; background: var(--cream); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.2rem; }
 .dir-body { flex: 1; min-width: 0; }
 .dir-type { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 3px; }
-.dir-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 600; color: var(--burgundy); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dir-name { font-family: 'Inter', system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--burgundy); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dir-location { font-size: 0.72rem; color: var(--text-light); display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
 .dir-desc { font-size: 0.75rem; color: var(--text-light); line-height: 1.5; margin-bottom: 10px; }
 .dir-link { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--burgundy); display: flex; align-items: center; gap: 4px; }
@@ -179,7 +179,7 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .tier-badge { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px; font-size: 1.1rem; }
 .tier-badge.gold { background: rgba(201,169,110,0.15); }
 .tier-badge.free { background: var(--cream-dark); }
-.tier-info h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--burgundy); margin-bottom: 3px; }
+.tier-info h4 { font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; font-weight: 600; color: var(--burgundy); margin-bottom: 3px; }
 .tier-price { font-size: 0.72rem; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
 .tier-features { list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .tier-features li { font-size: 0.75rem; color: var(--text-light); display: flex; align-items: center; gap: 6px; }
@@ -187,14 +187,14 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 
 /* FORM */
 .list-form-wrap { background: var(--white); border-radius: 16px; border: 1px solid rgba(74,14,27,0.08); box-shadow: 0 8px 40px rgba(74,14,27,0.06); padding: 40px; }
-.list-form-wrap h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: var(--burgundy); margin-bottom: 6px; }
+.list-form-wrap h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.4rem; font-weight: 600; color: var(--burgundy); margin-bottom: 6px; }
 .list-form-wrap p { font-size: 0.82rem; color: var(--text-light); margin-bottom: 28px; line-height: 1.5; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form-group { margin-bottom: 16px; }
 .form-group label { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); margin-bottom: 6px; }
 .form-group input, .form-group select, .form-group textarea {
   width: 100%; padding: 11px 14px; border: 1px solid rgba(74,14,27,0.15); border-radius: 6px;
-  background: var(--white); font-family: 'Outfit', sans-serif; font-size: 0.84rem; color: var(--text);
+  background: var(--white); font-family: 'Inter', system-ui, sans-serif; font-size: 0.84rem; color: var(--text);
   transition: border-color 0.25s, box-shadow 0.25s; outline: none;
 }
 .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
@@ -221,23 +221,23 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .tier-opt-name { font-size: 0.82rem; font-weight: 600; color: var(--burgundy); }
 .tier-opt-price { font-size: 0.75rem; color: var(--gold); font-weight: 600; }
 .tier-opt-desc { font-size: 0.68rem; color: var(--text-light); margin-top: 1px; }
-.form-submit { width: 100%; padding: 14px; background: var(--burgundy); color: var(--cream); border: none; border-radius: 6px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.25s; margin-top: 8px; }
+.form-submit { width: 100%; padding: 14px; background: var(--burgundy); color: var(--cream); border: none; border-radius: 6px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.25s; margin-top: 8px; }
 .form-submit:hover { background: var(--wine); }
 .form-success { display: none; text-align: center; padding: 32px; }
 .form-success .fs-icon { font-size: 2.5rem; margin-bottom: 12px; }
-.form-success h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--burgundy); margin-bottom: 8px; }
+.form-success h4 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; color: var(--burgundy); margin-bottom: 8px; }
 .form-success p { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
 
 /* ── NEWSLETTER ── */
 .newsletter { background: var(--burgundy); padding: 80px 40px; text-align: center; }
 .newsletter-inner { max-width: 600px; margin: 0 auto; }
-.newsletter h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; color: var(--cream); margin-bottom: 12px; }
+.newsletter h2 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; color: var(--cream); margin-bottom: 12px; }
 .newsletter p { font-size: 0.92rem; color: rgba(245,240,232,0.7); line-height: 1.6; margin-bottom: 32px; }
 .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
-.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.3); border-radius: 4px; background: rgba(255,255,255,0.08); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.3s; }
+.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.3); border-radius: 4px; background: rgba(255,255,255,0.08); color: var(--cream); font-family: 'Inter', system-ui, sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.3s; }
 .newsletter-form input::placeholder { color: rgba(245,240,232,0.4); }
 .newsletter-form input:focus { border-color: var(--gold); }
-.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); border: none; border-radius: 4px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
+.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); border: none; border-radius: 4px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
 .newsletter-form button:hover { background: var(--gold-light); }
 
 /* FOOTER */
@@ -247,7 +247,7 @@ footer { background: var(--charcoal); padding: 60px 0 0; }
 .footer-brand .logo-main { color: var(--cream); font-size: 1.3rem; }
 .footer-brand .logo-sub { color: var(--gold); }
 .footer-brand p { font-size: 0.82rem; color: rgba(245,240,232,0.45); line-height: 1.7; margin-top: 14px; }
-.footer-col h4 { font-family: 'Playfair Display', serif; font-size: 0.92rem; font-weight: 500; color: var(--cream); margin-bottom: 20px; letter-spacing: 0.02em; }
+.footer-col h4 { font-family: 'Inter', system-ui, sans-serif; font-size: 0.92rem; font-weight: 500; color: var(--cream); margin-bottom: 20px; letter-spacing: 0.02em; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .footer-col a { font-size: 0.8rem; color: rgba(245,240,232,0.45); text-decoration: none; transition: color 0.3s; }
 .footer-col a:hover { color: var(--gold); }
@@ -284,7 +284,7 @@ footer { background: var(--charcoal); padding: 60px 0 0; }
 .stay-intro-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
 .stay-intro-actions .btn-burgundy, .stay-intro-actions .btn-outline-dark {
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  padding:14px 22px; border-radius:4px; font-family:'Outfit',sans-serif;
+  padding:14px 22px; border-radius:4px; font-family:'Inter',system-ui,sans-serif;
   font-size:0.78rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
   text-decoration:none; cursor:pointer; border:1px solid transparent;
 }
@@ -304,7 +304,7 @@ footer { background: var(--charcoal); padding: 60px 0 0; }
 .stay-card { background:var(--white); border:1px solid rgba(74,14,27,0.08); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:16px; transition:border-color 0.25s, box-shadow 0.25s, transform 0.25s; }
 .stay-card:hover, .stay-card.is-selected { border-color:rgba(201,169,110,0.45); box-shadow:0 8px 28px rgba(74,14,27,0.08); }
 .stay-card-type { font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:6px; }
-.stay-card-name { font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--burgundy); font-weight:600; line-height:1.2; margin-bottom:8px; }
+.stay-card-name { font-family:'Inter',system-ui,sans-serif; font-size:1.25rem; color:var(--burgundy); font-weight:600; line-height:1.2; margin-bottom:8px; }
 .stay-card-summary { font-size:0.9rem; color:var(--text-light); line-height:1.65; }
 .stay-card-meta { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin-top:12px; }
 .stay-chip { font-size:0.65rem; letter-spacing:0.06em; text-transform:uppercase; font-weight:600; padding:5px 10px; border-radius:4px; background:var(--cream); color:var(--text-light); border:1px solid rgba(74,14,27,0.08); }
@@ -313,7 +313,7 @@ footer { background: var(--charcoal); padding: 60px 0 0; }
 .stay-card-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding-top:4px; }
 .stay-card-book, .stay-card-plan {
   display:inline-flex; align-items:center; justify-content:center;
-  padding:10px 16px; border-radius:4px; font-family:'Outfit',sans-serif;
+  padding:10px 16px; border-radius:4px; font-family:'Inter',system-ui,sans-serif;
   font-size:0.7rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
   text-decoration:none; cursor:pointer; border:1px solid transparent;
 }
@@ -339,12 +339,12 @@ footer { background: var(--charcoal); padding: 60px 0 0; }
 .stay-faq { padding:72px 0; background:var(--cream); border-top:1px solid rgba(74,14,27,0.06); }
 .stay-faq-list { max-width:900px; display:flex; flex-direction:column; gap:14px; }
 .stay-faq-item { background:var(--white); border:1px solid rgba(74,14,27,0.08); border-radius:10px; padding:20px 22px; }
-.stay-faq-item h3 { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--burgundy); margin-bottom:8px; }
+.stay-faq-item h3 { font-family:'Inter',system-ui,sans-serif; font-size:1.1rem; color:var(--burgundy); margin-bottom:8px; }
 .stay-faq-item p { font-size:0.92rem; color:var(--text-light); line-height:1.7; }
 .stay-faq-item a { color:var(--burgundy); }
 
 .leaflet-control-zoom { border:none !important; box-shadow:0 2px 12px rgba(74,14,27,0.1) !important; border-radius:8px !important; overflow:hidden; }
-.leaflet-control-zoom a { background:var(--white) !important; color:var(--burgundy) !important; font-family:'Outfit',sans-serif !important; font-weight:600 !important; width:36px !important; height:36px !important; line-height:36px !important; font-size:16px !important; border:none !important; border-bottom:1px solid rgba(74,14,27,0.06) !important; }
+.leaflet-control-zoom a { background:var(--white) !important; color:var(--burgundy) !important; font-family:'Inter',system-ui,sans-serif !important; font-weight:600 !important; width:36px !important; height:36px !important; line-height:36px !important; font-size:16px !important; border:none !important; border-bottom:1px solid rgba(74,14,27,0.06) !important; }
 .leaflet-control-zoom a:hover { background:var(--burgundy) !important; color:var(--cream) !important; }
 .leaflet-control-attribution { font-size:0.6rem !important; }
 
@@ -372,8 +372,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 .winery-type, .winery-detail, .winery-link, .pen-stat, .pen-link, .pen-label,
 .journal-card-cat, .journal-card-meta, .section-tag, .stat-label, .top-bar,
 .footer-col a, .footer-bottom, .plan-card-link, .quote-attr,
-.hero-tag, .hero-scroll span, .winery-badge, .winery-peninsula-tag { font-size: 0.875rem; line-height: 1.6; }
-.nav-links a, .nav-cta { font-size: 0.9rem !important; }
+.hero-tag, .nav-links a, .nav-cta { font-size: 0.9rem !important; }
 .btn-primary, .btn-outline, .btn-outline-dark, .btn-burgundy { font-size: 0.9rem; }
 .winery-name { font-size: 1.25rem; }
 .newsletter-form input, .newsletter-form button { font-size: 1rem; padding: 16px 24px; }
@@ -675,7 +674,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="section-head">
       <span class="section-tag">Stay Finder</span>
       <h2 class="section-title">Michigan wineries with <em>lodging</em></h2>
-      <p class="section-desc">Details come from each property&rsquo;s official website — book there for current rates and availability.</p>
+      <p class="section-desc">Details come from each property&rsquo;s official website. Book there for current rates and availability.</p>
     </div>
     <div class="stay-intro-actions">
       <button type="button" class="btn-burgundy" id="planWineWeekendCta">Plan a wine weekend</button>
@@ -734,10 +733,10 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         <div class="featured-body">
           <div class="featured-type">Winery Inn · Old Mission Peninsula</div>
           <div class="featured-name">Chateau Chantal Bed & Breakfast</div>
-          <p class="featured-desc">Sleep among the vines at this European-inspired estate perched atop Old Mission Peninsula. Panoramic bay views from every room, gourmet breakfast, and complimentary tastings at one of the region's top wineries — all on property.</p>
+          <p class="featured-desc">Sleep among the vines at this European-inspired estate perched atop Old Mission Peninsula. Panoramic bay views from every room, gourmet breakfast, and complimentary tastings at one of the region's top wineries. All on property.</p>
           <div class="featured-wine-angle">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3m8 0h3a2 2 0 002-2v-3"/></svg>
-            <p><strong>Wine perk:</strong> Complimentary morning tasting flight — wake up, walk downstairs, sip award-winning Riesling overlooking the bay.</p>
+            <p><strong>Wine perk:</strong> Complimentary morning tasting flight. Wake up, walk downstairs, sip award-winning Riesling overlooking the bay.</p>
           </div>
           <div class="featured-tags">
             <span class="featured-tag">🍷 On-site tasting room</span>
@@ -764,7 +763,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         <div class="featured-body">
           <div class="featured-type">Farm Inn · Leelanau Peninsula</div>
           <div class="featured-name">Black Star Farms Inn</div>
-          <p class="featured-desc">Luxury B&B on a working agricultural estate deep in Leelanau. Wake up to vineyard views, artisan breakfast with estate-grown ingredients, and easy access to Leelanau's best wine trail — all on 160 acres of pure northern Michigan countryside.</p>
+          <p class="featured-desc">Luxury B&B on a working agricultural estate deep in Leelanau. Wake up to vineyard views, artisan breakfast with estate-grown ingredients, and easy access to Leelanau's best wine trail, all on 160 acres of pure northern Michigan countryside.</p>
           <div class="featured-wine-angle">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3m8 0h3a2 2 0 002-2v-3"/></svg>
             <p><strong>Wine perk:</strong> Stay-and-sip packages include guided cellar tours and private tastings not available to walk-in guests.</p>
@@ -791,7 +790,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         </div>
         <span class="sponsor-eyebrow">Premium Placement Available</span>
         <div class="sponsor-title">Your Property Here</div>
-        <p class="sponsor-desc">Reach thousands of wine tourists actively planning their Traverse City trip — the highest-intent accommodation audience in the region.</p>
+        <p class="sponsor-desc">Reach thousands of wine tourists actively planning their Traverse City trip: the highest-intent accommodation audience in the region.</p>
         <div class="sponsor-stats">
           <div class="sponsor-stat"><div class="sponsor-stat-val">8K+</div><div class="sponsor-stat-label">Monthly visitors</div></div>
           <div class="sponsor-stat"><div class="sponsor-stat-val">3.2</div><div class="sponsor-stat-label">Pages per visit</div></div>
@@ -823,7 +822,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="section-head">
       <span class="section-tag">Full Directory</span>
       <h2 class="section-title">All <em>Lodging</em> Near the Wineries</h2>
-      <p class="section-desc">Every type of accommodation — from downtown hotels to peninsula cottages. Free listings for properties that serve wine country visitors.</p>
+      <p class="section-desc">Every type of accommodation. From downtown hotels to peninsula cottages. Free listings for properties that serve wine country visitors.</p>
     </div>
     <div class="directory-grid" id="directoryGrid">
 
@@ -855,7 +854,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           <div class="dir-type">Modern Hotel · Downtown</div>
           <div class="dir-name">Cambria Hotel Traverse City</div>
           <div class="dir-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg> Downtown Traverse City</div>
-          <p class="dir-desc">Contemporary hotel with rooftop bar, modern amenities, and a curated local wine menu in the restaurant.</p>
+          <p class="dir-desc">Contemporary hotel with rooftop bar, modern amenities, and a local wine list in the restaurant.</p>
           <span class="dir-link">Visit Website <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </a>
@@ -922,8 +921,8 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         </div>
         <div>
           <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Free Listing</div>
-          <div style="font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--burgundy);font-weight:600;">List Your Property</div>
-          <div style="font-size:0.72rem;color:var(--text-light);margin-top:4px;">Hotel, B&B, Airbnb, cottage — all welcome</div>
+          <div style="font-family:'Inter',system-ui,sans-serif;font-size:0.95rem;color:var(--burgundy);font-weight:600;">List Your Property</div>
+          <div style="font-size:0.72rem;color:var(--text-light);margin-top:4px;">Hotel, B&B, Airbnb, cottage. All welcome</div>
         </div>
       </a>
 
@@ -951,7 +950,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </div>
       <div class="stay-faq-item">
         <h3>Where should I stay for an Old Mission or Leelanau wine weekend?</h3>
-        <p>Choose an on-site winery inn if you want tastings at your door, Old Mission Inn for a peninsula base without a winery attached, or downtown / Acme hotels when you want both wine trails from one base. Use the filters above, then tap Plan a wine weekend on any stay — your My Day stops come along.</p>
+        <p>Choose an on-site winery inn if you want tastings at your door, Old Mission Inn for a peninsula base without a winery attached, or downtown / Acme hotels when you want both wine trails from one base. Use the filters above, then tap Plan a wine weekend on any stay. Your My Day stops come along.</p>
       </div>
     </div>
   </div>
@@ -965,8 +964,8 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="list-left">
       <span class="section-tag">Property Owners & Managers</span>
       <h2 class="section-title">List Your <em>Place</em></h2>
-      <p class="section-desc" style="margin-top:14px;">Wine tourists are your ideal guests — they plan ahead, stay multiple nights, and spend freely. Put your property in front of them while they're actively researching their trip.</p>
-      <p class="section-desc" style="margin-top:10px;">Whether you're a boutique hotel, a B&B, or an Airbnb host with a cottage five minutes from a tasting room — there's a spot for you here.</p>
+      <p class="section-desc" style="margin-top:14px;">Wine tourists are your ideal guests. They plan ahead, stay multiple nights, and spend freely. Put your property in front of them while they're actively researching their trip.</p>
+      <p class="section-desc" style="margin-top:10px;">Whether you're a boutique hotel, a B&B, or an Airbnb host with a cottage five minutes from a tasting room. There's a spot for you here.</p>
 
       <div class="tier-cards">
         <div class="tier-card featured-tier">
@@ -1008,7 +1007,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           <div class="tier-badge-wrap"><div class="tier-badge free">📋</div></div>
           <div class="tier-info">
             <h4>Basic Directory Listing</h4>
-            <div class="tier-price">Free — always</div>
+            <div class="tier-price">Free. Always</div>
             <ul class="tier-features">
               <li>Name, type, location & website link</li>
               <li>Listed in the full directory</li>
@@ -1044,7 +1043,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 
         <div class="form-group">
           <label for="lodging-website">Website or Booking Link</label>
-          <input id="lodging-website" type="url" name="website" placeholder="https://airbnb.com/rooms/... or your website">
+          <input id="lodging-website" type="url" name="website" placeholder="https://airbnb.com/rooms/., or your website">
         </div>
 
         <div class="listing-type-group">
@@ -1109,7 +1108,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 
         <div class="form-group">
           <label for="lodging-notes">Anything else? (wine packages, special perks, etc.)</label>
-          <textarea id="lodging-notes" name="notes" placeholder="Tell us what makes your property great for wine tourists — any special packages, proximity to specific wineries, group-friendly features..."></textarea>
+          <textarea id="lodging-notes" name="notes" placeholder="Tell us what makes your property great for wine tourists. any special packages, proximity to specific wineries, group-friendly features..."></textarea>
         </div>
 
         <button type="submit" class="form-submit">
@@ -1121,7 +1120,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 
       <div class="form-success" id="formSuccess">
         <div class="fs-icon">🍷</div>
-        <h4>We Got It — Thank You!</h4>
+        <h4>We Got It. Thank You!</h4>
         <p>We'll review your submission and reach out within 2 business days to get your property listed. In the meantime, feel free to <a href="/advertise" style="color:var(--burgundy);">learn more about advertising options</a>.</p>
       </div>
     </div>
@@ -1143,7 +1142,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
-        <p>Your complete guide to exploring Michigan's premier wine region. Discover wineries, plan tours, and experience the best of Traverse City wine country.</p>
+        <p>Practical guides to Traverse City wine country: wineries, tours, lodging, and day planning for Old Mission and Leelanau.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="/wineries/">All Wineries</a></li>
