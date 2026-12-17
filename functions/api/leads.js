@@ -8,6 +8,7 @@ import {
 } from "../_shared/leads.js";
 import { sendLeadConfirmation } from "../_shared/confirm.js";
 import { formatLeadNotify, notifyOperator } from "../_shared/notify.js";
+import { routeLeadToPartnersBestEffort } from "../_shared/partner-routing.js";
 
 export async function onRequestOptions(context) {
   if (!isAllowedOrigin(context.request)) {
@@ -80,10 +81,11 @@ export async function onRequestPost(context) {
     return jsonResponse({ error: "Could not save your request" }, 500, corsHeaders(request));
   }
 
-  // Best-effort operator notify + submitter confirmation after insert.
+  // Best-effort operator notify + partner routing + submitter confirmation.
   // Never fail the form caller if email is missing or Resend errors.
   const saved = { id, ...lead };
   await notifyLeadBestEffort(env, request, saved);
+  await routePartnersBestEffort(env, request, saved);
   await confirmLeadBestEffort(env, request, saved);
 
   // Optional newsletter opt-in from itinerary "Email me this plan" only.
@@ -170,6 +172,15 @@ async function notifyLeadBestEffort(env, request, lead) {
     } catch (updateErr) {
       console.error("lead notify status update failed", updateErr);
     }
+  }
+}
+
+async function routePartnersBestEffort(env, request, lead) {
+  try {
+    const adminUrl = `${publicOrigin(env, request)}/admin/leads`;
+    await routeLeadToPartnersBestEffort(env, lead, adminUrl);
+  } catch (err) {
+    console.error("partner routing failed", err);
   }
 }
 

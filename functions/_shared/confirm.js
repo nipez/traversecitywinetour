@@ -14,6 +14,7 @@ export const CONFIRM_TYPES = new Set([
   "newsletter",
   "lodging",
   "bach_kit",
+  "bach_quote",
   "advertise",
   "contact",
   "tour",
@@ -21,6 +22,7 @@ export const CONFIRM_TYPES = new Set([
   "event_submission",
   "gift_inquiry",
   "operator_listing",
+  "wedding_corporate",
 ]);
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -298,11 +300,64 @@ function confirmationCopy(type, payload, site, firstName) {
         headline: "Planning request received",
         greeting: hi,
         intro:
-          "Thanks for requesting bachelorette planning help. We've got your notes and will follow up with ideas for a Traverse City wine weekend.",
+          "Thanks for requesting the bachelorette planning kit. We've got your notes and will follow up with ideas for a Traverse City wine weekend.",
         recap,
-        next: "Expect a reply within 1–2 business days. Recommendations depend on your dates and group size.",
-        ctaLabel: "Bachelorette ideas",
+        next: "Expect a reply within 1–2 business days. When you're ready, request free quotes for private transport, group tastings, and lodging for your weekend.",
+        ctaLabel: "Get weekend quotes",
+        ctaUrl: `${site}/bachelorette#bach-quote`,
+      };
+    }
+
+    case "bach_quote": {
+      const recap = pickRecap(payload, [
+        ["bride_name", "Bride / guest of honor"],
+        ["weekend", "Weekend"],
+        ["preferred_date", "Preferred dates"],
+        ["group_size", "Group size"],
+        ["pickup_area", "Pickup / notes"],
+        ["quote_needs", "Quotes requested"],
+        ["need_transport", "Transport"],
+        ["need_tastings", "Tastings"],
+        ["need_lodging", "Lodging"],
+        ["phone", "Phone"],
+        ["notes", "Notes"],
+        ["message", "Message"],
+      ]);
+      return {
+        subject: "We got your bachelorette weekend quote request",
+        headline: "Quote request received",
+        greeting: hi,
+        intro:
+          "Thanks for requesting quotes for your Traverse City bachelorette weekend. We've received your details and will follow up with options — this is a confirmation, not a booking.",
+        recap,
+        next: "Expect a reply within 1–2 business days. Availability depends on your dates, group size, and what you need quoted.",
+        ctaLabel: "Bachelorette planning hub",
         ctaUrl: `${site}/bachelorette`,
+      };
+    }
+
+    case "wedding_corporate": {
+      const recap = pickRecap(payload, [
+        ["event_type", "Event type"],
+        ["preferred_date", "Preferred date"],
+        ["party_size", "Group size"],
+        ["pickup_area", "Pickup area"],
+        ["vehicle_preference", "Vehicle preference"],
+        ["company", "Company / party"],
+        ["phone", "Phone"],
+        ["notes", "Notes"],
+        ["message", "Message"],
+      ]);
+      return {
+        subject: "We got your wedding / corporate tour request",
+        headline: "Group transport request received",
+        greeting: hi,
+        intro:
+          "Thanks for asking about wedding or corporate wine-tour transport in Traverse City. We've got your request and will follow up with vehicle options — not a final quote yet.",
+        recap,
+        next: "Expect a reply within 1–2 business days. Charter pricing depends on date, headcount, and route.",
+        ctaLabel: "Wedding & corporate tours",
+        ctaUrl: `${site}/wedding-corporate-tours`,
       };
     }
 
