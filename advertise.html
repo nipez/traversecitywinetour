@@ -182,7 +182,7 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
 }
 </script>
 
-<div class="top-bar">Michigan's Premier Wine, Cider & Craft Beer Guide &nbsp;·&nbsp; 35 Wineries &nbsp;·&nbsp; 6 Cideries &nbsp;·&nbsp; 15 Breweries</div>
+<div class="top-bar">Michigan's Premier Wine, Cider & Craft Beer Guide &nbsp;·&nbsp; 34 Wineries &nbsp;·&nbsp; 6 Cideries &nbsp;·&nbsp; 15 Breweries &nbsp;·&nbsp; 55 Venues</div>
 
 <nav id="mainNav">
   <div class="nav-inner">
@@ -216,9 +216,9 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
       <div class="stat-note">Growing monthly</div>
     </div>
     <div>
-      <div class="stat-num">56</div>
+      <div class="stat-num">55</div>
       <div class="stat-label">Venue Listings</div>
-      <div class="stat-note">Wineries, cideries & breweries</div>
+      <div class="stat-note">34 wineries · 6 cideries · 15 breweries</div>
     </div>
     <div>
       <div class="stat-num">9</div>
@@ -256,7 +256,7 @@ footer{background:var(--charcoal);padding:64px 40px 36px;}
     </div>
     <div class="audience-card">
       <h4>🍺 Craft Beverage Explorers</h4>
-      <p>The site now covers 15 breweries and 6 cideries alongside 35 wineries — reaching a broader audience that includes beer and cider enthusiasts as well as traditional wine visitors.</p>
+      <p>The site now covers 15 breweries and 6 cideries alongside 34 wineries — 55 tasting rooms total — reaching a broader audience that includes beer and cider enthusiasts as well as traditional wine visitors.</p>
     </div>
     <div class="audience-card">
       <h4>📅 Seasonal Event Visitors</h4>
@@ -573,6 +573,52 @@ document.querySelectorAll('a[href="#advertise-inquiry"][data-interest]').forEach
     }
   });
 });
+
+(function prefillAdvertiseFromQuery(){
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const tier = (params.get('tier') || '').toLowerCase();
+    const venue = (params.get('venue') || '').trim();
+    const budget = document.getElementById('adv-budget');
+    const company = document.getElementById('adv-company');
+    const message = document.getElementById('adv-message');
+
+    if (budget && tier) {
+      const tierMap = {
+        enhanced: 'Enhanced Listing (~$300/year)',
+        sponsored: 'Sponsored Profile (~$150/month)',
+        preferred: 'Preferred Lead Partner ($300/month)',
+        content: 'Content Partnership (~$400/month)',
+      };
+      const label = tierMap[tier];
+      if (label) {
+        const match = [...budget.options].find((opt) => opt.value === label || opt.textContent === label);
+        if (match) budget.value = match.value || match.textContent;
+      }
+    }
+
+    if (venue) {
+      const pretty = venue.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      if (company && !company.value) company.value = pretty;
+      if (message && !message.value) {
+        message.value = 'Inquiry about featuring or claiming our listing for ' + pretty + ' (slug: ' + venue + ').';
+      }
+      const hidden = document.createElement('input');
+      hidden.type = 'hidden';
+      hidden.name = 'venue_slug';
+      hidden.value = venue;
+      const form = document.querySelector('form[data-lead-form="advertise"]');
+      if (form && !form.querySelector('[name="venue_slug"]')) form.appendChild(hidden);
+    }
+
+    if ((tier || venue) && window.location.hash !== '#advertise-inquiry') {
+      const inquiry = document.getElementById('advertise-inquiry');
+      if (inquiry) inquiry.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  } catch (err) {
+    /* ignore query prefill failures */
+  }
+})();
 </script>
 <script src="/js/leads.js" defer></script>
 </body>
