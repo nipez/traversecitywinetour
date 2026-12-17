@@ -28,6 +28,7 @@
       "Pinot Blanc",
       "Rosé"
     ],
+    "featured": false,
     "link": "/wineries/2-lads-winery"
   },
   {
@@ -51,6 +52,7 @@
       "Dry Rosé",
       "Blanc de Blancs"
     ],
+    "featured": false,
     "link": "/wineries/bonobo-winery"
   },
   {
@@ -74,6 +76,7 @@
       "Shipwreck White",
       "Cherry Wine"
     ],
+    "featured": false,
     "link": "/wineries/bowers-harbor-vineyards"
   },
   {
@@ -97,6 +100,7 @@
       "Gewürztraminer",
       "Craft Spirits"
     ],
+    "featured": false,
     "link": "/wineries/brys-estate"
   },
   {
@@ -120,6 +124,7 @@
       "Pinot Noir",
       "Late Harvest Riesling"
     ],
+    "featured": false,
     "link": "/wineries/chateau-chantal"
   },
   {
@@ -143,6 +148,7 @@
       "Pinot Grigio",
       "Merlot"
     ],
+    "featured": false,
     "link": "/wineries/chateau-grand-traverse"
   },
   {
@@ -165,6 +171,7 @@
       "Chardonnay",
       "Pinot Noir"
     ],
+    "featured": false,
     "link": "/wineries/hawthorne-vineyards"
   },
   {
@@ -188,6 +195,7 @@
       "Pinot Blanc",
       "Cider"
     ],
+    "featured": false,
     "link": "/wineries/left-foot-charley"
   },
   {
@@ -211,6 +219,7 @@
       "Pinot Grigio",
       "Dry Rosé"
     ],
+    "featured": false,
     "link": "/wineries/mari-vineyards"
   },
   {
@@ -234,6 +243,7 @@
       "Riesling",
       "Manigold Red"
     ],
+    "featured": false,
     "link": "/wineries/peninsula-cellars"
   },
   {
@@ -255,6 +265,7 @@
       "Pinot Blanc",
       "Red Blends"
     ],
+    "featured": false,
     "link": "/wineries/tabone-vineyards"
   },
   {
@@ -277,6 +288,7 @@
       "Rosé",
       "Red Blends"
     ],
+    "featured": false,
     "link": "/wineries/aurora-cellars"
   },
   {
@@ -300,6 +312,7 @@
       "Chardonnay",
       "Estate Wines"
     ],
+    "featured": false,
     "link": "/wineries/bel-lago"
   },
   {
@@ -323,6 +336,7 @@
       "Cabernet Franc",
       "Dessert Wines"
     ],
+    "featured": false,
     "link": "/wineries/black-star-farms"
   },
   {
@@ -345,6 +359,7 @@
       "Rosé",
       "Pinot Noir"
     ],
+    "featured": false,
     "link": "/wineries/blustone-vineyards"
   },
   {
@@ -367,6 +382,7 @@
       "Rosé",
       "Cab Franc"
     ],
+    "featured": false,
     "link": "/wineries/boathouse-vineyards"
   },
   {
@@ -390,6 +406,7 @@
       "Hard Cider",
       "Rosé"
     ],
+    "featured": false,
     "link": "/wineries/brengman-brothers"
   },
   {
@@ -412,6 +429,7 @@
       "Pinot Noir",
       "Michigan Fruit Wines"
     ],
+    "featured": false,
     "link": "/wineries/chateau-de-leelanau"
   },
   {
@@ -434,6 +452,7 @@
       "Pinot Noir",
       "Cab Franc"
     ],
+    "featured": false,
     "link": "/wineries/chateau-fontaine"
   },
   {
@@ -457,6 +476,7 @@
       "Pinot Grigio",
       "Dolce Vita Dessert Wine"
     ],
+    "featured": false,
     "link": "/wineries/ciccone-vineyard"
   },
   {
@@ -480,6 +500,7 @@
       "Riesling",
       "Hard Cider"
     ],
+    "featured": false,
     "link": "/wineries/forty-five-north"
   },
   {
@@ -503,6 +524,7 @@
       "Estate Wines",
       "Small-Lot Production"
     ],
+    "featured": false,
     "link": "/wineries/gills-pier"
   },
   {
@@ -526,6 +548,7 @@
       "Moonstruck",
       "Chardonnay"
     ],
+    "featured": false,
     "link": "/wineries/good-harbor-vineyards"
   },
   {
@@ -548,6 +571,7 @@
       "Pinot Noir",
       "Natural Wines"
     ],
+    "featured": false,
     "link": "/wineries/good-neighbor-organic"
   },
   {
@@ -571,6 +595,7 @@
       "M. Lawrence Fizz",
       "Sex (Sparkling Rosé)"
     ],
+    "featured": false,
     "link": "/wineries/l-mawby"
   },
   {
@@ -593,6 +618,7 @@
       "Pinot Noir",
       "Rosé"
     ],
+    "featured": false,
     "link": "/wineries/laurentide-winery"
   },
   {
@@ -616,6 +642,7 @@
       "Renaissance Red",
       "Fruit Wines"
     ],
+    "featured": false,
     "link": "/wineries/leelanau-cellars"
   },
   {
@@ -638,6 +665,7 @@
       "Cab Franc",
       "Rosé"
     ],
+    "featured": false,
     "link": "/wineries/longview-winery"
   },
   {
@@ -660,6 +688,7 @@
       "Riesling",
       "Chardonnay"
     ],
+    "featured": false,
     "link": "/wineries/raftshol-vineyards"
   },
   {
@@ -682,6 +711,7 @@
       "Dry Rosé",
       "Hard Cider"
     ],
+    "featured": false,
     "link": "/wineries/rove-estate"
   },
   {
@@ -705,6 +735,7 @@
       "Grüner Veltliner",
       "Rosé"
     ],
+    "featured": false,
     "link": "/wineries/shady-lane-cellars"
   },
   {
@@ -727,6 +758,7 @@
       "Cherry Wine",
       "Rosé"
     ],
+    "featured": false,
     "link": "/wineries/silver-leaf-vineyard"
   },
   {
@@ -750,6 +782,7 @@
       "Gewürztraminer",
       "Small-Batch Wines"
     ],
+    "featured": false,
     "link": "/wineries/verterra-winery"
   },
   {
@@ -772,6 +805,7 @@
       "Riesling",
       "Sparkling"
     ],
+    "featured": false,
     "link": "/wineries/willow-vineyard"
   },
   {
@@ -794,6 +828,7 @@
       "Lake Leelanau Views",
       "Pinot Grigio"
     ],
+    "featured": false,
     "link": "/cideries/bel-lago-cidery"
   },
   {
@@ -816,6 +851,7 @@
       "Lavender Cider",
       "Seasonal Fruit Ciders"
     ],
+    "featured": false,
     "link": "/cideries/suttons-bay-ciders"
   },
   {
@@ -838,6 +874,7 @@
       "Scrumpy Little Woody",
       "Dry Heritage Ciders"
     ],
+    "featured": false,
     "link": "/cideries/tandem-ciders"
   },
   {
@@ -860,6 +897,7 @@
       "Dry Artisan Ciders",
       "Pétillant Naturel"
     ],
+    "featured": false,
     "link": "/cideries/left-foot-charley-cider"
   },
   {
@@ -881,6 +919,7 @@
       "Michigan Fruit Wines",
       "Low-Intervention Production"
     ],
+    "featured": false,
     "link": "/cideries/northern-natural-cider-house"
   },
   {
@@ -903,6 +942,7 @@
       "Farm-to-Table Menu",
       "Live Music"
     ],
+    "featured": false,
     "link": "/cideries/taproot-cider-house"
   },
   {
@@ -925,6 +965,7 @@
       "Belgian-Inspired",
       "Full Restaurant"
     ],
+    "featured": false,
     "link": "/breweries/jolly-pumpkin"
   },
   {
@@ -947,6 +988,7 @@
       "On-Site Hop Garden",
       "Fresh Seasonal Ales"
     ],
+    "featured": false,
     "link": "/breweries/hop-lot-brewing"
   },
   {
@@ -969,6 +1011,7 @@
       "Bottle Shop",
       "Neighborhood Feel"
     ],
+    "featured": false,
     "link": "/breweries/brewery-ferment"
   },
   {
@@ -991,6 +1034,7 @@
       "Belgian Styles",
       "Sustainable Practices"
     ],
+    "featured": false,
     "link": "/breweries/brewery-terra-firma"
   },
   {
@@ -1013,6 +1057,7 @@
       "Rotating Taps",
       "Neighborhood Feel"
     ],
+    "featured": false,
     "link": "/breweries/earthen-ales"
   },
   {
@@ -1035,6 +1080,7 @@
       "TART Trail Adjacent",
       "Rotating Seasonal Taps"
     ],
+    "featured": false,
     "link": "/breweries/lake-ann-brewing"
   },
   {
@@ -1057,6 +1103,7 @@
       "State Street Market",
       "Food Hall Setting"
     ],
+    "featured": false,
     "link": "/breweries/middlecoast-brewing"
   },
   {
@@ -1079,6 +1126,7 @@
       "Full Pub Menu",
       "Front Street Location"
     ],
+    "featured": false,
     "link": "/breweries/north-peak-brewing"
   },
   {
@@ -1101,6 +1149,7 @@
       "Korean Pork Belly Tacos",
       "35+ Taps"
     ],
+    "featured": false,
     "link": "/breweries/rare-bird-brewpub"
   },
   {
@@ -1123,6 +1172,7 @@
       "Farm-Grown Ingredients",
       "30+ Rotating Taps"
     ],
+    "featured": false,
     "link": "/breweries/right-brain-brewery"
   },
   {
@@ -1145,6 +1195,7 @@
       "Starcut Ciders",
       "20 Rotating Taps"
     ],
+    "featured": false,
     "link": "/breweries/shorts-brewing-bellaire"
   },
   {
@@ -1167,6 +1218,7 @@
       "Experimental Releases",
       "Bring Your Own Food"
     ],
+    "featured": false,
     "link": "/breweries/shorts-brewing-elk-rapids"
   },
   {
@@ -1189,6 +1241,7 @@
       "Lagers & Ales",
       "Approachable Craft Beer"
     ],
+    "featured": false,
     "link": "/breweries/silver-spruce-brewing"
   },
   {
@@ -1211,6 +1264,7 @@
       "Rotating Tap List",
       "Boardman Lake Location"
     ],
+    "featured": false,
     "link": "/breweries/filling-station-microbrewery"
   },
   {
@@ -1233,6 +1287,7 @@
       "Seasonal Releases",
       "Communal Atmosphere"
     ],
+    "featured": false,
     "link": "/breweries/workshop-brewing-company"
   }
 ];

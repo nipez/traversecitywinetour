@@ -26,3 +26,8 @@ NOTIFY_FROM_EMAIL=Traverse City Wine Tour <leads@elementlongevity.com>
 
 # Optional webhook fallback (Slack/Make/etc.) if you also want a non-email ping
 # NOTIFY_WEBHOOK_URL=
+
+# Partner lead routing for tour/bach_quote/wedding_corporate/itinerary leads.
+# broadcast (default) emails every active partner covering the lead type;
+# round_robin picks the active partner with the oldest last_routed_at.
+# PARTNER_ROUTING_MODE=broadcast

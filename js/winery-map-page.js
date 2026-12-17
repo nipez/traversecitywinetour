@@ -51,6 +51,7 @@
   }
 
   function pinColor(v) {
+    if (v.featured) return "#C9A96E";
     var byKind = KIND_COLOR[v.kind] || KIND_COLOR.winery;
     return byKind[v.peninsula] || byKind["old-mission"] || "#8B3A3A";
   }
@@ -64,20 +65,25 @@
   function venueIcon(v) {
     var color = pinColor(v);
     var shape = pinShapeClass(v.kind);
+    var featuredClass = v.featured ? " is-featured" : "";
     return L.divIcon({
       className: "",
       html:
-        '<div class="venue-map-pin" data-kind="' +
+        '<div class="venue-map-pin' +
+        featuredClass +
+        '" data-kind="' +
         esc(v.kind) +
         '" data-peninsula="' +
         esc(v.peninsula) +
-        '"><div class="venue-map-dot ' +
+        '"' +
+        (v.featured ? ' data-featured="true"' : "") +
+        '><div class="venue-map-dot ' +
         shape +
         '" style="background:' +
         color +
         '"></div></div>',
-      iconSize: [22, 22],
-      iconAnchor: [11, 11],
+      iconSize: v.featured ? [26, 26] : [22, 22],
+      iconAnchor: v.featured ? [13, 13] : [11, 11],
       popupAnchor: [0, -10],
     });
   }
@@ -188,14 +194,21 @@
       esc(v.name) +
       '" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>';
 
+    var featuredBadge = v.featured
+      ? '<span class="map-featured-badge">Featured</span>'
+      : "";
+
     return (
-      '<div class="map-leaflet-popup">' +
+      '<div class="map-leaflet-popup' +
+      (v.featured ? " is-featured" : "") +
+      '">' +
       '<div class="map-tooltip-peninsula ' +
       esc(v.peninsula) +
       '">' +
       esc(pen) +
       " · " +
       esc(KIND_LABEL[v.kind] || v.kind) +
+      featuredBadge +
       "</div>" +
       '<div class="map-tooltip-name"><a href="' +
       esc(v.link) +

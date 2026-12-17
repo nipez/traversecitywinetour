@@ -33,8 +33,10 @@
   const GUEST_SHARE_TYPES = new Set([
     "tour",
     "bach_kit",
+    "bach_quote",
     "gift_inquiry",
     "itinerary",
+    "wedding_corporate",
   ]);
 
   function isGuestLodgingInquiry(form) {

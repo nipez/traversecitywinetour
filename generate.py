@@ -288,6 +288,8 @@ def footer_section(prefix=""):
       </ul></div>
       <div class="footer-col"><h4>Plan Your Trip</h4><ul>
         <li><a href="{prefix}wine-tours">Wine Tours</a></li>
+        <li><a href="{prefix}bachelorette">Bachelorette Parties</a></li>
+        <li><a href="{prefix}wedding-corporate-tours">Wedding &amp; Corporate</a></li>
         <li><a href="{prefix}where-to-stay">Hotels & Lodging</a></li>
         <li><a href="{prefix}plan-your-visit">Visitor Guide</a></li>
         <li><a href="{prefix}about">About Us</a></li>
@@ -521,6 +523,10 @@ winery_css = """
 .sidebar-detail a:hover { text-decoration: underline; }
 .sidebar-cta { display: block; width: 100%; text-align: center; padding: 14px; background: var(--burgundy); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: background 0.3s; margin-top: 24px; }
 .sidebar-cta:hover { background: var(--wine); }
+.venue-claim-cta { max-width:1340px; margin:0 auto 8px; padding:0 40px 40px; }
+.venue-claim-cta-inner { padding:18px 22px; border-top:1px solid rgba(74,14,27,0.08); font-size:0.88rem; color:var(--text-light); line-height:1.55; }
+.venue-claim-cta-inner a { color:var(--burgundy); font-weight:500; text-decoration:none; border-bottom:1px solid rgba(201,169,110,0.55); }
+.venue-claim-cta-inner a:hover { border-bottom-color:var(--burgundy); }
 .related-wineries { padding: 80px 40px; background: var(--cream); }
 .related-inner { max-width: 1340px; margin: 0 auto; }
 @media (max-width: 1024px) { .winery-body { grid-template-columns: 1fr; } .winery-sidebar { position: static; } }
@@ -630,6 +636,11 @@ for w in wineries:
     </div>
   </div>
 </section>
+<!-- venue-claim-cta:start -->
+<aside class="venue-claim-cta" aria-label="Claim or feature this listing">
+  <div class="venue-claim-cta-inner">Own or manage this tasting room? <a href="/advertise?tier=sponsored&amp;venue={w['slug']}">Claim or feature your listing →</a></div>
+</aside>
+<!-- venue-claim-cta:end -->
 {newsletter_section()}{footer_section("../")}{scripts("../")}{close()}"""
 
     with open(f'{OUTPUT_DIR}/wineries/{w["slug"]}.html', 'w') as f: f.write(page)

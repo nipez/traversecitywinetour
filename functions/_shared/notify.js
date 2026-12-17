@@ -13,6 +13,7 @@ const TYPE_LABELS = {
   newsletter: "Newsletter signup",
   lodging: "Lodging request",
   bach_kit: "Bachelorette planning kit",
+  bach_quote: "Bachelorette weekend quote",
   advertise: "Advertise inquiry",
   contact: "Contact message",
   tour: "Tour inquiry",
@@ -20,6 +21,7 @@ const TYPE_LABELS = {
   event_submission: "Event submission",
   gift_inquiry: "Gift wine tour inquiry",
   operator_listing: "Operator listing request",
+  wedding_corporate: "Wedding / corporate tour quote",
 };
 
 /**
@@ -155,10 +157,22 @@ export function formatLeadNotify(lead, adminUrl) {
     "price",
     "event_details",
     "recipient_name",
+    "bride_name",
+    "weekend",
+    "group_size",
+    "vibe",
     "party_size",
     "preferred_area",
+    "pickup_area",
     "timing_window",
+    "event_type",
+    "vehicle_preference",
+    "quote_needs",
+    "need_transport",
+    "need_tastings",
+    "need_lodging",
     "notes",
+    "message",
     "preferred_date",
     "phone",
     "start_time",
@@ -173,6 +187,8 @@ export function formatLeadNotify(lead, adminUrl) {
     "estimate_total",
     "estimate_per_person",
     "estimate_breakdown",
+    "venue_slug",
+    "budget",
   ];
   const seen = new Set();
   const payloadLines = [];

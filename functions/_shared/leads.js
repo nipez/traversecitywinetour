@@ -2,6 +2,7 @@ export const LEAD_TYPES = new Set([
   "newsletter",
   "lodging",
   "bach_kit",
+  "bach_quote",
   "advertise",
   "contact",
   "tour",
@@ -9,6 +10,7 @@ export const LEAD_TYPES = new Set([
   "event_submission",
   "gift_inquiry",
   "operator_listing",
+  "wedding_corporate",
 ]);
 
 export const OPERATOR_LISTING_REQUEST_TYPES = new Set([
@@ -103,7 +105,34 @@ export const PAYLOAD_FIELDS = {
     "planner_url",
   ],
   bach_kit: ["bride_name", "weekend", "group_size", "vibe"],
-  advertise: ["company", "budget", "message"],
+  // Bachelorette weekend quotes — transport, tastings, lodging.
+  bach_quote: [
+    "bride_name",
+    "weekend",
+    "preferred_date",
+    "group_size",
+    "phone",
+    "pickup_area",
+    "need_transport",
+    "need_tastings",
+    "need_lodging",
+    "quote_needs",
+    "notes",
+    "message",
+  ],
+  // Wedding shuttle / rehearsal / corporate charter quotes.
+  wedding_corporate: [
+    "event_type",
+    "preferred_date",
+    "party_size",
+    "phone",
+    "pickup_area",
+    "vehicle_preference",
+    "company",
+    "notes",
+    "message",
+  ],
+  advertise: ["company", "budget", "message", "venue_slug"],
   // topic + message required; business_name/website for listing requests;
   // subject kept for backward compatibility with older clients.
   contact: ["topic", "subject", "message", "business_name", "website"],
@@ -297,12 +326,14 @@ export function parseLeadBody(text) {
   if (
     (type === "lodging" ||
       type === "bach_kit" ||
+      type === "bach_quote" ||
       type === "advertise" ||
       type === "contact" ||
       type === "tour" ||
       type === "event_submission" ||
       type === "gift_inquiry" ||
-      type === "operator_listing") &&
+      type === "operator_listing" ||
+      type === "wedding_corporate") &&
     !name
   ) {
     return { error: "Name is required", status: 400 };
@@ -370,6 +401,32 @@ export function parseLeadBody(text) {
     }
   }
 
+  if (type === "bach_quote") {
+    if (!payload.group_size) {
+      return { error: "Group size is required", status: 400 };
+    }
+    if (!payload.weekend && !payload.preferred_date) {
+      return { error: "Target weekend or dates are required", status: 400 };
+    }
+    // Normalize checkbox flags into a readable quote_needs list.
+    const needs = [];
+    if (isTruthyFlag(payload.need_transport)) needs.push("transport");
+    if (isTruthyFlag(payload.need_tastings)) needs.push("tastings");
+    if (isTruthyFlag(payload.need_lodging)) needs.push("lodging");
+    if (needs.length && !payload.quote_needs) {
+      payload.quote_needs = needs.join(", ");
+    }
+  }
+
+  if (type === "wedding_corporate") {
+    if (!payload.event_type) {
+      return { error: "Event type is required", status: 400 };
+    }
+    if (!payload.party_size) {
+      return { error: "Group size is required", status: 400 };
+    }
+  }
+
   if (type === "operator_listing") {
     if (!payload.company) {
       return { error: "Company is required", status: 400 };
@@ -394,6 +451,13 @@ export function parseLeadBody(text) {
       utm_campaign: cleanText(raw.utm_campaign, 80) || null,
     },
   };
+}
+
+function isTruthyFlag(value) {
+  const v = String(value || "")
+    .trim()
+    .toLowerCase();
+  return v === "true" || v === "1" || v === "on" || v === "yes";
 }
 
 export async function enforceRateLimit(db, ipHash, type) {

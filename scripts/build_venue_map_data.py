@@ -227,6 +227,9 @@ def build_venues() -> tuple[list[dict], list[str]]:
                 "hoursStatus": w.get("hoursStatus") or "",
                 "hoursCheckedAt": w.get("hoursCheckedAt") or "",
                 "wines": wines,
+                # Sponsored map pin — default false until a venue pays for Featured.
+                # Do not mirror data-wineries.json directory "featured" badges.
+                "featured": bool(w.get("map_featured")),
                 "link": f"/wineries/{slug}",
             }
         )
@@ -254,6 +257,7 @@ def build_venues() -> tuple[list[dict], list[str]]:
                 "hoursStatus": c.get("hoursStatus") or "",
                 "hoursCheckedAt": c.get("hoursCheckedAt") or "",
                 "wines": known if isinstance(known, list) else [],
+                "featured": bool(c.get("map_featured")),
                 "link": f"/cideries/{slug}",
             }
         )
@@ -281,6 +285,7 @@ def build_venues() -> tuple[list[dict], list[str]]:
                 "hoursStatus": b.get("hoursStatus") or "",
                 "hoursCheckedAt": b.get("hoursCheckedAt") or "",
                 "wines": known if isinstance(known, list) else [],
+                "featured": bool(b.get("map_featured")),
                 "link": f"/breweries/{slug}",
             }
         )
