@@ -807,7 +807,7 @@ def write_sitemap() -> None:
         url = page_url(path)
         if rel == "index.html":
             pri, freq = "1.0", "weekly"
-        elif rel in {"wineries/index.html", "winery-map.html", "plan-your-day.html", "wine-tours.html"}:
+        elif rel in {"wineries/index.html", "winery-map.html", "plan-your-day.html", "wine-tours.html", "brewery-tours.html"}:
             pri, freq = "0.9", "weekly"
         elif rel.endswith("/index.html") or rel in {
             "old-mission-peninsula.html",

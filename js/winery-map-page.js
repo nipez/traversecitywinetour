@@ -24,9 +24,24 @@
     brewery: { "old-mission": "#3D4F6F", leelanau: "#3D4F6F", "in-town": "#3D4F6F", nearby: "#3D4F6F" },
   };
 
+  // Optional page override: set window.TCWT_MAP_DEFAULT_KINDS before this script
+  // (e.g. brewery-tours defaults to brewery pins only).
+  var defaultKinds = window.TCWT_MAP_DEFAULT_KINDS;
+  var initialKinds =
+    defaultKinds && typeof defaultKinds === "object"
+      ? {
+          winery: !!defaultKinds.winery,
+          cidery: !!defaultKinds.cidery,
+          brewery: !!defaultKinds.brewery,
+        }
+      : { winery: true, cidery: false, brewery: false };
+  if (!initialKinds.winery && !initialKinds.cidery && !initialKinds.brewery) {
+    initialKinds = { winery: true, cidery: false, brewery: false };
+  }
+
   var state = {
     peninsula: "all",
-    kinds: { winery: true, cidery: false, brewery: false },
+    kinds: initialKinds,
     wineStyle: "all",
     otwDay: null,
     otwOnlyOpen: false,
