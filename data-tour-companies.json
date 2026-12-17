@@ -38,6 +38,10 @@
       "product_pages": [],
       "related_guides": [
         {
+          "href": "/brewery-tours",
+          "label": "Brewery tours planning"
+        },
+        {
           "href": "/wine-tour-guides/",
           "label": "Wine tour guides hub"
         },
@@ -514,6 +518,10 @@
       ],
       "related_guides": [
         {
+          "href": "/brewery-tours",
+          "label": "Brewery tours planning"
+        },
+        {
           "href": "/wine-tour-guides/old-mission-peninsula",
           "label": "Old Mission guides"
         },
@@ -642,6 +650,10 @@
       ],
       "related_guides": [
         {
+          "href": "/brewery-tours",
+          "label": "Brewery tours planning"
+        },
+        {
           "href": "/wine-tour-guides/private-group-tours",
           "label": "Private & group tours"
         },
@@ -700,6 +712,10 @@
       ],
       "related_guides": [
         {
+          "href": "/brewery-tours",
+          "label": "Brewery tours planning"
+        },
+        {
           "href": "/wine-tour-guides/limo-bus-tours",
           "label": "Limo & bus tours"
         },
@@ -755,6 +771,10 @@
       ],
       "product_pages": [],
       "related_guides": [
+        {
+          "href": "/brewery-tours",
+          "label": "Brewery tours planning"
+        },
         {
           "href": "/wine-tour-guides/leelanau-peninsula",
           "label": "Leelanau guides"
@@ -969,6 +989,10 @@
       ],
       "product_pages": [],
       "related_guides": [
+        {
+          "href": "/brewery-tours",
+          "label": "Brewery tours planning"
+        },
         {
           "href": "/wine-tour-guides/leelanau-peninsula",
           "label": "Leelanau guides"

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-374F6WS33Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-374F6WS33Y');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traverse City Brewery Tours | Brew Bus, Operators &amp; Routes</title>
+<meta name="description" content="Plan a Traverse City brewery tour: compare brew-capable operators, map craft stops, sample downtown and peninsula routes, then request a brewery tour quote.">
+<link rel="canonical" href="https://traversecitywinetour.com/brewery-tours">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traverse City Wine Tour">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Traverse City Brewery Tours | Brew Bus, Operators &amp; Routes">
+<meta property="og:description" content="Plan a Traverse City brewery tour: compare brew-capable operators, map craft stops, sample downtown and peninsula routes, then request a brewery tour quote.">
+<meta property="og:url" content="https://traversecitywinetour.com/brewery-tours">
+<meta property="og:image" content="https://traversecitywinetour.com/cheers.jpg">
+<meta property="og:image:alt" content="Cheers with drinks in Traverse City, Michigan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Traverse City Brewery Tours | Brew Bus, Operators &amp; Routes">
+<meta name="twitter:description" content="Plan a Traverse City brewery tour: compare brew-capable operators, map craft stops, sample downtown and peninsula routes, then request a brewery tour quote.">
+<meta name="twitter:image" content="https://traversecitywinetour.com/cheers.jpg">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/js/map-basemap.js"></script>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --burgundy: #4A0E1B; --wine: #722F37; --merlot: #8B3A3A;
+  --gold: #C9A96E; --gold-light: #D4BC8B;
+  --cream: #F5F0E8; --cream-dark: #EDE6D8;
+  --charcoal: #2C2420; --text: #3A3330; --text-light: #7A7068; --white: #FEFCF9;
+  --old-mission-color: #8B3A3A; --leelanau-color: #2D5A3D;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+svg { flex-shrink: 0; }
+
+.top-bar { background: var(--burgundy); color: var(--gold-light); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 0; text-align: center; }
+nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1px solid rgba(74,14,27,0.08); transition: box-shadow 0.3s; }
+nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
+.nav-inner { max-width: 1340px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 80px; }
+.logo { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
+.logo-main { font-family: 'Inter', system-ui, sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--burgundy); letter-spacing: -0.01em; }
+.logo-sub { font-family: 'Inter', system-ui, sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
+.nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+.nav-links a { text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); position: relative; padding: 4px 0; transition: color 0.3s; }
+.nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.3s; }
+.nav-links a:hover { color: var(--burgundy); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta { background: var(--burgundy) !important; color: var(--cream) !important; padding: 10px 24px !important; border-radius: 4px; font-size: 0.78rem !important; letter-spacing: 0.06em !important; transition: background 0.3s !important; }
+.nav-cta:hover { background: var(--wine) !important; }
+.nav-cta::after { display: none !important; }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+
+.page-hero { position: relative; height: 52vh; min-height: 460px; display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; overflow: hidden; }
+.page-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.page-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(74,14,27,0.82) 0%, rgba(44,36,32,0.65) 50%, rgba(74,14,27,0.5) 100%); }
+.page-hero-content { position: relative; z-index: 2; max-width: 720px; padding: 0 40px 48px; width: 100%; }
+.page-hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 20px; }
+.page-hero-tag::before { content: ''; width: 28px; height: 1.5px; background: var(--gold); }
+.page-hero h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.12; color: var(--cream); }
+.page-hero h1 em { font-style: normal; font-weight: 800; color: var(--gold-light); }
+.page-hero-desc { font-family: 'Inter', system-ui, sans-serif; font-size: 1.1rem; line-height: 1.65; color: rgba(245,240,232,0.8); margin-top: 14px; max-width: 560px; }
+.hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+.breadcrumbs { max-width: 1340px; margin: 0 auto; padding: 20px 40px; }
+.breadcrumbs a { font-size: 0.78rem; color: var(--text-light); text-decoration: none; transition: color 0.3s; }
+.breadcrumbs a:hover { color: var(--burgundy); }
+.breadcrumbs span { font-size: 0.78rem; color: var(--text-light); margin: 0 8px; }
+.breadcrumbs .current { font-size: 0.78rem; color: var(--burgundy); font-weight: 500; }
+
+.section-header { text-align: left; margin-bottom: 48px; max-width: 720px; }
+.section-tag { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.section-title { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--burgundy); line-height: 1.15; }
+.section-divider { width: 48px; height: 2px; background: var(--gold); margin: 16px 0 0; }
+.section-desc { font-size: 1.1rem; line-height: 1.75; color: var(--text-light); }
+
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--burgundy); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; border-radius: 4px; }
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-outline-dark { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--burgundy); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--burgundy); cursor: pointer; transition: all 0.3s; border-radius: 4px; }
+.btn-outline-dark:hover { background: var(--burgundy); color: var(--cream); }
+.btn-burgundy { display: inline-flex; align-items: center; gap: 8px; background: var(--burgundy); color: var(--cream); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s; }
+.btn-burgundy:hover { background: var(--wine); }
+
+.compare-wrap { overflow-x: auto; margin: 28px 0 12px; border: 1px solid rgba(74,14,27,0.08); border-radius: 8px; }
+.compare-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.compare-table th, .compare-table td { text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(74,14,27,0.08); vertical-align: top; font-size: 0.9rem; line-height: 1.55; }
+.compare-table th { background: var(--cream); color: var(--burgundy); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.compare-table td a { color: var(--burgundy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
+.compare-note { font-size: 0.85rem; color: var(--text-light); margin: 8px 0 0; }
+
+.route-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 28px 0; }
+.route-box { background: var(--cream); border-radius: 8px; padding: 28px; }
+.route-box h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.25rem; color: var(--burgundy); margin-bottom: 10px; }
+.route-box p { font-size: 0.92rem; color: var(--text); line-height: 1.7; margin: 0 0 14px; }
+.route-box ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 8px; }
+.route-box li { font-size: 0.9rem; line-height: 1.55; color: var(--text); }
+.route-box a { color: var(--burgundy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
+
+.bookable-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0 8px; }
+.bookable-card { display: block; text-decoration: none; color: inherit; border: 1px solid rgba(74,14,27,0.1); border-radius: 8px; padding: 22px 24px; transition: transform 0.3s, box-shadow 0.3s; background: var(--white); }
+.bookable-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74,14,27,0.08); }
+.bookable-card .tag { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.bookable-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: var(--burgundy); margin-bottom: 8px; }
+.bookable-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; margin: 0; }
+
+.cta-band { background: linear-gradient(135deg, #1F3A2E 0%, #2a1520 45%, #4A0E1B 100%); border-radius: 8px; padding: 36px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.cta-band h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.5rem; font-weight: 600; color: var(--cream); margin: 0 0 8px; }
+.cta-band p { font-size: 0.95rem; color: rgba(245,240,232,0.7); line-height: 1.6; margin: 0; max-width: 540px; }
+
+.faq-item { border-bottom: 1px solid rgba(74,14,27,0.08); padding: 22px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: var(--burgundy); margin: 0 0 10px; }
+.faq-item p { font-size: 0.95rem; line-height: 1.75; color: var(--text); margin: 0; }
+.faq-item a { color: var(--burgundy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
+
+.map-section { max-width: 1340px; margin: 0 auto; padding: 0 40px 40px; }
+.map-wrapper { position: relative; background: var(--cream); border-radius: 12px; overflow: hidden; border: 1px solid rgba(74,14,27,0.08); box-shadow: 0 4px 40px rgba(74,14,27,0.06); }
+.map-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; background: var(--white); border-bottom: 1px solid rgba(74,14,27,0.06); flex-wrap: wrap; gap: 12px; }
+.map-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.type-filter { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: center; padding: 0 24px 14px; background: var(--white); border-bottom: 1px solid rgba(74,14,27,0.06); }
+.type-filter-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); font-weight: 600; margin-right: 4px; }
+.type-filter label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--text); cursor: pointer; user-select: none; }
+.type-filter input { accent-color: var(--burgundy); width: 16px; height: 16px; }
+.type-swatch { width: 10px; height: 10px; display: inline-block; }
+.type-swatch.winery-om { background: var(--old-mission-color); border-radius: 50%; }
+.type-swatch.cidery { background: #B86B2A; transform: rotate(45deg); }
+.type-swatch.brewery { background: #3D4F6F; border-radius: 2px; }
+.filter-btn { padding: 8px 18px; border: 1px solid rgba(74,14,27,0.15); background: transparent; color: var(--text); font-family: 'Inter', system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 20px; cursor: pointer; transition: all 0.3s; }
+.filter-btn.active { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
+.filter-btn:hover:not(.active) { border-color: var(--burgundy); color: var(--burgundy); }
+.filter-btn.old-mission.active { background: var(--old-mission-color); border-color: var(--old-mission-color); }
+.filter-btn.leelanau.active { background: var(--leelanau-color); border-color: var(--leelanau-color); }
+.map-zoom-controls { display: flex; gap: 4px; }
+.zoom-btn { width: 36px; height: 36px; border: 1px solid rgba(74,14,27,0.12); background: var(--white); color: var(--burgundy); font-size: 1.1rem; font-weight: 600; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-family: 'Inter', system-ui, sans-serif; }
+.zoom-btn:hover { background: var(--burgundy); color: var(--cream); }
+.zoom-btn.reset { font-size: 0.65rem; width: auto; padding: 0 12px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; }
+#wineryMap { height: 560px; width: 100%; background: var(--cream-dark); }
+#wineryMap.leaflet-container { background: var(--cream-dark); }
+.leaflet-container img.leaflet-tile { max-width: none !important; max-height: none !important; }
+.leaflet-div-icon { background: transparent !important; border: none !important; }
+.venue-map-pin { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; }
+.venue-map-dot { width: 14px; height: 14px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+.venue-map-dot.pin-circle { border-radius: 50%; }
+.venue-map-dot.pin-diamond { width: 12px; height: 12px; transform: rotate(45deg); border-radius: 2px; }
+.venue-map-dot.pin-square { border-radius: 2px; }
+.venue-map-pin.is-featured .venue-map-dot { width: 16px; height: 16px; border-color: #fff8e8; box-shadow: 0 0 0 2px rgba(201,169,110,0.55), 0 2px 6px rgba(74,14,27,0.28); }
+.leaflet-popup-content-wrapper { border-radius: 10px; box-shadow: 0 8px 40px rgba(74,14,27,0.15), 0 1px 4px rgba(0,0,0,0.08); padding: 0; }
+.leaflet-popup-content { margin: 14px 16px 12px; }
+.map-leaflet-popup .map-tooltip-peninsula { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+.map-leaflet-popup .map-tooltip-peninsula.old-mission { color: var(--old-mission-color); }
+.map-leaflet-popup .map-tooltip-peninsula.leelanau { color: var(--leelanau-color); }
+.map-leaflet-popup .map-tooltip-peninsula.in-town,
+.map-leaflet-popup .map-tooltip-peninsula.nearby { color: var(--text-light); }
+.map-leaflet-popup .map-tooltip-name { font-family: 'Inter', system-ui, sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--burgundy); line-height: 1.25; }
+.map-leaflet-popup .map-tooltip-name a { color: inherit; text-decoration: none; }
+.map-leaflet-popup .map-tooltip-type { font-size: 0.72rem; color: var(--text-light); margin-top: 2px; }
+.map-leaflet-popup .map-tooltip-detail { font-size: 0.78rem; color: var(--text-light); margin-top: 8px; line-height: 1.45; }
+.map-pin-count { font-size: 0.78rem; color: var(--burgundy); font-weight: 600; padding: 0 24px 12px; background: var(--white); }
+.map-legend { display: flex; align-items: center; gap: 20px; padding: 14px 24px; background: var(--white); border-top: 1px solid rgba(74,14,27,0.06); flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-light); }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+.legend-dot.brewery { background: #3D4F6F; border-radius: 2px; }
+.legend-dot.cidery { background: #B86B2A; border-radius: 2px; transform: rotate(45deg); width: 9px; height: 9px; }
+.legend-instructions { margin-left: auto; font-size: 0.72rem; color: var(--text-light); opacity: 0.6; }
+
+.newsletter { background: var(--burgundy); padding: 80px 40px; text-align: center; }
+.newsletter-inner { max-width: 600px; margin: 0 auto; }
+.newsletter h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; font-weight: 700; color: var(--cream); margin-bottom: 12px; }
+.newsletter p { font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: rgba(245,240,232,0.7); margin-bottom: 32px; }
+.newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
+.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.3); background: rgba(255,255,255,0.06); color: var(--cream); font-family: 'Inter', system-ui, sans-serif; font-size: 0.88rem; border-radius: 4px; outline: none; transition: border-color 0.3s; }
+.newsletter-form input::placeholder { color: rgba(245,240,232,0.4); }
+.newsletter-form input:focus { border-color: var(--gold); }
+.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
+.newsletter-form button:hover { background: var(--gold-light); }
+
+footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,240,232,0.6); }
+.footer-inner { max-width: 1340px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+.footer-brand .logo-main { color: var(--cream); font-size: 1.4rem; }
+.footer-brand .logo-sub { color: var(--gold); }
+.footer-brand p { font-size: 0.88rem; line-height: 1.7; margin-top: 16px; color: rgba(245,240,232,0.5); }
+.footer-col h4 { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { font-size: 0.88rem; color: rgba(245,240,232,0.5); text-decoration: none; transition: color 0.3s; }
+.footer-col a:hover { color: var(--gold-light); }
+.footer-bottom { border-top: 1px solid rgba(245,240,232,0.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+.footer-bottom a { color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.3s; }
+.footer-bottom a:hover { color: var(--gold-light); }
+
+html { font-size: 18px !important; }
+body { font-size: 1rem; line-height: 1.7; }
+p, li, td, th, label { font-size: 1rem; line-height: 1.7; }
+.section-desc { line-height: 1.75; font-size: 1.1rem; }
+.btn-primary, .btn-outline-dark, .btn-burgundy { font-size: 0.9rem; }
+.footer-brand p, .footer-col a { color: rgba(245,240,232,0.72) !important; }
+.footer-bottom { color: rgba(245,240,232,0.65) !important; }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; position: absolute; top: 80px; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 24px 40px; gap: 16px; border-bottom: 1px solid rgba(74,14,27,0.08); }
+  .nav-links.show { display: flex; }
+  .nav-toggle { display: block; }
+  .page-hero { height: auto; min-height: 360px; padding-top: 96px; }
+  .route-grid, .bookable-grid { grid-template-columns: 1fr; }
+  .map-section { padding: 0 16px 40px; }
+  #wineryMap { height: 440px; }
+  .newsletter-form { flex-direction: column; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .cta-band { padding: 28px 20px; }
+  .breadcrumbs, .page-hero-content { padding-left: 20px; padding-right: 20px; }
+}
+</style>
+</head>
+<body>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://traversecitywinetour.com/brewery-tours",
+      "url": "https://traversecitywinetour.com/brewery-tours",
+      "name": "Traverse City Brewery Tours | Brew Bus, Operators & Routes",
+      "description": "Plan a Traverse City brewery tour: compare brew-capable operators, map craft stops, sample downtown and peninsula routes, then request a brewery tour quote.",
+      "isPartOf": {
+        "@id": "https://traversecitywinetour.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://traversecitywinetour.com/brewery-tours#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://traversecitywinetour.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Brewery Tours",
+          "item": "https://traversecitywinetour.com/brewery-tours"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://traversecitywinetour.com/brewery-tours#operators",
+      "name": "Traverse City brewery tour operators",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TC Brew Bus",
+          "url": "https://traversecitywinetour.com/tour-companies/tc-brew-bus/",
+          "item": "https://traversecitywinetour.com/tour-companies/tc-brew-bus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Scenic Wine & Brew Tours",
+          "url": "https://traversecitywinetour.com/tour-companies/scenic-wine-brew-tours/",
+          "item": "https://traversecitywinetour.com/tour-companies/scenic-wine-brew-tours/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Traverse City Wine & Beer Tours",
+          "url": "https://traversecitywinetour.com/tour-companies/traverse-city-wine-beer-tours/",
+          "item": "https://traversecitywinetour.com/tour-companies/traverse-city-wine-beer-tours/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Lakeshore Shuttle & Tours",
+          "url": "https://traversecitywinetour.com/tour-companies/lakeshore-shuttle-tours/",
+          "item": "https://traversecitywinetour.com/tour-companies/lakeshore-shuttle-tours/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Blue Lakes By The Bay",
+          "url": "https://traversecitywinetour.com/tour-companies/blue-lakes-by-the-bay/",
+          "item": "https://traversecitywinetour.com/tour-companies/blue-lakes-by-the-bay/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Movie Stars Wine Tours",
+          "url": "https://traversecitywinetour.com/tour-companies/movie-stars-wine-tours/",
+          "item": "https://traversecitywinetour.com/tour-companies/movie-stars-wine-tours/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://traversecitywinetour.com/brewery-tours#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much do Traverse City brewery tours cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only a few brew-capable operators publish dollar amounts. TC Brew Bus lists a join-in seat at $82 + tax per person (20% gratuity included) and private tours from $399 for four hours. Lakeshore Shuttle & Tours publishes private rates of $100/hour for up to 6 guests (4-hour minimum) and $140/hour for up to 14. Scenic Wine & Brew Tours, Traverse City Wine & Beer Tours, and Blue Lakes By The Bay ask you to call for a quote. Tasting fees are usually paid at each stop. Confirm live rates before you deposit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What group sizes work for a brewery tour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the vehicle. TC Brew Bus lists small buses seating about 10–14 plus Sprinter and Transit options. Lakeshore publishes a Lincoln Navigator for up to 6 and a 14-passenger van. Movie Stars lists private tours up to 7 in one luxury SUV. Blue Lakes lists vehicles from mini shuttles to motorcoaches (2–56). For larger parties, request a quote so an operator can match fleet capacity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we use a designated driver instead of a brewery bus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Designated Driver TC provides a licensed driver in your own vehicle. Their published tiers are $59/hour for 1–6 people and $85/hour for 7–14 people, with a 5-hour minimum. That works well for a self-planned downtown or peninsula brewery day when you want to keep your car. See the designated driver tour page for details and confirm current rates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do brewery tours run in winter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Several brew-capable operators publish year-round or frequent availability. Lakeshore Shuttle & Tours says brewery tours are available 7 days a week. Blue Lakes By The Bay states private tours 7 days a week, 362 days a year. Movie Stars lists winter join-in-style examples in their Book Now catalog. Always confirm the specific date and which taprooms are open before you book."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<div class="top-bar">Michigan's #1 Wine Destination &nbsp;·&nbsp; 40+ Wineries on Two Peninsulas &nbsp;·&nbsp; Start Planning Today</div>
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><img src="/logo.svg" alt="Traverse City Wine Guide" height="44" style="display:block;"></a>
+    <ul class="nav-links">
+      <li><a href="/wineries/">Wineries</a></li>
+      <li><a href="/cideries/">Cideries</a></li>
+      <li><a href="/breweries/">Breweries</a></li>
+      <li><a href="/journal/">Journal</a></li>
+      <li><a href="/plan-your-day">Plan Your Day</a></li>
+      <li><a href="/wine-tours" class="nav-cta">Book a Tour</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image: url('/cheers.jpg');"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-tag">Brew Bus · Operators · Routes</div>
+    <h1>Traverse City <em>Brewery Tours</em></h1>
+    <p class="page-hero-desc">Compare operators that actually run brewery or beer days, map the craft stops, pick a sample route, then request a brewery tour quote.</p>
+    <div class="hero-cta-row">
+      <button type="button" class="btn-primary" data-tour-quote data-tour-interest="Brewery tour" data-operator="Brewery tour quote" data-tour-label="Traverse City brewery tour">Get a brewery tour quote</button>
+      <a href="#brewery-map" class="btn-outline-dark" style="border-color:rgba(245,240,232,0.45);color:var(--cream);">View brewery map</a>
+    </div>
+  </div>
+</section>
+<div class="breadcrumbs"><a href="/">Home</a><span>›</span><span class="current">Brewery Tours</span></div>
+
+<section style="padding: 40px 40px 20px; max-width: 1000px; margin: 0 auto;">
+  <div class="section-header" style="margin-bottom: 28px;">
+    <div class="section-tag">The planning landing</div>
+    <h2 class="section-title">One page for Traverse City brewery tours</h2>
+    <div class="section-divider"></div>
+  </div>
+  <p style="font-size:1rem;line-height:1.75;color:var(--text);margin-bottom:16px;">Searches for “brew bus Traverse City,” craft beer days, and brewery rides used to land on the <a href="/breweries/" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">brewery directory</a> or a single product page. This page is the planning hub: operators with sourced brewery or beer-tour wording, the shared venue map filtered to breweries, sample routes from existing venue data, and a quote path that tags your request as brewery-tour interest.</p>
+  <p style="font-size:0.95rem;line-height:1.7;color:var(--text-light);margin:0;">We do not invent rates or operator claims. Figures and capabilities below come from company profiles already published on this site. Prefer wine-country days? Start on <a href="/wine-tours" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">/wine-tours</a>.</p>
+</section>
+
+<section style="padding: 20px 40px 10px; max-width: 1000px; margin: 0 auto;">
+  <div class="section-tag">Brew-capable operators</div>
+  <h2 class="section-title">Compare brewery tour operators</h2>
+  <p class="section-desc" style="margin-top:12px;max-width:720px;">Only companies whose profiles already describe brewery, beer, microbrew, or “Stem to Stein” offerings. Open a profile for sources and booking links.</p>
+  <div class="compare-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr><th>Operator</th><th>Best for</th><th>Published details</th><th>Profile</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="/tour-companies/tc-brew-bus/">TC Brew Bus</a></td>
+          <td>Join-in wine + distillery + brewery afternoon, or private Sprinter / bus days</td>
+          <td>Join-in $82 + tax/person (gratuity included). Private from $399 / 4 hrs. Fleet up to ~14.</td>
+          <td><a href="/tours/tc-brew-bus-join-in">Join-in tour</a></td>
+        </tr>
+        <tr>
+          <td><a href="/tour-companies/scenic-wine-brew-tours/">Scenic Wine &amp; Brew Tours</a></td>
+          <td>Custom private wine and microbrew tours (“No Bus - No Rush”)</td>
+          <td>Rates not published as a dollar amount — call to quote. Tasting fees not included.</td>
+          <td><a href="/tour-companies/scenic-wine-brew-tours/">Company profile</a></td>
+        </tr>
+        <tr>
+          <td><a href="/tour-companies/traverse-city-wine-beer-tours/">Traverse City Wine &amp; Beer Tours</a></td>
+          <td>Wine and beer transportation with vans/buses and lodging pickup</td>
+          <td>No public per-tour dollar amount on pages reviewed — ask for a quote.</td>
+          <td><a href="/tour-companies/traverse-city-wine-beer-tours/">Company profile</a></td>
+        </tr>
+        <tr>
+          <td><a href="/tour-companies/lakeshore-shuttle-tours/">Lakeshore Shuttle &amp; Tours</a></td>
+          <td>Private-only wine and brewery tours on Old Mission and Leelanau</td>
+          <td>Max 6: $100/hr (4-hr min). Max 14: $140/hr (4-hr min). Available 7 days a week.</td>
+          <td><a href="/tour-companies/lakeshore-shuttle-tours/">Company profile</a></td>
+        </tr>
+        <tr>
+          <td><a href="/tour-companies/blue-lakes-by-the-bay/">Blue Lakes By The Bay</a></td>
+          <td>“Stem to Stein” wine + brewery mixes; group and private charters</td>
+          <td>Call to quote. Tours of 4, 5, and 6 hours. Private tours listed 7 days a week, 362 days a year. Vehicles 2–56.</td>
+          <td><a href="/tour-companies/blue-lakes-by-the-bay/">Company profile</a></td>
+        </tr>
+        <tr>
+          <td><a href="/tour-companies/movie-stars-wine-tours/">Movie Stars Wine Tours</a></td>
+          <td>Luxury SUV join-in / private days; profile notes brew tours and a FAQ that wine tours are their focus</td>
+          <td>Join-in-style from $89; private examples from $245–$599. Private up to 7 in one vehicle.</td>
+          <td><a href="/tours/movie-stars-suv-join-in">SUV join-in</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="compare-note">Sources: operator profiles under <a href="/tour-companies/" style="color:var(--burgundy);">/tour-companies/</a> and the linked product pages. Rates change. Confirm before you pay a deposit. Companies named only for wine (for example Grand Traverse Rides) are omitted here.</p>
+</section>
+
+<section style="padding: 40px 40px 10px; max-width: 1000px; margin: 0 auto;">
+  <div class="section-tag">Sample routes</div>
+  <h2 class="section-title">Brewery day ideas from venue data</h2>
+  <p class="section-desc" style="margin-top:12px;max-width:720px;">These are planning sketches built from addresses already in our brewery and cidery listings — not fixed operator itineraries. Confirm hours and tasting policies before you go.</p>
+  <div class="route-grid">
+    <div class="route-box">
+      <h3>Downtown walkable hop</h3>
+      <p>Stay close to Front Street and the warehouse district. Pair taprooms that sit within a short walk or short ride of each other.</p>
+      <ol>
+        <li><a href="/breweries/rare-bird-brewpub">Rare Bird Brewpub</a> — Downtown Traverse City</li>
+        <li><a href="/breweries/workshop-brewing-company">The Workshop Brewing Company</a> — Downtown Traverse City</li>
+        <li><a href="/breweries/north-peak-brewing">North Peak Brewing Company</a> — Downtown Traverse City</li>
+        <li><a href="/breweries/middlecoast-brewing">MiddleCoast Brewing Company</a> — Downtown Traverse City</li>
+        <li>Optional cider: <a href="/cideries/taproot-cider-house">Taproot Cider House</a> or <a href="/cideries/northern-natural-cider-house">Northern Natural</a></li>
+      </ol>
+    </div>
+    <div class="route-box">
+      <h3>Old Mission + Leelanau brew &amp; cider</h3>
+      <p>Mix the Old Mission brewery with Leelanau beer and cider stops. Best with a private vehicle or designated driver — distances are peninsula-scale, not downtown blocks.</p>
+      <ol>
+        <li><a href="/breweries/jolly-pumpkin">Jolly Pumpkin Restaurant &amp; Brewery</a> — Old Mission Peninsula</li>
+        <li><a href="/breweries/hop-lot-brewing">Hop Lot Brewing</a> — Suttons Bay / Leelanau</li>
+        <li><a href="/cideries/suttons-bay-ciders">Suttons Bay Ciders</a> — Leelanau Peninsula</li>
+        <li>Optional: <a href="/cideries/tandem-ciders">Tandem Ciders</a> farther up Leelanau</li>
+      </ol>
+    </div>
+  </div>
+  <p style="font-size:0.95rem;line-height:1.7;color:var(--text-light);">Want a published join-in that already mixes wine, spirits, and beer? See the <a href="/tours/tc-brew-bus-join-in" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">TC Brew Bus join-in</a> (Chateau Chantal, Old Mission Distilling, Silver Spruce Brewing). Build your own list in <a href="/plan-your-day" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">Plan Your Day</a>.</p>
+</section>
+
+<section id="brewery-map" style="padding: 30px 0 10px;">
+  <div style="max-width:1000px;margin:0 auto;padding:0 40px 20px;">
+    <div class="section-tag">Brewery map</div>
+    <h2 class="section-title">Active brewery pins on the shared map</h2>
+    <p class="section-desc" style="margin-top:12px;max-width:720px;">Same Leaflet / Esri map used on <a href="/winery-map" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">/winery-map</a>, defaulted to brewery pins. Toggle cideries on if you are mixing drinks. Full directory: <a href="/breweries/" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">/breweries/</a>.</p>
+  </div>
+  <div class="map-section">
+    <div class="map-wrapper">
+      <div class="map-toolbar">
+        <div class="map-filters">
+          <button class="filter-btn active" data-filter="all" type="button">All areas</button>
+          <button class="filter-btn old-mission" data-filter="old-mission" type="button">Old Mission</button>
+          <button class="filter-btn leelanau" data-filter="leelanau" type="button">Leelanau</button>
+        </div>
+        <div class="map-zoom-controls">
+          <button class="zoom-btn reset" id="zoomFit" type="button">Fit pins</button>
+          <button class="zoom-btn reset" id="zoomReset" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="type-filter" role="group" aria-label="Venue type">
+        <span class="type-filter-label">Show</span>
+        <label><input type="checkbox" data-kind="winery"> <span class="type-swatch winery-om" aria-hidden="true"></span> Wineries</label>
+        <label><input type="checkbox" data-kind="cidery"> <span class="type-swatch cidery" aria-hidden="true"></span> Cideries</label>
+        <label><input type="checkbox" data-kind="brewery" checked> <span class="type-swatch brewery" aria-hidden="true"></span> Breweries</label>
+      </div>
+      <div class="map-pin-count" id="mapPinCount" aria-live="polite"></div>
+      <div id="wineryMap" role="region" aria-label="Interactive brewery map"></div>
+      <div class="map-legend">
+        <div class="legend-item"><div class="legend-dot brewery"></div> Brewery</div>
+        <div class="legend-item"><div class="legend-dot cidery"></div> Cidery</div>
+        <div class="legend-instructions">Scroll to zoom · Drag to pan · Click a pin for details</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 20px 40px 10px; max-width: 1000px; margin: 0 auto;">
+  <div class="section-tag">Bookable starting points</div>
+  <h2 class="section-title">Ready-made tour pages</h2>
+  <div class="bookable-grid">
+    <a class="bookable-card" href="/tours/tc-brew-bus-join-in"><div class="tag">Join-in · $82 + tax</div><h3>TC Brew Bus Join-In</h3><p>Wine, distillery, and Silver Spruce Brewing afternoon</p></a>
+    <a class="bookable-card" href="/tours/designated-driver-wine-tour"><div class="tag">Your car · from $59/hr</div><h3>Designated Driver</h3><p>Licensed driver in your vehicle for a self-planned brewery day</p></a>
+    <a class="bookable-card" href="/breweries/"><div class="tag">Directory</div><h3>All brewery pages</h3><p>Downtown, peninsula, and nearby day-trip taprooms</p></a>
+    <a class="bookable-card" href="/wine-tours"><div class="tag">Wine country</div><h3>Wine tours hub</h3><p>Operator comparison when your day is mostly tasting rooms</p></a>
+  </div>
+</section>
+
+<section style="padding: 40px 40px 20px; max-width: 1000px; margin: 0 auto;">
+  <div class="cta-band">
+    <div>
+      <h2>Get a brewery tour quote</h2>
+      <p>Tell us your date, party size, and whether you want downtown hops, a peninsula mix, or the TC Brew Bus join-in. We route the request through the same tour-quote lead flow used elsewhere on the site.</p>
+    </div>
+    <button type="button" class="btn-primary" data-tour-quote data-tour-interest="Brewery tour" data-operator="Brewery tour quote" data-tour-label="Traverse City brewery tour">Request a quote</button>
+  </div>
+</section>
+
+<section style="padding: 20px 40px 80px; max-width: 1000px; margin: 0 auto;">
+  <div class="section-header" style="margin-bottom: 24px;">
+    <div class="section-tag">FAQ</div>
+    <h2 class="section-title">Brewery tour questions</h2>
+  </div>
+  <div class="faq-item">
+    <h3>How much do Traverse City brewery tours cost?</h3>
+    <p>Only a few brew-capable operators publish dollar amounts. <a href="/tour-companies/tc-brew-bus/">TC Brew Bus</a> lists a join-in seat at $82 + tax per person (20% gratuity included) and private tours from $399 for four hours. <a href="/tour-companies/lakeshore-shuttle-tours/">Lakeshore Shuttle &amp; Tours</a> publishes private rates of $100/hour for up to 6 guests (4-hour minimum) and $140/hour for up to 14. Scenic Wine &amp; Brew Tours, Traverse City Wine &amp; Beer Tours, and Blue Lakes By The Bay ask you to call for a quote. Tasting fees are usually paid at each stop. Confirm live rates before you deposit.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What group sizes work for a brewery tour?</h3>
+    <p>It depends on the vehicle. TC Brew Bus lists small buses seating about 10–14 plus Sprinter and Transit options. Lakeshore publishes a Lincoln Navigator for up to 6 and a 14-passenger van. Movie Stars lists private tours up to 7 in one luxury SUV. Blue Lakes lists vehicles from mini shuttles to motorcoaches (2–56). For larger parties, <button type="button" data-tour-quote data-tour-interest="Brewery tour" data-operator="Brewery tour quote" data-tour-label="Traverse City brewery tour" style="appearance:none;border:none;background:none;padding:0;color:var(--burgundy);font:inherit;font-weight:600;cursor:pointer;border-bottom:1px solid var(--gold);">request a quote</button> so an operator can match fleet capacity.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can we use a designated driver instead of a brewery bus?</h3>
+    <p>Yes. <a href="/tour-companies/designated-driver-tc/">Designated Driver TC</a> provides a licensed driver in your own vehicle. Their published tiers are $59/hour for 1–6 people and $85/hour for 7–14 people, with a 5-hour minimum. That works well for a self-planned downtown or peninsula brewery day when you want to keep your car. See the <a href="/tours/designated-driver-wine-tour">designated driver tour page</a> and confirm current rates.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Do brewery tours run in winter?</h3>
+    <p>Several brew-capable operators publish year-round or frequent availability. Lakeshore Shuttle &amp; Tours says brewery tours are available 7 days a week. Blue Lakes By The Bay states private tours 7 days a week, 362 days a year. Movie Stars lists winter join-in-style examples in their Book Now catalog. Always confirm the specific date and which taprooms are open before you book.</p>
+  </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+  <div class="newsletter-inner">
+    <h2>Stay Connected to Wine Country</h2>
+    <p>Weekly updates on new wines, events, seasonal guides, and exclusive offers from Traverse City's finest wineries.</p>
+    <form class="newsletter-form"><input type="email" name="email" placeholder="Enter your email address" required autocomplete="email"><button type="submit">Subscribe</button></form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
+        <p>Practical guides to Traverse City wine country: wineries, tours, lodging, and day planning for Old Mission and Leelanau.</p>
+      </div>
+      <div class="footer-col"><h4>Explore</h4><ul>
+        <li><a href="/wineries/">All Wineries</a></li>
+        <li><a href="/breweries/">Breweries</a></li>
+        <li><a href="/cideries/">Cideries</a></li>
+        <li><a href="/old-mission-peninsula">Old Mission Peninsula</a></li>
+        <li><a href="/leelanau-peninsula">Leelanau Peninsula</a></li>
+        <li><a href="/plan-your-day">Plan Your Day</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Plan Your Trip</h4><ul>
+        <li><a href="/wine-tours">Wine Tours</a></li>
+        <li><a href="/brewery-tours">Brewery Tours</a></li>
+        <li><a href="/gift-a-wine-tour">Gift a Wine Tour</a></li>
+        <li><a href="/where-to-stay">Hotels & Lodging</a></li>
+        <li><a href="/plan-your-visit">Visitor Guide</a></li>
+        <li><a href="/about">About Us</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul>
+        <li><a href="/advertise">Advertise With Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/sitemap">Sitemap</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 TraverseCityWineTours.com &middot; All Rights Reserved &middot; Built by <a href="https://solutionstud.io/" target="_blank" rel="noopener">Solution Studio</a></span>
+      <div style="display: flex; gap: 24px;">
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/sitemap">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
+window.TCWT_MAP_DEFAULT_KINDS = { winery: false, cidery: false, brewery: true };
+</script>
+<script src="/js/venue-map-data.js"></script>
+<script src="/js/winery-map-page.js"></script>
+<script src="/js/venue-hours-data.js" defer></script>
+<script src="/js/hours.js" defer></script>
+<script src="/js/my-day.js" defer></script>
+<script src="/js/leads.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var fit = document.getElementById('zoomFit');
+  if (fit) {
+    setTimeout(function () { fit.click(); }, 250);
+  }
+});
+</script>
+</body>
+</html>
