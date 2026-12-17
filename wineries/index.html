@@ -29,8 +29,7 @@
 <meta name="twitter:title" content="Traverse City Wineries | Old Mission &amp; Leelanau Guide">
 <meta name="twitter:description" content="Guide to Traverse City wineries on Old Mission and Leelanau: how many there are, how to plan a day, peninsula maps, hours, and FAQ.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -40,15 +39,15 @@
   --charcoal:#2C2420;--text:#3A3330;--text-light:#7A7068;--white:#FEFCF9;
 }
 html{scroll-behavior:smooth;}
-body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
 svg{flex-shrink:0;}
 .top-bar{background:var(--burgundy);color:var(--gold-light);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;padding:8px 0;text-align:center;}
 nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid rgba(74,14,27,0.08);transition:box-shadow 0.3s;}
 nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .nav-inner{max-width:1340px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:80px;}
 .logo{display:flex;flex-direction:column;line-height:1;text-decoration:none;}
-.logo-main{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:600;color:var(--burgundy);letter-spacing:-0.01em;}
-.logo-sub{font-family:'Outfit',sans-serif;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:2px;}
+.logo-main{font-family:'Inter',system-ui,sans-serif;font-size:1.55rem;font-weight:800;color:var(--burgundy);letter-spacing:-0.01em;}
+.logo-sub{font-family:'Inter',system-ui,sans-serif;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:2px;}
 .nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
 .nav-links a{text-decoration:none;font-size:0.82rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;color:var(--text);position:relative;padding:4px 0;transition:color 0.3s;}
 .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--gold);transition:width 0.3s;}
@@ -64,9 +63,9 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .page-hero-content{position:relative;z-index:2;max-width:800px;padding:0 40px;}
 .page-hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;}
 .page-hero-tag::before,.page-hero-tag::after{content:'';width:40px;height:1px;background:var(--gold);}
-.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:500;line-height:1.12;color:var(--cream);}
-.page-hero h1 em{font-style:italic;color:var(--gold-light);}
-.page-hero-desc{font-family:'Cormorant Garamond',serif;font-size:1.15rem;line-height:1.6;color:rgba(245,240,232,0.75);margin-top:14px;}
+.page-hero h1{font-family:'Inter',system-ui,sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.12;color:var(--cream);}
+.page-hero h1 em{font-style:normal;font-weight:800;color:var(--gold-light);}
+.page-hero-desc{font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;line-height:1.6;color:rgba(245,240,232,0.75);margin-top:14px;}
 .breadcrumbs{max-width:1340px;margin:0 auto;padding:20px 40px;}
 .breadcrumbs a{font-size:0.78rem;color:var(--text-light);text-decoration:none;transition:color 0.3s;}
 .breadcrumbs a:hover{color:var(--burgundy);}
@@ -77,13 +76,13 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .filter-btn{padding:18px 24px;font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
 .filter-btn.active,.filter-btn:hover{color:var(--burgundy);border-bottom-color:var(--gold);}
 .search-wrap{margin-left:auto;padding:10px 0;position:relative;}
-.search-input{width:240px;padding:9px 36px 9px 14px;border:1px solid rgba(74,14,27,0.15);border-radius:20px;background:var(--white);font-family:'Outfit',sans-serif;font-size:0.8rem;color:var(--text);outline:none;transition:all 0.25s;}
+.search-input{width:240px;padding:9px 36px 9px 14px;border:1px solid rgba(74,14,27,0.15);border-radius:20px;background:var(--white);font-family:'Inter',system-ui,sans-serif;font-size:0.8rem;color:var(--text);outline:none;transition:all 0.25s;}
 .search-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,0.12);width:280px;}
 .search-input::placeholder{color:var(--text-light);}
 .search-icon{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none;}
 .search-clear{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--text-light);background:none;border:none;cursor:pointer;display:none;font-size:1.1rem;line-height:1;padding:2px;}
 .no-results{display:none;text-align:center;padding:60px 40px;}
-.no-results h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--burgundy);margin-bottom:8px;}
+.no-results h3{font-family:'Inter',system-ui,sans-serif;font-size:1.4rem;color:var(--burgundy);margin-bottom:8px;}
 .no-results p{font-size:0.88rem;color:var(--text-light);}
 @media(max-width:768px){.search-wrap{margin-left:0;width:100%;padding:10px 16px;border-top:1px solid rgba(74,14,27,0.06);}.search-input{width:100%;}.filter-inner{flex-wrap:wrap;}}
 .peninsula-section{padding:60px 40px;}
@@ -94,13 +93,13 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .map-cta-left{display:flex;align-items:center;gap:20px;}
 .map-cta-icon{width:52px;height:52px;background:var(--burgundy);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .map-cta-eyebrow{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:600;}
-.map-cta-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--burgundy);font-weight:600;margin-bottom:4px;}
+.map-cta-title{font-family:'Inter',system-ui,sans-serif;font-size:1.1rem;color:var(--burgundy);font-weight:600;margin-bottom:4px;}
 .map-cta-desc{font-size:0.78rem;color:var(--text-light);}
 .map-cta-action{display:flex;align-items:center;gap:7px;background:var(--burgundy);color:var(--cream);font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:12px 22px;border-radius:5px;white-space:nowrap;transition:background 0.25s;flex-shrink:0;}
 .map-cta-card:hover .map-cta-action{background:var(--wine);}
 .pen-header{display:flex;align-items:baseline;gap:20px;margin-bottom:40px;padding-bottom:20px;border-bottom:1px solid rgba(74,14,27,0.08);}
-.pen-header h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:500;color:var(--burgundy);}
-.pen-header p{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--text-light);font-style:italic;}
+.pen-header h2{font-family:'Inter',system-ui,sans-serif;font-size:2rem;font-weight:500;color:var(--burgundy);}
+.pen-header p{font-family:'Inter',system-ui,sans-serif;font-size:1.05rem;color:var(--text-light);font-style:italic;}
 .pen-count{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-left:auto;}
 .winery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .winery-card{background:var(--white);border-radius:8px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;border:1px solid rgba(74,14,27,0.06);text-decoration:none;color:inherit;display:block;}
@@ -111,7 +110,7 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .winery-badge{position:absolute;top:12px;left:12px;background:var(--burgundy);color:var(--gold-light);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:3px;z-index:2;}
 .winery-pen-tag{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.9);color:var(--burgundy);font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:3px;z-index:2;backdrop-filter:blur(4px);}
 .winery-info{padding:22px;}
-.winery-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--burgundy);margin-bottom:4px;}
+.winery-name{font-family:'Inter',system-ui,sans-serif;font-size:1.1rem;font-weight:700;color:var(--burgundy);margin-bottom:4px;}
 .winery-type{font-size:0.72rem;color:var(--text-light);letter-spacing:0.03em;margin-bottom:10px;}
 .winery-desc{font-size:0.82rem;color:var(--text-light);line-height:1.6;margin-bottom:10px;}
 .winery-known{font-size:0.78rem;color:var(--text);margin-bottom:8px;}
@@ -119,17 +118,17 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .winery-link{display:inline-flex;align-items:center;gap:6px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--burgundy);text-decoration:none;transition:gap 0.3s;}
 .winery-link:hover,.winery-card:hover .winery-link{gap:10px;}
 .section-tag{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block;}
-.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--burgundy);padding:14px 32px;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.3s;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--burgundy);padding:14px 32px;font-family:'Inter',system-ui,sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.3s;}
 .btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
 .newsletter{padding:80px 40px;background:var(--burgundy);}
 .newsletter-inner{max-width:600px;margin:0 auto;text-align:center;}
-.newsletter h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:500;color:var(--cream);margin-bottom:12px;}
+.newsletter h2{font-family:'Inter',system-ui,sans-serif;font-size:2rem;font-weight:700;color:var(--cream);margin-bottom:12px;}
 .newsletter p{font-size:1rem;color:rgba(245,240,232,0.65);margin-bottom:32px;line-height:1.6;}
 .newsletter-form{display:flex;gap:12px;}
-.newsletter-form input{flex:1;padding:14px 20px;border:1px solid rgba(201,169,110,0.25);border-radius:4px;background:rgba(255,255,255,0.05);color:var(--cream);font-family:'Outfit',sans-serif;font-size:0.9rem;}
+.newsletter-form input{flex:1;padding:14px 20px;border:1px solid rgba(201,169,110,0.25);border-radius:4px;background:rgba(255,255,255,0.05);color:var(--cream);font-family:'Inter',system-ui,sans-serif;font-size:0.9rem;}
 .newsletter-form input::placeholder{color:rgba(245,240,232,0.4);}
 .newsletter-form input:focus{outline:none;border-color:var(--gold);}
-.newsletter-form button{padding:14px 28px;background:var(--gold);color:var(--burgundy);font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border:none;border-radius:4px;cursor:pointer;white-space:nowrap;transition:background 0.3s;}
+.newsletter-form button{padding:14px 28px;background:var(--gold);color:var(--burgundy);font-family:'Inter',system-ui,sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border:none;border-radius:4px;cursor:pointer;white-space:nowrap;transition:background 0.3s;}
 .newsletter-form button:hover{background:var(--gold-light);}
 footer{background:var(--charcoal);padding:64px 40px 32px;}
 .footer-inner{max-width:1340px;margin:0 auto;}
@@ -159,8 +158,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 .winery-type, .winery-detail, .winery-link, .pen-stat, .pen-link, .pen-label,
 .journal-card-cat, .journal-card-meta, .section-tag, .stat-label, .top-bar,
 .footer-col a, .footer-bottom, .plan-card-link, .quote-attr,
-.hero-tag, .hero-scroll span, .winery-badge, .winery-peninsula-tag { font-size: 0.875rem; line-height: 1.6; }
-.nav-links a, .nav-cta { font-size: 0.9rem !important; }
+.hero-tag, .nav-links a, .nav-cta { font-size: 0.9rem !important; }
 .btn-primary, .btn-outline, .btn-outline-dark, .btn-burgundy { font-size: 0.9rem; }
 .winery-name { font-size: 1.25rem; }
 .newsletter-form input, .newsletter-form button { font-size: 1rem; padding: 16px 24px; }
@@ -558,7 +556,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 <section class="wineries-intro" id="guide" style="padding:48px 40px 20px;background:var(--white);">
   <div style="max-width:860px;margin:0 auto;">
     <div class="section-tag" style="margin-bottom:12px;">Planning Guide</div>
-    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:500;color:var(--burgundy);line-height:1.2;margin-bottom:18px;">How to explore Traverse City wineries</h2>
+    <h2 style="font-family:'Inter',system-ui,sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:500;color:var(--burgundy);line-height:1.2;margin-bottom:18px;">How to explore Traverse City wineries</h2>
     <p style="font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:16px;">Traverse City anchors one of the Midwest’s most concentrated wine regions: more than 40 tasting rooms spread across two peninsulas that meet at Grand Traverse Bay. Old Mission is the narrow eastern finger — about a dozen wineries along a single scenic spine, often with water views on both sides. Leelanau stretches west with 25+ rooms, rolling hills, inland lakes, and village stops from Suttons Bay to Northport. Together they sit near the 45th parallel, the same latitude band as classic cool-climate regions, which is why Riesling, sparkling wine, Pinot Noir, and aromatic whites define so many local lists.</p>
     <p style="font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:16px;">A smart day usually means three to four stops, not a marathon. Pick one peninsula unless you have a driver; crossings eat tasting time. Build a route with our <a href="/winery-map" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">interactive winery map</a> or <a href="/plan-your-day" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">Plan Your Day</a> tool, then confirm hours — winter and midweek schedules tighten. First-timers often start on Old Mission for a compact loop, or choose Leelanau when they want sparkling specialists and more variety between pours. Still deciding? Read <a href="/journal/old-mission-vs-leelanau" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">Old Mission vs Leelanau</a>, then book <a href="/" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">Traverse City wine tours</a> if you’d rather leave the driving to a local.</p>
     <p style="font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:16px;">Season matters too. Summer and harvest weekends are the busiest; spring and late fall trade crowds for quieter bars and easier reservations. Many rooms stay open through winter with shorter hours or appointment windows — useful if you want a slower tasting pace. Whatever the season, group size changes the logistics: couples can walk in more often, while six-plus guests should call ahead for seating and pour schedules.</p>
@@ -592,7 +590,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <a href="/plan-your-day" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;text-decoration:none;color:inherit;border-top:1px solid rgba(74,14,27,0.06);transition:background 0.2s;margin-top:auto;" onmouseover="this.style.background='rgba(201,169,110,0.04)';" onmouseout="this.style.background='';">
         <div>
           <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:3px;">Interactive Planner</div>
-          <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--burgundy);font-weight:600;">Plan Your Wine Day</div>
+          <div style="font-family:'Inter',system-ui,sans-serif;font-size:1rem;color:var(--burgundy);font-weight:600;">Plan Your Wine Day</div>
           <div style="font-size:0.75rem;color:var(--text-light);margin-top:2px;">Click pins · get drive times · share your route</div>
         </div>
         <div style="background:var(--burgundy);color:var(--cream);font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:10px 18px;border-radius:4px;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:6px;">Open Planner <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
@@ -608,7 +606,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </div>
       <div>
         <div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px;">Featured Placement</div>
-        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--burgundy);font-weight:600;margin-bottom:8px;">Your Ad Here</div>
+        <div style="font-family:'Inter',system-ui,sans-serif;font-size:1.1rem;color:var(--burgundy);font-weight:600;margin-bottom:8px;">Your Ad Here</div>
         <div style="font-size:0.75rem;color:var(--text-light);line-height:1.5;">This premium spot reaches every visitor browsing 40+ wineries across both peninsulas — prime real estate for any local business.</div>
       </div>
       <div style="margin-top:4px;font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,0.4);padding:8px 16px;border-radius:4px;">Learn About Advertising →</div>
@@ -1155,29 +1153,29 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 <section id="winery-faq" style="padding:64px 40px 80px;background:var(--cream);">
   <div style="max-width:860px;margin:0 auto;">
     <div class="section-tag" style="margin-bottom:12px;">FAQ</div>
-    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:500;color:var(--burgundy);line-height:1.2;margin-bottom:28px;">Traverse City wineries — common questions</h2>
+    <h2 style="font-family:'Inter',system-ui,sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:500;color:var(--burgundy);line-height:1.2;margin-bottom:28px;">Traverse City wineries — common questions</h2>
     <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">How many wineries are in Traverse City?</h3>
+      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">How many wineries are in Traverse City?</h3>
       <p style="margin:0;line-height:1.75;color:var(--text);">Visitors usually find 40+ tasting rooms across Old Mission and Leelanau combined. Counts shift as rooms open or pause seasonally — this directory lists the active stops we track, with peninsula filters above.</p>
     </div>
     <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">Which peninsula is best for first-timers?</h3>
+      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">Which peninsula is best for first-timers?</h3>
       <p style="margin:0;line-height:1.75;color:var(--text);">Old Mission is the easiest first day: fewer miles between stops and a straight Center Road corridor. Leelanau rewards a second day or visitors who want sparkling wine and more countryside variety. Compare both in our <a href="/journal/old-mission-vs-leelanau" style="color:var(--burgundy);font-weight:600;">Old Mission vs Leelanau guide</a>.</p>
     </div>
     <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">Are Traverse City wineries open in winter?</h3>
+      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">Are Traverse City wineries open in winter?</h3>
       <p style="margin:0;line-height:1.75;color:var(--text);">Many stay open year-round with shorter hours; some lean on appointments. Pick a date on our <a href="/journal/winter-wine-trail#winterOpenTool" style="color:var(--burgundy);font-weight:600;">wineries open in winter</a> planner, or read the <a href="/journal/winter-wine-trail" style="color:var(--burgundy);font-weight:600;">winter wine trail guide</a>. Always call ahead after a storm.</p>
     </div>
     <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">Do I need reservations for wine tasting?</h3>
+      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">Do I need reservations for wine tasting?</h3>
       <p style="margin:0;line-height:1.75;color:var(--text);">Walk-ins are common on quieter weekdays, but weekends, harvest, and holidays fill fast — especially for larger groups or seated experiences. Check each winery page and book when a room lists appointments.</p>
     </div>
     <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">How do I get between wineries?</h3>
+      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">How do I get between wineries?</h3>
       <p style="margin:0;line-height:1.75;color:var(--text);">Self-drive works if you designate a sober driver. Rideshares are unreliable on the peninsulas. Most visitors hire a private driver or group shuttle — start with <a href="/" style="color:var(--burgundy);font-weight:600;">Traverse City wine tours</a> or request a quote on our booking page.</p>
     </div>
     <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">How many wineries can I visit in one day?</h3>
+      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">How many wineries can I visit in one day?</h3>
       <p style="margin:0;line-height:1.75;color:var(--text);">Plan on three to four tastings with travel and a meal. Five-plus stops rush the experience and raise alcohol and timing risk. Use <a href="/plan-your-day" style="color:var(--burgundy);font-weight:600;">Plan Your Day</a> to check drive times before you lock the order.</p>
     </div>
   </div>
@@ -1195,7 +1193,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
-        <p>Your complete guide to exploring Michigan's premier wine region. Discover wineries, plan tours, and experience the best of Traverse City wine country.</p>
+        <p>Practical guides to Traverse City wine country: wineries, tours, lodging, and day planning for Old Mission and Leelanau.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="/wineries/">All Wineries</a></li>

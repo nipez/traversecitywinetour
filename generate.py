@@ -45,7 +45,7 @@ FULL_CSS = """
   --charcoal: #2C2420; --text: #3A3330; --text-light: #7A7068; --white: #FEFCF9;
 }
 html { scroll-behavior: smooth; }
-body { font-family: 'Outfit', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
 svg { flex-shrink: 0; }
 
 /* TOP BAR */
@@ -56,8 +56,8 @@ nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-b
 nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-inner { max-width: 1340px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 80px; }
 .logo { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
-.logo-main { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 600; color: var(--burgundy); letter-spacing: -0.01em; }
-.logo-sub { font-family: 'Outfit', sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
+.logo-main { font-family: 'Inter', system-ui, sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--burgundy); letter-spacing: -0.01em; }
+.logo-sub { font-family: 'Inter', system-ui, sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
 .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
 .nav-links a { text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); position: relative; padding: 4px 0; transition: color 0.3s; }
 .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.3s; }
@@ -69,15 +69,15 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
 
 /* PAGE HERO */
-.page-hero { position: relative; height: 45vh; min-height: 360px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.page-hero { position: relative; height: 42vh; min-height: 320px; display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; overflow: hidden; }
 .page-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .page-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(74,14,27,0.82) 0%, rgba(44,36,32,0.65) 50%, rgba(74,14,27,0.5) 100%); }
 .page-hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 40px; }
 .page-hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 20px; }
 .page-hero-tag::before, .page-hero-tag::after { content: ''; width: 40px; height: 1px; background: var(--gold); }
-.page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 500; line-height: 1.12; color: var(--cream); }
-.page-hero h1 em { font-style: italic; color: var(--gold-light); }
-.page-hero-desc { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.6; color: rgba(245,240,232,0.8); margin-top: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.page-hero h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.12; color: var(--cream); }
+.page-hero h1 em { font-style: normal; font-weight: 800; color: var(--gold-light); }
+.page-hero-desc { font-family: 'Inter', system-ui, sans-serif; font-size: 1.1rem; line-height: 1.65; color: rgba(245,240,232,0.8); margin-top: 14px; max-width: 560px; }
 
 /* BREADCRUMBS */
 .breadcrumbs { max-width: 1340px; margin: 0 auto; padding: 20px 40px; }
@@ -89,17 +89,17 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 /* SECTION HEADERS */
 .section-header { text-align: center; margin-bottom: 60px; }
 .section-tag { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-.section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; color: var(--burgundy); line-height: 1.15; }
+.section-title { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--burgundy); line-height: 1.15; }
 .section-divider { width: 60px; height: 1.5px; background: var(--gold); margin: 20px auto 0; }
 
 /* BUTTONS */
-.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--burgundy); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; border-radius: 4px; }
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--burgundy); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; border-radius: 4px; }
 .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-.btn-outline-dark { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--burgundy); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--burgundy); cursor: pointer; transition: all 0.3s; border-radius: 4px; }
+.btn-outline-dark { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--burgundy); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--burgundy); cursor: pointer; transition: all 0.3s; border-radius: 4px; }
 .btn-outline-dark:hover { background: var(--burgundy); color: var(--cream); }
-.btn-burgundy { display: inline-flex; align-items: center; gap: 8px; background: var(--burgundy); color: var(--cream); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: background 0.3s; }
+.btn-burgundy { display: inline-flex; align-items: center; gap: 8px; background: var(--burgundy); color: var(--cream); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: background 0.3s; }
 .btn-burgundy:hover { background: var(--wine); }
-.btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--cream); padding: 16px 36px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(245,240,232,0.35); cursor: pointer; transition: all 0.3s; }
+.btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--cream); padding: 16px 36px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(245,240,232,0.35); cursor: pointer; transition: all 0.3s; }
 .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
 
 /* WINERY CARDS */
@@ -112,7 +112,7 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .winery-badge { position: absolute; top: 16px; left: 16px; background: var(--burgundy); color: var(--gold-light); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: 3px; z-index: 2; }
 .winery-peninsula-tag { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.92); color: var(--burgundy); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 3px; z-index: 2; backdrop-filter: blur(6px); }
 .winery-info { padding: 28px; }
-.winery-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; color: var(--burgundy); margin-bottom: 6px; }
+.winery-name { font-family: 'Inter', system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--burgundy); margin-bottom: 6px; }
 .winery-type { font-size: 0.75rem; color: var(--text-light); letter-spacing: 0.04em; margin-bottom: 16px; }
 .winery-details { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(74,14,27,0.06); }
 .winery-detail { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--text-light); }
@@ -123,13 +123,13 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 /* NEWSLETTER */
 .newsletter { background: var(--burgundy); padding: 80px 40px; text-align: center; }
 .newsletter-inner { max-width: 600px; margin: 0 auto; }
-.newsletter h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500; color: var(--cream); margin-bottom: 12px; }
-.newsletter p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: rgba(245,240,232,0.7); margin-bottom: 32px; }
+.newsletter h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; font-weight: 700; color: var(--cream); margin-bottom: 12px; }
+.newsletter p { font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: rgba(245,240,232,0.7); margin-bottom: 32px; }
 .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
-.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.3); background: rgba(255,255,255,0.06); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.88rem; border-radius: 4px; outline: none; transition: border-color 0.3s; }
+.newsletter-form input { flex: 1; padding: 14px 20px; border: 1px solid rgba(201,169,110,0.3); background: rgba(255,255,255,0.06); color: var(--cream); font-family: 'Inter', system-ui, sans-serif; font-size: 0.88rem; border-radius: 4px; outline: none; transition: border-color 0.3s; }
 .newsletter-form input::placeholder { color: rgba(245,240,232,0.4); }
 .newsletter-form input:focus { border-color: var(--gold); }
-.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
+.newsletter-form button { padding: 14px 28px; background: var(--gold); color: var(--burgundy); font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
 .newsletter-form button:hover { background: var(--gold-light); }
 
 /* FOOTER */
@@ -149,7 +149,7 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
 .footer-bottom a:hover { color: var(--gold-light); }
 
 /* FILTER */
-.filter-btn { padding: 10px 24px; border: 1px solid var(--burgundy); background: transparent; color: var(--burgundy); font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: all 0.3s; }
+.filter-btn { padding: 10px 24px; border: 1px solid var(--burgundy); background: transparent; color: var(--burgundy); font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: all 0.3s; }
 .filter-btn.active, .filter-btn:hover { background: var(--burgundy); color: var(--cream); }
 
 /* ANIMATIONS */
@@ -233,8 +233,7 @@ def head(title, desc, canonical_path="", extra_css=""):
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <style>
 {FULL_CSS}
 {extra_css}
@@ -277,7 +276,7 @@ def footer_section(prefix=""):
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
-        <p>Your complete guide to exploring Michigan's premier wine region. Discover wineries, plan tours, and experience the best of Traverse City wine country.</p>
+        <p>Practical guides to Traverse City wine country: wineries, tours, lodging, and day planning for Old Mission and Leelanau.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="{prefix}wineries/">All Wineries</a></li>
@@ -360,13 +359,13 @@ home_css = """
 .hero-content { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto; padding: 0 40px; width: 100%; }
 .hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 28px; opacity:0; animation: fadeUp 0.8s 0.3s forwards; }
 .hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
-.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 5.2rem); font-weight: 500; line-height: 1.08; color: var(--cream); max-width: 750px; opacity:0; animation: fadeUp 0.8s 0.5s forwards; }
-.hero h1 em { font-style: italic; color: var(--gold-light); }
-.hero-desc { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; line-height: 1.6; color: rgba(245,240,232,0.8); max-width: 500px; margin-top: 24px; opacity:0; animation: fadeUp 0.8s 0.7s forwards; }
+.hero h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2.8rem, 6vw, 5.2rem); font-weight: 800; line-height: 1.08; color: var(--cream); max-width: 750px; opacity:0; animation: fadeUp 0.8s 0.5s forwards; }
+.hero h1 em { font-style: normal; font-weight: 800; color: var(--gold-light); }
+.hero-desc { font-family: 'Inter', system-ui, sans-serif; font-size: 1.35rem; line-height: 1.6; color: rgba(245,240,232,0.8); max-width: 500px; margin-top: 24px; opacity:0; animation: fadeUp 0.8s 0.7s forwards; }
 .hero-actions { display: flex; gap: 16px; margin-top: 40px; opacity:0; animation: fadeUp 0.8s 0.9s forwards; }
 .hero-stats { position: absolute; bottom: 60px; right: 40px; z-index: 2; display: flex; gap: 48px; opacity:0; animation: fadeUp 0.8s 1.1s forwards; }
 .stat { text-align: center; }
-.stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 600; color: var(--gold); }
+.stat-num { font-family: 'Inter', system-ui, sans-serif; font-size: 2.4rem; font-weight: 600; color: var(--gold); }
 .stat-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.6); margin-top: 4px; }
 .pen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1340px; margin: 0 auto; }
 .pen-card { position: relative; border-radius: 8px; overflow: hidden; height: 420px; cursor: pointer; text-decoration: none; display: block; }
@@ -374,8 +373,8 @@ home_css = """
 .pen-card:hover .pen-card-bg { transform: scale(1.05); }
 .pen-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(74,14,27,0.85) 0%, rgba(74,14,27,0.2) 50%, transparent 100%); z-index: 1; }
 .pen-card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px; z-index: 2; }
-.pen-card-content h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 500; color: var(--cream); margin-bottom: 8px; }
-.pen-card-content p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(245,240,232,0.75); line-height: 1.5; margin-bottom: 20px; }
+.pen-card-content h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.8rem; font-weight: 500; color: var(--cream); margin-bottom: 8px; }
+.pen-card-content p { font-family: 'Inter', system-ui, sans-serif; font-size: 1.1rem; color: rgba(245,240,232,0.75); line-height: 1.5; margin-bottom: 20px; }
 .pen-winery-count { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); }
 .journal-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; }
 .journal-card { border-radius: 8px; overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.3s; display: block; }
@@ -387,26 +386,26 @@ home_css = """
 .journal-card:hover .journal-img-inner { transform: scale(1.04); }
 .journal-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(74,14,27,0.85) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 36px; }
 .journal-cat { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 10px; }
-.journal-overlay h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 500; color: var(--cream); line-height: 1.25; margin-bottom: 8px; }
-.journal-overlay p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: rgba(245,240,232,0.7); line-height: 1.5; }
+.journal-overlay h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.6rem; font-weight: 500; color: var(--cream); line-height: 1.25; margin-bottom: 8px; }
+.journal-overlay p { font-family: 'Inter', system-ui, sans-serif; font-size: 1.05rem; color: rgba(245,240,232,0.7); line-height: 1.5; }
 .journal-text { padding: 24px 0; }
 .journal-text .journal-cat { color: var(--gold); }
-.journal-text h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 500; color: var(--burgundy); line-height: 1.3; margin-bottom: 8px; }
+.journal-text h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; font-weight: 500; color: var(--burgundy); line-height: 1.3; margin-bottom: 8px; }
 .journal-text p { font-size: 0.88rem; color: var(--text-light); line-height: 1.55; }
 .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .plan-card { background: var(--white); border-radius: 8px; padding: 40px 32px; text-align: center; border: 1px solid rgba(74,14,27,0.06); transition: transform 0.3s, box-shadow 0.3s; }
 .plan-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(74,14,27,0.08); }
 .plan-icon { width: 56px; height: 56px; margin: 0 auto 20px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-.plan-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 500; color: var(--burgundy); margin-bottom: 10px; }
+.plan-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--burgundy); margin-bottom: 10px; }
 .plan-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; margin-bottom: 20px; }
 .plan-card a { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
 .vineyard-banner { position: relative; height: 480px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
 .vineyard-banner-bg { position: absolute; inset: 0; background: url('vineyard.jpg') center/cover no-repeat; }
 .vineyard-banner-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(74,14,27,0.6), rgba(44,36,32,0.7)); }
 .vineyard-banner-content { position: relative; z-index: 2; max-width: 700px; padding: 0 40px; }
-.vineyard-banner-content h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 500; color: var(--cream); line-height: 1.2; margin-bottom: 16px; }
-.vineyard-banner-content h2 em { color: var(--gold-light); font-style: italic; }
-.vineyard-banner-content p { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: rgba(245,240,232,0.8); line-height: 1.6; margin-bottom: 32px; }
+.vineyard-banner-content h2 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 500; color: var(--cream); line-height: 1.2; margin-bottom: 16px; }
+.vineyard-banner-content h2 em { color: var(--gold-light); font-style: normal; font-weight: 700; }
+.vineyard-banner-content p { font-family: 'Inter', system-ui, sans-serif; font-size: 1.25rem; color: rgba(245,240,232,0.8); line-height: 1.6; margin-bottom: 32px; }
 @media (max-width: 1024px) { .journal-grid { grid-template-columns: 1fr 1fr; } .journal-card.featured { grid-row: span 1; } .journal-card.featured .journal-img { min-height: 300px; } }
 @media (max-width: 768px) { .pen-grid { grid-template-columns: 1fr; } .journal-grid { grid-template-columns: 1fr; } .plan-grid { grid-template-columns: 1fr; } .hero-stats { display: none; } .hero { height: 80vh; } }
 """
@@ -422,13 +421,13 @@ def article_card_home(a, is_featured=False):
 
 article_cards_home = article_card_home(articles[0], True) + "\n".join([article_card_home(a) for a in articles[1:4]])
 
-homepage = f"""{head("Traverse City Wine Tours | Explore Michigan's Premier Wine Region", "Discover the finest wineries, vineyards, and wine tours in Traverse City, Michigan. Your complete guide to Old Mission and Leelanau Peninsula wine country.", "/", home_css)}
+homepage = f"""{head("Traverse City Wine Tours | Explore Michigan's Premier Wine Region", "Private drivers, group shuttles, and winery guides for Old Mission and Leelanau in Traverse City, Michigan.", "/", home_css)}
 {topbar()}{navbar()}
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-content">
     <div class="hero-tag">Traverse City, Michigan</div>
-    <h1>Discover the Heart of <em>Michigan Wine Country</em></h1>
+    <h1>Traverse City <em>Wine Tours</em></h1>
     <p class="hero-desc">Your complete guide to every winery, vineyard, and tasting room across Old Mission and Leelanau Peninsulas.</p>
     <div class="hero-actions"><a href="wineries/" class="btn-primary">Explore Wineries {ICON_ARROW}</a><a href="wine-tours" class="btn-outline">Wine Tours</a></div>
   </div>
@@ -441,7 +440,7 @@ homepage = f"""{head("Traverse City Wine Tours | Explore Michigan's Premier Wine
 <section style="padding: 120px 40px;">
   <div class="section-header"><div class="section-tag">Two World-Class Wine Regions</div><h2 class="section-title">Explore the Peninsulas</h2><div class="section-divider"></div></div>
   <div class="pen-grid">
-    <a href="old-mission-peninsula" class="pen-card"><div class="pen-card-bg" style="background-image: url('vineyard.jpg')"></div><div class="pen-card-content"><h3>Old Mission Peninsula</h3><p>Nestled along the 45th parallel, this narrow peninsula stretches 18 miles into Grand Traverse Bay with stunning water views and world-class wines.</p><div class="pen-winery-count">{len(old_mission)} Wineries →</div></div></a>
+    <a href="old-mission-peninsula" class="pen-card"><div class="pen-card-bg" style="background-image: url('vineyard.jpg')"></div><div class="pen-card-content"><h3>Old Mission Peninsula</h3><p>Nestled along the 45th parallel, this narrow peninsula stretches 18 miles into Grand Traverse Bay with water views and cool-climate wines.</p><div class="pen-winery-count">{len(old_mission)} Wineries →</div></div></a>
     <a href="leelanau-peninsula" class="pen-card"><div class="pen-card-bg" style="background-image: url('wineglasses.jpg')"></div><div class="pen-card-content"><h3>Leelanau Peninsula</h3><p>Rolling hills, cherry orchards, and over 25 vineyards make this peninsula a wine lover's paradise with diverse varietals and breathtaking scenery.</p><div class="pen-winery-count">{len(leelanau)} Wineries →</div></div></a>
   </div>
 </section>
@@ -501,13 +500,13 @@ winery_css = """
 .winery-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(74,14,27,0.9) 0%, rgba(74,14,27,0.3) 40%, transparent 70%); }
 .winery-hero-content { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto; padding: 60px 40px; width: 100%; }
 .winery-peninsula-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
-.winery-hero-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 500; color: var(--cream); line-height: 1.1; }
-.winery-hero-type { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: rgba(245,240,232,0.7); margin-top: 8px; }
+.winery-hero-content h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; color: var(--cream); line-height: 1.1; }
+.winery-hero-type { font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; color: rgba(245,240,232,0.7); margin-top: 8px; }
 .winery-body { max-width: 1340px; margin: 0 auto; padding: 60px 40px; display: grid; grid-template-columns: 2fr 1fr; gap: 60px; }
-.winery-main h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 500; color: var(--burgundy); margin-bottom: 20px; }
+.winery-main h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--burgundy); margin-bottom: 20px; }
 .winery-main p { font-size: 1rem; line-height: 1.8; color: var(--text); margin-bottom: 20px; }
 .winery-known-for { margin-top: 40px; padding-top: 40px; border-top: 1px solid rgba(74,14,27,0.08); }
-.winery-known-for h3, .winery-amenities h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 500; color: var(--burgundy); margin-bottom: 16px; }
+.winery-known-for h3, .winery-amenities h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--burgundy); margin-bottom: 16px; }
 .wine-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .wine-tag { padding: 8px 16px; background: var(--cream); border-radius: 20px; font-size: 0.82rem; color: var(--burgundy); font-weight: 500; }
 .winery-amenities { margin-top: 32px; }
@@ -516,12 +515,12 @@ winery_css = """
 .amenity-item svg { color: var(--gold); }
 .winery-sidebar { position: sticky; top: 120px; align-self: start; }
 .sidebar-card { background: var(--cream); border-radius: 8px; padding: 32px; margin-bottom: 24px; }
-.sidebar-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; color: var(--burgundy); margin-bottom: 20px; }
+.sidebar-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--burgundy); margin-bottom: 20px; }
 .sidebar-detail { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; font-size: 0.9rem; color: var(--text); line-height: 1.5; }
 .sidebar-detail svg { color: var(--gold); margin-top: 2px; }
 .sidebar-detail a { color: var(--burgundy); text-decoration: none; font-weight: 500; }
 .sidebar-detail a:hover { text-decoration: underline; }
-.sidebar-cta { display: block; width: 100%; text-align: center; padding: 14px; background: var(--burgundy); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: background 0.3s; margin-top: 24px; }
+.sidebar-cta { display: block; width: 100%; text-align: center; padding: 14px; background: var(--burgundy); color: var(--cream); font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: background 0.3s; margin-top: 24px; }
 .sidebar-cta:hover { background: var(--wine); }
 .venue-claim-cta { max-width:1340px; margin:0 auto 8px; padding:0 40px 40px; }
 .venue-claim-cta-inner { padding:18px 22px; border-top:1px solid rgba(74,14,27,0.08); font-size:0.88rem; color:var(--text-light); line-height:1.55; }
@@ -657,7 +656,7 @@ def peninsula_page(name, slug, wlist, desc, hero_img):
 <section class="page-hero"><div class="page-hero-bg" style="background-image: url('{hero_img}');"></div><div class="page-hero-content"><div class="page-hero-tag">{len(wlist)} Wineries</div><h1><em>{name}</em> Wineries</h1><p class="page-hero-desc">{desc[:120]}...</p></div></section>
 <div class="breadcrumbs"><a href="/">Home</a><span>›</span><a href="wineries/">Wineries</a><span>›</span><span class="current">{name}</span></div>
 <section style="padding: 60px 40px 120px; max-width: 1340px; margin: 0 auto;">
-  <div style="max-width: 800px; margin: 0 auto 60px; text-align: center;"><p style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; line-height: 1.7; color: var(--text-light);">{desc}</p></div>
+  <div style="max-width: 800px; margin: 0 auto 60px; text-align: center;"><p style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; line-height: 1.7; color: var(--text-light);">{desc}</p></div>
   <div class="winery-grid">{cards}</div>
 </section>
 {newsletter_section()}{footer_section()}{scripts()}{close()}"""
@@ -677,7 +676,7 @@ print("✓ leelanau-peninsula")
 tours_css = """
 .tour-card { background: var(--white); border-radius: 8px; padding: 36px; border: 1px solid rgba(74,14,27,0.06); transition: transform 0.3s, box-shadow 0.3s; }
 .tour-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(74,14,27,0.08); }
-.tour-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 500; color: var(--burgundy); margin-bottom: 8px; }
+.tour-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.4rem; font-weight: 500; color: var(--burgundy); margin-bottom: 8px; }
 .tour-type { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
 .tour-card p { font-size: 0.92rem; color: var(--text-light); line-height: 1.65; margin-bottom: 20px; }
 .tour-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
@@ -710,9 +709,9 @@ stay_css = """
 .stay-card { background: var(--white); border-radius: 8px; overflow: hidden; border: 1px solid rgba(74,14,27,0.06); transition: transform 0.3s, box-shadow 0.3s; }
 .stay-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(74,14,27,0.08); }
 .stay-img { height: 200px; background: var(--cream-dark); display: flex; align-items: center; justify-content: center; }
-.stay-img span { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--text-light); opacity: 0.4; }
+.stay-img span { font-family: 'Inter', system-ui, sans-serif; font-size: 1.4rem; color: var(--text-light); opacity: 0.4; }
 .stay-info { padding: 28px; }
-.stay-info h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 500; color: var(--burgundy); margin-bottom: 4px; }
+.stay-info h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; font-weight: 500; color: var(--burgundy); margin-bottom: 4px; }
 .stay-type { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
 .stay-info p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; margin-bottom: 16px; }
 @media (max-width: 1024px) { .stay-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -741,7 +740,7 @@ jcss = """
 .article-card:hover .article-img-inner { transform: scale(1.04); }
 .article-text { padding: 24px 0; }
 .article-cat { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
-.article-text h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 500; color: var(--burgundy); line-height: 1.3; margin-bottom: 8px; }
+.article-text h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; font-weight: 500; color: var(--burgundy); line-height: 1.3; margin-bottom: 8px; }
 .article-text p { font-size: 0.88rem; color: var(--text-light); line-height: 1.55; }
 @media (max-width: 1024px) { .journal-list { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 768px) { .journal-list { grid-template-columns: 1fr; } }
@@ -770,14 +769,14 @@ with open(f'{OUTPUT_DIR}/plan-your-visit.html', 'w') as f:
 <section class="page-hero"><div class="page-hero-bg" style="background-image: url('vineyard.jpg');"></div><div class="page-hero-content"><div class="page-hero-tag">Visitor Guide</div><h1>Plan Your <em>Wine Country Visit</em></h1></div></section>
 <div class="breadcrumbs"><a href="/">Home</a><span>›</span><span class="current">Plan Your Visit</span></div>
 <section style="padding: 80px 40px; max-width: 900px; margin: 0 auto;">
-  <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500; color: var(--burgundy); margin-bottom: 24px;">Welcome to Traverse City Wine Country</h2>
-  <p style="font-size: 1rem; line-height: 1.8; color: var(--text); margin-bottom: 20px;">Traverse City sits on the 45th parallel — the same latitude as Bordeaux, Burgundy, and the Willamette Valley — making it one of the premier wine regions in the United States. With over 40 wineries spread across two stunning peninsulas, there's a wine experience here for every palate.</p>
+  <h2 style="font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; font-weight: 500; color: var(--burgundy); margin-bottom: 24px;">Welcome to Traverse City Wine Country</h2>
+  <p style="font-size: 1rem; line-height: 1.8; color: var(--text); margin-bottom: 20px;">Traverse City sits on the 45th parallel — the same latitude as Bordeaux, Burgundy, and the Willamette Valley — making it one of the premier wine regions in the United States. With over 40 wineries spread across two peninsulas, there's a wine experience here for every palate.</p>
   <p style="font-size: 1rem; line-height: 1.8; color: var(--text); margin-bottom: 20px;">Whether you're a first-time visitor or a seasoned wine enthusiast, this guide will help you plan the perfect trip.</p>
-  <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 500; color: var(--burgundy); margin: 48px 0 20px;">Getting Here</h3>
+  <h3 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.5rem; font-weight: 500; color: var(--burgundy); margin: 48px 0 20px;">Getting Here</h3>
   <p style="font-size: 1rem; line-height: 1.8; color: var(--text); margin-bottom: 20px;">Traverse City is served by Cherry Capital Airport (TVC) with direct flights from major Midwest hubs. The city is approximately a 4-hour drive from Detroit, 5 hours from Chicago, and 3.5 hours from Grand Rapids.</p>
-  <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 500; color: var(--burgundy); margin: 48px 0 20px;">Best Time to Visit</h3>
-  <p style="font-size: 1rem; line-height: 1.8; color: var(--text); margin-bottom: 20px;">Wine tasting is a year-round activity. Summer (June–August) offers the best weather and most events. Fall (September–October) brings harvest season, stunning foliage, and fewer crowds.</p>
-  <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 500; color: var(--burgundy); margin: 48px 0 20px;">Quick Links</h3>
+  <h3 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.5rem; font-weight: 500; color: var(--burgundy); margin: 48px 0 20px;">Best Time to Visit</h3>
+  <p style="font-size: 1rem; line-height: 1.8; color: var(--text); margin-bottom: 20px;">Wine tasting is a year-round activity. Summer (June–August) offers the best weather and most events. Fall (September–October) brings harvest season, fall foliage, and fewer crowds.</p>
+  <h3 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.5rem; font-weight: 500; color: var(--burgundy); margin: 48px 0 20px;">Quick Links</h3>
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px;">
     <a href="wineries/" style="display: flex; align-items: center; gap: 12px; padding: 20px; background: var(--cream); border-radius: 8px; text-decoration: none; color: var(--burgundy); font-weight: 500;">{ICON_WINE} All Wineries</a>
     <a href="wine-tours" style="display: flex; align-items: center; gap: 12px; padding: 20px; background: var(--cream); border-radius: 8px; text-decoration: none; color: var(--burgundy); font-weight: 500;">{ICON_PIN} Wine Tours</a>
@@ -791,14 +790,14 @@ print("✓ plan-your-visit")
 # Events
 with open(f'{OUTPUT_DIR}/events.html', 'w') as f:
     events_list = [("May","Blossom Days Wine Trail","Celebrate spring with special tastings and vineyard tours as cherry blossoms bloom."),("July","Traverse City Cherry Festival","The region's biggest annual celebration features cherry-inspired wines, food, and festivities."),("September–October","Harvest Season","Watch the grapes come in, join harvest celebrations, and taste the year's first wines."),("November","Wine & Food Festival","Indulge in food and wine pairings featuring the region's best chefs and winemakers.")]
-    ev = "".join([f'<div style="padding: 24px; background: var(--cream); border-radius: 8px; border-left: 3px solid var(--gold);"><div style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;">{e[0]}</div><h4 style="font-family: \'Playfair Display\', serif; font-size: 1.1rem; color: var(--burgundy); margin-bottom: 4px;">{e[1]}</h4><p style="font-size: 0.88rem; color: var(--text-light);">{e[2]}</p></div>' for e in events_list])
+    ev = "".join([f'<div style="padding: 24px; background: var(--cream); border-radius: 8px; border-left: 3px solid var(--gold);"><div style="font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;">{e[0]}</div><h4 style="font-family: \'Inter\', system-ui, sans-serif; font-size: 1.1rem; color: var(--burgundy); margin-bottom: 4px;">{e[1]}</h4><p style="font-size: 0.88rem; color: var(--text-light);">{e[2]}</p></div>' for e in events_list])
     f.write(f"""{head("Events Calendar | Traverse City Wine Tours", "Upcoming wine events, festivals, and tastings in Traverse City.", "/events")}
 {topbar()}{navbar()}
 <section class="page-hero"><div class="page-hero-bg" style="background-image: url('wineglasses.jpg');"></div><div class="page-hero-content"><div class="page-hero-tag">What's Happening</div><h1>Events <em>Calendar</em></h1></div></section>
 <div class="breadcrumbs"><a href="/">Home</a><span>›</span><span class="current">Events</span></div>
 <section style="padding: 60px 40px 80px; max-width: 900px; margin: 0 auto;">
-  <div style="padding: 60px; background: var(--cream); border-radius: 12px; text-align: center; margin-bottom: 60px;"><h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--burgundy); margin-bottom: 12px;">Events Coming Soon</h3><p style="font-size: 0.95rem; color: var(--text-light); line-height: 1.6; margin-bottom: 24px;">We're building a comprehensive events calendar. Subscribe to our newsletter to be the first to know.</p><a href="#" class="btn-primary">Subscribe for Updates {ICON_ARROW}</a></div>
-  <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--burgundy); margin-bottom: 24px;">Annual Highlights</h3>
+  <div style="padding: 60px; background: var(--cream); border-radius: 12px; text-align: center; margin-bottom: 60px;"><h3 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.5rem; color: var(--burgundy); margin-bottom: 12px;">Events Coming Soon</h3><p style="font-size: 0.95rem; color: var(--text-light); line-height: 1.6; margin-bottom: 24px;">We're building a comprehensive events calendar. Subscribe to our newsletter to be the first to know.</p><a href="#" class="btn-primary">Subscribe for Updates {ICON_ARROW}</a></div>
+  <h3 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.5rem; color: var(--burgundy); margin-bottom: 24px;">Annual Highlights</h3>
   <div style="display: flex; flex-direction: column; gap: 16px;">{ev}</div>
 </section>
 {newsletter_section()}{footer_section()}{scripts()}{close()}""")
@@ -811,10 +810,10 @@ with open(f'{OUTPUT_DIR}/about.html', 'w') as f:
 <section class="page-hero" style="height: 35vh; min-height: 280px;"><div class="page-hero-bg" style="background-image: url('vineyard.jpg');"></div><div class="page-hero-content"><div class="page-hero-tag">Our Story</div><h1>About <em>Us</em></h1></div></section>
 <div class="breadcrumbs"><a href="/">Home</a><span>›</span><span class="current">About</span></div>
 <section style="padding: 60px 40px 100px; max-width: 800px; margin: 0 auto;">
-  <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500; color: var(--burgundy); margin-bottom: 24px;">Your Guide to Traverse City Wine Country</h2>
+  <h2 style="font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; font-weight: 500; color: var(--burgundy); margin-bottom: 24px;">Your Guide to Traverse City Wine Country</h2>
   <p style="font-size: 1rem; line-height: 1.8; color: var(--text); margin-bottom: 20px;">TraverseCityWineTours.com is the most comprehensive online guide to the wineries, vineyards, and wine experiences of Traverse City, Michigan. We're passionate about this region and dedicated to helping visitors and locals alike discover everything wine country has to offer.</p>
   <p style="font-size: 1rem; line-height: 1.8; color: var(--text); margin-bottom: 20px;">Our directory features every winery across both Old Mission and Leelanau Peninsulas, with detailed information including hours, contact details, wine specialties, and what makes each estate unique.</p>
-  <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 500; color: var(--burgundy); margin: 48px 0 20px;">Get in Touch</h3>
+  <h3 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.5rem; font-weight: 500; color: var(--burgundy); margin: 48px 0 20px;">Get in Touch</h3>
   <p style="font-size: 1rem; line-height: 1.8; color: var(--text);">Email: <a href="mailto:hello@traversecitywinetours.com" style="color: var(--burgundy); font-weight: 500;">hello@traversecitywinetours.com</a></p>
   <p style="font-size: 1rem; line-height: 1.8; color: var(--text);">Advertising: <a href="advertise" style="color: var(--burgundy); font-weight: 500;">Learn about advertising opportunities</a></p>
 </section>
@@ -828,7 +827,7 @@ adv_css = """
 .pricing-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(74,14,27,0.08); }
 .pricing-card.highlight { border-color: var(--gold); background: linear-gradient(to bottom, rgba(201,169,110,0.06), var(--white)); }
 .pricing-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
-.pricing-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--burgundy); margin-bottom: 8px; }
+.pricing-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.4rem; color: var(--burgundy); margin-bottom: 8px; }
 .pricing-card > p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; margin-bottom: 20px; }
 .pricing-features { text-align: left; margin-bottom: 24px; }
 .pricing-feature { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text); padding: 6px 0; }
@@ -843,8 +842,8 @@ with open(f'{OUTPUT_DIR}/advertise.html', 'w') as f:
 <div class="breadcrumbs"><a href="/">Home</a><span>›</span><span class="current">Advertise</span></div>
 <section style="padding: 60px 40px 100px; max-width: 1100px; margin: 0 auto;">
   <div style="max-width: 700px; margin: 0 auto 48px; text-align: center;">
-    <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 500; color: var(--burgundy); margin-bottom: 16px;">Reach Wine Country Visitors</h2>
-    <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--text-light); line-height: 1.7;">TraverseCityWineTours.com attracts visitors actively planning their Traverse City wine country experience. Put your business in front of an engaged, high-intent audience.</p>
+    <h2 style="font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; font-weight: 500; color: var(--burgundy); margin-bottom: 16px;">Reach Wine Country Visitors</h2>
+    <p style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: var(--text-light); line-height: 1.7;">TraverseCityWineTours.com attracts visitors actively planning their Traverse City wine country experience. Put your business in front of an engaged, high-intent audience.</p>
   </div>
   <div class="pricing-grid">
     <div class="pricing-card">
@@ -882,7 +881,7 @@ with open(f'{OUTPUT_DIR}/advertise.html', 'w') as f:
     </div>
   </div>
   <div style="text-align: center; margin-top: 48px; padding: 48px; background: var(--cream); border-radius: 8px;">
-    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--burgundy); margin-bottom: 16px;">Ideal For</h3>
+    <h3 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.4rem; color: var(--burgundy); margin-bottom: 16px;">Ideal For</h3>
     <p style="font-size: 0.95rem; color: var(--text-light); line-height: 2;">Wine tour companies · Hotels & resorts · Bed & breakfasts · Restaurants & dining<br>
     <strong style="color: var(--burgundy);">Wedding planners & coordinators · Bridal services · Event venues · Florists</strong><br>
     Local attractions · Transportation services · Photographers · Retail shops</p>
@@ -903,11 +902,11 @@ with open(f'{OUTPUT_DIR}/contact.html', 'w') as f:
 <section class="page-hero" style="height: 35vh; min-height: 280px;"><div class="page-hero-bg" style="background-image: url('vineyard.jpg');"></div><div class="page-hero-content"><div class="page-hero-tag">Get in Touch</div><h1><em>Contact</em> Us</h1></div></section>
 <div class="breadcrumbs"><a href="/">Home</a><span>›</span><span class="current">Contact</span></div>
 <section style="padding: 60px 40px 100px; max-width: 700px; margin: 0 auto;">
-  <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--text-light); text-align: center; line-height: 1.7; margin-bottom: 48px;">We'd love to hear from you. Whether you have a question, want to suggest an update, or are interested in advertising, drop us a line.</p>
+  <p style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.15rem; color: var(--text-light); text-align: center; line-height: 1.7; margin-bottom: 48px;">We'd love to hear from you. Whether you have a question, want to suggest an update, or are interested in advertising, drop us a line.</p>
   <div style="display: flex; flex-direction: column; gap: 24px;">
-    <div style="padding: 32px; background: var(--cream); border-radius: 8px;"><h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--burgundy); margin-bottom: 8px;">General Inquiries</h3><p style="font-size: 0.95rem; color: var(--text);">Email: <a href="mailto:hello@traversecitywinetours.com" style="color: var(--burgundy); font-weight: 500;">hello@traversecitywinetours.com</a></p></div>
-    <div style="padding: 32px; background: var(--cream); border-radius: 8px;"><h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--burgundy); margin-bottom: 8px;">Advertising & Partnerships</h3><p style="font-size: 0.95rem; color: var(--text);">Email: <a href="mailto:advertise@traversecitywinetours.com" style="color: var(--burgundy); font-weight: 500;">advertise@traversecitywinetours.com</a></p><p style="font-size: 0.88rem; color: var(--text-light); margin-top: 8px;"><a href="advertise" style="color: var(--burgundy);">View advertising options →</a></p></div>
-    <div style="padding: 32px; background: var(--cream); border-radius: 8px;"><h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--burgundy); margin-bottom: 8px;">Winery Updates</h3><p style="font-size: 0.95rem; color: var(--text);">Own or manage a winery? <a href="mailto:listings@traversecitywinetours.com" style="color: var(--burgundy); font-weight: 500;">listings@traversecitywinetours.com</a></p></div>
+    <div style="padding: 32px; background: var(--cream); border-radius: 8px;"><h3 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; color: var(--burgundy); margin-bottom: 8px;">General Inquiries</h3><p style="font-size: 0.95rem; color: var(--text);">Email: <a href="mailto:hello@traversecitywinetours.com" style="color: var(--burgundy); font-weight: 500;">hello@traversecitywinetours.com</a></p></div>
+    <div style="padding: 32px; background: var(--cream); border-radius: 8px;"><h3 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; color: var(--burgundy); margin-bottom: 8px;">Advertising & Partnerships</h3><p style="font-size: 0.95rem; color: var(--text);">Email: <a href="mailto:advertise@traversecitywinetours.com" style="color: var(--burgundy); font-weight: 500;">advertise@traversecitywinetours.com</a></p><p style="font-size: 0.88rem; color: var(--text-light); margin-top: 8px;"><a href="advertise" style="color: var(--burgundy);">View advertising options →</a></p></div>
+    <div style="padding: 32px; background: var(--cream); border-radius: 8px;"><h3 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.2rem; color: var(--burgundy); margin-bottom: 8px;">Winery Updates</h3><p style="font-size: 0.95rem; color: var(--text);">Own or manage a winery? <a href="mailto:listings@traversecitywinetours.com" style="color: var(--burgundy); font-weight: 500;">listings@traversecitywinetours.com</a></p></div>
   </div>
 </section>
 {newsletter_section()}{footer_section()}{scripts()}{close()}""")
@@ -920,8 +919,8 @@ with open(f'{OUTPUT_DIR}/sitemap.html', 'w') as f:
 {topbar()}{navbar()}
 <div class="breadcrumbs"><a href="/">Home</a><span>›</span><span class="current">Sitemap</span></div>
 <section style="padding: 60px 40px 100px; max-width: 900px; margin: 0 auto;">
-  <h1 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 500; color: var(--burgundy); margin-bottom: 48px;">Sitemap</h1>
-  <h2 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--burgundy); margin-bottom: 16px;">Main Pages</h2>
+  <h1 style="font-family: 'Inter', system-ui, sans-serif; font-size: 2.2rem; font-weight: 500; color: var(--burgundy); margin-bottom: 48px;">Sitemap</h1>
+  <h2 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.4rem; color: var(--burgundy); margin-bottom: 16px;">Main Pages</h2>
   <ul style="list-style: none; margin-bottom: 40px; display: flex; flex-direction: column; gap: 8px;">
     <li><a href="/" style="color: var(--burgundy); text-decoration: none;">Home</a></li>
     <li><a href="wineries/" style="color: var(--burgundy); text-decoration: none;">All Wineries</a></li>
@@ -936,7 +935,7 @@ with open(f'{OUTPUT_DIR}/sitemap.html', 'w') as f:
     <li><a href="advertise" style="color: var(--burgundy); text-decoration: none;">Advertise</a></li>
     <li><a href="contact" style="color: var(--burgundy); text-decoration: none;">Contact</a></li>
   </ul>
-  <h2 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--burgundy); margin-bottom: 16px;">All Wineries ({len(wineries)})</h2>
+  <h2 style="font-family: 'Inter', system-ui, sans-serif; font-size: 1.4rem; color: var(--burgundy); margin-bottom: 16px;">All Wineries ({len(wineries)})</h2>
   <ul style="list-style: none;">{wsl}</ul>
 </section>
 {footer_section()}{scripts()}{close()}""")
