@@ -49,7 +49,7 @@ Also set (Pages dashboard env vars, or secrets if you prefer):
 
 ### Daily new-lead digest
 
-Pages Functions have no cron, so `.github/workflows/lead-digest.yml` POSTs `/api/admin/digest` daily at **13:00 UTC** (~8:00 AM America/Detroit in EST). The endpoint emails `NOTIFY_EMAIL` a list of every lead still in status `new` (or sends nothing when the list is empty). Use `?dry_run=1` to return the would-be email as JSON without sending.
+Pages Functions have no cron, so `.github/workflows/lead-digest.yml` POSTs `/api/admin/digest` daily at **13:00 UTC** (~8:00 AM America/Detroit in EST). The endpoint emails `NOTIFY_EMAIL` a list of every lead still in status `new` (or sends nothing when the list is empty). Use `?dry_run=1` to build the digest without sending; the HTTP JSON response is count-only plus basic delivery flags (no customer PII or rendered email body). The Actions workflow logs only HTTP status, lead count, and boolean delivery flags.
 
 GitHub repo secrets for the workflow:
 

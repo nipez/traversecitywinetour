@@ -10,7 +10,9 @@ import { notifyOperator } from "../../_shared/notify.js";
 /**
  * POST /api/admin/digest
  * Token-protected daily digest of leads still in status `new`.
- * ?dry_run=1 returns the would-be email as JSON without sending.
+ * ?dry_run=1 builds the digest without sending and returns count-only JSON
+ * (plus basic delivery status flags). Responses never include customer PII
+ * or rendered email text/HTML.
  */
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -43,6 +45,8 @@ export async function onRequestPost(context) {
         ok: true,
         count: 0,
         sent: false,
+        emailed: false,
+        webhooked: false,
         dry_run: dryRun,
         message: "No new leads — nothing to send",
       },
@@ -53,7 +57,6 @@ export async function onRequestPost(context) {
 
   const adminUrl = `${digestSiteOrigin(env, url.origin)}/admin/leads`;
   const email = formatNewLeadDigest(leads, adminUrl);
-  const to = (env.NOTIFY_EMAIL || "").trim() || "nickperez@gmail.com";
 
   if (dryRun) {
     return jsonResponse(
@@ -61,18 +64,9 @@ export async function onRequestPost(context) {
         ok: true,
         dry_run: true,
         count: leads.length,
-        to,
-        subject: email.subject,
-        text: email.text,
-        html: email.html,
-        leads: leads.map((lead) => ({
-          id: lead.id,
-          type: lead.type,
-          name: lead.name,
-          email: lead.email,
-          created_at: lead.created_at,
-        })),
         sent: false,
+        emailed: false,
+        webhooked: false,
       },
       200,
       corsHeaders(request)
@@ -87,8 +81,6 @@ export async function onRequestPost(context) {
       ok: true,
       dry_run: false,
       count: leads.length,
-      to,
-      subject: email.subject,
       sent,
       status: result.status,
       emailed: result.emailed,

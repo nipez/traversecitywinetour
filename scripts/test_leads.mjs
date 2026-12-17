@@ -1279,8 +1279,17 @@ assert.equal(looksInvalidEmail("ok@example.com"), false);
     assert.equal(body.dry_run, true);
     assert.equal(body.count, 1);
     assert.equal(body.sent, false);
-    assert.match(body.subject, /1 new lead/);
-    assert.match(body.text, /dry@example.com/);
+    assert.equal(body.emailed, false);
+    assert.equal(body.webhooked, false);
+    assert.equal(body.subject, undefined);
+    assert.equal(body.text, undefined);
+    assert.equal(body.html, undefined);
+    assert.equal(body.to, undefined);
+    assert.equal(body.leads, undefined);
+    const serialized = JSON.stringify(body);
+    assert.equal(serialized.includes("dry@example.com"), false);
+    assert.equal(serialized.includes("Dry Run"), false);
+    assert.equal(serialized.includes("2026-10-20"), false);
     assert.equal(fetchCalled, false);
   } finally {
     globalThis.fetch = originalFetch;
@@ -1317,7 +1326,134 @@ assert.equal(looksInvalidEmail("ok@example.com"), false);
     const body = await response.json();
     assert.equal(body.count, 0);
     assert.equal(body.sent, false);
+    assert.equal(body.emailed, false);
+    assert.equal(body.webhooked, false);
     assert.equal(fetchCalled, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+// --- digest endpoint: scheduled success sends and returns count-only flags ---
+{
+  const originalFetch = globalThis.fetch;
+  let fetchCalls = 0;
+  let resendBody = null;
+  globalThis.fetch = async (url, init) => {
+    fetchCalls += 1;
+    if (String(url).includes("resend.com")) {
+      resendBody = JSON.parse(init.body);
+      return new Response(JSON.stringify({ id: "re_digest" }), { status: 200 });
+    }
+    return new Response("unexpected", { status: 500 });
+  };
+  try {
+    const db = {
+      prepare() {
+        return {
+          all: async () => ({
+            results: [
+              {
+                id: "lead-send-1",
+                type: "tour",
+                email: "send@example.com",
+                name: "Send Me",
+                created_at: "2026-10-02T12:00:00.000Z",
+                status: "new",
+                payload: JSON.stringify({ preferred_date: "2026-11-01" }),
+              },
+            ],
+          }),
+          bind() {
+            return this;
+          },
+        };
+      },
+    };
+    const response = await digestOnRequestPost({
+      request: new Request("https://traversecitywinetour.com/api/admin/digest", {
+        method: "POST",
+        headers: { Authorization: "Bearer digest-test" },
+      }),
+      env: {
+        DB: db,
+        DIGEST_TOKEN: "digest-test",
+        NOTIFY_EMAIL: "nickperez@gmail.com",
+        RESEND_API_KEY: "re_test",
+        PUBLIC_SITE_URL: "https://traversecitywinetour.com",
+      },
+    });
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.dry_run, false);
+    assert.equal(body.count, 1);
+    assert.equal(body.sent, true);
+    assert.equal(body.emailed, true);
+    assert.equal(body.webhooked, false);
+    assert.equal(body.to, undefined);
+    assert.equal(body.subject, undefined);
+    assert.equal(body.text, undefined);
+    assert.equal(body.html, undefined);
+    const serialized = JSON.stringify(body);
+    assert.equal(serialized.includes("send@example.com"), false);
+    assert.equal(serialized.includes("Send Me"), false);
+    assert.equal(fetchCalls, 1);
+    assert.match(resendBody.subject, /1 new lead/);
+    assert.match(resendBody.text, /send@example.com/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+// --- digest endpoint: provider failure returns 502 without PII in JSON ---
+{
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("provider boom with secrets", { status: 500 });
+  try {
+    const db = {
+      prepare() {
+        return {
+          all: async () => ({
+            results: [
+              {
+                id: "lead-fail-1",
+                type: "tour",
+                email: "fail@example.com",
+                name: "Fail Case",
+                created_at: "2026-10-03T12:00:00.000Z",
+                status: "new",
+                payload: "{}",
+              },
+            ],
+          }),
+          bind() {
+            return this;
+          },
+        };
+      },
+    };
+    const response = await digestOnRequestPost({
+      request: new Request("https://traversecitywinetour.com/api/admin/digest", {
+        method: "POST",
+        headers: { Authorization: "Bearer digest-test" },
+      }),
+      env: {
+        DB: db,
+        DIGEST_TOKEN: "digest-test",
+        RESEND_API_KEY: "re_test",
+      },
+    });
+    assert.equal(response.status, 502);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.count, 1);
+    assert.equal(body.sent, false);
+    assert.equal(body.emailed, false);
+    const serialized = JSON.stringify(body);
+    assert.equal(serialized.includes("fail@example.com"), false);
+    assert.equal(serialized.includes("Fail Case"), false);
+    assert.equal(serialized.includes("provider boom"), false);
   } finally {
     globalThis.fetch = originalFetch;
   }

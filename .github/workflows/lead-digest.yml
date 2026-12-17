@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Dry run — return would-be email JSON without sending"
+        description: "Dry run — return count-only JSON without sending"
         required: true
         default: false
         type: boolean
@@ -22,6 +22,9 @@ jobs:
     name: Send new-lead digest
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout summarizer
+        uses: actions/checkout@v4
+
       - name: Call /api/admin/digest
         env:
           DIGEST_URL: ${{ secrets.DIGEST_URL }}
@@ -40,21 +43,17 @@ jobs:
           url="${base}/api/admin/digest"
           if [ "${DRY_RUN}" = "true" ]; then
             url="${url}?dry_run=1"
-            echo "Dry run: GET-equivalent POST ${url}"
+            echo "Dry run: POST ${url}"
           else
             echo "POST ${url}"
           fi
-          # Do not echo the token. Capture body for the Actions log.
+          # Do not echo the token or response body. Capture status + body, then
+          # summarize through the privacy-safe helper (status / count / flags only).
           response="$(curl -sS -X POST \
             -H "Authorization: Bearer ${DIGEST_TOKEN}" \
             -H "Content-Type: application/json" \
             -w "\n%{http_code}" \
             "${url}")"
-          http_code="$(echo "${response}" | tail -n1)"
-          body="$(echo "${response}" | sed '$d')"
-          echo "HTTP ${http_code}"
-          echo "${body}"
-          if [ "${http_code}" != "200" ]; then
-            echo "Digest endpoint returned ${http_code}"
-            exit 1
-          fi
+          http_code="$(printf '%s' "${response}" | tail -n1)"
+          body="$(printf '%s' "${response}" | sed '$d')"
+          printf '%s' "${body}" | python3 scripts/summarize_digest_response.py "${http_code}"
