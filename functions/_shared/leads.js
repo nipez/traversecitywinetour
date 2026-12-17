@@ -25,11 +25,30 @@ export const DIRECTORY_SPAM_MARKERS = [
   "touristsector.com",
 ];
 
+/** Digit-normalized fake phones used by directory-catalog spam. */
 export const DIRECTORY_SPAM_PHONES = new Set([
   "1000000000",
-  "1-000-000-0000",
-  "1000-000-000",
+  "0000000000",
 ]);
+
+function normalizePhoneDigits(value) {
+  return String(value || "").replace(/\D+/g, "");
+}
+
+export function isDirectorySpamPhone(value) {
+  const digits = normalizePhoneDigits(value);
+  if (!digits) return false;
+  if (DIRECTORY_SPAM_PHONES.has(digits)) return true;
+  // US-style leading country code: 1-000-000-0000 → 10000000000 → 0000000000
+  if (
+    digits.length === 11 &&
+    digits.startsWith("1") &&
+    DIRECTORY_SPAM_PHONES.has(digits.slice(1))
+  ) {
+    return true;
+  }
+  return false;
+}
 
 export function looksLikeDirectorySpam(raw) {
   if (!raw || typeof raw !== "object") return false;
@@ -50,7 +69,6 @@ export function looksLikeDirectorySpam(raw) {
     "message",
     "notes",
     "company",
-    "phone",
     "website",
     "business_name",
     "property_name",
@@ -62,11 +80,7 @@ export function looksLikeDirectorySpam(raw) {
   if (DIRECTORY_SPAM_MARKERS.some((marker) => haystack.includes(marker))) {
     return true;
   }
-  const phoneDigits = haystack.replace(/\D+/g, "");
-  if (phoneDigits.includes("1000000000")) return true;
-  // Also catch bare fake phone fields that normalize to ten zeros after a leading 1.
-  const phoneRaw = String(payload.phone || raw.phone || "").replace(/\D+/g, "");
-  if (phoneRaw === "1000000000" || phoneRaw === "0000000000") return true;
+  if (isDirectorySpamPhone(payload.phone ?? raw.phone)) return true;
   return false;
 }
 

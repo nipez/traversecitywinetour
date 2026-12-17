@@ -39,7 +39,55 @@ assert.match(advertise, />Preferred Lead Partner \(\$300\/month\)</);
 
 const leadsJs = read("js/leads.js");
 assert.match(leadsJs, /Terms/);
-assert.match(leadsJs, /Preferred local tour operators/);
+assert.match(leadsJs, /GUEST_SHARE_TYPES/);
+assert.match(
+  leadsJs,
+  /my request may be shared with vetted or Preferred local tour operators or hospitality partners/
+);
+assert.match(
+  leadsJs,
+  /want occasional email updates \(never shared with third parties\)/
+);
+assert.match(
+  leadsJs,
+  /Traverse City Wine Tour may contact me about this request/
+);
+assert.match(leadsJs, /ensureConsent\(form, true, "newsletter"\)/);
+assert.match(leadsJs, /ensureConsent\(form, false, type\)/);
+assert.match(leadsJs, /isGuestLodgingInquiry/);
+assert.match(leadsJs, /wine_weekend/);
+// Guest form-notes should not restate the full By submitting consent sentence.
+assert.doesNotMatch(leadsJs, /By submitting you agree/);
+
+const bach = read("bachelorette.html");
+assert.match(bach, /Free planning help — no spam/);
+assert.doesNotMatch(bach, /By submitting you agree/);
+
+const wineTours = read("wine-tours.html");
+assert.match(wineTours, /Exact pricing comes with the operator quote/);
+assert.doesNotMatch(wineTours, /By submitting you agree/);
+
+const planDay = read("plan-your-day.html");
+assert.match(planDay, /Exact pricing comes with the operator quote/);
+assert.doesNotMatch(planDay, /By submitting you agree/);
+
+const gift = read("gift-a-wine-tour.html");
+assert.match(gift, /Exact pricing comes with the operator quote/);
+assert.doesNotMatch(
+  gift,
+  /form-note">By submitting you agree/
+);
+
+const lodgingFinder = read("js/lodging-finder.js");
+assert.match(lodgingFinder, /No payment is collected here/);
+assert.doesNotMatch(lodgingFinder, /By submitting you agree/);
+
+const whereToStay = read("where-to-stay.html");
+assert.match(whereToStay, /Listing requests stay with our team/);
+assert.doesNotMatch(
+  whereToStay,
+  /form-note[^>]*>By submitting you agree/
+);
 
 const footerSample = read("index.html");
 assert.match(footerSample, /href="\/terms"/);

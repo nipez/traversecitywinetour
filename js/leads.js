@@ -30,17 +30,58 @@
     form.appendChild(trap);
   }
 
-  function ensureConsent(form, compact) {
+  const GUEST_SHARE_TYPES = new Set([
+    "tour",
+    "bach_kit",
+    "gift_inquiry",
+    "itinerary",
+  ]);
+
+  function isGuestLodgingInquiry(form) {
+    const intent = form.querySelector('[name="intent"]');
+    return !!(intent && String(intent.value || "").trim() === "wine_weekend");
+  }
+
+  function consentLabelHtml(leadType, form) {
+    const links =
+      '<a href="' +
+      termsHref() +
+      '">Terms</a> and <a href="' +
+      privacyHref() +
+      '">Privacy Policy</a>';
+    if (leadType === "newsletter") {
+      return (
+        "I agree to the " +
+        links +
+        " and want occasional email updates (never shared with third parties)."
+      );
+    }
+    if (
+      GUEST_SHARE_TYPES.has(leadType) ||
+      (leadType === "lodging" && isGuestLodgingInquiry(form))
+    ) {
+      return (
+        "I agree to the " +
+        links +
+        ", and that my request may be shared with vetted or Preferred local tour operators or hospitality partners for quotes and availability."
+      );
+    }
+    return (
+      "I agree to the " +
+      links +
+      " and that Traverse City Wine Tour may contact me about this request."
+    );
+  }
+
+  function ensureConsent(form, compact, leadType) {
     if (form.querySelector('[name="consent"]')) return;
     const wrap = document.createElement("label");
     wrap.className = compact ? "lead-consent lead-consent-compact" : "lead-consent";
     wrap.innerHTML =
       '<input type="checkbox" name="consent" value="true" required>' +
-      "<span>I agree to the <a href=\"" +
-      termsHref() +
-      '">Terms</a> and <a href="' +
-      privacyHref() +
-      '">Privacy Policy</a>, and that we may share this request with vetted or Preferred local tour operators or hospitality partners for quotes and availability.</span>';
+      "<span>" +
+      consentLabelHtml(leadType, form) +
+      "</span>";
     const button = form.querySelector('button[type="submit"], .form-submit');
     if (!button) {
       form.appendChild(wrap);
@@ -119,7 +160,7 @@
       email.autocomplete = "email";
     }
     ensureHoneypot(form);
-    ensureConsent(form, true);
+    ensureConsent(form, true, "newsletter");
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -146,7 +187,7 @@
     if (!type) return;
     form.removeAttribute("onsubmit");
     ensureHoneypot(form);
-    ensureConsent(form, false);
+    ensureConsent(form, false, type);
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -316,7 +357,7 @@
             <label for="tour-quote-message">Notes <span style="font-weight:400;color:#7A7068;">(optional)</span></label>
             <textarea id="tour-quote-message" name="message" placeholder="Hotel pickup, occasion, other stops…"></textarea>
           </div>
-          <p class="form-note">By submitting you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>, and that we may share this request with vetted or Preferred local tour operators for quotes and availability. No payment is collected here.</p>
+          <p class="form-note">No payment is collected here — exact pricing comes with the operator quote.</p>
           <button type="submit" class="form-submit">Request a driver quote</button>
         </form>
         <div class="tour-quote-success" id="tourQuoteSuccess">

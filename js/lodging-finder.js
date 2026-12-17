@@ -373,7 +373,7 @@
       "</div>" +
       '<div class="form-group full"><label for="wine-weekend-notes">Anything else?</label>' +
       '<textarea id="wine-weekend-notes" name="notes" placeholder="Occasion, peninsula preference, need a driver…"></textarea></div>' +
-      '<p class="form-note">By submitting you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>, and that we may share this lodging inquiry with vetted hospitality partners for availability. No payment is collected here — book rooms on the property\'s official site.</p>' +
+      '<p class="form-note">No payment is collected here — book rooms on the property\'s official site.</p>' +
       '<button type="submit" class="form-submit">Send wine weekend plan</button>' +
       "</form>" +
       '<div class="tour-quote-success" id="wineWeekendSuccess">' +
