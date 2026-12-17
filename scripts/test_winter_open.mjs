@@ -97,7 +97,7 @@ function statusFor(slug, iso) {
   assertEq(statusFor("ciccone-vineyard", iso), "closed", "Ciccone closed-season Dec");
   assertEq(statusFor("willow-vineyard", iso), "closed", "Willow closed-season Dec");
   const opens = openNames(iso);
-  assert(opens.length === 26, "Dec Sat winery open count 26 (got " + opens.length + ")");
+  assert(opens.length === 27, "Dec Sat winery open count 27 (got " + opens.length + ")");
   assert(opens.includes("Chateau Grand Traverse"), "CGT in Dec list");
 }
 
@@ -147,7 +147,7 @@ function statusFor(slug, iso) {
   assert(page.includes("winter-open-counts:start"), "counts markers");
   assert(page.includes("winter-open-table") || page.includes("comparison-table"), "month counts table");
   assert(page.includes("wo-month-cards"), "mobile month snapshot cards");
-  assert(/Wineries open[^<]*<\/dt><dd>26<\/dd>/.test(page) || /data-label="Wineries open">26</.test(page), "Dec winery open count baked in");
+  assert(/Wineries open[^<]*<\/dt><dd>27<\/dd>/.test(page) || /data-label="Wineries open">27</.test(page), "Dec winery open count baked in");
   assert(!page.includes("min-width:640px"), "no fixed 640px table min-width");
   assert(page.includes("Sun 12pm"), "Mawby Sunday starts at noon");
   assert(!page.includes("Sun 10am"), "no Mawby Sunday 10am");

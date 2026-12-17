@@ -29,7 +29,7 @@
     { id: "45n", slug: "forty-five-north", n: "45 North Vineyard", p: "leelanau", lat: 45.0006, lng: -85.68311, hrs: "11am–6pm", close: 18, open: 11 },
     { id: "lm", slug: "l-mawby", n: "L. Mawby", p: "leelanau", lat: 44.91379, lng: -85.65228, hrs: "12–5pm", close: 17, open: 12 },
     { id: "cic", slug: "ciccone-vineyard", n: "Ciccone Vineyard", p: "leelanau", lat: 44.906833419582, lng: -85.64860498661, hrs: "12–5pm", close: 17, open: 12 },
-    { id: "gp", slug: "gills-pier", n: "Gill's Pier Winery", p: "leelanau", lat: 45.118, lng: -85.62, hrs: "12–5pm", close: 17, open: 12 },
+    { id: "db", slug: "dune-bird-winery", n: "Dune Bird Winery", p: "leelanau", lat: 45.059624, lng: -85.6954617, hrs: "Fri–Sun 12–7pm", close: 19, open: 12 },
     { id: "lc", slug: "leelanau-cellars", n: "Leelanau Cellars", p: "leelanau", lat: 45.05523, lng: -85.58838, hrs: "10am–6pm", close: 18, open: 10 },
     { id: "bl", slug: "bel-lago", n: "Bel Lago Vineyard", p: "leelanau", lat: 44.883908, lng: -85.725219, hrs: "12–5pm", close: 17, open: 12 },
     { id: "sl", slug: "shady-lane-cellars", n: "Shady Lane Cellars", p: "leelanau", lat: 44.89181, lng: -85.66247, hrs: "11am–6pm", close: 18, open: 11 },

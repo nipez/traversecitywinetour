@@ -38,6 +38,7 @@ WINERY_SHORT_IDS = {
     "l-mawby": "lm",
     "ciccone-vineyard": "cic",
     "gills-pier": "gp",
+    "dune-bird-winery": "db",
     "leelanau-cellars": "lc",
     "bel-lago": "bl",
     "shady-lane-cellars": "sl",
@@ -50,6 +51,10 @@ WINERY_SHORT_IDS = {
 
 # Style guides — not venues; never pin.
 WINERY_EXCLUDE = {"riesling", "sparkling"}
+
+def is_active(venue: dict) -> bool:
+    return (venue.get("listingStatus") or "active").lower() == "active"
+
 
 
 def load_json(name: str):
@@ -202,7 +207,7 @@ def build_venues() -> tuple[list[dict], list[str]]:
 
     for w in wineries:
         slug = w["slug"]
-        if slug in WINERY_EXCLUDE:
+        if slug in WINERY_EXCLUDE or not is_active(w):
             continue
         geo = page_geo("winery", slug)
         if not geo:
@@ -235,6 +240,8 @@ def build_venues() -> tuple[list[dict], list[str]]:
         )
 
     for c in cideries:
+        if not is_active(c):
+            continue
         slug = c["slug"]
         geo = page_geo("cidery", slug)
         if not geo:
@@ -263,6 +270,8 @@ def build_venues() -> tuple[list[dict], list[str]]:
         )
 
     for b in breweries:
+        if not is_active(b):
+            continue
         slug = b["slug"]
         geo = page_geo("brewery", slug)
         if not geo:

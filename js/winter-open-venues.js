@@ -74,13 +74,6 @@
     "area": "Leelanau"
   },
   {
-    "slug": "brewery-ferment",
-    "name": "Brewery Ferment",
-    "kind": "brewery",
-    "path": "/breweries/brewery-ferment",
-    "area": "In-town"
-  },
-  {
     "slug": "brewery-terra-firma",
     "name": "Brewery Terra Firma",
     "kind": "brewery",
@@ -130,6 +123,13 @@
     "area": "Leelanau"
   },
   {
+    "slug": "dune-bird-winery",
+    "name": "Dune Bird Winery",
+    "kind": "winery",
+    "path": "/wineries/dune-bird-winery",
+    "area": "Leelanau"
+  },
+  {
     "slug": "earthen-ales",
     "name": "Earthen Ales",
     "kind": "brewery",
@@ -141,13 +141,6 @@
     "name": "Forty-Five North Vineyard & Winery",
     "kind": "winery",
     "path": "/wineries/forty-five-north",
-    "area": "Leelanau"
-  },
-  {
-    "slug": "gills-pier",
-    "name": "Gill's Pier Vineyard & Winery",
-    "kind": "winery",
-    "path": "/wineries/gills-pier",
     "area": "Leelanau"
   },
   {
@@ -226,13 +219,6 @@
     "kind": "cidery",
     "path": "/cideries/left-foot-charley-cider",
     "area": "In-town"
-  },
-  {
-    "slug": "longview-winery",
-    "name": "Longview Winery",
-    "kind": "winery",
-    "path": "/wineries/longview-winery",
-    "area": "Leelanau"
   },
   {
     "slug": "mari-vineyards",

@@ -273,7 +273,7 @@
     "address": "1402 N Cedar St, Traverse City, MI 49686",
     "phone": "(231) 735-6091",
     "website": "https://www.breweryferment.com",
-    "hours": "",
+    "hours": "Closed for the season",
     "description": "A beloved neighborhood craft brewery combining an excellent taproom with a curated bottle shop. Brewery Ferment focuses on Belgian-influenced and farmhouse-style ales alongside classic American craft styles — a thoughtful, community-centered experience for serious beer lovers.",
     "known_for": [
       "Belgian-Style Ales",
@@ -290,12 +290,13 @@
     ],
     "lat": 44.7686056,
     "lng": -85.6365831,
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-12-08",
+    "hoursStatus": "closed-season",
+    "hoursCheckedAt": "2026-12-17",
     "hoursSource": null,
-    "hoursNote": "Official domain did not resolve; hours unverified.",
+    "hoursNote": "Archived/closed venue — not an active stop.",
     "hoursSchedules": [],
-    "holidayClosures": []
+    "holidayClosures": [],
+    "listingStatus": "archived"
   },
   {
     "name": "Brewery Terra Firma",

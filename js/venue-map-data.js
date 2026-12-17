@@ -275,9 +275,9 @@
     "name": "Aurora Cellars",
     "type": "Boutique Winery & Tasting Room",
     "peninsula": "leelanau",
-    "lat": 45.015071,
+    "lat": 45.0150714,
     "lng": -85.697599,
-    "address": "5062 N. West Bay Shore Dr, Lake Leelanau, MI 49653",
+    "address": "7788 E Horn Rd, Lake Leelanau, MI 49653",
     "phone": "(231) 271-2838",
     "hours": "Mon, Thu, Fri 12–5pm · Sat–Sun 12–6pm",
     "hoursStatus": "verified",
@@ -369,10 +369,10 @@
     "name": "Boathouse Vineyards",
     "type": "Waterfront Vineyard & Winery",
     "peninsula": "leelanau",
-    "lat": 44.981167,
-    "lng": -85.713461,
-    "address": "3808 S. Lake Leelanau Dr, Lake Leelanau, MI 49653",
-    "phone": "(231) 271-6222",
+    "lat": 44.9814605,
+    "lng": -85.7134689,
+    "address": "115 S St Mary's St, Lake Leelanau, MI 49653",
+    "phone": "(231) 256-7115",
     "hours": "Sun–Thu 12–5pm · Fri–Sat 12–6pm",
     "hoursStatus": "verified",
     "hoursCheckedAt": "2026-12-08",
@@ -480,6 +480,30 @@
     "link": "/wineries/ciccone-vineyard"
   },
   {
+    "id": "db",
+    "slug": "dune-bird-winery",
+    "kind": "winery",
+    "name": "Dune Bird Winery",
+    "type": "Winery & Tasting Room",
+    "peninsula": "leelanau",
+    "lat": 45.059624,
+    "lng": -85.6954617,
+    "address": "5620 N Manitou Trail, Northport, MI 49670",
+    "phone": "(231) 613-4100",
+    "hours": "Thu–Fri 12–5pm · Sat 12–6pm · Sun–Mon 12–5pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-17",
+    "wines": [
+      "Locally Crafted Wines",
+      "Tasting Room",
+      "Espresso",
+      "Live Music",
+      "Northport / M-22"
+    ],
+    "featured": false,
+    "link": "/wineries/dune-bird-winery"
+  },
+  {
     "id": "45n",
     "slug": "forty-five-north",
     "kind": "winery",
@@ -502,30 +526,6 @@
     ],
     "featured": false,
     "link": "/wineries/forty-five-north"
-  },
-  {
-    "id": "gp",
-    "slug": "gills-pier",
-    "kind": "winery",
-    "name": "Gill's Pier Vineyard & Winery",
-    "type": "Vineyard & Winery",
-    "peninsula": "leelanau",
-    "lat": 45.118,
-    "lng": -85.62,
-    "address": "5620 N Manitou Trail, Northport, MI 49670",
-    "phone": "(231) 256-7003",
-    "hours": "",
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-12-08",
-    "wines": [
-      "Riesling",
-      "Pinot Noir",
-      "Pinot Gris",
-      "Estate Wines",
-      "Small-Lot Production"
-    ],
-    "featured": false,
-    "link": "/wineries/gills-pier"
   },
   {
     "id": "gh",
@@ -644,29 +644,6 @@
     ],
     "featured": false,
     "link": "/wineries/leelanau-cellars"
-  },
-  {
-    "id": "longview-winery",
-    "slug": "longview-winery",
-    "kind": "winery",
-    "name": "Longview Winery",
-    "type": "Boutique Estate Winery",
-    "peninsula": "leelanau",
-    "lat": 44.853140002728,
-    "lng": -85.793120739638,
-    "address": "8697 Good Harbor Trail, Cedar, MI 49621",
-    "phone": "(231) 228-2880",
-    "hours": "",
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-12-08",
-    "wines": [
-      "Riesling",
-      "Pinot Grigio",
-      "Cab Franc",
-      "Rosé"
-    ],
-    "featured": false,
-    "link": "/wineries/longview-winery"
   },
   {
     "id": "rv",
@@ -990,29 +967,6 @@
     ],
     "featured": false,
     "link": "/breweries/hop-lot-brewing"
-  },
-  {
-    "id": "brewery-ferment",
-    "slug": "brewery-ferment",
-    "kind": "brewery",
-    "name": "Brewery Ferment",
-    "type": "Brewery",
-    "peninsula": "in-town",
-    "lat": 44.7686056,
-    "lng": -85.6365831,
-    "address": "1402 N Cedar St, Traverse City, MI 49686",
-    "phone": "(231) 735-6091",
-    "hours": "",
-    "hoursStatus": "call-ahead",
-    "hoursCheckedAt": "2026-12-08",
-    "wines": [
-      "Belgian-Style Ales",
-      "Farmhouse Saisons",
-      "Bottle Shop",
-      "Neighborhood Feel"
-    ],
-    "featured": false,
-    "link": "/breweries/brewery-ferment"
   },
   {
     "id": "brewery-terra-firma",

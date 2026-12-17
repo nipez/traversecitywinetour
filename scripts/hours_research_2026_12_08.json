@@ -496,10 +496,10 @@
       "holidayClosures": []
     },
     "gills-pier": {
-      "hoursStatus": "call-ahead",
-      "hoursSource": null,
+      "hoursStatus": "closed-season",
       "hours": "",
-      "hoursNote": "Official gillspier.com domain is for sale; winter hours could not be verified.",
+      "hoursSource": null,
+      "hoursNote": "Archived/closed — replaced by Dune Bird Winery at same address.",
       "hoursSchedules": [],
       "holidayClosures": []
     },
@@ -880,10 +880,10 @@
       "holidayClosures": []
     },
     "longview-winery": {
-      "hoursStatus": "call-ahead",
-      "hoursSource": null,
+      "hoursStatus": "closed-season",
       "hours": "",
-      "hoursNote": "Official domain does not resolve; winter hours not confirmed.",
+      "hoursSource": null,
+      "hoursNote": "Archived/closed — Cedar tasting room no longer operating.",
       "hoursSchedules": [],
       "holidayClosures": []
     },
@@ -945,6 +945,29 @@
           "name": "Labor Day"
         }
       ]
+    },
+    "dune-bird-winery": {
+      "hoursStatus": "verified",
+      "hours": "Fri–Sun 12–7pm",
+      "hoursSource": "https://dunebirdwinery.com/visit",
+      "hoursNote": "Winter: Fri–Sun 12–7pm; Mon–Thu closed. Holiday hours vary.",
+      "hoursSchedules": [
+        {
+          "id": "winter",
+          "label": "Winter",
+          "validFrom": "11-01",
+          "validThrough": "04-30",
+          "hours": "Fri–Sun 12–7pm"
+        },
+        {
+          "id": "default",
+          "label": "Current",
+          "validFrom": "01-01",
+          "validThrough": "12-31",
+          "hours": "Fri–Sun 12–7pm"
+        }
+      ],
+      "holidayClosures": []
     }
   },
   "cideries": {
@@ -1261,10 +1284,10 @@
       "holidayClosures": []
     },
     "brewery-ferment": {
-      "hoursStatus": "call-ahead",
-      "hoursSource": null,
+      "hoursStatus": "closed-season",
       "hours": "",
-      "hoursNote": "Official domain did not resolve; hours unverified.",
+      "hoursSource": null,
+      "hoursNote": "Archived/closed — Brewery Ferment listing preserved as historical.",
       "hoursSchedules": [],
       "holidayClosures": []
     },

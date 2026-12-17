@@ -44,9 +44,9 @@
   </url>
   <url>
     <loc>https://traversecitywinetour.com/breweries/brewery-ferment</loc>
-    <lastmod>2026-11-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://traversecitywinetour.com/breweries/brewery-terra-firma</loc>
@@ -715,10 +715,16 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://traversecitywinetour.com/wineries/gills-pier</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://traversecitywinetour.com/wineries/dune-bird-winery</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://traversecitywinetour.com/wineries/gills-pier</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://traversecitywinetour.com/wineries/good-harbor-vineyards</loc>
@@ -764,9 +770,9 @@
   </url>
   <url>
     <loc>https://traversecitywinetour.com/wineries/longview-winery</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://traversecitywinetour.com/wineries/mari-vineyards</loc>

@@ -1,16 +1,23 @@
 /**
- * Fail if a real venue page in sitemap.xml has no /winery-map pin.
- * Style guides (/wineries/riesling, /wineries/sparkling) are excluded.
+ * Fail if an active venue (data-*.json listingStatus !== archived) has no
+ * /winery-map pin. Historical/archived pages may remain in sitemap.xml without
+ * a pin. Style guides (/wineries/riesling, /wineries/sparkling) are excluded.
  *
  * Usage: node scripts/test_venue_map.mjs
  */
 import { readFileSync, existsSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
+import { createRequire } from "module";
 import vm from "vm";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const require = createRequire(import.meta.url);
 const STYLE_GUIDES = new Set(["riesling", "sparkling"]);
+
+function isActive(v) {
+  return String(v.listingStatus || "active").toLowerCase() === "active";
+}
 
 function loadMapVenues() {
   const code = readFileSync(join(root, "js/venue-map-data.js"), "utf8");
@@ -25,25 +32,25 @@ function loadMapVenues() {
   return venues;
 }
 
-function sitemapVenuePaths() {
-  const xml = readFileSync(join(root, "sitemap.xml"), "utf8");
-  const paths = new Set();
-  const re =
-    /https:\/\/traversecitywinetour\.com\/(wineries|cideries|breweries)\/([a-z0-9-]+)/g;
-  let m;
-  const kindMap = {
-    wineries: "winery",
-    cideries: "cidery",
-    breweries: "brewery",
-  };
-  while ((m = re.exec(xml))) {
-    const kind = kindMap[m[1]];
-    const slug = m[2];
-    if (!kind) continue;
-    if (kind === "winery" && STYLE_GUIDES.has(slug)) continue;
-    paths.add(`${kind}:${slug}`);
+function activeVenueKeys() {
+  const keys = new Set();
+  const wineries = require(join(root, "data-wineries.json")).wineries;
+  const cideries = require(join(root, "data-cideries.json"));
+  const breweries = require(join(root, "data-breweries.json"));
+  for (const v of wineries) {
+    if (!isActive(v)) continue;
+    if (STYLE_GUIDES.has(v.slug)) continue;
+    keys.add(`winery:${v.slug}`);
   }
-  return paths;
+  for (const v of cideries) {
+    if (!isActive(v)) continue;
+    keys.add(`cidery:${v.slug}`);
+  }
+  for (const v of breweries) {
+    if (!isActive(v)) continue;
+    keys.add(`brewery:${v.slug}`);
+  }
+  return keys;
 }
 
 function assertPageExists(kind, slug) {
@@ -51,7 +58,7 @@ function assertPageExists(kind, slug) {
     kind === "winery" ? "wineries" : kind === "cidery" ? "cideries" : "breweries";
   const path = join(root, folder, `${slug}.html`);
   if (!existsSync(path)) {
-    throw new Error(`sitemap lists /${folder}/${slug} but page file is missing`);
+    throw new Error(`active ${kind} ${slug} is missing page file ${folder}/${slug}.html`);
   }
 }
 
@@ -61,8 +68,6 @@ function assertCoords(v) {
   if (typeof lat !== "number" || typeof lng !== "number" || Number.isNaN(lat) || Number.isNaN(lng)) {
     throw new Error(`${v.slug}: missing lat/lng`);
   }
-  // Broad Traverse City wine-country envelope (Bellaire → Lake Ann → Northport).
-  // Pin-on-land checks are visual (Leaflet basemap); this only catches nonsense coords.
   if (lat < 44.55 || lat > 45.25 || lng < -86.05 || lng > -85.05) {
     throw new Error(
       `${v.slug}: coordinates (${lat}, ${lng}) outside expected Traverse City region`
@@ -71,10 +76,8 @@ function assertCoords(v) {
 }
 
 const venues = loadMapVenues();
-const byKey = new Map(
-  venues.map((v) => [`${v.kind}:${v.slug}`, v])
-);
-const required = sitemapVenuePaths();
+const byKey = new Map(venues.map((v) => [`${v.kind}:${v.slug}`, v]));
+const required = activeVenueKeys();
 
 const missing = [];
 for (const key of required) {
@@ -105,11 +108,11 @@ venues.forEach((v) => {
 let failed = false;
 if (missing.length) {
   failed = true;
-  console.error("Map missing sitemap venues:\n  " + missing.join("\n  "));
+  console.error("Map missing active venues:\n  " + missing.join("\n  "));
 }
 if (extras.length) {
   failed = true;
-  console.error("Map has venues not in sitemap:\n  " + extras.join("\n  "));
+  console.error("Map has venues not in active data:\n  " + extras.join("\n  "));
 }
 if (coordErrors.length) {
   failed = true;
@@ -117,8 +120,8 @@ if (coordErrors.length) {
 }
 
 console.log(
-  `venue-map check: ${counts.winery} wineries, ${counts.cidery} cideries, ${counts.brewery} breweries (${venues.length} total)`
+  `venue-map check: ${counts.winery} wineries, ${counts.cidery} cideries, ${counts.brewery} breweries (${venues.length} total active pins)`
 );
 
 if (failed) process.exit(1);
-console.log("OK — every sitemap venue page has a map pin");
+console.log("OK — every active venue has a map pin");
