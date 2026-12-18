@@ -95,6 +95,40 @@
   .badge.confirm-sent { background: #e4f2e7; color: #1d5a2a; }
   .badge.confirm-failed { background: #f1e8e8; color: #7a3a3a; }
   .badge.confirm-skipped { background: #ececec; color: #666; }
+  .badge.delivery-sent { background: #e4f2e7; color: #1d5a2a; }
+  .badge.delivery-failed { background: #f1e8e8; color: #7a3a3a; }
+  .badge.delivery-skipped { background: #ececec; color: #666; }
+  .badge.tier-pilot { background: #efe7dc; color: var(--text); }
+  .badge.tier-preferred { background: #e7eef7; color: #1f4d7a; }
+  .badge.tier-exclusive { background: #f5edd8; color: var(--warn); }
+  .badge.active-on { background: #e4f2e7; color: #1d5a2a; }
+  .badge.active-off { background: #ececec; color: #666; }
+
+  .view-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .view-tab {
+    appearance: none; background: #fff; color: var(--burgundy); border: 1px solid var(--line);
+    border-radius: 4px; padding: 8px 14px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+  }
+  .view-tab.active { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
+  .view-panel { display: none; }
+  .view-panel.show { display: block; }
+
+  .delivery-line {
+    display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px;
+    font-size: 0.72rem; color: var(--muted);
+  }
+  .delivery-list { display: grid; gap: 8px; margin: 0 0 16px; }
+  .delivery-item {
+    border-top: 1px solid #f0ebe4; padding-top: 8px; font-size: 0.84rem;
+  }
+  .types-checks { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 4px; }
+  .types-checks label {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem;
+    font-weight: 500; color: var(--text); letter-spacing: 0; margin: 0; cursor: pointer;
+  }
+  .types-checks input { width: auto; margin: 0; }
+  .partner-metrics { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .toggle-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   .detail-empty { color: var(--muted); padding: 28px 8px; text-align: center; }
   .detail-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 14px; }
@@ -135,6 +169,12 @@
   </section>
 
   <section id="app">
+    <div class="view-tabs" role="tablist" aria-label="Admin views">
+      <button type="button" class="view-tab active" id="tabLeads" role="tab" aria-selected="true">Leads</button>
+      <button type="button" class="view-tab" id="tabPartners" role="tab" aria-selected="false">Partners</button>
+    </div>
+
+    <div id="leadsView" class="view-panel show" role="tabpanel">
     <div class="counts">
       <div class="card count-block">
         <h2>By status <span id="totalLabel" class="muted"></span></h2>
@@ -155,10 +195,12 @@
             <option value="newsletter">Newsletter</option>
             <option value="lodging">Lodging</option>
             <option value="bach_kit">Bach kit</option>
+            <option value="bach_quote">Bach quote</option>
             <option value="advertise">Advertise</option>
             <option value="contact">Contact</option>
             <option value="tour">Tour</option>
             <option value="itinerary">Itinerary</option>
+            <option value="wedding_corporate">Wedding / corporate</option>
             <option value="event_submission">Event submission</option>
             <option value="gift_inquiry">Gift inquiry</option>
             <option value="operator_listing">Operator listing</option>
@@ -207,6 +249,7 @@
               <th>Status</th>
               <th>Confirm</th>
               <th>Email / name</th>
+              <th>Partner delivery</th>
               <th>Preview</th>
             </tr>
           </thead>
@@ -231,6 +274,10 @@
           </div>
           <dl class="meta-grid" id="detailMeta"></dl>
           <div class="fields" id="detailFields"></div>
+          <div>
+            <h2 style="margin:0 0 8px;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);font-weight:600;">Partner deliveries</h2>
+            <div id="detailDeliveries" class="delivery-list"></div>
+          </div>
           <form id="editForm" class="edit-grid">
             <div>
               <label for="editStatus">Pipeline status</label>
@@ -257,6 +304,103 @@
         </div>
       </aside>
     </div>
+    </div>
+
+    <div id="partnersView" class="view-panel" role="tabpanel" hidden>
+      <div class="card" style="margin-bottom:14px;">
+        <form id="partnerMonthForm" class="row">
+          <div>
+            <label for="partnerMonth">Delivery month</label>
+            <input id="partnerMonth" name="month" type="month" required>
+          </div>
+          <div class="actions">
+            <button type="submit">Refresh metrics</button>
+            <button type="button" class="secondary" id="newPartnerBtn">Add partner</button>
+          </div>
+        </form>
+        <p class="status" id="partnerListStatus"></p>
+      </div>
+
+      <div class="layout">
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Partner</th>
+                <th>Tier</th>
+                <th>Lead types</th>
+                <th>Status</th>
+                <th>Sent</th>
+                <th>Failed</th>
+                <th>Skipped</th>
+              </tr>
+            </thead>
+            <tbody id="partnerRows"></tbody>
+          </table>
+        </div>
+
+        <aside class="card detail-card" id="partnerDetail">
+          <div class="detail-empty" id="partnerFormEmpty">Select a partner to edit, or add a new Preferred / pilot partner. New partners start paused.</div>
+          <div id="partnerFormBody" hidden>
+            <div class="detail-head">
+              <div>
+                <h2 id="partnerFormTitle">Add partner</h2>
+                <div class="muted mono" id="partnerFormSlugHint"></div>
+              </div>
+            </div>
+            <form id="partnerForm" class="edit-grid">
+              <input type="hidden" id="partnerId" name="id" value="">
+              <div>
+                <label for="partnerName">Name</label>
+                <input id="partnerName" name="name" type="text" maxlength="120" required placeholder="e.g. Taste TC">
+              </div>
+              <div id="partnerSlugField">
+                <label for="partnerSlug">Slug</label>
+                <input id="partnerSlug" name="slug" type="text" maxlength="80" placeholder="auto from name" autocomplete="off">
+              </div>
+              <div>
+                <label for="partnerEmail">Email</label>
+                <input id="partnerEmail" name="email" type="email" maxlength="254" required placeholder="ops@partner.example">
+              </div>
+              <div>
+                <label for="partnerTier">Tier</label>
+                <select id="partnerTier" name="tier">
+                  <option value="pilot">Pilot</option>
+                  <option value="preferred">Preferred</option>
+                  <option value="exclusive">Exclusive</option>
+                </select>
+              </div>
+              <div>
+                <label>Subscribed lead types</label>
+                <div class="types-checks" id="partnerLeadTypes">
+                  <label><input type="checkbox" name="lead_type" value="tour" checked> Tour</label>
+                  <label><input type="checkbox" name="lead_type" value="bach_quote" checked> Bach quote</label>
+                  <label><input type="checkbox" name="lead_type" value="wedding_corporate" checked> Wedding / corporate</label>
+                  <label><input type="checkbox" name="lead_type" value="itinerary" checked> Itinerary</label>
+                </div>
+              </div>
+              <div>
+                <label for="partnerActive">Routing status</label>
+                <div class="toggle-row">
+                  <select id="partnerActive" name="active">
+                    <option value="0" selected>Paused</option>
+                    <option value="1">Active</option>
+                  </select>
+                  <span class="muted" style="font-size:0.78rem;">Paused partners never receive auto-forwarded leads.</span>
+                </div>
+              </div>
+              <div class="row">
+                <div class="actions">
+                  <button type="submit" id="savePartner">Save partner</button>
+                  <button type="button" class="ghost" id="cancelPartnerEdit">Cancel</button>
+                </div>
+              </div>
+              <p class="status" id="partnerFormStatus"></p>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
   </section>
 </main>
 <script>
@@ -266,13 +410,21 @@ const TYPE_LABELS = {
   newsletter: "Newsletter",
   lodging: "Lodging",
   bach_kit: "Bach kit",
+  bach_quote: "Bach quote",
   advertise: "Advertise",
   contact: "Contact",
   tour: "Tour",
   itinerary: "Itinerary",
+  wedding_corporate: "Wedding / corporate",
   event_submission: "Event submission",
   gift_inquiry: "Gift inquiry",
   operator_listing: "Operator listing",
+};
+const ROUTABLE_TYPE_LABELS = {
+  tour: "Tour",
+  bach_quote: "Bach quote",
+  wedding_corporate: "Wedding / corporate",
+  itinerary: "Itinerary",
 };
 const STATUS_LABELS = {
   new: "New",
@@ -281,6 +433,16 @@ const STATUS_LABELS = {
   won: "Won",
   lost: "Lost",
   spam: "Spam",
+};
+const TIER_LABELS = {
+  pilot: "Pilot",
+  preferred: "Preferred",
+  exclusive: "Exclusive",
+};
+const DELIVERY_LABELS = {
+  sent: "Sent",
+  failed: "Failed",
+  skipped: "Skipped",
 };
 const FIELD_LABELS = {
   topic: "Topic",
@@ -345,6 +507,12 @@ const state = {
   selectedId: null,
   selected: null,
   counts: { total: 0, byType: {}, byStatus: {} },
+  view: "leads",
+  partners: [],
+  partnerYear: null,
+  partnerMonth: null,
+  editingPartnerId: null,
+  partnerFormMode: "create",
 };
 
 function token() {
@@ -507,14 +675,36 @@ function renderRows() {
         : "<span class='muted'>—</span>") + "</td>" +
       "<td>" + escapeHtml(lead.email || "") +
         "<div class='muted'>" + escapeHtml(lead.name || "") + "</div></td>" +
+      "<td>" + renderDeliveryCompact(lead.deliveries || []) + "</td>" +
       "<td class='snippet'>" + escapeHtml(previewText(lead)) + "</td>" +
       "</tr>"
     );
-  }).join("") || "<tr><td colspan='6' class='muted'>No leads match these filters.</td></tr>";
+  }).join("") || "<tr><td colspan='7' class='muted'>No leads match these filters.</td></tr>";
 
   rows.querySelectorAll("tr[data-id]").forEach((tr) => {
     tr.addEventListener("click", () => selectLead(tr.getAttribute("data-id"), true));
   });
+}
+
+function renderDeliveryCompact(deliveries) {
+  if (!deliveries || !deliveries.length) {
+    return "<span class='muted'>—</span>";
+  }
+  return deliveries.slice(0, 3).map((d) => {
+    const name = d.partner_name || d.partner_slug || "Partner";
+    const status = d.status || "";
+    const mode = d.routing_mode || "";
+    return (
+      "<div class='delivery-line'>" +
+      "<span>" + escapeHtml(name) + "</span>" +
+      "<span class='badge delivery-" + escapeAttr(status) + "'>" +
+        escapeHtml(DELIVERY_LABELS[status] || status) + "</span>" +
+      (mode ? "<span class='muted'>" + escapeHtml(mode) + "</span>" : "") +
+      "</div>"
+    );
+  }).join("") + (deliveries.length > 3
+    ? "<div class='muted'>+" + (deliveries.length - 3) + " more</div>"
+    : "");
 }
 
 function renderPager() {
@@ -598,6 +788,29 @@ function renderDetail(lead) {
         "</div><div class='value'>" + formatFieldValue(f.key, f.value) + "</div></div>"
       ).join("")
     : "<div class='muted'>No extra captured fields.</div>";
+
+  const deliveries = lead.deliveries || [];
+  document.getElementById("detailDeliveries").innerHTML = deliveries.length
+    ? deliveries.map((d) => {
+        const status = d.status || "";
+        return (
+          "<div class='delivery-item'>" +
+          "<div><strong>" + escapeHtml(d.partner_name || d.partner_slug || "Partner") + "</strong> " +
+          "<span class='badge delivery-" + escapeAttr(status) + "'>" +
+            escapeHtml(DELIVERY_LABELS[status] || status) + "</span> " +
+          (d.partner_tier
+            ? "<span class='badge tier-" + escapeAttr(d.partner_tier) + "'>" +
+              escapeHtml(TIER_LABELS[d.partner_tier] || d.partner_tier) + "</span> "
+            : "") +
+          "<span class='muted'>" + escapeHtml(d.routing_mode || "") + "</span></div>" +
+          "<div class='muted mono'>" + escapeHtml(formatWhen(d.created_at, true)) + "</div>" +
+          (status === "failed" && d.error
+            ? "<div class='muted'>" + escapeHtml(d.error) + "</div>"
+            : "") +
+          "</div>"
+        );
+      }).join("")
+    : "<div class='muted'>No partner deliveries for this lead.</div>";
 
   document.getElementById("editStatus").value = status;
   document.getElementById("editNotes").value = lead.notes || "";
@@ -789,8 +1002,290 @@ document.getElementById("signOut").addEventListener("click", () => {
   showGate("");
 });
 
+function setView(view) {
+  state.view = view;
+  const leadsTab = document.getElementById("tabLeads");
+  const partnersTab = document.getElementById("tabPartners");
+  const leadsView = document.getElementById("leadsView");
+  const partnersView = document.getElementById("partnersView");
+  const isLeads = view === "leads";
+  leadsTab.classList.toggle("active", isLeads);
+  partnersTab.classList.toggle("active", !isLeads);
+  leadsTab.setAttribute("aria-selected", isLeads ? "true" : "false");
+  partnersTab.setAttribute("aria-selected", isLeads ? "false" : "true");
+  leadsView.classList.toggle("show", isLeads);
+  partnersView.classList.toggle("show", !isLeads);
+  leadsView.hidden = !isLeads;
+  partnersView.hidden = isLeads;
+}
+
+function currentMonthValue() {
+  const now = new Date();
+  return now.getUTCFullYear() + "-" + String(now.getUTCMonth() + 1).padStart(2, "0");
+}
+
+function parseMonthInput(value) {
+  const match = /^(\d{4})-(\d{2})$/.exec(String(value || ""));
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  if (!year || month < 1 || month > 12) return null;
+  return { year, month };
+}
+
+function ensurePartnerMonthDefault() {
+  const input = document.getElementById("partnerMonth");
+  if (!input.value) input.value = currentMonthValue();
+}
+
+async function loadPartners() {
+  ensurePartnerMonthDefault();
+  const parsed = parseMonthInput(document.getElementById("partnerMonth").value);
+  if (!parsed) throw new Error("Choose a valid delivery month");
+  state.partnerYear = parsed.year;
+  state.partnerMonth = parsed.month;
+  const params = new URLSearchParams({
+    year: String(parsed.year),
+    month: String(parsed.month),
+  });
+  const body = await api("/api/admin/partners?" + params.toString(), {
+    headers: authHeaders(),
+  });
+  state.partners = body.partners || [];
+  const label = parsed.year + "-" + String(parsed.month).padStart(2, "0");
+  document.getElementById("partnerListStatus").textContent =
+    state.partners.length + " partner" + (state.partners.length === 1 ? "" : "s") +
+    " · metrics for " + label;
+  document.getElementById("partnerListStatus").setAttribute("data-kind", "ok");
+  renderPartnerRows();
+}
+
+function renderPartnerRows() {
+  const tbody = document.getElementById("partnerRows");
+  tbody.innerHTML = state.partners.map((partner) => {
+    const active = Number(partner.active) === 1;
+    const tier = partner.tier || "pilot";
+    const types = String(partner.lead_types || "")
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean)
+      .map((t) => ROUTABLE_TYPE_LABELS[t] || t)
+      .join(", ");
+    return (
+      "<tr data-id=\"" + escapeAttr(partner.partner_id || partner.id) + "\"" +
+      ((partner.partner_id || partner.id) === state.editingPartnerId ? " class=\"active\"" : "") + ">" +
+      "<td>" + escapeHtml(partner.name || "") +
+        "<div class='muted mono'>" + escapeHtml(partner.slug || "") + "</div>" +
+        "<div class='muted'>" + escapeHtml(partner.email || "") + "</div></td>" +
+      "<td><span class='badge tier-" + escapeAttr(tier) + "'>" +
+        escapeHtml(TIER_LABELS[tier] || tier) + "</span></td>" +
+      "<td>" + escapeHtml(types || "—") + "</td>" +
+      "<td><button type='button' class='ghost partner-toggle' data-id=\"" +
+        escapeAttr(partner.partner_id || partner.id) + "\" data-active=\"" +
+        (active ? "1" : "0") + "\">" +
+        "<span class='badge " + (active ? "active-on" : "active-off") + "'>" +
+        (active ? "Active" : "Paused") + "</span></button></td>" +
+      "<td class='partner-metrics mono'>" + escapeHtml(String(partner.sent || 0)) + "</td>" +
+      "<td class='partner-metrics mono'>" + escapeHtml(String(partner.failed || 0)) + "</td>" +
+      "<td class='partner-metrics mono'>" + escapeHtml(String(partner.skipped || 0)) + "</td>" +
+      "</tr>"
+    );
+  }).join("") || "<tr><td colspan='7' class='muted'>No partners yet. Add a paused partner to start onboarding.</td></tr>";
+
+  tbody.querySelectorAll("tr[data-id]").forEach((tr) => {
+    tr.addEventListener("click", (event) => {
+      if (event.target.closest(".partner-toggle")) return;
+      const partner = state.partners.find(
+        (p) => (p.partner_id || p.id) === tr.getAttribute("data-id")
+      );
+      if (partner) showPartnerEdit(partner);
+    });
+  });
+  tbody.querySelectorAll(".partner-toggle").forEach((btn) => {
+    btn.addEventListener("click", async (event) => {
+      event.stopPropagation();
+      const id = btn.getAttribute("data-id");
+      const currentlyActive = btn.getAttribute("data-active") === "1";
+      try {
+        await api("/api/admin/partners", {
+          method: "PATCH",
+          headers: {
+            ...authHeaders(),
+            "content-type": "application/json",
+          },
+          body: JSON.stringify({ id, active: currentlyActive ? 0 : 1 }),
+        });
+        await loadPartners();
+        if (state.editingPartnerId === id) {
+          const updated = state.partners.find((p) => (p.partner_id || p.id) === id);
+          if (updated) showPartnerEdit(updated);
+        }
+      } catch (error) {
+        if (error.message === "Unauthorized") return;
+        document.getElementById("partnerListStatus").textContent = error.message;
+        document.getElementById("partnerListStatus").setAttribute("data-kind", "error");
+      }
+    });
+  });
+}
+
+function selectedLeadTypes() {
+  return Array.from(document.querySelectorAll("#partnerLeadTypes input[name='lead_type']:checked"))
+    .map((el) => el.value);
+}
+
+function setLeadTypeChecks(raw, { defaultAll } = {}) {
+  const selected = new Set(
+    String(raw || "")
+      .split(/[,|]/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+  );
+  document.querySelectorAll("#partnerLeadTypes input[name='lead_type']").forEach((el) => {
+    if (selected.size) {
+      el.checked = selected.has(el.value);
+    } else {
+      // Create form defaults to all routable types; edit with missing data stays unchecked.
+      el.checked = !!defaultAll;
+    }
+  });
+}
+
+function showPartnerCreate() {
+  state.partnerFormMode = "create";
+  state.editingPartnerId = null;
+  document.getElementById("partnerFormEmpty").hidden = true;
+  document.getElementById("partnerFormBody").hidden = false;
+  document.getElementById("partnerFormTitle").textContent = "Add partner";
+  document.getElementById("partnerFormSlugHint").textContent = "Starts paused — activate when ready to receive leads.";
+  document.getElementById("partnerId").value = "";
+  document.getElementById("partnerName").value = "";
+  document.getElementById("partnerSlug").value = "";
+  document.getElementById("partnerSlugField").hidden = false;
+  document.getElementById("partnerEmail").value = "";
+  document.getElementById("partnerTier").value = "pilot";
+  document.getElementById("partnerActive").value = "0";
+  setLeadTypeChecks("tour,bach_quote,wedding_corporate,itinerary", { defaultAll: true });
+  document.getElementById("partnerFormStatus").textContent = "";
+  document.getElementById("partnerFormStatus").removeAttribute("data-kind");
+  renderPartnerRows();
+}
+
+function showPartnerEdit(partner) {
+  state.partnerFormMode = "edit";
+  state.editingPartnerId = partner.partner_id || partner.id;
+  document.getElementById("partnerFormEmpty").hidden = true;
+  document.getElementById("partnerFormBody").hidden = false;
+  document.getElementById("partnerFormTitle").textContent = "Edit partner";
+  document.getElementById("partnerFormSlugHint").textContent = "Slug: " + (partner.slug || "");
+  document.getElementById("partnerId").value = state.editingPartnerId;
+  document.getElementById("partnerName").value = partner.name || "";
+  document.getElementById("partnerSlug").value = partner.slug || "";
+  document.getElementById("partnerSlugField").hidden = true;
+  document.getElementById("partnerEmail").value = partner.email || "";
+  document.getElementById("partnerTier").value = partner.tier || "pilot";
+  document.getElementById("partnerActive").value = Number(partner.active) === 1 ? "1" : "0";
+  setLeadTypeChecks(partner.lead_types, { defaultAll: false });
+  document.getElementById("partnerFormStatus").textContent = "";
+  document.getElementById("partnerFormStatus").removeAttribute("data-kind");
+  renderPartnerRows();
+}
+
+function hidePartnerForm() {
+  state.partnerFormMode = "create";
+  state.editingPartnerId = null;
+  document.getElementById("partnerFormEmpty").hidden = false;
+  document.getElementById("partnerFormBody").hidden = true;
+  renderPartnerRows();
+}
+
+document.getElementById("tabLeads").addEventListener("click", () => setView("leads"));
+document.getElementById("tabPartners").addEventListener("click", async () => {
+  setView("partners");
+  try {
+    await loadPartners();
+  } catch (error) {
+    if (error.message === "Unauthorized") return;
+    document.getElementById("partnerListStatus").textContent = error.message;
+    document.getElementById("partnerListStatus").setAttribute("data-kind", "error");
+  }
+});
+
+document.getElementById("partnerMonthForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    await loadPartners();
+  } catch (error) {
+    if (error.message === "Unauthorized") return;
+    document.getElementById("partnerListStatus").textContent = error.message;
+    document.getElementById("partnerListStatus").setAttribute("data-kind", "error");
+  }
+});
+
+document.getElementById("newPartnerBtn").addEventListener("click", () => showPartnerCreate());
+document.getElementById("cancelPartnerEdit").addEventListener("click", () => hidePartnerForm());
+
+document.getElementById("partnerForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const msg = document.getElementById("partnerFormStatus");
+  const leadTypes = selectedLeadTypes();
+  if (!leadTypes.length) {
+    msg.textContent = "Select at least one lead type.";
+    msg.setAttribute("data-kind", "error");
+    return;
+  }
+  msg.textContent = "Saving…";
+  msg.removeAttribute("data-kind");
+  try {
+    if (state.partnerFormMode === "edit" && state.editingPartnerId) {
+      await api("/api/admin/partners", {
+        method: "PATCH",
+        headers: {
+          ...authHeaders(),
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          id: state.editingPartnerId,
+          name: document.getElementById("partnerName").value,
+          email: document.getElementById("partnerEmail").value,
+          tier: document.getElementById("partnerTier").value,
+          lead_types: leadTypes,
+          active: Number(document.getElementById("partnerActive").value),
+        }),
+      });
+    } else {
+      const payload = {
+        name: document.getElementById("partnerName").value,
+        email: document.getElementById("partnerEmail").value,
+        tier: document.getElementById("partnerTier").value,
+        lead_types: leadTypes,
+        active: Number(document.getElementById("partnerActive").value),
+      };
+      const slug = document.getElementById("partnerSlug").value.trim();
+      if (slug) payload.slug = slug;
+      await api("/api/admin/partners", {
+        method: "POST",
+        headers: {
+          ...authHeaders(),
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+    }
+    await loadPartners();
+    hidePartnerForm();
+    document.getElementById("partnerListStatus").textContent = "Partner saved.";
+    document.getElementById("partnerListStatus").setAttribute("data-kind", "ok");
+  } catch (error) {
+    if (error.message === "Unauthorized") return;
+    msg.textContent = error.message;
+    msg.setAttribute("data-kind", "error");
+  }
+});
+
 if (token()) {
   showApp();
+  ensurePartnerMonthDefault();
   loadLeads(false).catch((error) => {
     if (error.message !== "Unauthorized") showGate(error.message);
   });

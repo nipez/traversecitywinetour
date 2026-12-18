@@ -1,16 +1,21 @@
 /**
- * GET /api/admin/partners
- * Admin-auth protected partner delivery summary.
+ * /api/admin/partners
+ * Admin-auth protected Preferred Lead Partner management + delivery summary.
  *
- * Query:
- *   ?year=2026&month=3  — calendar month (UTC) for delivery counts
- *   ?sql=1              — also return a ready-to-run SQL snippet for Nick
+ * GET  ?year=&month=&sql=1  — monthly delivery summary (existing shape)
+ * POST JSON body            — create partner (defaults active=0 / paused)
+ * PATCH JSON body           — update name, email, tier, lead_types, active
+ *
+ * Log privacy (PR #59): never console.log partner emails or other PII.
  */
 import { authorizeAdmin } from "../../_shared/admin-auth.js";
+import { parsePartnerCreate, parsePartnerUpdate } from "../../_shared/admin-partners.js";
 import { isAllowedOrigin, jsonResponse } from "../../_shared/leads.js";
 import {
+  createPartner,
   ensurePartnerSchema,
   partnerDeliverySummary,
+  updatePartner,
 } from "../../_shared/partner-routing.js";
 
 const MONTHLY_SQL = `-- Monthly per-partner lead delivery counts
@@ -76,16 +81,93 @@ export async function onRequestGet(context) {
   }
 }
 
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: "Forbidden" }, 403);
+  }
+  if (!authorizeAdmin(request, env)) {
+    return jsonResponse({ error: "Unauthorized" }, 401, corsHeaders(request));
+  }
+  if (!env.DB) {
+    return jsonResponse({ error: "Lead storage is not configured" }, 503, corsHeaders(request));
+  }
+
+  let raw;
+  try {
+    raw = await request.json();
+  } catch {
+    return jsonResponse({ error: "Invalid JSON" }, 400, corsHeaders(request));
+  }
+
+  const parsed = parsePartnerCreate(raw);
+  if (parsed.error) {
+    return jsonResponse({ error: parsed.error }, parsed.status || 400, corsHeaders(request));
+  }
+
+  try {
+    await ensurePartnerSchema(env.DB);
+    const result = await createPartner(env.DB, parsed.partner);
+    if (!result.ok) {
+      return jsonResponse({ error: result.error }, result.status || 500, corsHeaders(request));
+    }
+    return jsonResponse({ ok: true, partner: result.partner }, 201, corsHeaders(request));
+  } catch (err) {
+    console.error("admin partners create failed", err);
+    return jsonResponse({ error: "Could not create partner" }, 500, corsHeaders(request));
+  }
+}
+
+export async function onRequestPatch(context) {
+  const { request, env } = context;
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: "Forbidden" }, 403);
+  }
+  if (!authorizeAdmin(request, env)) {
+    return jsonResponse({ error: "Unauthorized" }, 401, corsHeaders(request));
+  }
+  if (!env.DB) {
+    return jsonResponse({ error: "Lead storage is not configured" }, 503, corsHeaders(request));
+  }
+
+  let raw;
+  try {
+    raw = await request.json();
+  } catch {
+    return jsonResponse({ error: "Invalid JSON" }, 400, corsHeaders(request));
+  }
+
+  const parsed = parsePartnerUpdate(raw);
+  if (parsed.error) {
+    return jsonResponse({ error: parsed.error }, parsed.status || 400, corsHeaders(request));
+  }
+
+  try {
+    await ensurePartnerSchema(env.DB);
+    const result = await updatePartner(env.DB, parsed.patch);
+    if (!result.ok) {
+      return jsonResponse({ error: result.error }, result.status || 500, corsHeaders(request));
+    }
+    return jsonResponse({ ok: true, partner: result.partner }, 200, corsHeaders(request));
+  } catch (err) {
+    console.error("admin partners update failed", err);
+    return jsonResponse({ error: "Could not update partner" }, 500, corsHeaders(request));
+  }
+}
+
 export async function onRequest(context) {
-  if (context.request.method === "GET") return onRequestGet(context);
-  if (context.request.method === "OPTIONS") return onRequestOptions(context);
+  const method = context.request.method;
+  if (method === "GET") return onRequestGet(context);
+  if (method === "POST") return onRequestPost(context);
+  if (method === "PATCH") return onRequestPatch(context);
+  if (method === "OPTIONS") return onRequestOptions(context);
   return jsonResponse({ error: "Method not allowed" }, 405, corsHeaders(context.request));
 }
 
 function corsHeaders(request) {
   const origin = request.headers.get("Origin");
   const headers = {
-    "access-control-allow-methods": "GET, OPTIONS",
+    "access-control-allow-methods": "GET, POST, PATCH, OPTIONS",
     "access-control-allow-headers": "content-type, authorization",
     vary: "Origin",
   };
