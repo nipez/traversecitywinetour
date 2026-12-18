@@ -64,7 +64,7 @@ Apply D1 migrations after deploy (or whenever a new file lands under `migrations
 npx wrangler d1 execute tcwinetour-leads --remote --file=migrations/0004_lead_confirmation_status.sql
 ```
 
-`0002` adds `notified_at` / `notify_status`. `0003` adds pipeline indexes plus `updated_at` for the `/admin/leads` workflow (`status` / `notes` already exist from `0001`). `0004` adds `confirmed_at` / `confirm_status` for submitter confirmation email tracking.
+`0002` adds `notified_at` / `notify_status`. `0003` adds pipeline indexes plus `updated_at` for the `/admin/leads` workflow (`status` / `notes` already exist from `0001`). `0004` adds `confirmed_at` / `confirm_status` for submitter confirmation email tracking. `0005` adds `partners` + `lead_deliveries` for Preferred / pilot lead routing (tables start empty; new partners default paused).
 
 Operator notify and submitter confirmation are best-effort: a failed or missing Resend key never blocks a successful form submission. Honeypot hits and newsletter `already_subscribed` responses do **not** send mail. Confirmation status (`sent` / `skipped` / `failed`) is visible on `/admin/leads`.
 ## Layout
@@ -89,7 +89,8 @@ Operator notify and submitter confirmation are best-effort: a failed or missing 
 - `functions/api/admin/digest.js` — token-gated daily digest of leads still marked `new` (called by GitHub Actions)
 - `functions/_shared/notify.js` — Resend + optional webhook operator notify
 - `functions/_shared/confirm.js` — Resend submitter confirmation (type-specific copy; Reply-To = `NOTIFY_EMAIL`)
-- `admin/leads.html` — token-gated lead pipeline (status/notes, confirmation status, filters, detail, CSV; not in the sitemap)
+- `admin/leads.html` — token-gated lead pipeline + Preferred Lead Partner management (status/notes, confirmation status, partner deliveries, partner create/edit/pause, monthly delivery metrics, filters, detail, CSV; not in the sitemap)
+- `functions/api/admin/partners.js` — token-gated partner summary + create/update (`GET` / `POST` / `PATCH`)
 
 ### Cost estimator
 

@@ -7,6 +7,7 @@ import {
   parseLeadUpdate,
   summarizeCounts,
 } from "../../_shared/admin-leads.js";
+import { deliveriesByLeadIds } from "../../_shared/partner-routing.js";
 
 const SELECT_COLS = `id, type, email, name, payload, source_page, utm_source, utm_medium,
               utm_campaign, created_at, status, notes, notified_at, notify_status,
@@ -42,8 +43,11 @@ export async function onRequestGet(context) {
     if (!row) {
       return jsonResponse({ error: "Lead not found" }, 404, corsHeaders(request));
     }
+    const lead = mapLead(row);
+    const deliveryMap = await deliveriesByLeadIds(env.DB, [lead.id]);
+    lead.deliveries = deliveryMap[lead.id] || [];
     return jsonResponse(
-      { ok: true, lead: mapLead(row) },
+      { ok: true, lead },
       200,
       corsHeaders(request)
     );
@@ -75,6 +79,17 @@ export async function onRequestGet(context) {
   const leads = (rows.results || []).map(mapLead);
   const counts = summarizeCounts(countBreakdown.results || []);
   const filteredTotal = countRow.results?.[0]?.total || 0;
+
+  // Attach partner delivery history when tables exist; empty envs stay empty.
+  if (!exportAll && leads.length) {
+    const deliveryMap = await deliveriesByLeadIds(
+      env.DB,
+      leads.map((lead) => lead.id)
+    );
+    for (const lead of leads) {
+      lead.deliveries = deliveryMap[lead.id] || [];
+    }
+  }
 
   if (exportAll) {
     const csv = leadsToCsv(leads);
@@ -163,8 +178,12 @@ export async function onRequestPatch(context) {
     .bind(patch.id)
     .first();
 
+  const lead = mapLead(row);
+  const deliveryMap = await deliveriesByLeadIds(env.DB, [lead.id]);
+  lead.deliveries = deliveryMap[lead.id] || [];
+
   return jsonResponse(
-    { ok: true, lead: mapLead(row) },
+    { ok: true, lead },
     200,
     corsHeaders(request)
   );
