@@ -347,7 +347,8 @@ export async function routeLeadToPartnersBestEffort(env, lead, adminUrl) {
           status: "failed",
           error: result.error,
         });
-        console.error("partner lead email failed", partner.slug, result.error);
+        // Log slug + status only — never partner email / guest PII.
+        console.error("partner lead email failed", partner.slug);
       }
     }
 
@@ -388,6 +389,7 @@ export async function partnerDeliverySummary(db, opts = {}) {
          p.tier,
          p.active,
          p.email,
+         p.lead_types,
          COALESCE(SUM(CASE WHEN d.status = 'sent' THEN 1 ELSE 0 END), 0) AS sent,
          COALESCE(SUM(CASE WHEN d.status = 'failed' THEN 1 ELSE 0 END), 0) AS failed,
          COALESCE(SUM(CASE WHEN d.status = 'skipped' THEN 1 ELSE 0 END), 0) AS skipped,
@@ -410,4 +412,168 @@ export async function partnerDeliverySummary(db, opts = {}) {
     period_end: end,
     partners: results || [],
   };
+}
+
+/**
+ * Insert a new partner. Caller must validate via parsePartnerCreate.
+ * Defaults active=0 so nothing auto-forwards until Nick enables them.
+ * @returns {{ ok: true, partner: object } | { ok: false, error: string, status: number }}
+ */
+export async function createPartner(db, partner) {
+  await ensurePartnerSchema(db);
+  const id = crypto.randomUUID();
+  try {
+    await db
+      .prepare(
+        `INSERT INTO partners (id, slug, name, email, tier, lead_types, active)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`
+      )
+      .bind(
+        id,
+        partner.slug,
+        partner.name,
+        partner.email,
+        partner.tier,
+        partner.lead_types,
+        partner.active
+      )
+      .run();
+  } catch (err) {
+    const message = String(err?.message || err);
+    // Unique slug collision — never log the email.
+    if (/UNIQUE|unique|constraint/i.test(message)) {
+      return { ok: false, error: "A partner with that slug already exists", status: 409 };
+    }
+    console.error("createPartner failed", err);
+    return { ok: false, error: "Could not create partner", status: 500 };
+  }
+
+  const row = await db
+    .prepare(
+      `SELECT id, slug, name, email, tier, lead_types, active, last_routed_at, created_at
+       FROM partners WHERE id = ? LIMIT 1`
+    )
+    .bind(id)
+    .first();
+
+  return { ok: true, partner: row };
+}
+
+/**
+ * Patch an existing partner. Caller must validate via parsePartnerUpdate.
+ * Slug is not updatable (stable routing key).
+ */
+export async function updatePartner(db, patch) {
+  await ensurePartnerSchema(db);
+
+  const sets = [];
+  const binds = [];
+  if (Object.prototype.hasOwnProperty.call(patch, "name")) {
+    sets.push("name = ?");
+    binds.push(patch.name);
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, "email")) {
+    sets.push("email = ?");
+    binds.push(patch.email);
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, "tier")) {
+    sets.push("tier = ?");
+    binds.push(patch.tier);
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, "lead_types")) {
+    sets.push("lead_types = ?");
+    binds.push(patch.lead_types);
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, "active")) {
+    sets.push("active = ?");
+    binds.push(patch.active);
+  }
+
+  if (!sets.length) {
+    return { ok: false, error: "No partner fields to update", status: 400 };
+  }
+
+  binds.push(patch.id);
+  let result;
+  try {
+    result = await db
+      .prepare(`UPDATE partners SET ${sets.join(", ")} WHERE id = ?`)
+      .bind(...binds)
+      .run();
+  } catch (err) {
+    console.error("updatePartner failed", err);
+    return { ok: false, error: "Could not update partner", status: 500 };
+  }
+
+  if (!result?.meta?.changes) {
+    return { ok: false, error: "Partner not found", status: 404 };
+  }
+
+  const row = await db
+    .prepare(
+      `SELECT id, slug, name, email, tier, lead_types, active, last_routed_at, created_at
+       FROM partners WHERE id = ? LIMIT 1`
+    )
+    .bind(patch.id)
+    .first();
+
+  return { ok: true, partner: row };
+}
+
+/**
+ * Attach delivery history for a list of lead ids.
+ * Graceful when partner tables are missing/empty: returns {}.
+ * @param {D1Database} db
+ * @param {string[]} leadIds
+ * @returns {Promise<Record<string, object[]>>}
+ */
+export async function deliveriesByLeadIds(db, leadIds) {
+  const map = {};
+  const ids = [...new Set((leadIds || []).filter(Boolean))];
+  if (!db || !ids.length) return map;
+
+  try {
+    await ensurePartnerSchema(db);
+    const placeholders = ids.map(() => "?").join(", ");
+    const stmt = db.prepare(
+      `SELECT
+         d.id,
+         d.lead_id,
+         d.partner_id,
+         d.routing_mode,
+         d.status,
+         d.error,
+         d.created_at,
+         p.name AS partner_name,
+         p.slug AS partner_slug,
+         p.tier AS partner_tier
+       FROM lead_deliveries d
+       LEFT JOIN partners p ON p.id = d.partner_id
+       WHERE d.lead_id IN (${placeholders})
+       ORDER BY d.created_at DESC`
+    );
+    if (!stmt || typeof stmt.all !== "function") return map;
+
+    const { results } = await stmt.bind(...ids).all();
+    for (const row of results || []) {
+      const leadId = row.lead_id;
+      if (!map[leadId]) map[leadId] = [];
+      map[leadId].push({
+        id: row.id,
+        partner_id: row.partner_id,
+        partner_name: row.partner_name || null,
+        partner_slug: row.partner_slug || null,
+        partner_tier: row.partner_tier || null,
+        routing_mode: row.routing_mode,
+        status: row.status,
+        error: row.status === "failed" ? row.error || null : null,
+        created_at: row.created_at,
+      });
+    }
+  } catch (err) {
+    // Empty/missing tables should not break the leads dashboard.
+    console.error("deliveriesByLeadIds failed", err);
+  }
+
+  return map;
 }
