@@ -80,6 +80,8 @@ nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px 
 .kf-tag{padding:6px 14px;background:var(--cream);border-radius:20px;font-size:0.82rem;color:var(--burgundy);font-weight:500;}
 .info-card{background:var(--cream);border-radius:12px;padding:28px;position:sticky;top:100px;}
 .info-card h3{font-family:'Inter',system-ui,sans-serif;font-size:1.05rem;color:var(--burgundy);margin-bottom:20px;}
+.info-row[data-hours-block]{flex-direction:column;align-items:stretch;}
+.info-row[data-hours-block] .info-icon{display:none;}
 .info-row{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;}
 .info-icon{font-size:1rem;width:20px;flex-shrink:0;}
 .info-text{font-size:0.84rem;color:var(--text);line-height:1.5;}
@@ -253,7 +255,7 @@ html{font-size:18px!important;}body{font-size:1rem;line-height:1.7;}p,li{font-si
       <h3>Visit Info</h3>
       <div class="info-row"><span class="info-icon">📍</span><span class="info-text">400 W Front St, Traverse City, MI 49684</span></div>
       <div class="info-row"><span class="info-icon">📞</span><span class="info-text"><a href="tel:(231) 941-7325">(231) 941-7325</a></span></div>
-      <div class="info-row"><span class="info-icon">🕐</span><span class="info-text">Mon–Sat 11am–10pm · Sun 12–8pm</span></div>
+      <div class="info-row" data-hours-block data-hours="Mon–Sat 11am–10pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="north-peak-brewing"><span class="info-icon">🕐</span><span class="info-text"><span class="hours-raw">Mon–Sat 11am–10pm · Sun 12–8pm</span></span></div>
       <div class="info-row"><span class="info-icon">🌐</span><span class="info-text"><a href="https://pub.northpeak.net" target="_blank" rel="noopener">Visit Website</a></span></div>
       <a href="https://pub.northpeak.net" target="_blank" rel="noopener" class="cta-btn">Visit Website</a>
       <div class="venue-plan-actions">
@@ -327,5 +329,7 @@ window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scr
 <script src="/js/my-day.js" defer></script>
 <script src="/js/leads.js" defer></script>
 <script src="/js/venue-hours-data.js" defer></script>
+<script src="/js/hours.js" defer></script>
+<script src="/js/open-this-week.js" defer></script>
 </body>
 </html>

@@ -407,6 +407,44 @@
       });
     });
 
+    var openToday = document.getElementById("mapOpenToday");
+    if (openToday) {
+      openToday.checked = !!state.otwOnlyOpen && state.otwDay === (window.TCWT_HOURS && window.TCWT_HOURS.todayDayIndex && window.TCWT_HOURS.todayDayIndex());
+      openToday.addEventListener("change", function () {
+        var todayIdx =
+          window.TCWT_HOURS && window.TCWT_HOURS.todayDayIndex
+            ? window.TCWT_HOURS.todayDayIndex()
+            : new Date().getDay();
+        if (openToday.checked) {
+          state.otwDay = todayIdx;
+          state.otwOnlyOpen = true;
+        } else {
+          state.otwOnlyOpen = false;
+        }
+        // Keep the Open this week bar in sync when present.
+        try {
+          document.dispatchEvent(
+            new CustomEvent("tcwt:open-day", {
+              detail: { day: state.otwDay, onlyOpen: state.otwOnlyOpen, source: "map-open-today" },
+            })
+          );
+        } catch (err) {
+          applyFilters();
+        }
+        var otwBox = document.getElementById("otwOnlyOpen");
+        if (otwBox) otwBox.checked = !!state.otwOnlyOpen;
+        var dayBtn = document.querySelector(
+          '.otw-day[data-day="' + todayIdx + '"]'
+        );
+        if (openToday.checked && dayBtn) {
+          document.querySelectorAll(".otw-day").forEach(function (b) {
+            b.setAttribute("aria-pressed", b === dayBtn ? "true" : "false");
+          });
+        }
+        applyFilters({ silent: true });
+      });
+    }
+
     var reset = document.getElementById("zoomReset");
     if (reset) {
       reset.addEventListener("click", function () {
@@ -432,8 +470,15 @@
 
   function wireEvents() {
     document.addEventListener("tcwt:open-day", function (e) {
+      if (e.detail && e.detail.source === "map-open-today") return;
       state.otwDay = e.detail && e.detail.day;
       state.otwOnlyOpen = !!(e.detail && e.detail.onlyOpen);
+      var openToday = document.getElementById("mapOpenToday");
+      if (openToday && window.TCWT_HOURS && window.TCWT_HOURS.todayDayIndex) {
+        var todayIdx = window.TCWT_HOURS.todayDayIndex();
+        openToday.checked =
+          !!state.otwOnlyOpen && Number(state.otwDay) === Number(todayIdx);
+      }
       // OTW already owns counts; don't bounce map-filter-change back into it.
       applyFilters({ silent: true });
     });

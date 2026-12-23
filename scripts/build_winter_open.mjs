@@ -267,6 +267,111 @@ function injectCounts(html, block) {
   return html.replace(re, block);
 }
 
+function injectFallback(html, block) {
+  const re =
+    /<!-- winter-open-fallback:start -->[\s\S]*?<!-- winter-open-fallback:end -->/;
+  if (!re.test(html)) {
+    throw new Error("Missing winter-open-fallback markers in HTML");
+  }
+  return html.replace(re, block);
+}
+
+function escHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function trailLabel(area) {
+  if (area === "Old Mission") return "Old Mission Peninsula";
+  if (area === "Leelanau") return "Leelanau Peninsula";
+  if (area === "In-town") return "In-town Traverse City";
+  return "Nearby / other";
+}
+
+function trailRank(area) {
+  if (area === "Old Mission") return 0;
+  if (area === "Leelanau") return 1;
+  if (area === "In-town") return 2;
+  return 3;
+}
+
+/** Static winery open/call-ahead/closed list for crawlers and no-JS. */
+function buildFallbackHtml(H, hoursBySlug, venues, carrier) {
+  const iso = H.isoFromCarrier(carrier);
+  const day = carrier._detroitWeekday;
+  const open = [];
+  const callAhead = [];
+  const closed = [];
+  for (const v of venues) {
+    if (v.kind !== "winery") continue;
+    const meta = hoursBySlug[v.slug];
+    if (!meta) continue;
+    const resolved = H.resolveVenueHours(meta, carrier);
+    const status = H.dayStatus(resolved, day);
+    const hoursLabel = H.dayHoursLabel(resolved, day);
+    const row = { ...v, hoursLabel, status };
+    if (status === "open") open.push(row);
+    else if (status === "closed") closed.push(row);
+    else callAhead.push(row);
+  }
+  open.sort(
+    (a, b) =>
+      trailRank(a.area) - trailRank(b.area) || a.name.localeCompare(b.name)
+  );
+  callAhead.sort((a, b) => a.name.localeCompare(b.name));
+  closed.sort((a, b) => a.name.localeCompare(b.name));
+
+  function groupOpen(rows) {
+    const by = {};
+    for (const r of rows) {
+      (by[r.area] ||= []).push(r);
+    }
+    let html = "";
+    for (const area of ["Old Mission", "Leelanau", "In-town", "Nearby"]) {
+      const chunk = by[area];
+      if (!chunk?.length) continue;
+      html += `<h4 class="wo-fallback-trail">${escHtml(trailLabel(area))}</h4><ul class="wo-fallback-list">`;
+      for (const r of chunk) {
+        html += `<li><a href="${escHtml(r.path)}">${escHtml(r.name)}</a> — ${escHtml(r.hoursLabel)}</li>`;
+      }
+      html += `</ul>`;
+    }
+    return html;
+  }
+
+  const dayName = H.DAY_NAMES[day];
+  return (
+    `<!-- winter-open-fallback:start -->\n` +
+    `      <div class="wo-fallback" id="winterOpenFallback">\n` +
+    `        <p class="wo-fallback-lead"><strong>${open.length} wineries</strong> publish open hours for <strong>${escHtml(dayName)}, ${escHtml(iso)}</strong> (America/Detroit). Interactive picker above replaces this list when JavaScript loads. Always call ahead.</p>\n` +
+    `        <h3 class="wo-fallback-h">Open today</h3>\n` +
+    `        ${groupOpen(open)}\n` +
+    `        <h3 class="wo-fallback-h">Call ahead — hours unverified</h3>\n` +
+    `        <ul class="wo-fallback-list">\n` +
+    callAhead
+      .map(
+        (r) =>
+          `          <li><a href="${escHtml(r.path)}">${escHtml(r.name)}</a> — hours unverified — call ahead</li>`
+      )
+      .join("\n") +
+    `\n        </ul>\n` +
+    `        <h3 class="wo-fallback-h">Closed today / closed for the season</h3>\n` +
+    `        <ul class="wo-fallback-list">\n` +
+    closed
+      .map(
+        (r) =>
+          `          <li><a href="${escHtml(r.path)}">${escHtml(r.name)}</a> — ${escHtml(r.hoursLabel)}</li>`
+      )
+      .join("\n") +
+    `\n        </ul>\n` +
+    `      </div>\n` +
+    `      <!-- winter-open-fallback:end -->`
+  );
+}
+
 function main() {
   const venues = loadVenues();
   writeVenuesJs(venues);
@@ -312,6 +417,22 @@ function main() {
     }
   } else {
     console.log("• journal/winter-wine-trail.html not found yet — venues JS written");
+  }
+
+  const toolPath = join(root, "wineries-open-in-winter.html");
+  if (existsSync(toolPath)) {
+    const todayCarrier = H.detroitNow();
+    const fallback = buildFallbackHtml(H, hoursBySlug, venues, todayCarrier);
+    const html = readFileSync(toolPath, "utf8");
+    if (/<!-- winter-open-fallback:start -->/.test(html)) {
+      writeFileSync(toolPath, injectFallback(html, fallback));
+      console.log(
+        "✓ wineries-open-in-winter.html fallback refreshed for",
+        H.isoFromCarrier(todayCarrier)
+      );
+    } else {
+      console.log("• Missing winter-open-fallback markers on tool page");
+    }
   }
 
   // Export for tests

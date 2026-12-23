@@ -173,18 +173,55 @@
     };
   }
 
+  function nextSaturdayISO(asOfIso) {
+    var c = parseISO(asOfIso) || H.detroitNow();
+    var daysUntilSat = (6 - c._detroitWeekday + 7) % 7;
+    var d = new Date(c._y, c._mo, c._d + daysUntilSat);
+    return (
+      d.getFullYear() +
+      "-" +
+      pad2(d.getMonth() + 1) +
+      "-" +
+      pad2(d.getDate())
+    );
+  }
+
+  function holidayIso(monthDay, asOfIso) {
+    var years = winterSeasonYears(asOfIso || todayISO());
+    var parts = String(monthDay).split("-");
+    var mo = parseInt(parts[0], 10);
+    var day = parseInt(parts[1], 10);
+    var year = mo >= 11 ? years.startYear : years.endYear;
+    return year + "-" + pad2(mo) + "-" + pad2(day);
+  }
+
+  function trailLabel(area) {
+    if (area === "Old Mission") return "Old Mission Peninsula";
+    if (area === "Leelanau") return "Leelanau Peninsula";
+    if (area === "In-town") return "In-town Traverse City";
+    return "Nearby / other";
+  }
+
+  function trailOrder() {
+    return ["Old Mission", "Leelanau", "In-town", "Nearby", "Traverse City"];
+  }
+
   function injectStyles() {
     if (document.getElementById("winter-open-styles")) return;
     var css = document.createElement("style");
     css.id = "winter-open-styles";
     css.textContent =
       ".wo-tool{background:var(--cream,#F5F0E8);border:1px solid rgba(74,14,27,0.08);border-radius:12px;padding:24px;}" +
-      ".wo-controls{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;margin-bottom:18px;}" +
+      ".wo-controls{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;margin-bottom:14px;}" +
       ".wo-field{display:flex;flex-direction:column;gap:6px;min-width:160px;}" +
       ".wo-field label{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light,#7A7068);}" +
-      ".wo-field input[type=date],.wo-field select{appearance:none;border:1px solid rgba(74,14,27,0.15);background:var(--white,#FEFCF9);color:var(--text,#3A3330);font-family:'Outfit',sans-serif;font-size:0.92rem;padding:11px 12px;border-radius:6px;min-height:44px;}" +
+      ".wo-field input[type=date],.wo-field select{appearance:none;border:1px solid rgba(74,14,27,0.15);background:var(--white,#FEFCF9);color:var(--text,#3A3330);font-family:'Inter',system-ui,sans-serif;font-size:0.92rem;padding:11px 12px;border-radius:6px;min-height:44px;}" +
+      ".wo-quicks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;}" +
+      ".wo-quick{appearance:none;border:1px solid rgba(74,14,27,0.15);background:var(--white,#FEFCF9);color:var(--text,#3A3330);font-family:'Inter',system-ui,sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;padding:10px 12px;border-radius:4px;cursor:pointer;}" +
+      ".wo-quick:hover{border-color:var(--burgundy,#4A0E1B);color:var(--burgundy,#4A0E1B);}" +
+      ".wo-quick[aria-pressed='true']{background:var(--burgundy,#4A0E1B);border-color:var(--burgundy,#4A0E1B);color:var(--cream,#F5F0E8);}" +
       ".wo-months{display:flex;flex-wrap:wrap;gap:8px;}" +
-      ".wo-month{appearance:none;border:1px solid rgba(74,14,27,0.15);background:var(--white,#FEFCF9);color:var(--text,#3A3330);font-family:'Outfit',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:10px 12px;border-radius:4px;cursor:pointer;}" +
+      ".wo-month{appearance:none;border:1px solid rgba(74,14,27,0.15);background:var(--white,#FEFCF9);color:var(--text,#3A3330);font-family:'Inter',system-ui,sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:10px 12px;border-radius:4px;cursor:pointer;}" +
       ".wo-month:hover{border-color:var(--burgundy,#4A0E1B);color:var(--burgundy,#4A0E1B);}" +
       ".wo-month[aria-pressed='true']{background:var(--burgundy,#4A0E1B);border-color:var(--burgundy,#4A0E1B);color:var(--cream,#F5F0E8);}" +
       ".wo-filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 16px;}" +
@@ -196,7 +233,7 @@
       ".wo-list{display:flex;flex-direction:column;gap:10px;}" +
       ".wo-row{display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:center;background:var(--white,#FEFCF9);border:1px solid rgba(74,14,27,0.08);border-radius:10px;padding:14px 16px;}" +
       ".wo-row.is-dim{opacity:0.55;}" +
-      ".wo-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:var(--burgundy,#4A0E1B);text-decoration:none;}" +
+      ".wo-name{font-family:'Inter',system-ui,sans-serif;font-size:1.05rem;font-weight:700;color:var(--burgundy,#4A0E1B);text-decoration:none;}" +
       ".wo-name:hover{color:var(--wine,#722F37);}" +
       ".wo-sub{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:6px;font-size:0.78rem;color:var(--text-light,#7A7068);}" +
       ".wo-badge{display:inline-flex;align-items:center;font-size:0.62rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;}" +
@@ -206,10 +243,12 @@
       ".wo-hours{font-size:0.82rem;color:var(--text,#3A3330);font-weight:500;}" +
       ".wo-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;}" +
       ".wo-actions .my-day-add,.wo-actions .wo-quote{min-height:40px;padding:10px 14px;font-size:0.7rem;}" +
-      ".wo-quote{appearance:none;border:1px solid rgba(74,14,27,0.18);background:transparent;color:var(--burgundy,#4A0E1B);border-radius:4px;font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;}" +
+      ".wo-quote{appearance:none;border:1px solid rgba(74,14,27,0.18);background:transparent;color:var(--burgundy,#4A0E1B);border-radius:4px;font-family:'Inter',system-ui,sans-serif;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;}" +
       ".wo-quote:hover{border-color:var(--burgundy,#4A0E1B);background:rgba(74,14,27,0.04);}" +
       ".wo-empty{padding:28px 12px;text-align:center;color:var(--text-light,#7A7068);font-size:0.9rem;}" +
       ".wo-section-label{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold,#C9A96E);font-weight:600;margin:18px 0 8px;}" +
+      ".wo-trail-label{font-size:0.78rem;font-weight:700;color:var(--burgundy,#4A0E1B);margin:12px 0 6px;}" +
+      ".wo-disclaimer{margin-top:16px;font-size:0.78rem;color:var(--text-light,#7A7068);line-height:1.5;}" +
       "#winter-open-tool,#winterOpenTool{scroll-margin-top:96px;}" +
       "@media(max-width:720px){" +
       ".wo-tool{padding:16px;}" +
@@ -219,6 +258,19 @@
       "#winter-open-tool,#winterOpenTool{scroll-margin-top:96px;}" +
       "}";
     document.head.appendChild(css);
+  }
+
+  function quickPickDefs(asOfIso) {
+    var today = clampIsoToWinterSeason(todayISO(), asOfIso);
+    var saturday = clampIsoToWinterSeason(nextSaturdayISO(today), asOfIso);
+    var xmasEve = clampIsoToWinterSeason(holidayIso("12-24", asOfIso), asOfIso);
+    var newYears = clampIsoToWinterSeason(holidayIso("01-01", asOfIso), asOfIso);
+    return [
+      { id: "today", label: "Today", iso: today },
+      { id: "saturday", label: "This Saturday", iso: saturday },
+      { id: "xmas-eve", label: "Christmas Eve", iso: xmasEve },
+      { id: "new-years", label: "New Year's Day", iso: newYears },
+    ];
   }
 
   function renderShell(mount, state) {
@@ -235,11 +287,27 @@
         "</button>"
       );
     }).join("");
+    var quicks = quickPickDefs(state.iso)
+      .map(function (q) {
+        var pressed = state.iso === q.iso && state.mode === "date" ? "true" : "false";
+        return (
+          '<button type="button" class="wo-quick" data-quick="' +
+          q.id +
+          '" data-iso="' +
+          q.iso +
+          '" aria-pressed="' +
+          pressed +
+          '">' +
+          q.label +
+          "</button>"
+        );
+      })
+      .join("");
 
     mount.innerHTML =
       '<div class="wo-tool" id="winter-open-tool">' +
       '<div class="wo-controls">' +
-      '<div class="wo-field"><label for="woDate">Pick a date</label>' +
+      '<div class="wo-field"><label for="woDate">Open on…</label>' +
       '<input type="date" id="woDate" value="' +
       state.iso +
       '" min="' +
@@ -251,6 +319,9 @@
       '<div class="wo-months" role="group" aria-label="Winter months">' +
       monthBtns +
       "</div></div>" +
+      "</div>" +
+      '<div class="wo-quicks" role="group" aria-label="Quick date picks">' +
+      quicks +
       "</div>" +
       '<div class="wo-filters">' +
       '<label class="wo-chip"><input type="checkbox" id="woOnlyOpen"' +
@@ -267,6 +338,7 @@
       "</p>" +
       "</div>" +
       '<div class="wo-list" id="woList"></div>' +
+      '<p class="wo-disclaimer">Always call ahead in winter — storms, holiday closures, and staff schedules can change published hours. Unverified rooms are marked call ahead, not guessed.</p>' +
       "</div>";
   }
 
@@ -394,6 +466,13 @@
     }
 
     if (!list) return;
+    mount.querySelectorAll(".wo-quick").forEach(function (btn) {
+      var iso = btn.getAttribute("data-iso");
+      btn.setAttribute(
+        "aria-pressed",
+        state.mode === "date" && iso === state.iso ? "true" : "false"
+      );
+    });
     if (!visible.length) {
       list.innerHTML =
         '<div class="wo-empty">No matching venues for this date with the current filters. Try another day or include call-ahead listings.</div>';
@@ -415,10 +494,34 @@
               ? "Call ahead — hours not confirmed for winter"
               : "Closed this day";
         html +=
-          '<div class="wo-section-label">' +
-          label +
-          "</div>" +
-          chunk.map(rowHtml).join("");
+          '<div class="wo-section-label">' + label + "</div>";
+        if (key === "open") {
+          var byTrail = {};
+          chunk.forEach(function (r) {
+            var area = r.venue.area || "Nearby";
+            if (!byTrail[area]) byTrail[area] = [];
+            byTrail[area].push(r);
+          });
+          trailOrder().forEach(function (area) {
+            var trailChunk = byTrail[area];
+            if (!trailChunk || !trailChunk.length) return;
+            html +=
+              '<div class="wo-trail-label">' +
+              escapeHtml(trailLabel(area)) +
+              "</div>" +
+              trailChunk.map(rowHtml).join("");
+          });
+          Object.keys(byTrail).forEach(function (area) {
+            if (trailOrder().indexOf(area) >= 0) return;
+            html +=
+              '<div class="wo-trail-label">' +
+              escapeHtml(trailLabel(area)) +
+              "</div>" +
+              byTrail[area].map(rowHtml).join("");
+          });
+        } else {
+          html += chunk.map(rowHtml).join("");
+        }
       });
       list.innerHTML = html;
     }
@@ -511,6 +614,22 @@
         });
         return;
       }
+      var quick = e.target.closest(".wo-quick");
+      if (quick && mount.contains(quick)) {
+        var qIso = quick.getAttribute("data-iso");
+        if (!qIso || !parseISO(qIso)) return;
+        state.mode = "date";
+        state.month = null;
+        state.iso = clampIsoToWinterSeason(qIso);
+        var qDate = qs("#woDate", mount);
+        if (qDate) qDate.value = state.iso;
+        mount.querySelectorAll(".wo-month").forEach(function (b) {
+          b.setAttribute("aria-pressed", "false");
+        });
+        syncUrl(state);
+        apply(mount, state);
+        return;
+      }
       var btn = e.target.closest(".wo-month");
       if (!btn) return;
       var m = parseInt(btn.getAttribute("data-month"), 10);
@@ -563,6 +682,9 @@
     isInWinterSeason: isInWinterSeason,
     clampIsoToWinterSeason: clampIsoToWinterSeason,
     secondSaturday: secondSaturday,
+    nextSaturdayISO: nextSaturdayISO,
+    holidayIso: holidayIso,
+    quickPickDefs: quickPickDefs,
   };
 
   if (document.readyState === "loading") {

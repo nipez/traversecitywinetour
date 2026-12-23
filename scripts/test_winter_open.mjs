@@ -155,8 +155,8 @@ function statusFor(slug, iso) {
   assert(page.includes("Why Winter Is Actually"), "editorial why-winter restored");
   assert(!page.includes("verified wineries"), "no verified-wineries process wording");
   assert(!page.includes("for filtering"), "no filtering process wording");
-  assert(!existsSync(join(root, "wineries-open-in-winter.html")), "dead winter planner page removed");
-  assert(page.includes('id="winterOpenTool"'), "tool mount");
+  assert(existsSync(join(root, "wineries-open-in-winter.html")), "winter open tool page exists");
+  assert(page.includes('id="winterOpenTool"'), "journal tool mount");
   assert(
     page.includes('aria-label="Vineyard rows in Traverse City wine country"'),
     "hero aria-label updated"
@@ -180,14 +180,27 @@ function statusFor(slug, iso) {
   assert(page.includes(`"name": "${holidayQ}"`), "FAQPage holiday question matches visible");
   assert(page.includes(`"name": "${weatherQ}"`), "FAQPage weather question matches visible");
 
+  const toolPage = readFileSync(join(root, "wineries-open-in-winter.html"), "utf8");
+  assert(toolPage.includes('id="winterOpenTool"'), "tool page mount");
+  assert(toolPage.includes("winter-open-fallback:start"), "tool page SSR fallback markers");
+  assert(toolPage.includes("FAQPage"), "tool page FAQPage JSON-LD");
+  assert(toolPage.includes("Are Traverse City wineries open in winter?"), "tool FAQ winter Q");
+  assert(toolPage.includes("Are Traverse City wineries open in December?"), "tool FAQ Dec Q");
+  assert(toolPage.includes("Are Traverse City wineries open in January?"), "tool FAQ Jan Q");
+  assert(toolPage.includes('data-tour-quote'), "tool page keeps tour quote CTA");
+  assert(
+    toolPage.includes('canonical" href="https://traversecitywinetour.com/wineries-open-in-winter"'),
+    "tool page canonical"
+  );
+
   const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
   assert(
     sitemap.includes("https://traversecitywinetour.com/journal/winter-wine-trail"),
     "sitemap includes winter journal page"
   );
   assert(
-    !sitemap.includes("https://traversecitywinetour.com/wineries-open-in-winter"),
-    "sitemap omits redirected winter open URL"
+    sitemap.includes("https://traversecitywinetour.com/wineries-open-in-winter"),
+    "sitemap includes winter open tool URL"
   );
   assert(
     sitemap.includes("https://traversecitywinetour.com/valentines-wine-tour"),
@@ -200,8 +213,8 @@ function statusFor(slug, iso) {
 
   const redirects = readFileSync(join(root, "_redirects"), "utf8");
   assert(
-    redirects.includes("/wineries-open-in-winter /journal/winter-wine-trail 301"),
-    "301 redirect for winter open URL"
+    !redirects.includes("/wineries-open-in-winter /journal/winter-wine-trail 301"),
+    "no 301 redirect away from winter open URL"
   );
 
   const woJs = readFileSync(join(root, "js/winter-open.js"), "utf8");
@@ -217,6 +230,15 @@ function statusFor(slug, iso) {
     "syncUrl replaceState has no hash"
   );
   assert(woJs.includes("scroll-margin-top:96px"), "JS styles include scroll-margin");
+  assert(woJs.includes("Christmas Eve"), "quick pick Christmas Eve");
+  assert(woJs.includes("New Year's Day") || woJs.includes("New Year\\'s Day"), "quick pick New Year's");
+  assert(woJs.includes("wo-trail-label"), "trail grouping styles");
+  assert(woJs.includes("Old Mission Peninsula"), "trail labels");
+
+  const mapPage = readFileSync(join(root, "winery-map.html"), "utf8");
+  assert(mapPage.includes('id="mapOpenToday"'), "map Open today toggle");
+  const mapJs = readFileSync(join(root, "js/winery-map-page.js"), "utf8");
+  assert(mapJs.includes("mapOpenToday"), "map JS wires Open today");
 }
 
 // Season clamp helpers (load winter-open.js without a mount)
@@ -273,6 +295,17 @@ function statusFor(slug, iso) {
     "2026-12-12",
     "valid winter date kept even when as-of is off-season"
   );
+
+  assert(typeof WO.nextSaturdayISO === "function", "nextSaturdayISO exported");
+  assert(typeof WO.holidayIso === "function", "holidayIso exported");
+  assertEq(WO.holidayIso("12-24", "2026-12-10"), "2026-12-24", "Christmas Eve 2026");
+  assertEq(WO.holidayIso("01-01", "2026-12-10"), "2027-01-01", "New Year's Day 2027");
+  assertEq(WO.nextSaturdayISO("2026-12-23"), "2026-12-26", "Sat after Wed Dec 23");
+  const picks = WO.quickPickDefs("2026-12-23");
+  assert(Array.isArray(picks) && picks.length === 4, "four quick picks");
+  assertEq(picks[0].id, "today", "first quick pick is today");
+  assertEq(picks[2].iso, "2026-12-24", "Christmas Eve pick");
+  assertEq(picks[3].iso, "2027-01-01", "New Year's pick");
 }
 
 if (failed) {
