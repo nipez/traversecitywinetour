@@ -1035,7 +1035,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   <div class="map-wrapper">
     <div id="openThisWeek" data-otw-scope="map"></div>
     <div id="wineStyleFilter" data-wsf-scope="map"></div>
-    <p style="max-width:1340px;margin:0 auto 12px;padding:0 40px;font-size:0.82rem;color:var(--text-light);line-height:1.55;">Planning a cold-weather day? See <a href="/journal/winter-wine-trail#winterOpenTool" style="color:var(--burgundy);font-weight:600;">wineries open in winter</a> for a full November–April date picker built from the same hours data. Prefer a grape style? Start with <a href="/wineries/riesling" style="color:var(--burgundy);font-weight:600;">Michigan Riesling</a> or <a href="/wineries/sparkling" style="color:var(--burgundy);font-weight:600;">sparkling wine</a>.</p>
+    <p style="max-width:1340px;margin:0 auto 12px;padding:0 40px;font-size:0.82rem;color:var(--text-light);line-height:1.55;">Planning a cold-weather day? Toggle <strong>Open today</strong> below, or use the <a href="/wineries-open-in-winter" style="color:var(--burgundy);font-weight:600;">wineries open in winter</a> date picker for Christmas Eve, New Year's Day, and any November–April day. Prefer a grape style? Start with <a href="/wineries/riesling" style="color:var(--burgundy);font-weight:600;">Michigan Riesling</a> or <a href="/wineries/sparkling" style="color:var(--burgundy);font-weight:600;">sparkling wine</a>.</p>
     <div class="map-toolbar">
       <div class="map-filters">
         <button class="filter-btn active" data-filter="all" type="button">All areas</button>
@@ -1052,6 +1052,8 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <label><input type="checkbox" data-kind="winery" checked> <span class="type-swatch winery-om" aria-hidden="true"></span> Wineries</label>
       <label><input type="checkbox" data-kind="cidery"> <span class="type-swatch cidery" aria-hidden="true"></span> Cideries</label>
       <label><input type="checkbox" data-kind="brewery"> <span class="type-swatch brewery" aria-hidden="true"></span> Breweries</label>
+      <span class="type-filter-label" style="margin-left:12px;">Hours</span>
+      <label><input type="checkbox" id="mapOpenToday"> Open today</label>
     </div>
     <div class="map-pin-count" id="mapPinCount" aria-live="polite"></div>
     <div id="wineryMap" role="region" aria-label="Interactive winery map"></div>
