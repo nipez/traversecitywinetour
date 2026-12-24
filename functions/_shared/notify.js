@@ -127,10 +127,12 @@ export function formatLeadNotify(lead, adminUrl) {
   // Human labels for lodging fields that otherwise look like raw keys.
   const fieldLabels = {
     intent: "Intent",
+    lead_source: "Lead source",
     location: "Location",
   };
   const orderedKeys = [
     "intent",
+    "lead_source",
     "property_name",
     "property_type",
     "location",

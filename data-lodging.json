@@ -1,11 +1,21 @@
 {
-  "checked": "2026-12-15",
-  "note": "Facts verified from each property's official website only. Amenities, prices, ratings, and room counts are omitted unless needed for identity; book on the property site for current details.",
+  "checked": "2026-12-24",
+  "note": "Facts verified from each property's official website only. Amenities, prices, ratings, and room counts are omitted unless needed for identity; book on the property site for current details. Map coordinates for winery inns reuse the site's verified winery geo; Grey Hare uses the US Census address match for 1994 Carroll Rd.",
   "skipped": [
     {
       "name": "Aurora Cellars Victorian Farmhouse",
       "reason": "Official site limits stays to Estate wedding bookings and eligible Proprietor Wine Club reward redemptions — not a public lodging listing.",
       "source_url": "https://www.auroracellars.com/rewards"
+    },
+    {
+      "name": "Harmony Estate North Farm Farmhouse & Granary",
+      "reason": "Official Harmony Estate pages describe these stays at North Farm (Suttons Bay), not at a public tasting-room address we list as a winery page. Left out of the on-winery finder until a dedicated North Farm venue page exists.",
+      "source_url": "https://www.harmony-estate.com/estate-stays"
+    },
+    {
+      "name": "Dune Bird Winery /stay path",
+      "reason": "dunebirdwinery.com/stay currently returns 404. Public lodging for the Guest House is documented on Harmony Estate (linked from Dune Bird as Estate Stays). Direct book buttons on those pages route to third-party booking partners; we link only the official Harmony Estate guest-house page.",
+      "source_url": "https://www.harmony-estate.com/estate-stays/the-guest-house"
     }
   ],
   "properties": [
@@ -23,8 +33,8 @@
       "lng": -85.50202,
       "booking_url": "https://www.chateauchantal.com/stay/",
       "source_url": "https://www.chateauchantal.com/stay/",
-      "summary": "Winery and luxury bed & breakfast on Old Mission Peninsula, about 12 miles north of Traverse City.",
-      "checked": "2026-12-15"
+      "summary": "Winery and bed & breakfast on Old Mission Peninsula, about 12 miles north of Traverse City, with vineyard and bay views.",
+      "checked": "2026-12-24"
     },
     {
       "id": "inn-at-chateau-grand-traverse",
@@ -41,7 +51,7 @@
       "booking_url": "https://cgtwines.com/stay/",
       "source_url": "https://cgtwines.com/stay/",
       "summary": "Adult-only inn on the Chateau Grand Traverse estate with vineyard views and tasting-room access for guests.",
-      "checked": "2026-12-15"
+      "checked": "2026-12-24"
     },
     {
       "id": "brys-estate-guesthouse",
@@ -58,7 +68,7 @@
       "booking_url": "https://brysestate.com/visit_guesthouse/",
       "source_url": "https://brysestate.com/visit_guesthouse/",
       "summary": "Private guesthouse on the Brys Estate vineyard. Official site lists seasonal overnight stays (closed December–March) with a two-night minimum.",
-      "checked": "2026-12-15"
+      "checked": "2026-12-24"
     },
     {
       "id": "inn-at-black-star-farms",
@@ -75,7 +85,41 @@
       "booking_url": "https://blackstarfarms.com/inn/",
       "source_url": "https://blackstarfarms.com/inn/",
       "summary": "Bed & breakfast on the Black Star Farms winery estate in Suttons Bay, open year-round for adult guests.",
-      "checked": "2026-12-15"
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "dune-bird-guest-house",
+      "name": "The Guest House at Dune Bird Winery",
+      "type": "winery_inn",
+      "type_label": "Winery inn",
+      "peninsula": "leelanau",
+      "peninsula_label": "Leelanau Peninsula",
+      "on_site_winery": true,
+      "winery_slug": "dune-bird-winery",
+      "address": "5620 N Manitou Trail, Northport, MI 49670",
+      "lat": 45.059624,
+      "lng": -85.6954617,
+      "booking_url": "https://www.harmony-estate.com/estate-stays/the-guest-house",
+      "source_url": "https://www.harmony-estate.com/estate-stays/the-guest-house",
+      "summary": "Guest house steps from the Dune Bird Winery tasting room on M-22 in Northport. Details and booking start on the Harmony Estate stays page linked from Dune Bird.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "grey-hare-inn",
+      "name": "The Grey Hare Inn",
+      "type": "trail_inn",
+      "type_label": "Inn / B&B near the wine trail",
+      "peninsula": "old-mission",
+      "peninsula_label": "Old Mission Peninsula",
+      "on_site_winery": false,
+      "winery_slug": null,
+      "address": "1994 Carroll Rd, Traverse City, MI 49686",
+      "lat": 44.85423,
+      "lng": -85.53366,
+      "booking_url": "https://www.greyhareinn.com/",
+      "source_url": "https://www.greyhareinn.com/",
+      "summary": "Vineyard bed & breakfast on Old Mission Peninsula, surrounded by vineyards and a short walk or drive to nearby Old Mission tasting rooms (not an on-site winery tasting room).",
+      "checked": "2026-12-24"
     },
     {
       "id": "old-mission-inn",
@@ -92,7 +136,7 @@
       "booking_url": "https://oldmissioninn.com/",
       "source_url": "https://oldmissioninn.com/",
       "summary": "Adult-only inn on Old Mission Peninsula among the wine trail (not an on-site winery). Official season listed as May 1–October 31.",
-      "checked": "2026-12-15"
+      "checked": "2026-12-24"
     },
     {
       "id": "grand-traverse-resort",
@@ -109,7 +153,7 @@
       "booking_url": "https://www.grandtraverseresort.com/",
       "source_url": "https://www.grandtraverseresort.com/",
       "summary": "Full-service resort in Acme with a short drive to Old Mission tasting rooms and downtown Traverse City.",
-      "checked": "2026-12-15"
+      "checked": "2026-12-24"
     },
     {
       "id": "park-place-hotel",
@@ -126,7 +170,7 @@
       "booking_url": "https://park-place-hotel.com/",
       "source_url": "https://park-place-hotel.com/",
       "summary": "Downtown Traverse City hotel with easy highway access toward both Old Mission and Leelanau wine trails.",
-      "checked": "2026-12-15"
+      "checked": "2026-12-24"
     },
     {
       "id": "the-homestead",
@@ -143,7 +187,7 @@
       "booking_url": "https://www.thehomesteadresort.com/",
       "source_url": "https://www.thehomesteadresort.com/",
       "summary": "Lake Michigan resort in Glen Arbor near Sleeping Bear Dunes and the western Leelanau wine trail.",
-      "checked": "2026-12-15"
+      "checked": "2026-12-24"
     }
   ]
 }
