@@ -122,6 +122,7 @@ const wineWeekend = parseLeadBody(JSON.stringify({
   consent: true,
   payload: {
     intent: "wine_weekend",
+    lead_source: "stay_finder",
     property_name: "Chateau Chantal Bed & Breakfast",
     location: "Old Mission Peninsula",
     property_type: "bb",
@@ -135,6 +136,7 @@ const wineWeekend = parseLeadBody(JSON.stringify({
   },
 }));
 assert.equal(wineWeekend.lead.payload.intent, "wine_weekend");
+assert.equal(wineWeekend.lead.payload.lead_source, "stay_finder");
 assert.equal(wineWeekend.lead.payload.property_name, "Chateau Chantal Bed & Breakfast");
 assert.equal(wineWeekend.lead.payload.itinerary_stops, "chateau-chantal");
 assert.equal(wineWeekend.lead.payload.planner_url.includes("plan-your-day"), true);
@@ -1050,6 +1052,7 @@ assert.match(giftNotify.text, /Source page: \/gift-a-wine-tour/);
       name: "Sam",
       payload: {
         intent: "wine_weekend",
+        lead_source: "stay_finder",
         property_name: "Chateau Chantal Bed & Breakfast",
         location: "Old Mission Peninsula",
       },
@@ -1057,6 +1060,7 @@ assert.match(giftNotify.text, /Source page: \/gift-a-wine-tour/);
     "https://example.com/admin/leads"
   );
   assert.match(weekendNotify.text, /Intent: wine_weekend/);
+  assert.match(weekendNotify.text, /Lead source: stay_finder/);
   assert.match(weekendNotify.text, /Location: Old Mission Peninsula/);
 }
 

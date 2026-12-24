@@ -98,6 +98,8 @@ export const PAYLOAD_FIELDS = {
     "tier",
     "notes",
     "intent",
+    // stay_finder tags wine-weekend leads from /where-to-stay finder CTA
+    "lead_source",
     "preferred_date",
     "party_size",
     "itinerary",

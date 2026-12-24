@@ -158,7 +158,7 @@
         wineryLink +
         '<button type="button" class="stay-card-plan" data-plan-weekend="' +
         esc(prop.id) +
-        '">Plan a wine weekend</button>' +
+        '">Pair with a driven tour</button>' +
         "</div>";
 
       card.addEventListener("mouseenter", function () {
@@ -336,7 +336,7 @@
     overlay.innerHTML =
       '<div class="tour-quote-modal" role="dialog" aria-modal="true" aria-labelledby="wineWeekendTitle">' +
       '<div class="tour-quote-top">' +
-      '<h2 id="wineWeekendTitle">Plan a wine weekend</h2>' +
+      '<h2 id="wineWeekendTitle">Pair a stay with a driven tour</h2>' +
       '<button type="button" class="tour-quote-close" aria-label="Close">' +
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
       "</button></div>" +
@@ -347,6 +347,7 @@
       "</div>" +
       '<form class="tour-quote-form" id="wineWeekendForm" data-lead-form="lodging" data-success="wineWeekendSuccess">' +
       '<input type="hidden" name="intent" id="wineWeekendIntent" value="wine_weekend">' +
+      '<input type="hidden" name="lead_source" value="stay_finder">' +
       '<input type="hidden" name="property_name" id="wineWeekendProperty" value="No preference yet">' +
       '<input type="hidden" name="website" id="wineWeekendWebsite" value="">' +
       '<input type="hidden" name="property_type" id="wineWeekendType" value="bb">' +
@@ -373,12 +374,12 @@
       "</div>" +
       '<div class="form-group full"><label for="wine-weekend-notes">Anything else?</label>' +
       '<textarea id="wine-weekend-notes" name="notes" placeholder="Occasion, peninsula preference, need a driver…"></textarea></div>' +
-      '<p class="form-note">No payment is collected here — book rooms on the property\'s official site.</p>' +
-      '<button type="submit" class="form-submit">Send wine weekend plan</button>' +
+      '<p class="form-note">No payment is collected here — book rooms on the property\'s official site. Tell us if you want a driven tour with the stay.</p>' +
+      '<button type="submit" class="form-submit">Send stay + tour request</button>' +
       "</form>" +
       '<div class="tour-quote-success" id="wineWeekendSuccess">' +
       "<h3>Request received</h3>" +
-      "<p>Thanks — we received your wine weekend request and will follow up shortly.</p>" +
+      "<p>Thanks — we received your stay and tour request and will follow up shortly.</p>" +
       '<button type="button" id="wineWeekendSuccessClose">Close</button>' +
       "</div></div>";
 
