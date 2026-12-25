@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hard Cider Traverse City | Best Local Cideries</title>
-<meta name="description" content="Hard cider near Traverse City: tasting rooms from Tandem Ciders on Leelanau to downtown Taproot and Left Foot Charley — hours, styles, and visit tips.">
+<title>Traverse City Cideries | Hard Cider Map &amp; Hours</title>
+<meta name="description" content="Traverse City cideries directory — 8 hard-cider tasting rooms from downtown Taproot to Leelanau orchard cideries. Filter by area or open today, with map pins and hours.">
 <link rel="canonical" href="https://traversecitywinetour.com/cideries/">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -22,16 +22,19 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Hard Cider Traverse City | Best Local Cideries">
-<meta property="og:description" content="Hard cider near Traverse City: tasting rooms from Tandem Ciders on Leelanau to downtown Taproot and Left Foot Charley — hours, styles, and visit tips.">
+<meta property="og:title" content="Traverse City Cideries | Hard Cider Map &amp; Hours">
+<meta property="og:description" content="Traverse City cideries directory — 8 hard-cider tasting rooms from downtown Taproot to Leelanau orchard cideries. Filter by area or open today, with map pins and hours.">
 <meta property="og:url" content="https://traversecitywinetour.com/cideries/">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hard Cider Traverse City | Best Local Cideries">
-<meta name="twitter:description" content="Hard cider near Traverse City: tasting rooms from Tandem Ciders on Leelanau to downtown Taproot and Left Foot Charley — hours, styles, and visit tips.">
+<meta name="twitter:title" content="Traverse City Cideries | Hard Cider Map &amp; Hours">
+<meta name="twitter:description" content="Traverse City cideries directory — 8 hard-cider tasting rooms from downtown Taproot to Leelanau orchard cideries. Filter by area or open today, with map pins and hours.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/js/map-basemap.js"></script>
 <style>*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{--burgundy:#4A0E1B;--wine:#722F37;--gold:#C9A96E;--gold-light:#D4BC8B;--cream:#F5F0E8;--cream-dark:#EDE6D8;--charcoal:#2C2420;--text:#3A3330;--text-light:#7A7068;--white:#FEFCF9;--cider:#5C7A3E;--beer:#8B5E3C;}
 body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--white);}
@@ -115,6 +118,44 @@ html{font-size:18px!important;}
 body{font-size:1rem;line-height:1.7;}
 p,li{font-size:1rem;line-height:1.75;}
 .nav-links a{font-size:0.9rem!important;}.faq-item{border-bottom:1px solid rgba(74,14,27,0.08);padding:22px 0;}.faq-item:last-child{border-bottom:none;}.faq-item h3{font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;}.faq-item p{font-size:0.95rem;line-height:1.75;color:var(--text);margin:0;}.detail-main a.body-link,.hub-extra a.body-link{color:var(--burgundy);font-weight:600;text-decoration:none;}.detail-main a.body-link:hover,.hub-extra a.body-link:hover{text-decoration:underline;}.hub-extra{max-width:920px;margin:0 auto 48px;}.hub-extra h2{font-family:'Inter',system-ui,sans-serif;font-size:1.5rem;color:var(--burgundy);margin:36px 0 14px;}.hub-extra p{font-size:1rem;line-height:1.8;color:var(--text);margin-bottom:18px;}.hub-extra ul{margin:0 0 20px 1.2rem;}.hub-extra li{margin-bottom:10px;line-height:1.7;}
+
+.hub-finder-wrap{max-width:1340px;margin:0 auto;padding:28px 40px 0;}
+.hub-filter-bar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.hub-filter-row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+.hub-filter-label{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-right:6px;}
+.hub-filter-bar .filter-btn{padding:10px 16px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);background:var(--white);border:1px solid rgba(74,14,27,0.12);border-radius:4px;cursor:pointer;}
+.hub-filter-bar .filter-btn.active,.hub-filter-bar .filter-btn:hover{color:var(--cream);background:var(--burgundy);border-color:var(--burgundy);}
+.hub-open-today{display:inline-flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--text);cursor:pointer;user-select:none;}
+.hub-open-today input{accent-color:var(--burgundy);}
+.hub-finder-layout{display:grid;grid-template-columns:1.2fr 0.8fr;gap:24px;align-items:start;margin-bottom:12px;}
+#hubFinderMap{height:420px;width:100%;border:1px solid rgba(74,14,27,0.08);border-radius:8px;overflow:hidden;background:var(--cream-dark);}
+.hub-finder-empty{font-size:0.92rem;color:var(--text-light);padding:12px 0 24px;}
+.venue-map-pin{width:22px;height:22px;display:flex;align-items:center;justify-content:center;}
+.venue-map-dot{width:12px;height:12px;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,0.25);}
+.venue-map-dot.pin-square{border-radius:2px;}
+.venue-map-dot.pin-diamond{border-radius:2px;transform:rotate(45deg);width:10px;height:10px;}
+.leaflet-popup-content-wrapper{border-radius:10px;box-shadow:0 8px 40px rgba(74,14,27,0.15);}
+.map-leaflet-popup .map-tooltip-name{font-family:'Inter',system-ui,sans-serif;font-size:1rem;font-weight:600;color:var(--burgundy);}
+.map-leaflet-popup .map-tooltip-name a{color:inherit;text-decoration:none;}
+.map-leaflet-popup .map-tooltip-detail{font-size:0.78rem;color:var(--text-light);margin-top:6px;line-height:1.45;}
+@media(max-width:900px){.hub-finder-layout{grid-template-columns:1fr;}#hubFinderMap{height:300px;}.hub-finder-wrap{padding:20px 20px 0;}}
+
+/* Mobile width: keep page within viewport; chip rows scroll internally */
+html,body{max-width:100%;overflow-x:clip;}
+.type-tabs,.dir-tabs,.filter-bar,.hub-filter-row{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;justify-content:flex-start;}
+.hub-finder-wrap,.dir-section,.nav-inner,.venue-claim-cta,.footer-inner{max-width:100%;}
+#hubFinderMap,.leaflet-container{max-width:100%;overflow:hidden!important;}
+.hub-finder-layout{min-width:0;max-width:100%;}
+.cards-grid{min-width:0;}
+@media(max-width:768px){
+  .nav-inner{padding:0 16px;}
+  .type-tabs,.dir-tabs,.filter-bar{padding:0 16px;}
+  .hub-finder-wrap{padding:20px 16px 0;}
+  .footer-grid{grid-template-columns:1fr!important;gap:28px;}
+  .footer-bottom{flex-direction:column;gap:12px;align-items:flex-start;}
+  .venue-claim-cta{padding:0 16px 40px;}
+  .top-bar{padding:8px 12px;font-size:0.68rem;line-height:1.4;}
+}
 </style>
 </head>
 <body>
@@ -126,16 +167,16 @@ p,li{font-size:1rem;line-height:1.75;}
       "@type": "CollectionPage",
       "@id": "https://traversecitywinetour.com/cideries/",
       "url": "https://traversecitywinetour.com/cideries/",
-      "name": "Traverse City Cideries | Hard Cider Guide",
-      "description": "Find Traverse City cideries and hard-cider tasting rooms, from Tandem Ciders on Leelanau to downtown Taproot and Left Foot Charley.",
+      "name": "Traverse City Cideries | Hard Cider Map & Hours",
+      "description": "Traverse City cideries directory — 8 hard-cider tasting rooms from downtown Taproot to Leelanau orchard cideries. Filter by area or open today, with map pins and hours.",
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
       }
     },
     {
       "@type": "ItemList",
-      "name": "Traverse City Cideries | Hard Cider Guide",
-      "numberOfItems": 6,
+      "name": "Traverse City Cideries",
+      "numberOfItems": 8,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -147,34 +188,48 @@ p,li{font-size:1rem;line-height:1.75;}
         {
           "@type": "ListItem",
           "position": 2,
+          "url": "https://traversecitywinetour.com/cideries/heartwood-ciders",
+          "name": "Heartwood Ciders",
+          "item": "https://traversecitywinetour.com/cideries/heartwood-ciders"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "url": "https://traversecitywinetour.com/cideries/left-foot-charley-cider",
           "name": "Left Foot Charley Cider",
           "item": "https://traversecitywinetour.com/cideries/left-foot-charley-cider"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "url": "https://traversecitywinetour.com/cideries/northern-natural-cider-house",
           "name": "Northern Natural Cider House",
           "item": "https://traversecitywinetour.com/cideries/northern-natural-cider-house"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "url": "https://traversecitywinetour.com/cideries/suttons-bay-ciders",
           "name": "Suttons Bay Ciders",
           "item": "https://traversecitywinetour.com/cideries/suttons-bay-ciders"
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "url": "https://traversecitywinetour.com/cideries/tandem-ciders",
           "name": "Tandem Ciders",
           "item": "https://traversecitywinetour.com/cideries/tandem-ciders"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
+          "url": "https://traversecitywinetour.com/cideries/taproot-cellars",
+          "name": "Taproot Cellars",
+          "item": "https://traversecitywinetour.com/cideries/taproot-cellars"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
           "url": "https://traversecitywinetour.com/cideries/taproot-cider-house",
           "name": "Taproot Cider House",
           "item": "https://traversecitywinetour.com/cideries/taproot-cider-house"
@@ -198,50 +253,12 @@ p,li{font-size:1rem;line-height:1.75;}
           "item": "https://traversecitywinetour.com/cideries/"
         }
       ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://traversecitywinetour.com/cideries/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How many cideries are in the Traverse City area?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "This guide covers six: Tandem, Suttons Bay Ciders, and Bel Lago on the Leelanau side, plus Taproot, Northern Natural, and Left Foot Charley in Traverse City."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Should I visit cideries on the same day as wineries?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes \u2014 especially on Leelanau where orchards and vineyards share the peninsula. Keep pour counts modest, or hire a driver through wine tour operators."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are Traverse City ciders mostly sweet?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Styles range from dry heritage and p\u00e9t-nat expressions to fruit-forward cherry and lavender ciders. Read each venue page for the house orientation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need reservations for cider tasting?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Many visits are walk-in during posted hours, but groups, dinner service at Taproot, and seasonal orchard crowds can require a call ahead. Confirm with the venue."
-          }
-        }
-      ]
     }
   ]
 }
 </script>
 
-<div class="top-bar">Michigan's #1 Wine Destination &nbsp;·&nbsp; 40+ Wineries on Two Peninsulas &nbsp;·&nbsp; Start Planning Today</div>
+<div class="top-bar">Michigan's #1 Wine Destination &nbsp;·&nbsp; 40+ Wineries &nbsp;·&nbsp; Cideries &nbsp;·&nbsp; Breweries</div>
 <nav id="mainNav">
   <div class="nav-inner">
     <a href="/" class="logo"><img src="/logo.svg" alt="Traverse City Wine Guide" height="44" style="display:block;"></a>
@@ -256,129 +273,147 @@ p,li{font-size:1rem;line-height:1.75;}
   </div>
 </nav>
 <div class="page-hero cider">
-  <div class="hero-tag">Michigan Hard Cider</div>
-  <h1>Hard Cider &amp; Cideries Near Traverse City</h1>
-  <p>From rustic barn tasting rooms in Suttons Bay to downtown Traverse City cider houses, the TC region produces some of Michigan's finest artisan hard ciders using locally grown apples, cherries, and seasonal fruit.</p>
+  <div class="hero-tag">Traverse City Hard Cider</div>
+  <h1>Traverse City Cideries</h1>
+  <p>Hard-cider tasting rooms from downtown Taproot to Leelanau orchard cideries — filter by area or open today, then open each cidery page for address, hours, and a driver quote.</p>
 </div>
-<div style="max-width:1340px;margin:0 auto;">
-  <div class="dir-tabs">
-    <a href="/wineries/" style="text-decoration:none;"><button class="dir-tab">🍷 Wineries (34)</button></a>
-    <button class="dir-tab active">🍎 Cideries (6)</button>
-    <a href="/breweries/" style="text-decoration:none;"><button class="dir-tab">🍺 Breweries</button></a>
-  </div>
+<div class="type-tabs" style="display:flex;gap:0;justify-content:center;background:var(--white);border-bottom:2px solid rgba(74,14,27,0.08);padding:0 40px;">
+  <a href="/wineries/" class="type-tab-link" style="text-decoration:none;"><button class="type-tab" style="padding:14px 28px;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;border:none;background:none;cursor:pointer;color:var(--text-light);">Wineries (33)</button></a>
+  <button class="type-tab active" style="padding:14px 28px;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;border:none;background:none;color:var(--burgundy);border-bottom:3px solid var(--burgundy);">Cideries (8)</button>
+  <a href="/breweries/" class="type-tab-link" style="text-decoration:none;"><button class="type-tab" style="padding:14px 28px;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;border:none;background:none;cursor:pointer;color:var(--text-light);">Breweries (18)</button></a>
 </div>
 <div id="openThisWeek" data-otw-scope="directory"></div>
-<div class="dir-section">
-  <p class="section-intro">From rustic barn tasting rooms in Suttons Bay to downtown Traverse City cider houses, the TC region produces some of Michigan's finest artisan hard ciders using locally grown apples, cherries, and seasonal fruit.</p>
-
-<div class="hub-extra">
-  <h2>How Traverse City Cider Fits a Wine Trip</h2>
-  <p>Hard cider is not a side note in Grand Traverse County — it is orchard country meeting the same visitor rhythms as <a class="body-link" href="/wineries/">winery tasting rooms</a>. Apples, cherries, and seasonal fruit from Leelanau and Old Mission orchards feed a compact set of producers: three peninsula-leaning cideries and three downtown Traverse City houses. Use this hub to choose orchard atmosphere versus Front Street dinner energy before you pin the day in <a class="body-link" href="/plan-your-day">Plan Your Day</a>.</p>
-  <p>If your group already booked <a class="body-link" href="/wine-tours">wine tours</a>, tell the driver you want a cider stop. Many <a class="body-link" href="/wine-tour-guides/">wine tour guides</a> know Leelanau orchard roads and can sequence cider beside vineyards without backtracking across the bay. Self-drivers should keep peninsula cider and downtown cider on different halves of the day so parking and pour counts stay manageable.</p>
-
-  <h2>Leelanau Orchard Circuit</h2>
-  <p><a class="body-link" href="/cideries/tandem-ciders">Tandem Ciders</a> is the rustic barn benchmark for terroir-driven, small-batch cider from Leelanau and Old Mission apples — typically Thu–Sun in our listings, so verify before midweek plans. <a class="body-link" href="/cideries/suttons-bay-ciders">Suttons Bay Ciders</a> adds bay views, a food menu, and fruit-forward pours (cherry, lavender, seasonal berries) that play well with families and mixed palates. <a class="body-link" href="/cideries/bel-lago-cidery">Bel Lago</a> in Cedar covers both estate wine and heritage hard cider on Lake Leelanau — ideal when half the car wants Pinot Grigio and half wants cider.</p>
-  <p>Beer travelers can fold in <a class="body-link" href="/breweries/hop-lot-brewing">Hop Lot Brewing</a> on M-22 for a garden stop between cideries. Broader vineyard context lives on the <a class="body-link" href="/leelanau-peninsula">Leelanau Peninsula</a> page. For chauffeured Leelanau days, start with <a class="body-link" href="/wine-tour-guides/leelanau-peninsula">Leelanau tour guides</a>.</p>
-
-  <h2>Downtown Traverse City Cider Houses</h2>
-  <p><a class="body-link" href="/cideries/taproot-cider-house">Taproot Cider House</a> on Front Street pairs house ciders with spirits, a farm-to-table kitchen, live music, and a patio — the dinner-and-nightlife cider stop. <a class="body-link" href="/cideries/northern-natural-cider-house">Northern Natural Cider House</a> emphasizes natural, low-intervention ciders and Michigan fruit wines for a quieter tasting-room pace. <a class="body-link" href="/cideries/left-foot-charley-cider">Left Foot Charley Cider</a> at Grand Traverse Commons pours dry artisan ciders (and wine) with a minimal-intervention philosophy beside <a class="body-link" href="/breweries/earthen-ales">Earthen Ales</a> on the same historic campus.</p>
-  <p>Downtown cider nights pair cleanly after <a class="body-link" href="/old-mission-peninsula">Old Mission Peninsula</a> or Leelanau wine days. Walk between Taproot, Northern Natural, and brewpubs such as <a class="body-link" href="/breweries/north-peak-brewing">North Peak</a> or <a class="body-link" href="/breweries/rare-bird-brewpub">Rare Bird</a> without moving the car.</p>
-
-  <h2>Practical Planning Notes</h2>
-  <ul>
-    <li><strong>Hours move with the season.</strong> Orchard cideries especially may trim midweek service — confirm with each venue using the phone numbers on their detail pages.</li>
-    <li><strong>Fees are venue-set.</strong> We do not invent tasting or flight prices. Ask the cidery for current costs when you arrive or call ahead.</li>
-    <li><strong>Style spread is real.</strong> Expect dry heritage cider at Tandem and Left Foot Charley, fruit-forward creativity at Suttons Bay, dual wine-and-cider at Bel Lago, and full kitchen/spirits energy at Taproot.</li>
-    <li><strong>Transport matters.</strong> Use <a class="body-link" href="/wine-tours">wine tours</a> and <a class="body-link" href="/wine-tour-guides/">tour guides</a> for peninsula legs; keep downtown cider walkable from lodging.</li>
-  </ul>
-  <p>Ready to mix cider with vineyards and breweries? Open <a class="body-link" href="/plan-your-day">Plan Your Day</a>, browse <a class="body-link" href="/breweries/">breweries</a>, and compare peninsula winery maps for <a class="body-link" href="/old-mission-peninsula">Old Mission</a> and <a class="body-link" href="/leelanau-peninsula">Leelanau</a> before you lock the itinerary.</p>
-
-  <h2>Frequently Asked Questions</h2>
-  <div class="faq-item"><h3>How many cideries are in the Traverse City area?</h3><p>This guide covers six: Tandem, Suttons Bay Ciders, and Bel Lago on the Leelanau side, plus Taproot, Northern Natural, and Left Foot Charley in Traverse City.</p></div>
-  <div class="faq-item"><h3>Should I visit cideries on the same day as wineries?</h3><p>Yes — especially on Leelanau where orchards and vineyards share the peninsula. Keep pour counts modest, or hire a driver through wine tour operators.</p></div>
-  <div class="faq-item"><h3>Are Traverse City ciders mostly sweet?</h3><p>No. Styles range from dry heritage and pét-nat expressions to fruit-forward cherry and lavender ciders. Read each venue page for the house orientation.</p></div>
-  <div class="faq-item"><h3>Do I need reservations for cider tasting?</h3><p>Many visits are walk-in during posted hours, but groups, dinner service at Taproot, and seasonal orchard crowds can require a call ahead. Confirm with the venue.</p></div>
-</div>
-
-    <div class="cards-grid">
-      <div class="venue-card cider" data-hours="Mon–Sat 12–6pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="tandem-ciders">
-        <div class="venue-card-img cider" data-hours="Mon–Sat 12–6pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="tandem-ciders">🍎</div>
-        <div class="venue-card-body" data-hours="Mon–Sat 12–6pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="tandem-ciders">
-          <div class="venue-area">Leelanau Peninsula</div>
-          <h3>Tandem Ciders</h3>
-          <p>One of Michigan's most acclaimed cideries, Tandem uses locally sourced Leelanau and Old Mission Peninsula apples to craft small-ba...</p>
-          <div class="venue-tags"><span class="venue-tag">Farmhouse Cider</span><span class="venue-tag">Smackintosh</span><span class="venue-tag">Scrumpy Little Woody</span></div>
-          <a href="/cideries/tandem-ciders" class="venue-link">View Details →</a>
-        </div>
-      </div>
-      <div class="venue-card cider" data-hours="Fri 1–6pm · Sat 12–7pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="suttons-bay-ciders">
-        <div class="venue-card-img cider" data-hours="Fri 1–6pm · Sat 12–7pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="suttons-bay-ciders">🍎</div>
-        <div class="venue-card-body" data-hours="Fri 1–6pm · Sat 12–7pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="suttons-bay-ciders">
-          <div class="venue-area">Leelanau Peninsula</div>
-          <h3>Suttons Bay Ciders</h3>
-          <p>Family-friendly cidery with panoramic views of West Grand Traverse Bay. Known for creative fruit-forward ciders using local apples...</p>
-          <div class="venue-tags"><span class="venue-tag">Smackintosh</span><span class="venue-tag">Power Island Tart Cherry</span><span class="venue-tag">Lavender Cider</span></div>
-          <a href="/cideries/suttons-bay-ciders" class="venue-link">View Details →</a>
-        </div>
-      </div>
-      <div class="venue-card cider" data-hours="Mon–Thu 11am–9pm · Fri–Sat 11am–10pm · Sun 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="taproot-cider-house">
-        <div class="venue-card-img cider" data-hours="Mon–Thu 11am–9pm · Fri–Sat 11am–10pm · Sun 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="taproot-cider-house">🍎</div>
-        <div class="venue-card-body" data-hours="Mon–Thu 11am–9pm · Fri–Sat 11am–10pm · Sun 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="taproot-cider-house">
-          <div class="venue-area">Downtown Traverse City</div>
-          <h3>Taproot Cider House</h3>
-          <p>Downtown Traverse City's premier cider destination, featuring house-crafted hard ciders, spirits, and a farm-to-table food menu. L...</p>
-          <div class="venue-tags"><span class="venue-tag">House Craft Ciders</span><span class="venue-tag">Spirits</span><span class="venue-tag">Farm-to-Table Menu</span></div>
-          <a href="/cideries/taproot-cider-house" class="venue-link">View Details →</a>
-        </div>
-      </div>
-      <div class="venue-card cider" data-hours="Fri 3–9pm · Sat 12–9pm · Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="northern-natural-cider-house">
-        <div class="venue-card-img cider" data-hours="Fri 3–9pm · Sat 12–9pm · Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="northern-natural-cider-house">🍎</div>
-        <div class="venue-card-body" data-hours="Fri 3–9pm · Sat 12–9pm · Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="northern-natural-cider-house">
-          <div class="venue-area">Downtown Traverse City</div>
-          <h3>Northern Natural Cider House</h3>
-          <p>A downtown TC gem focusing on natural, low-intervention ciders and wines made from Michigan fruit. The relaxed tasting room enviro...</p>
-          <div class="venue-tags"><span class="venue-tag">Natural Ciders</span><span class="venue-tag">Michigan Fruit Wines</span><span class="venue-tag">Low-Intervention Production</span></div>
-          <a href="/cideries/northern-natural-cider-house" class="venue-link">View Details →</a>
-        </div>
-      </div>
-      <div class="venue-card cider" data-hours="Fri–Sat 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bel-lago-cidery">
-        <div class="venue-card-img cider" data-hours="Fri–Sat 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bel-lago-cidery">🍎</div>
-        <div class="venue-card-body" data-hours="Fri–Sat 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bel-lago-cidery">
-          <div class="venue-area">Leelanau Peninsula</div>
-          <h3>Bel Lago Winery & Cidery</h3>
-          <p>Estate winery and cidery set on a stunning Lake Leelanau property. Bel Lago crafts both award-winning wines and heritage-style har...</p>
-          <div class="venue-tags"><span class="venue-tag">Heritage Hard Cider</span><span class="venue-tag">Estate Wines</span><span class="venue-tag">Lake Leelanau Views</span></div>
-          <a href="/cideries/bel-lago-cidery" class="venue-link">View Details →</a>
-        </div>
-      </div>
-      <div class="venue-card cider" data-hours="Sun–Mon 12–6pm · Tue–Sat 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="left-foot-charley-cider">
-        <div class="venue-card-img cider" data-hours="Sun–Mon 12–6pm · Tue–Sat 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="left-foot-charley-cider">🍎</div>
-        <div class="venue-card-body" data-hours="Sun–Mon 12–6pm · Tue–Sat 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="left-foot-charley-cider">
-          <div class="venue-area">Downtown Traverse City</div>
-          <h3>Left Foot Charley Cider</h3>
-          <p>Bryan Ulbrich's celebrated natural winery also produces some of Michigan's finest artisan hard ciders. Using the same minimal-inte...</p>
-          <div class="venue-tags"><span class="venue-tag">Cinnamon Girl Cider</span><span class="venue-tag">Henry's Pippin</span><span class="venue-tag">Dry Artisan Ciders</span></div>
-          <a href="/cideries/left-foot-charley-cider" class="venue-link">View Details →</a>
-        </div>
-      </div>
+<div class="hub-finder-wrap" data-venue-hub data-hub-kind="cidery">
+  <div class="hub-filter-bar">
+    <div class="hub-filter-row" role="group" aria-label="Filter by area">
+      <span class="hub-filter-label">Area</span>
+      <button type="button" class="filter-btn active" data-hub-area="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-btn" data-hub-area="in-town" aria-pressed="false">In town</button>
+      <button type="button" class="filter-btn" data-hub-area="leelanau" aria-pressed="false">Leelanau</button>
+    </div>
+    <div class="hub-filter-row">
+      <label class="hub-open-today"><input type="checkbox" id="hubOpenToday"> Open today (verified hours)</label>
+    </div>
   </div>
+  <p class="results-count" id="hubFinderCount">8 cideries — downtown TC and Leelanau Peninsula</p>
+  <div class="hub-finder-layout">
+    <div class="cards-grid" id="hubFinderGrid">
+    <div class="venue-card cider" data-hours="Fri–Sat 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bel-lago-cidery" data-area="leelanau peninsula" data-area-filter="leelanau">
+      <div class="venue-card-img cider" data-hours="Fri–Sat 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bel-lago-cidery">🍎</div>
+      <div class="venue-card-body" data-hours="Fri–Sat 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bel-lago-cidery">
+        <div class="venue-area">Leelanau Peninsula</div>
+        <h3>Bel Lago Winery &amp; Cidery</h3>
+        <p>Estate winery and cidery set on a stunning Lake Leelanau property. Bel Lago crafts both award-winning wines and heritage-style hard ciders…</p>
+        <div class="venue-tags"><span class="venue-tag">Heritage Hard Cider</span><span class="venue-tag">Estate Wines</span><span class="venue-tag">Lake Leelanau Views</span></div>
+        <a href="/cideries/bel-lago-cidery" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card cider" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-25" data-hours-slug="heartwood-ciders" data-area="leelanau peninsula" data-area-filter="leelanau">
+      <div class="venue-card-img cider" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-25" data-hours-slug="heartwood-ciders">🍎</div>
+      <div class="venue-card-body" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-25" data-hours-slug="heartwood-ciders">
+        <div class="venue-area">Leelanau Peninsula</div>
+        <h3>Heartwood Ciders</h3>
+        <p>Family-run orchard cidery about five miles from downtown Traverse City off M-72 in Leelanau County. Tasting room with hard cider flights,…</p>
+        <div class="venue-tags"><span class="venue-tag">Orchard Tasting Room</span><span class="venue-tag">Hard Cider Flights</span><span class="venue-tag">Patio &amp; Orchard</span></div>
+        <a href="/cideries/heartwood-ciders" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card cider" data-hours="Sun–Mon 12–6pm · Tue–Sat 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="left-foot-charley-cider" data-area="downtown traverse city" data-area-filter="in-town">
+      <div class="venue-card-img cider" data-hours="Sun–Mon 12–6pm · Tue–Sat 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="left-foot-charley-cider">🍎</div>
+      <div class="venue-card-body" data-hours="Sun–Mon 12–6pm · Tue–Sat 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="left-foot-charley-cider">
+        <div class="venue-area">Downtown Traverse City</div>
+        <h3>Left Foot Charley Cider</h3>
+        <p>Bryan Ulbrich's celebrated natural winery also produces some of Michigan's finest artisan hard ciders. Using the same minimal-intervention…</p>
+        <div class="venue-tags"><span class="venue-tag">Cinnamon Girl Cider</span><span class="venue-tag">Henry's Pippin</span><span class="venue-tag">Dry Artisan Ciders</span></div>
+        <a href="/cideries/left-foot-charley-cider" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card cider" data-hours="Fri 3–9pm · Sat 12–9pm · Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="northern-natural-cider-house" data-area="downtown traverse city" data-area-filter="in-town">
+      <div class="venue-card-img cider" data-hours="Fri 3–9pm · Sat 12–9pm · Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="northern-natural-cider-house">🍎</div>
+      <div class="venue-card-body" data-hours="Fri 3–9pm · Sat 12–9pm · Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="northern-natural-cider-house">
+        <div class="venue-area">Downtown Traverse City</div>
+        <h3>Northern Natural Cider House</h3>
+        <p>A downtown TC gem focusing on natural, low-intervention ciders and wines made from Michigan fruit. The relaxed tasting room environment…</p>
+        <div class="venue-tags"><span class="venue-tag">Natural Ciders</span><span class="venue-tag">Michigan Fruit Wines</span><span class="venue-tag">Low-Intervention Production</span></div>
+        <a href="/cideries/northern-natural-cider-house" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card cider" data-hours="Fri 1–6pm · Sat 12–7pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="suttons-bay-ciders" data-area="leelanau peninsula" data-area-filter="leelanau">
+      <div class="venue-card-img cider" data-hours="Fri 1–6pm · Sat 12–7pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="suttons-bay-ciders">🍎</div>
+      <div class="venue-card-body" data-hours="Fri 1–6pm · Sat 12–7pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="suttons-bay-ciders">
+        <div class="venue-area">Leelanau Peninsula</div>
+        <h3>Suttons Bay Ciders</h3>
+        <p>Family-friendly cidery with panoramic views of West Grand Traverse Bay. Known for creative fruit-forward ciders using local apples,…</p>
+        <div class="venue-tags"><span class="venue-tag">Smackintosh</span><span class="venue-tag">Power Island Tart Cherry</span><span class="venue-tag">Lavender Cider</span></div>
+        <a href="/cideries/suttons-bay-ciders" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card cider" data-hours="Mon–Sat 12–6pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="tandem-ciders" data-area="leelanau peninsula" data-area-filter="leelanau">
+      <div class="venue-card-img cider" data-hours="Mon–Sat 12–6pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="tandem-ciders">🍎</div>
+      <div class="venue-card-body" data-hours="Mon–Sat 12–6pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="tandem-ciders">
+        <div class="venue-area">Leelanau Peninsula</div>
+        <h3>Tandem Ciders</h3>
+        <p>One of Michigan's most acclaimed cideries, Tandem uses locally sourced Leelanau and Old Mission Peninsula apples to craft small-batch,…</p>
+        <div class="venue-tags"><span class="venue-tag">Farmhouse Cider</span><span class="venue-tag">Smackintosh</span><span class="venue-tag">Scrumpy Little Woody</span></div>
+        <a href="/cideries/tandem-ciders" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card cider" data-hours="Thu–Fri 3–8pm · Sat 12–7pm · Sun 12–4pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="taproot-cellars" data-area="leelanau peninsula" data-area-filter="leelanau">
+      <div class="venue-card-img cider" data-hours="Thu–Fri 3–8pm · Sat 12–7pm · Sun 12–4pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="taproot-cellars">🍎</div>
+      <div class="venue-card-body" data-hours="Thu–Fri 3–8pm · Sat 12–7pm · Sun 12–4pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="taproot-cellars">
+        <div class="venue-area">Leelanau Peninsula</div>
+        <h3>Taproot Cellars</h3>
+        <p>Artisanal cidery on farmland near Cedar in Leelanau County — a chef-led tasting room for small-batch hard cider about five miles from…</p>
+        <div class="venue-tags"><span class="venue-tag">Small-Batch Cider</span><span class="venue-tag">Chef-Led Cidery</span><span class="venue-tag">Cedar Farm Setting</span></div>
+        <a href="/cideries/taproot-cellars" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card cider" data-hours="Mon–Thu 11am–9pm · Fri–Sat 11am–10pm · Sun 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="taproot-cider-house" data-area="downtown traverse city" data-area-filter="in-town">
+      <div class="venue-card-img cider" data-hours="Mon–Thu 11am–9pm · Fri–Sat 11am–10pm · Sun 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="taproot-cider-house">🍎</div>
+      <div class="venue-card-body" data-hours="Mon–Thu 11am–9pm · Fri–Sat 11am–10pm · Sun 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="taproot-cider-house">
+        <div class="venue-area">Downtown Traverse City</div>
+        <h3>Taproot Cider House</h3>
+        <p>Downtown Traverse City's premier cider destination, featuring house-crafted hard ciders, spirits, and a farm-to-table food menu. Live…</p>
+        <div class="venue-tags"><span class="venue-tag">House Craft Ciders</span><span class="venue-tag">Spirits</span><span class="venue-tag">Farm-to-Table Menu</span></div>
+        <a href="/cideries/taproot-cider-house" class="venue-link">View Details →</a>
+      </div>
+    </div>
+    </div>
+    <div id="hubFinderMap" role="img" aria-label="Map of Traverse City cideries"></div>
+  </div>
+  <p class="hub-finder-empty" id="hubFinderEmpty" hidden>No cideries match those filters. Try another area or clear Open today.</p>
 </div>
+
+<section class="dir-section hub-extra" style="padding-top:12px;">
+  <h2>Mix cider with wine and beer</h2>
+  <p>Plot cider stops next to wineries on the <a class="body-link" href="/winery-map">winery map</a>, sequence a Leelanau loop in <a class="body-link" href="/plan-your-day">Plan Your Day</a>, or request a tour quote if you want a driver for tasting-room hops.</p>
+</section>
 
 <section class="winery-tour-cta-band" aria-label="Request a guided tour">
   <div class="winery-tour-cta-band-inner">
     <div class="winery-tour-cta-copy">
       <h2>Planning a day that includes cideries?</h2>
-      <p>Many guided wine tours can add a craft stop — tell us your date and group size.</p>
+      <p>Tell us your date and group size for a driver quote, or browse <a href="/wine-tours" style="color:inherit;text-decoration:underline;">wine tours</a> that can add cider stops.</p>
     </div>
-    <button type="button" class="winery-tour-cta" data-tour-quote data-tour-interest="Wine tour with cidery stops" data-operator="Wine tour with cidery stops quote" data-tour-label="Wine tour with cidery stops">Get a tour quote</button>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href="/wine-tours" class="winery-tour-cta" style="text-decoration:none;">Browse wine tours</a>
+      <button type="button" class="winery-tour-cta" data-tour-quote data-tour-interest="Wine tour with cidery stops" data-operator="Cidery tour quote" data-tour-label="Traverse City cidery tour">Get a tour quote</button>
+    </div>
   </div>
 </section>
 <footer>
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" class="logo"><img src="/logo.svg" alt="Traverse City Wine Guide" height="44" style="display:block;"></a>
-        <p>Your complete guide to exploring Michigan's premier wine region — and craft beverage scene.</p>
+        <a href="/"><img src="/logo.svg" alt="Traverse City Wine Guide" height="44" style="display:block;"></a>
+        <p>Your complete guide to wine, cider, and craft beer in Michigan's premier northern destination.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="/wineries/">All Wineries</a></li>
@@ -389,6 +424,7 @@ p,li{font-size:1rem;line-height:1.75;}
       </ul></div>
       <div class="footer-col"><h4>Plan Your Trip</h4><ul>
         <li><a href="/wine-tours">Wine Tours</a></li>
+        <li><a href="/brewery-tours">Brewery Tours</a></li>
         <li><a href="/where-to-stay">Hotels &amp; Lodging</a></li>
         <li><a href="/plan-your-visit">Visitor Guide</a></li>
         <li><a href="/plan-your-day">Plan Your Day</a></li>
@@ -414,5 +450,7 @@ window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scr
 <script src="/js/venue-hours-data.js" defer></script>
 <script src="/js/hours.js" defer></script>
 <script src="/js/open-this-week.js" defer></script>
+<script src="/js/venue-map-data.js" defer></script>
+<script src="/js/venue-hub-finder.js" defer></script>
 </body>
 </html>

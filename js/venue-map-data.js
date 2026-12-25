@@ -809,6 +809,29 @@
     "link": "/cideries/bel-lago-cidery"
   },
   {
+    "id": "heartwood-ciders",
+    "slug": "heartwood-ciders",
+    "kind": "cidery",
+    "name": "Heartwood Ciders",
+    "type": "Cidery",
+    "peninsula": "leelanau",
+    "lat": 44.777981175472,
+    "lng": -85.731757919179,
+    "address": "13775 S. Lautner Rd., Traverse City, MI 49684",
+    "phone": "(231) 252-2053",
+    "hours": "",
+    "hoursStatus": "call-ahead",
+    "hoursCheckedAt": "2026-12-25",
+    "wines": [
+      "Orchard Tasting Room",
+      "Hard Cider Flights",
+      "Patio & Orchard",
+      "Family-Run Farm"
+    ],
+    "featured": false,
+    "link": "/cideries/heartwood-ciders"
+  },
+  {
     "id": "suttons-bay-ciders",
     "slug": "suttons-bay-ciders",
     "kind": "cidery",
@@ -853,6 +876,29 @@
     ],
     "featured": false,
     "link": "/cideries/tandem-ciders"
+  },
+  {
+    "id": "taproot-cellars",
+    "slug": "taproot-cellars",
+    "kind": "cidery",
+    "name": "Taproot Cellars",
+    "type": "Cidery",
+    "peninsula": "leelanau",
+    "lat": 44.795838945916,
+    "lng": -85.678297553993,
+    "address": "8844 E Lincoln Rd., Cedar, MI 49621",
+    "phone": "",
+    "hours": "Thu–Fri 3–8pm · Sat 12–7pm · Sun 12–4pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "wines": [
+      "Small-Batch Cider",
+      "Chef-Led Cidery",
+      "Cedar Farm Setting",
+      "Intimate Tasting Room"
+    ],
+    "featured": false,
+    "link": "/cideries/taproot-cellars"
   },
   {
     "id": "left-foot-charley-cider",
@@ -946,6 +992,29 @@
     "link": "/breweries/jolly-pumpkin"
   },
   {
+    "id": "farm-club",
+    "slug": "farm-club",
+    "kind": "brewery",
+    "name": "Farm Club",
+    "type": "Brewery",
+    "peninsula": "leelanau",
+    "lat": 44.8331634,
+    "lng": -85.6883791,
+    "address": "10051 Lake Leelanau Drive, Traverse City, MI 49684",
+    "phone": "(231) 252-3079",
+    "hours": "Tue–Fri 12–8pm · Sat–Sun 10am–8pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "wines": [
+      "Farmhouse Ales",
+      "Farm Restaurant",
+      "Bakery & Market",
+      "TART Trail Access"
+    ],
+    "featured": false,
+    "link": "/breweries/farm-club"
+  },
+  {
     "id": "hop-lot-brewing",
     "slug": "hop-lot-brewing",
     "kind": "brewery",
@@ -1015,14 +1084,37 @@
     "link": "/breweries/earthen-ales"
   },
   {
+    "id": "grand-traverse-brewing",
+    "slug": "grand-traverse-brewing",
+    "kind": "brewery",
+    "name": "Grand Traverse Brewing Company",
+    "type": "Brewery",
+    "peninsula": "in-town",
+    "lat": 44.71490815,
+    "lng": -85.62398517,
+    "address": "1974 Cass-Hartman Ct., Suite C, Traverse City, MI 49685",
+    "phone": "(231) 590-8507",
+    "hours": "",
+    "hoursStatus": "call-ahead",
+    "hoursCheckedAt": "2026-12-25",
+    "wines": [
+      "Production Facility",
+      "Appointment Tastings",
+      "Growlers & Kegs",
+      "Near TVC Airport"
+    ],
+    "featured": false,
+    "link": "/breweries/grand-traverse-brewing"
+  },
+  {
     "id": "lake-ann-brewing",
     "slug": "lake-ann-brewing",
     "kind": "brewery",
     "name": "Lake Ann Brewing Company",
     "type": "Brewery",
     "peninsula": "nearby",
-    "lat": 44.7263,
-    "lng": -85.8492,
+    "lat": 44.7242967,
+    "lng": -85.8429196,
     "address": "6535 First St, Lake Ann, MI 49650",
     "phone": "(231) 640-2327",
     "hours": "Mon 4–9pm · Tue–Thu 2–10pm · Fri–Sat 12–11pm",
@@ -1036,6 +1128,29 @@
     ],
     "featured": false,
     "link": "/breweries/lake-ann-brewing"
+  },
+  {
+    "id": "loco-boys-brewing",
+    "slug": "loco-boys-brewing",
+    "kind": "brewery",
+    "name": "Loco Boys Brewing",
+    "type": "Brewery",
+    "peninsula": "in-town",
+    "lat": 44.7637148,
+    "lng": -85.6382483,
+    "address": "901 West Front Street, Traverse City, MI 49684",
+    "phone": "(231) 252-2378",
+    "hours": "Mon–Wed 4–9pm · Thu 4–10pm · Fri–Sat 12–10pm · Sun 12–9pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "wines": [
+      "Slabtown Taproom",
+      "Craft Beer & Kitchen",
+      "West Front Street",
+      "Local Ingredients Focus"
+    ],
+    "featured": false,
+    "link": "/breweries/loco-boys-brewing"
   },
   {
     "id": "middlecoast-brewing",
@@ -1090,8 +1205,8 @@
     "name": "Rare Bird Brewpub",
     "type": "Brewery",
     "peninsula": "in-town",
-    "lat": 44.7648,
-    "lng": -85.6225,
+    "lat": 44.7599288,
+    "lng": -85.6196786,
     "address": "229 Lake Ave, Traverse City, MI 49684",
     "phone": "(231) 943-2053",
     "hours": "Daily 12–10pm",
@@ -1197,6 +1312,29 @@
     ],
     "featured": false,
     "link": "/breweries/silver-spruce-brewing"
+  },
+  {
+    "id": "stone-hound-brewing",
+    "slug": "stone-hound-brewing",
+    "kind": "brewery",
+    "name": "Stone Hound Brewing Company",
+    "type": "Brewery",
+    "peninsula": "nearby",
+    "lat": 44.7643489,
+    "lng": -85.5055589,
+    "address": "3593 Bunker Hill Road, Williamsburg, MI 49690",
+    "phone": "(231) 421-5010",
+    "hours": "Sun–Thu 10am–10pm · Fri–Sat 10am–11pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "wines": [
+      "Bay-Side Taproom",
+      "In-House Brewing",
+      "Kitchen & Brunch",
+      "Patio & Live Music"
+    ],
+    "featured": false,
+    "link": "/breweries/stone-hound-brewing"
   },
   {
     "id": "filling-station-microbrewery",

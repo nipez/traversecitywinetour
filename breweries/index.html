@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Best Breweries in Traverse City | Beer Gardens &amp; More</title>
-<meta name="description" content="Find the best breweries in Traverse City — downtown taprooms, beer gardens, and brewpubs across TC, Leelanau, and nearby, with hours and tasting tips.">
+<title>Traverse City Breweries Map &amp; Hours | Craft Beer Directory</title>
+<meta name="description" content="Traverse City breweries map and hours — 18 taprooms across downtown, Leelanau, Old Mission, and nearby. Filter by area or open today, then open each brewery page.">
 <link rel="canonical" href="https://traversecitywinetour.com/breweries/">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -22,16 +22,19 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Best Breweries in Traverse City | Beer Gardens &amp; More">
-<meta property="og:description" content="Find the best breweries in Traverse City — downtown taprooms, beer gardens, and brewpubs across TC, Leelanau, and nearby, with hours and tasting tips.">
+<meta property="og:title" content="Traverse City Breweries Map &amp; Hours | Craft Beer Directory">
+<meta property="og:description" content="Traverse City breweries map and hours — 18 taprooms across downtown, Leelanau, Old Mission, and nearby. Filter by area or open today, then open each brewery page.">
 <meta property="og:url" content="https://traversecitywinetour.com/breweries/">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Best Breweries in Traverse City | Beer Gardens &amp; More">
-<meta name="twitter:description" content="Find the best breweries in Traverse City — downtown taprooms, beer gardens, and brewpubs across TC, Leelanau, and nearby, with hours and tasting tips.">
+<meta name="twitter:title" content="Traverse City Breweries Map &amp; Hours | Craft Beer Directory">
+<meta name="twitter:description" content="Traverse City breweries map and hours — 18 taprooms across downtown, Leelanau, Old Mission, and nearby. Filter by area or open today, then open each brewery page.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/js/map-basemap.js"></script>
 <style>*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{--burgundy:#4A0E1B;--wine:#722F37;--gold:#C9A96E;--gold-light:#D4BC8B;--cream:#F5F0E8;--cream-dark:#EDE6D8;--charcoal:#2C2420;--text:#3A3330;--text-light:#7A7068;--white:#FEFCF9;--beer:#8B5E3C;}
 body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--white);}
@@ -102,7 +105,45 @@ footer{background:var(--charcoal);padding:48px 40px 32px;}
 .footer-bottom span,.footer-bottom a{color:rgba(245,240,232,0.65);text-decoration:none;}
 @media(max-width:1024px){.cards-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:768px){.nav-links{display:none;}.cards-grid{grid-template-columns:1fr;}.detail-body{grid-template-columns:1fr;}.dir-section,.detail-body{padding:32px 20px 60px;}.page-hero,.detail-hero{padding:56px 20px 40px;}}
-html{font-size:18px!important;}body{font-size:1rem;line-height:1.7;}p,li{font-size:1rem;line-height:1.75;}.nav-links a{font-size:0.9rem!important;}</style>
+html{font-size:18px!important;}body{font-size:1rem;line-height:1.7;}p,li{font-size:1rem;line-height:1.75;}.nav-links a{font-size:0.9rem!important;}
+.hub-finder-wrap{max-width:1340px;margin:0 auto;padding:28px 40px 0;}
+.hub-filter-bar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.hub-filter-row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+.hub-filter-label{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-right:6px;}
+.hub-filter-bar .filter-btn{padding:10px 16px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);background:var(--white);border:1px solid rgba(74,14,27,0.12);border-radius:4px;cursor:pointer;}
+.hub-filter-bar .filter-btn.active,.hub-filter-bar .filter-btn:hover{color:var(--cream);background:var(--burgundy);border-color:var(--burgundy);}
+.hub-open-today{display:inline-flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--text);cursor:pointer;user-select:none;}
+.hub-open-today input{accent-color:var(--burgundy);}
+.hub-finder-layout{display:grid;grid-template-columns:1.2fr 0.8fr;gap:24px;align-items:start;margin-bottom:12px;}
+#hubFinderMap{height:420px;width:100%;border:1px solid rgba(74,14,27,0.08);border-radius:8px;overflow:hidden;background:var(--cream-dark);}
+.hub-finder-empty{font-size:0.92rem;color:var(--text-light);padding:12px 0 24px;}
+.venue-map-pin{width:22px;height:22px;display:flex;align-items:center;justify-content:center;}
+.venue-map-dot{width:12px;height:12px;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,0.25);}
+.venue-map-dot.pin-square{border-radius:2px;}
+.venue-map-dot.pin-diamond{border-radius:2px;transform:rotate(45deg);width:10px;height:10px;}
+.leaflet-popup-content-wrapper{border-radius:10px;box-shadow:0 8px 40px rgba(74,14,27,0.15);}
+.map-leaflet-popup .map-tooltip-name{font-family:'Inter',system-ui,sans-serif;font-size:1rem;font-weight:600;color:var(--burgundy);}
+.map-leaflet-popup .map-tooltip-name a{color:inherit;text-decoration:none;}
+.map-leaflet-popup .map-tooltip-detail{font-size:0.78rem;color:var(--text-light);margin-top:6px;line-height:1.45;}
+@media(max-width:900px){.hub-finder-layout{grid-template-columns:1fr;}#hubFinderMap{height:300px;}.hub-finder-wrap{padding:20px 20px 0;}}
+
+/* Mobile width: keep page within viewport; chip rows scroll internally */
+html,body{max-width:100%;overflow-x:clip;}
+.type-tabs,.dir-tabs,.filter-bar,.hub-filter-row{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;justify-content:flex-start;}
+.hub-finder-wrap,.dir-section,.nav-inner,.venue-claim-cta,.footer-inner{max-width:100%;}
+#hubFinderMap,.leaflet-container{max-width:100%;overflow:hidden!important;}
+.hub-finder-layout{min-width:0;max-width:100%;}
+.cards-grid{min-width:0;}
+@media(max-width:768px){
+  .nav-inner{padding:0 16px;}
+  .type-tabs,.dir-tabs,.filter-bar{padding:0 16px;}
+  .hub-finder-wrap{padding:20px 16px 0;}
+  .footer-grid{grid-template-columns:1fr!important;gap:28px;}
+  .footer-bottom{flex-direction:column;gap:12px;align-items:flex-start;}
+  .venue-claim-cta{padding:0 16px 40px;}
+  .top-bar{padding:8px 12px;font-size:0.68rem;line-height:1.4;}
+}
+</style>
 </head>
 <body>
 <script type="application/ld+json">
@@ -113,37 +154,44 @@ html{font-size:18px!important;}body{font-size:1rem;line-height:1.7;}p,li{font-si
       "@type": "CollectionPage",
       "@id": "https://traversecitywinetour.com/breweries/",
       "url": "https://traversecitywinetour.com/breweries/",
-      "name": "Traverse City Breweries | Craft Beer Guide",
-      "description": "Guide to Traverse City craft breweries \u2014 downtown taprooms, Leelanau beer gardens, and brewpubs including Rare Bird, Workshop, and Hop Lot.",
+      "name": "Traverse City Breweries Map & Hours | Craft Beer Directory",
+      "description": "Traverse City breweries map and hours — 18 taprooms across downtown, Leelanau, Old Mission, and nearby. Filter by area or open today, then open each brewery page.",
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
       }
     },
     {
       "@type": "ItemList",
-      "name": "Traverse City Breweries | Craft Beer Guide",
-      "numberOfItems": 15,
+      "name": "Traverse City Breweries",
+      "numberOfItems": 18,
       "itemListElement": [
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 1,
           "url": "https://traversecitywinetour.com/breweries/brewery-terra-firma",
           "name": "Brewery Terra Firma",
           "item": "https://traversecitywinetour.com/breweries/brewery-terra-firma"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 2,
           "url": "https://traversecitywinetour.com/breweries/earthen-ales",
           "name": "Earthen Ales",
           "item": "https://traversecitywinetour.com/breweries/earthen-ales"
         },
         {
           "@type": "ListItem",
+          "position": 3,
+          "url": "https://traversecitywinetour.com/breweries/farm-club",
+          "name": "Farm Club",
+          "item": "https://traversecitywinetour.com/breweries/farm-club"
+        },
+        {
+          "@type": "ListItem",
           "position": 4,
-          "url": "https://traversecitywinetour.com/breweries/filling-station-microbrewery",
-          "name": "The Filling Station Microbrewery",
-          "item": "https://traversecitywinetour.com/breweries/filling-station-microbrewery"
+          "url": "https://traversecitywinetour.com/breweries/grand-traverse-brewing",
+          "name": "Grand Traverse Brewing Company",
+          "item": "https://traversecitywinetour.com/breweries/grand-traverse-brewing"
         },
         {
           "@type": "ListItem",
@@ -169,55 +217,76 @@ html{font-size:18px!important;}body{font-size:1rem;line-height:1.7;}p,li{font-si
         {
           "@type": "ListItem",
           "position": 8,
+          "url": "https://traversecitywinetour.com/breweries/loco-boys-brewing",
+          "name": "Loco Boys Brewing",
+          "item": "https://traversecitywinetour.com/breweries/loco-boys-brewing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
           "url": "https://traversecitywinetour.com/breweries/middlecoast-brewing",
           "name": "MiddleCoast Brewing Company",
           "item": "https://traversecitywinetour.com/breweries/middlecoast-brewing"
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "url": "https://traversecitywinetour.com/breweries/north-peak-brewing",
           "name": "North Peak Brewing Company",
           "item": "https://traversecitywinetour.com/breweries/north-peak-brewing"
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "url": "https://traversecitywinetour.com/breweries/rare-bird-brewpub",
           "name": "Rare Bird Brewpub",
           "item": "https://traversecitywinetour.com/breweries/rare-bird-brewpub"
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 12,
           "url": "https://traversecitywinetour.com/breweries/right-brain-brewery",
           "name": "Right Brain Brewery",
           "item": "https://traversecitywinetour.com/breweries/right-brain-brewery"
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 13,
           "url": "https://traversecitywinetour.com/breweries/shorts-brewing-bellaire",
-          "name": "Short's Brewing \u2014 Bellaire Pub",
+          "name": "Short's Brewing — Bellaire Pub",
           "item": "https://traversecitywinetour.com/breweries/shorts-brewing-bellaire"
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 14,
           "url": "https://traversecitywinetour.com/breweries/shorts-brewing-elk-rapids",
-          "name": "Short's Brewing \u2014 Elk Rapids Pull Barn",
+          "name": "Short's Brewing — Elk Rapids Pull Barn",
           "item": "https://traversecitywinetour.com/breweries/shorts-brewing-elk-rapids"
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 15,
           "url": "https://traversecitywinetour.com/breweries/silver-spruce-brewing",
           "name": "Silver Spruce Brewing Company",
           "item": "https://traversecitywinetour.com/breweries/silver-spruce-brewing"
         },
         {
           "@type": "ListItem",
-          "position": 15,
+          "position": 16,
+          "url": "https://traversecitywinetour.com/breweries/stone-hound-brewing",
+          "name": "Stone Hound Brewing Company",
+          "item": "https://traversecitywinetour.com/breweries/stone-hound-brewing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "url": "https://traversecitywinetour.com/breweries/filling-station-microbrewery",
+          "name": "The Filling Station Microbrewery",
+          "item": "https://traversecitywinetour.com/breweries/filling-station-microbrewery"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
           "url": "https://traversecitywinetour.com/breweries/workshop-brewing-company",
           "name": "The Workshop Brewing Company",
           "item": "https://traversecitywinetour.com/breweries/workshop-brewing-company"
@@ -262,160 +331,239 @@ html{font-size:18px!important;}body{font-size:1rem;line-height:1.7;}p,li{font-si
 </nav>
 <div class="page-hero">
   <div class="hero-tag">Traverse City Craft Beer</div>
-  <h1>Best Breweries in Traverse City</h1>
-  <p>Named one of America's top beer destinations by the Travel Channel and DRAFT Magazine, TC's craft brewery scene is world-class. From downtown taprooms to peninsula beer gardens, here's where to drink.</p>
+  <h1>Traverse City Breweries Map &amp; Hours</h1>
+  <p>Find taprooms downtown, on the peninsulas, and nearby — filter by area or open today, then open each brewery page for address, verified hours, and a driver quote.</p>
 </div>
 <div class="type-tabs">
-  <a href="/wineries/" class="type-tab-link"><button class="type-tab">🍷 Wineries (34)</button></a>
-  <a href="/cideries/" class="type-tab-link"><button class="type-tab">🍎 Cideries (6)</button></a>
-  <button class="type-tab active">🍺 Breweries (15)</button>
+  <a href="/wineries/" class="type-tab-link"><button class="type-tab">Wineries (33)</button></a>
+  <a href="/cideries/" class="type-tab-link"><button class="type-tab">Cideries (8)</button></a>
+  <button class="type-tab active">Breweries (18)</button>
 </div>
 <div id="openThisWeek" data-otw-scope="directory"></div>
-<div class="dir-section">
-  <p class="results-count">15 breweries — downtown TC, Leelanau Peninsula, and nearby day trips</p>
-  <div class="cards-grid">
-    <div class="venue-card" data-hours="Daily 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="rare-bird-brewpub" data-area="downtown traverse city">
-      <div class="venue-card-img" data-hours="Daily 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="rare-bird-brewpub">🍺</div>
-      <div class="venue-card-body" data-hours="Daily 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="rare-bird-brewpub">
-        <div class="venue-area">Downtown Traverse City</div>
-        <h3>Rare Bird Brewpub</h3>
-        <p>A TC institution housed in a beautifully restored 1931 red brick building downtown. Rare Bird uses only Michigan-grown h…</p>
-        <div class="venue-tags"><span class="venue-tag">Michigan Hops & Malt</span><span class="venue-tag">Seasonal House Beers</span><span class="venue-tag">Korean Pork Belly Tacos</span></div>
-        <a href="/breweries/rare-bird-brewpub" class="venue-link">View Details →</a>
-      </div>
+<div class="hub-finder-wrap" data-venue-hub data-hub-kind="brewery">
+  <div class="hub-filter-bar">
+    <div class="hub-filter-row" role="group" aria-label="Filter by area">
+      <span class="hub-filter-label">Area</span>
+      <button type="button" class="filter-btn active" data-hub-area="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-btn" data-hub-area="in-town" aria-pressed="false">In town</button>
+      <button type="button" class="filter-btn" data-hub-area="old-mission" aria-pressed="false">Old Mission</button>
+      <button type="button" class="filter-btn" data-hub-area="leelanau" aria-pressed="false">Leelanau</button>
+      <button type="button" class="filter-btn" data-hub-area="nearby" aria-pressed="false">Nearby</button>
     </div>
-    <div class="venue-card" data-hours="Sun 12–7pm · Mon 12–8pm · Tue–Wed 12–9pm · Thu 12–10pm · Fri–Sat 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="right-brain-brewery" data-area="traverse city">
-      <div class="venue-card-img" data-hours="Sun 12–7pm · Mon 12–8pm · Tue–Wed 12–9pm · Thu 12–10pm · Fri–Sat 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="right-brain-brewery">🍺</div>
-      <div class="venue-card-body" data-hours="Sun 12–7pm · Mon 12–8pm · Tue–Wed 12–9pm · Thu 12–10pm · Fri–Sat 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="right-brain-brewery">
-        <div class="venue-area">Traverse City</div>
-        <h3>Right Brain Brewery</h3>
-        <p>One of TC's most creative breweries — Right Brain grows many of its own ingredients on-property including fruits, vegeta…</p>
-        <div class="venue-tags"><span class="venue-tag">Barrel Aged Maple Cherry Potion</span><span class="venue-tag">Karma Palace IPA</span><span class="venue-tag">Farm-Grown Ingredients</span></div>
-        <a href="/breweries/right-brain-brewery" class="venue-link">View Details →</a>
-      </div>
+    <div class="hub-filter-row">
+      <label class="hub-open-today"><input type="checkbox" id="hubOpenToday"> Open today (verified hours)</label>
     </div>
-    <div class="venue-card" data-hours="Mon–Thu 12–10pm · Fri–Sat 12–11pm · Sun 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="workshop-brewing-company" data-area="downtown traverse city">
-      <div class="venue-card-img" data-hours="Mon–Thu 12–10pm · Fri–Sat 12–11pm · Sun 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="workshop-brewing-company">🍺</div>
-      <div class="venue-card-body" data-hours="Mon–Thu 12–10pm · Fri–Sat 12–11pm · Sun 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="workshop-brewing-company">
-        <div class="venue-area">Downtown Traverse City</div>
-        <h3>The Workshop Brewing Company</h3>
-        <p>Consistently rated the best brewery in TC, Workshop anchors the creative Warehouse District. Committed to Michigan-grown…</p>
-        <div class="venue-tags"><span class="venue-tag">Michigan-Grown Ingredients</span><span class="venue-tag">Classic Craft Styles</span><span class="venue-tag">Seasonal Releases</span></div>
-        <a href="/breweries/workshop-brewing-company" class="venue-link">View Details →</a>
-      </div>
-    </div>
-    <div class="venue-card" data-hours="Thu–Mon 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="filling-station-microbrewery" data-area="traverse city">
-      <div class="venue-card-img" data-hours="Thu–Mon 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="filling-station-microbrewery">🍺</div>
-      <div class="venue-card-body" data-hours="Thu–Mon 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="filling-station-microbrewery">
-        <div class="venue-area">Traverse City</div>
-        <h3>The Filling Station Microbrewery</h3>
-        <p>A Boardman Lake favorite known for breakfast pizzas, beermosas, and a rotating tap list of house-crafted beers. Casual, …</p>
-        <div class="venue-tags"><span class="venue-tag">Breakfast Pizza</span><span class="venue-tag">Beermosas</span><span class="venue-tag">Rotating Tap List</span></div>
-        <a href="/breweries/filling-station-microbrewery" class="venue-link">View Details →</a>
-      </div>
-    </div>
-    <div class="venue-card" data-hours="Mon–Sat 11am–10pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="north-peak-brewing" data-area="downtown traverse city">
-      <div class="venue-card-img" data-hours="Mon–Sat 11am–10pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="north-peak-brewing">🍺</div>
-      <div class="venue-card-body" data-hours="Mon–Sat 11am–10pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="north-peak-brewing">
-        <div class="venue-area">Downtown Traverse City</div>
-        <h3>North Peak Brewing Company</h3>
-        <p>A downtown TC staple housed in a century-old candy factory. North Peak celebrates Northern Michigan with a cherry porter…</p>
-        <div class="venue-tags"><span class="venue-tag">Cherry Porter</span><span class="venue-tag">Northern Michigan Inspired Beers</span><span class="venue-tag">Full Pub Menu</span></div>
-        <a href="/breweries/north-peak-brewing" class="venue-link">View Details →</a>
-      </div>
-    </div>
-    <div class="venue-card" data-hours="Mon–Sat 11am–10pm · Sun 11am–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="middlecoast-brewing" data-area="downtown traverse city">
-      <div class="venue-card-img" data-hours="Mon–Sat 11am–10pm · Sun 11am–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="middlecoast-brewing">🍺</div>
-      <div class="venue-card-body" data-hours="Mon–Sat 11am–10pm · Sun 11am–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="middlecoast-brewing">
-        <div class="venue-area">Downtown Traverse City</div>
-        <h3>MiddleCoast Brewing Company</h3>
-        <p>Located inside the State Street Market food hall, MiddleCoast offers approachable craft beers in a vibrant industrial-ch…</p>
-        <div class="venue-tags"><span class="venue-tag">Beach Please Blonde Ale</span><span class="venue-tag">All Day Vacay IPA</span><span class="venue-tag">State Street Market</span></div>
-        <a href="/breweries/middlecoast-brewing" class="venue-link">View Details →</a>
-      </div>
-    </div>
-    <div class="venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="brewery-terra-firma" data-area="traverse city">
+  </div>
+  <p class="results-count" id="hubFinderCount">18 breweries — downtown TC, Leelanau, Old Mission, and nearby</p>
+  <div class="hub-finder-layout">
+    <div class="cards-grid" id="hubFinderGrid">
+    <div class="venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="brewery-terra-firma" data-area="traverse city" data-area-filter="in-town">
       <div class="venue-card-img" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="brewery-terra-firma">🍺</div>
       <div class="venue-card-body" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="brewery-terra-firma">
         <div class="venue-area">Traverse City</div>
         <h3>Brewery Terra Firma</h3>
-        <p>Michigan's only agricultural brewery — built on a 10-acre MAEAP-certified farm minutes from downtown TC. Terra Firma gro…</p>
+        <p>Michigan's only agricultural brewery — built on a 10-acre MAEAP-certified farm minutes from downtown TC. Terra Firma grows many of its own…</p>
         <div class="venue-tags"><span class="venue-tag">Farm-to-Glass Brewing</span><span class="venue-tag">Culinary-Inspired Ales</span><span class="venue-tag">Belgian Styles</span></div>
         <a href="/breweries/brewery-terra-firma" class="venue-link">View Details →</a>
       </div>
     </div>
-    <div class="venue-card" data-hours="Sun–Mon 12–8pm · Tue–Sat 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="earthen-ales" data-area="traverse city (two locations)">
+
+    <div class="venue-card" data-hours="Sun–Mon 12–8pm · Tue–Sat 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="earthen-ales" data-area="traverse city (two locations)" data-area-filter="in-town">
       <div class="venue-card-img" data-hours="Sun–Mon 12–8pm · Tue–Sat 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="earthen-ales">🍺</div>
       <div class="venue-card-body" data-hours="Sun–Mon 12–8pm · Tue–Sat 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="earthen-ales">
         <div class="venue-area">Traverse City (Two Locations)</div>
         <h3>Earthen Ales</h3>
-        <p>With two TC locations — the original in the historic Grand Traverse Commons and the Tank Space on 8th Street — Earthen A…</p>
+        <p>With two TC locations — the original in the historic Grand Traverse Commons and the Tank Space on 8th Street — Earthen Ales is a…</p>
         <div class="venue-tags"><span class="venue-tag">Grand Traverse Commons Location</span><span class="venue-tag">Outside Food Welcome</span><span class="venue-tag">Rotating Taps</span></div>
         <a href="/breweries/earthen-ales" class="venue-link">View Details →</a>
       </div>
     </div>
-    <div class="venue-card" data-hours="Sun 12–8pm · Mon–Tue, Thu 12–8:30pm · Fri–Sat 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="hop-lot-brewing" data-area="suttons bay / leelanau peninsula">
+
+    <div class="venue-card" data-hours="Tue–Fri 12–8pm · Sat–Sun 10am–8pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="farm-club" data-area="leelanau peninsula" data-area-filter="leelanau">
+      <div class="venue-card-img" data-hours="Tue–Fri 12–8pm · Sat–Sun 10am–8pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="farm-club">🍺</div>
+      <div class="venue-card-body" data-hours="Tue–Fri 12–8pm · Sat–Sun 10am–8pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="farm-club">
+        <div class="venue-area">Leelanau Peninsula</div>
+        <h3>Farm Club</h3>
+        <p>Farm, restaurant, brewery, market, and bakery on Lake Leelanau Drive in Leelanau County — about seven miles from downtown Traverse City…</p>
+        <div class="venue-tags"><span class="venue-tag">Farmhouse Ales</span><span class="venue-tag">Farm Restaurant</span><span class="venue-tag">Bakery &amp; Market</span></div>
+        <a href="/breweries/farm-club" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-25" data-hours-slug="grand-traverse-brewing" data-area="traverse city" data-area-filter="in-town">
+      <div class="venue-card-img" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-25" data-hours-slug="grand-traverse-brewing">🍺</div>
+      <div class="venue-card-body" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-25" data-hours-slug="grand-traverse-brewing">
+        <div class="venue-area">Traverse City</div>
+        <h3>Grand Traverse Brewing Company</h3>
+        <p>Traverse City production brewery near Cherry Capital Airport offering tastings with pints, growlers, and kegs by appointment. Contact the…</p>
+        <div class="venue-tags"><span class="venue-tag">Production Facility</span><span class="venue-tag">Appointment Tastings</span><span class="venue-tag">Growlers &amp; Kegs</span></div>
+        <a href="/breweries/grand-traverse-brewing" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun 12–8pm · Mon–Tue, Thu 12–8:30pm · Fri–Sat 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="hop-lot-brewing" data-area="suttons bay / leelanau peninsula" data-area-filter="leelanau">
       <div class="venue-card-img" data-hours="Sun 12–8pm · Mon–Tue, Thu 12–8:30pm · Fri–Sat 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="hop-lot-brewing">🍺</div>
       <div class="venue-card-body" data-hours="Sun 12–8pm · Mon–Tue, Thu 12–8:30pm · Fri–Sat 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="hop-lot-brewing">
         <div class="venue-area">Suttons Bay / Leelanau Peninsula</div>
         <h3>Hop Lot Brewing</h3>
-        <p>Rated one of the best beer gardens in the country, Hop Lot is a family-friendly brewery tucked behind acres of hardwoods…</p>
+        <p>Rated one of the best beer gardens in the country, Hop Lot is a family-friendly brewery tucked behind acres of hardwoods along M-22 in…</p>
         <div class="venue-tags"><span class="venue-tag">German-Style Biergarten</span><span class="venue-tag">Winter Igloo Village</span><span class="venue-tag">On-Site Hop Garden</span></div>
         <a href="/breweries/hop-lot-brewing" class="venue-link">View Details →</a>
       </div>
     </div>
-    <div class="venue-card" data-hours="Mon–Fri 3–9pm · Sat 12–9pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="jolly-pumpkin" data-area="old mission peninsula">
+
+    <div class="venue-card" data-hours="Mon–Fri 3–9pm · Sat 12–9pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="jolly-pumpkin" data-area="old mission peninsula" data-area-filter="old-mission">
       <div class="venue-card-img" data-hours="Mon–Fri 3–9pm · Sat 12–9pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="jolly-pumpkin">🍺</div>
       <div class="venue-card-body" data-hours="Mon–Fri 3–9pm · Sat 12–9pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="jolly-pumpkin">
         <div class="venue-area">Old Mission Peninsula</div>
-        <h3>Jolly Pumpkin Restaurant & Brewery</h3>
-        <p>A full-service restaurant and artisan brewery on Old Mission Peninsula, renowned for wild-fermented, Belgian-inspired al…</p>
+        <h3>Jolly Pumpkin Restaurant &amp; Brewery</h3>
+        <p>A full-service restaurant and artisan brewery on Old Mission Peninsula, renowned for wild-fermented, Belgian-inspired ales made with…</p>
         <div class="venue-tags"><span class="venue-tag">Wild-Fermented Ales</span><span class="venue-tag">Oak-Aged Beer</span><span class="venue-tag">Belgian-Inspired</span></div>
         <a href="/breweries/jolly-pumpkin" class="venue-link">View Details →</a>
       </div>
     </div>
-    <div class="venue-card" data-hours="Mon 4–9pm · Tue–Thu 2–10pm · Fri–Sat 12–11pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="lake-ann-brewing" data-area="lake ann (15 min from tc)">
+
+    <div class="venue-card" data-hours="Mon 4–9pm · Tue–Thu 2–10pm · Fri–Sat 12–11pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="lake-ann-brewing" data-area="lake ann (15 min from tc)" data-area-filter="nearby">
       <div class="venue-card-img" data-hours="Mon 4–9pm · Tue–Thu 2–10pm · Fri–Sat 12–11pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="lake-ann-brewing">🍺</div>
       <div class="venue-card-body" data-hours="Mon 4–9pm · Tue–Thu 2–10pm · Fri–Sat 12–11pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="lake-ann-brewing">
         <div class="venue-area">Lake Ann (15 min from TC)</div>
         <h3>Lake Ann Brewing Company</h3>
-        <p>A small, community-rooted brewery in the charming village of Lake Ann, about 15 minutes from Traverse City. Lake Ann Bre…</p>
+        <p>A small, community-rooted brewery in the charming village of Lake Ann, about 15 minutes from Traverse City. Lake Ann Brewing's relaxed…</p>
         <div class="venue-tags"><span class="venue-tag">Small-Batch Ales</span><span class="venue-tag">Local Community Vibe</span><span class="venue-tag">TART Trail Adjacent</span></div>
         <a href="/breweries/lake-ann-brewing" class="venue-link">View Details →</a>
       </div>
     </div>
-    <div class="venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="silver-spruce-brewing" data-area="traverse city (two locations)">
-      <div class="venue-card-img" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="silver-spruce-brewing">🍺</div>
-      <div class="venue-card-body" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="silver-spruce-brewing">
-        <div class="venue-area">Traverse City (Two Locations)</div>
-        <h3>Silver Spruce Brewing Company</h3>
-        <p>Silver Spruce operates two Traverse City taprooms focused on approachable, well-crafted classic styles. From light lager…</p>
-        <div class="venue-tags"><span class="venue-tag">Classic Beer Styles</span><span class="venue-tag">Two TC Locations</span><span class="venue-tag">Lagers & Ales</span></div>
-        <a href="/breweries/silver-spruce-brewing" class="venue-link">View Details →</a>
+
+    <div class="venue-card" data-hours="Mon–Wed 4–9pm · Thu 4–10pm · Fri–Sat 12–10pm · Sun 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="loco-boys-brewing" data-area="downtown traverse city" data-area-filter="in-town">
+      <div class="venue-card-img" data-hours="Mon–Wed 4–9pm · Thu 4–10pm · Fri–Sat 12–10pm · Sun 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="loco-boys-brewing">🍺</div>
+      <div class="venue-card-body" data-hours="Mon–Wed 4–9pm · Thu 4–10pm · Fri–Sat 12–10pm · Sun 12–9pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="loco-boys-brewing">
+        <div class="venue-area">Downtown Traverse City</div>
+        <h3>Loco Boys Brewing</h3>
+        <p>Craft brewery and restaurant near Traverse City’s Slabtown neighborhood on West Front Street. Local-focused taproom pouring a rotating…</p>
+        <div class="venue-tags"><span class="venue-tag">Slabtown Taproom</span><span class="venue-tag">Craft Beer &amp; Kitchen</span><span class="venue-tag">West Front Street</span></div>
+        <a href="/breweries/loco-boys-brewing" class="venue-link">View Details →</a>
       </div>
     </div>
-    <div class="venue-card" data-hours="Sun–Thu 11am–10pm · Fri–Sat 11am–11pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="shorts-brewing-bellaire" data-area="bellaire (45 min from tc)">
+
+    <div class="venue-card" data-hours="Mon–Sat 11am–10pm · Sun 11am–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="middlecoast-brewing" data-area="downtown traverse city" data-area-filter="in-town">
+      <div class="venue-card-img" data-hours="Mon–Sat 11am–10pm · Sun 11am–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="middlecoast-brewing">🍺</div>
+      <div class="venue-card-body" data-hours="Mon–Sat 11am–10pm · Sun 11am–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="middlecoast-brewing">
+        <div class="venue-area">Downtown Traverse City</div>
+        <h3>MiddleCoast Brewing Company</h3>
+        <p>Located inside the State Street Market food hall, MiddleCoast offers approachable craft beers in a vibrant industrial-chic setting with…</p>
+        <div class="venue-tags"><span class="venue-tag">Beach Please Blonde Ale</span><span class="venue-tag">All Day Vacay IPA</span><span class="venue-tag">State Street Market</span></div>
+        <a href="/breweries/middlecoast-brewing" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Mon–Sat 11am–10pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="north-peak-brewing" data-area="downtown traverse city" data-area-filter="in-town">
+      <div class="venue-card-img" data-hours="Mon–Sat 11am–10pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="north-peak-brewing">🍺</div>
+      <div class="venue-card-body" data-hours="Mon–Sat 11am–10pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="north-peak-brewing">
+        <div class="venue-area">Downtown Traverse City</div>
+        <h3>North Peak Brewing Company</h3>
+        <p>A downtown TC staple housed in a century-old candy factory. North Peak celebrates Northern Michigan with a cherry porter, local walleye…</p>
+        <div class="venue-tags"><span class="venue-tag">Cherry Porter</span><span class="venue-tag">Northern Michigan Inspired Beers</span><span class="venue-tag">Full Pub Menu</span></div>
+        <a href="/breweries/north-peak-brewing" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Daily 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="rare-bird-brewpub" data-area="downtown traverse city" data-area-filter="in-town">
+      <div class="venue-card-img" data-hours="Daily 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="rare-bird-brewpub">🍺</div>
+      <div class="venue-card-body" data-hours="Daily 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="rare-bird-brewpub">
+        <div class="venue-area">Downtown Traverse City</div>
+        <h3>Rare Bird Brewpub</h3>
+        <p>A TC institution housed in a beautifully restored 1931 red brick building downtown. Rare Bird uses only Michigan-grown hops and malt,…</p>
+        <div class="venue-tags"><span class="venue-tag">Michigan Hops &amp; Malt</span><span class="venue-tag">Seasonal House Beers</span><span class="venue-tag">Korean Pork Belly Tacos</span></div>
+        <a href="/breweries/rare-bird-brewpub" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun 12–7pm · Mon 12–8pm · Tue–Wed 12–9pm · Thu 12–10pm · Fri–Sat 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="right-brain-brewery" data-area="traverse city" data-area-filter="in-town">
+      <div class="venue-card-img" data-hours="Sun 12–7pm · Mon 12–8pm · Tue–Wed 12–9pm · Thu 12–10pm · Fri–Sat 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="right-brain-brewery">🍺</div>
+      <div class="venue-card-body" data-hours="Sun 12–7pm · Mon 12–8pm · Tue–Wed 12–9pm · Thu 12–10pm · Fri–Sat 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="right-brain-brewery">
+        <div class="venue-area">Traverse City</div>
+        <h3>Right Brain Brewery</h3>
+        <p>One of TC's most creative breweries — Right Brain grows many of its own ingredients on-property including fruits, vegetables, flowers,…</p>
+        <div class="venue-tags"><span class="venue-tag">Barrel Aged Maple Cherry Potion</span><span class="venue-tag">Karma Palace IPA</span><span class="venue-tag">Farm-Grown Ingredients</span></div>
+        <a href="/breweries/right-brain-brewery" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Thu 11am–10pm · Fri–Sat 11am–11pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="shorts-brewing-bellaire" data-area="bellaire (45 min from tc)" data-area-filter="nearby">
       <div class="venue-card-img" data-hours="Sun–Thu 11am–10pm · Fri–Sat 11am–11pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="shorts-brewing-bellaire">🍺</div>
       <div class="venue-card-body" data-hours="Sun–Thu 11am–10pm · Fri–Sat 11am–11pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="shorts-brewing-bellaire">
         <div class="venue-area">Bellaire (45 min from TC)</div>
         <h3>Short's Brewing — Bellaire Pub</h3>
-        <p>The original Short's pub in Bellaire is a pilgrimage destination for Michigan craft beer fans — a renovated 100-year-old…</p>
+        <p>The original Short's pub in Bellaire is a pilgrimage destination for Michigan craft beer fans — a renovated 100-year-old hardware store…</p>
         <div class="venue-tags"><span class="venue-tag">Soft Parade Fruit Ale</span><span class="venue-tag">Huma Lupa Licious IPA</span><span class="venue-tag">Starcut Ciders</span></div>
         <a href="/breweries/shorts-brewing-bellaire" class="venue-link">View Details →</a>
       </div>
     </div>
-    <div class="venue-card" data-hours="Mon–Thu 2–8pm · Fri–Sat 11am–9pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="shorts-brewing-elk-rapids" data-area="elk rapids (30 min from tc)">
+
+    <div class="venue-card" data-hours="Mon–Thu 2–8pm · Fri–Sat 11am–9pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="shorts-brewing-elk-rapids" data-area="elk rapids (30 min from tc)" data-area-filter="nearby">
       <div class="venue-card-img" data-hours="Mon–Thu 2–8pm · Fri–Sat 11am–9pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="shorts-brewing-elk-rapids">🍺</div>
       <div class="venue-card-body" data-hours="Mon–Thu 2–8pm · Fri–Sat 11am–9pm · Sun 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="shorts-brewing-elk-rapids">
         <div class="venue-area">Elk Rapids (30 min from TC)</div>
         <h3>Short's Brewing — Elk Rapids Pull Barn</h3>
-        <p>The Pull Barn at Short's Elk Rapids production facility is the laid-back counterpart to the Bellaire pub — nestled betwe…</p>
+        <p>The Pull Barn at Short's Elk Rapids production facility is the laid-back counterpart to the Bellaire pub — nestled between Lake Michigan,…</p>
         <div class="venue-tags"><span class="venue-tag">Production Facility Taproom</span><span class="venue-tag">Bay Views</span><span class="venue-tag">Experimental Releases</span></div>
         <a href="/breweries/shorts-brewing-elk-rapids" class="venue-link">View Details →</a>
       </div>
     </div>
+
+    <div class="venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="silver-spruce-brewing" data-area="traverse city (two locations)" data-area-filter="in-town">
+      <div class="venue-card-img" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="silver-spruce-brewing">🍺</div>
+      <div class="venue-card-body" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="silver-spruce-brewing">
+        <div class="venue-area">Traverse City (Two Locations)</div>
+        <h3>Silver Spruce Brewing Company</h3>
+        <p>Silver Spruce operates two Traverse City taprooms focused on approachable, well-crafted classic styles. From light lagers to robust…</p>
+        <div class="venue-tags"><span class="venue-tag">Classic Beer Styles</span><span class="venue-tag">Two TC Locations</span><span class="venue-tag">Lagers &amp; Ales</span></div>
+        <a href="/breweries/silver-spruce-brewing" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Thu 10am–10pm · Fri–Sat 10am–11pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="stone-hound-brewing" data-area="acme / nearby" data-area-filter="nearby">
+      <div class="venue-card-img" data-hours="Sun–Thu 10am–10pm · Fri–Sat 10am–11pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="stone-hound-brewing">🍺</div>
+      <div class="venue-card-body" data-hours="Sun–Thu 10am–10pm · Fri–Sat 10am–11pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="stone-hound-brewing">
+        <div class="venue-area">Acme / Nearby</div>
+        <h3>Stone Hound Brewing Company</h3>
+        <p>Brewery and kitchen on the eastern shore of Grand Traverse Bay in Acme Township (Williamsburg). In-house beer, a full food menu with…</p>
+        <div class="venue-tags"><span class="venue-tag">Bay-Side Taproom</span><span class="venue-tag">In-House Brewing</span><span class="venue-tag">Kitchen &amp; Brunch</span></div>
+        <a href="/breweries/stone-hound-brewing" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Thu–Mon 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="filling-station-microbrewery" data-area="traverse city" data-area-filter="in-town">
+      <div class="venue-card-img" data-hours="Thu–Mon 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="filling-station-microbrewery">🍺</div>
+      <div class="venue-card-body" data-hours="Thu–Mon 11am–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="filling-station-microbrewery">
+        <div class="venue-area">Traverse City</div>
+        <h3>The Filling Station Microbrewery</h3>
+        <p>A Boardman Lake favorite known for breakfast pizzas, beermosas, and a rotating tap list of house-crafted beers. Casual, welcoming vibe and…</p>
+        <div class="venue-tags"><span class="venue-tag">Breakfast Pizza</span><span class="venue-tag">Beermosas</span><span class="venue-tag">Rotating Tap List</span></div>
+        <a href="/breweries/filling-station-microbrewery" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Mon–Thu 12–10pm · Fri–Sat 12–11pm · Sun 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="workshop-brewing-company" data-area="downtown traverse city" data-area-filter="in-town">
+      <div class="venue-card-img" data-hours="Mon–Thu 12–10pm · Fri–Sat 12–11pm · Sun 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="workshop-brewing-company">🍺</div>
+      <div class="venue-card-body" data-hours="Mon–Thu 12–10pm · Fri–Sat 12–11pm · Sun 12–10pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="workshop-brewing-company">
+        <div class="venue-area">Downtown Traverse City</div>
+        <h3>The Workshop Brewing Company</h3>
+        <p>Consistently rated the best brewery in TC, Workshop anchors the creative Warehouse District. Committed to Michigan-grown ingredients,…</p>
+        <div class="venue-tags"><span class="venue-tag">Michigan-Grown Ingredients</span><span class="venue-tag">Classic Craft Styles</span><span class="venue-tag">Seasonal Releases</span></div>
+        <a href="/breweries/workshop-brewing-company" class="venue-link">View Details →</a>
+      </div>
+    </div>
+    </div>
+    <div id="hubFinderMap" role="img" aria-label="Map of Traverse City breweries"></div>
   </div>
+  <p class="hub-finder-empty" id="hubFinderEmpty" hidden>No breweries match those filters. Try another area or clear Open today.</p>
 </div>
+
+<section class="dir-section hub-extra" style="padding-top:12px;">
+  <h2>Plan a brewery day</h2>
+  <p>Compare brew-capable operators and sample routes on <a class="body-link" href="/brewery-tours">brewery tours</a>, plot mixed wine-and-beer stops on the <a class="body-link" href="/winery-map">winery map</a>, or request a quote with your date and group size.</p>
+</section>
 
 <section class="winery-tour-cta-band" aria-label="Request a guided tour">
   <div class="winery-tour-cta-band-inner">
@@ -471,5 +619,7 @@ window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scr
 <script src="/js/venue-hours-data.js" defer></script>
 <script src="/js/hours.js" defer></script>
 <script src="/js/open-this-week.js" defer></script>
+<script src="/js/venue-map-data.js" defer></script>
+<script src="/js/venue-hub-finder.js" defer></script>
 </body>
 </html>

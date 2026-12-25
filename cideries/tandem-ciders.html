@@ -123,6 +123,23 @@ p,li{font-size:1rem;line-height:1.75;}
 .venue-claim-cta-inner a { color:var(--burgundy); font-weight:500; text-decoration:none; border-bottom:1px solid rgba(201,169,110,0.55); }
 .venue-claim-cta-inner a:hover { border-bottom-color:var(--burgundy); }
 @media (max-width:768px){ .venue-claim-cta { padding:0 20px 32px; } }
+
+/* Mobile width: keep page within viewport; chip rows scroll internally */
+html,body{max-width:100%;overflow-x:clip;}
+.type-tabs,.dir-tabs,.filter-bar,.hub-filter-row{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;justify-content:flex-start;}
+.hub-finder-wrap,.dir-section,.nav-inner,.venue-claim-cta,.footer-inner{max-width:100%;}
+#hubFinderMap,.leaflet-container{max-width:100%;overflow:hidden!important;}
+.hub-finder-layout{min-width:0;max-width:100%;}
+.cards-grid{min-width:0;}
+@media(max-width:768px){
+  .nav-inner{padding:0 16px;}
+  .type-tabs,.dir-tabs,.filter-bar{padding:0 16px;}
+  .hub-finder-wrap{padding:20px 16px 0;}
+  .footer-grid{grid-template-columns:1fr!important;gap:28px;}
+  .footer-bottom{flex-direction:column;gap:12px;align-items:flex-start;}
+  .venue-claim-cta{padding:0 16px 40px;}
+  .top-bar{padding:8px 12px;font-size:0.68rem;line-height:1.4;}
+}
 </style>
 </head>
 <body>
