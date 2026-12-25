@@ -111,6 +111,23 @@ html{font-size:18px!important;}body{font-size:1rem;line-height:1.7;}p,li{font-si
 .venue-claim-cta-inner a { color:var(--burgundy); font-weight:500; text-decoration:none; border-bottom:1px solid rgba(201,169,110,0.55); }
 .venue-claim-cta-inner a:hover { border-bottom-color:var(--burgundy); }
 @media (max-width:768px){ .venue-claim-cta { padding:0 20px 32px; } }
+
+/* Mobile width: keep page within viewport; chip rows scroll internally */
+html,body{max-width:100%;overflow-x:clip;}
+.type-tabs,.dir-tabs,.filter-bar,.hub-filter-row{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;justify-content:flex-start;}
+.hub-finder-wrap,.dir-section,.nav-inner,.venue-claim-cta,.footer-inner{max-width:100%;}
+#hubFinderMap,.leaflet-container{max-width:100%;overflow:hidden!important;}
+.hub-finder-layout{min-width:0;max-width:100%;}
+.cards-grid{min-width:0;}
+@media(max-width:768px){
+  .nav-inner{padding:0 16px;}
+  .type-tabs,.dir-tabs,.filter-bar{padding:0 16px;}
+  .hub-finder-wrap{padding:20px 16px 0;}
+  .footer-grid{grid-template-columns:1fr!important;gap:28px;}
+  .footer-bottom{flex-direction:column;gap:12px;align-items:flex-start;}
+  .venue-claim-cta{padding:0 16px 40px;}
+  .top-bar{padding:8px 12px;font-size:0.68rem;line-height:1.4;}
+}
 </style>
 </head>
 <body>
@@ -138,8 +155,8 @@ html{font-size:18px!important;}body{font-size:1rem;line-height:1.7;}p,li{font-si
       ],
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 44.7263,
-        "longitude": -85.8492
+        "latitude": 44.7242967,
+        "longitude": -85.8429196
       },
       "openingHours": "Mon 4\u20139pm \u00b7 Tue\u2013Thu 2\u201310pm \u00b7 Fri\u2013Sat 12\u201311pm",
       "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday"], "opens": "16:00", "closes": "21:00", "validFrom": "2026-01-01", "validThrough": "2026-12-31"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "14:00", "closes": "22:00", "validFrom": "2026-01-01", "validThrough": "2026-12-31"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "12:00", "closes": "23:00", "validFrom": "2026-01-01", "validThrough": "2026-12-31"}]

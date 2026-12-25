@@ -384,6 +384,69 @@ def item_list_jsonld(venues: list[dict]) -> str:
     )
 
 
+def active_counts_from_data() -> tuple[int, int, int, int]:
+    """Active venue counts from data-*.json (same listingStatus rule as map pins)."""
+    wineries = [
+        v
+        for v in load_json("data-wineries.json")["wineries"]
+        if is_active(v) and v.get("slug") not in WINERY_EXCLUDE
+    ]
+    cideries = [v for v in load_json("data-cideries.json") if is_active(v)]
+    breweries = [v for v in load_json("data-breweries.json") if is_active(v)]
+    nw, nc, nb = len(wineries), len(cideries), len(breweries)
+    return nw, nc, nb, nw + nc + nb
+
+
+def sync_advertise_counts(venues: list[dict] | None = None) -> None:
+    """Keep /advertise top-bar + Venue Listings tile in sync with active data."""
+    advertise = ROOT / "advertise.html"
+    if not advertise.exists():
+        return
+    if venues is not None:
+        nw = sum(1 for v in venues if v["kind"] == "winery")
+        nc = sum(1 for v in venues if v["kind"] == "cidery")
+        nb = sum(1 for v in venues if v["kind"] == "brewery")
+        total = len(venues)
+    else:
+        nw, nc, nb, total = active_counts_from_data()
+
+    html = advertise.read_text(encoding="utf-8")
+    top = (
+        "Michigan's Premier Wine, Cider & Craft Beer Guide &nbsp;·&nbsp; "
+        f"{nw} Wineries &nbsp;·&nbsp; {nc} Cideries &nbsp;·&nbsp; "
+        f"{nb} Breweries &nbsp;·&nbsp; {total} Venues"
+    )
+    html2, n1 = re.subn(
+        r'(<div class="top-bar">)(.*?)(</div>)',
+        lambda m: m.group(1) + top + m.group(3),
+        html,
+        count=1,
+        flags=re.S,
+    )
+    # Venue Listings stat tile: number + note (match by following Venue Listings label)
+    html2, n2 = re.subn(
+        r'(<div class="stat-num">)\d+(</div>\s*<div class="stat-label">Venue Listings</div>\s*<div class="stat-note">)[^<]*(</div>)',
+        rf"\g<1>{total}\g<2>{nw} wineries · {nc} cideries · {nb} breweries\g<3>",
+        html2,
+        count=1,
+    )
+    html2, n3 = re.subn(
+        r"The site now covers \d+ breweries and \d+ cideries alongside \d+ wineries\. \d+ tasting rooms total",
+        f"The site now covers {nb} breweries and {nc} cideries alongside {nw} wineries. {total} tasting rooms total",
+        html2,
+        count=1,
+    )
+    if n1 + n2 + n3 == 0:
+        print("WARNING: advertise.html counts not updated (patterns missed)", file=sys.stderr)
+        return
+    advertise.write_text(html2, encoding="utf-8")
+    print(
+        f"advertise.html counts → {total} venues "
+        f"({nw} wineries · {nc} cideries · {nb} breweries) "
+        f"[patches {n1}/{n2}/{n3}]"
+    )
+
+
 def patch_map_jsonld(venues: list[dict]) -> None:
     html = MAP_HTML.read_text(encoding="utf-8")
     m = re.search(
@@ -422,6 +485,7 @@ def main() -> int:
     OUT.write_text(render_js(venues), encoding="utf-8")
     if MAP_HTML.exists():
         patch_map_jsonld(venues)
+    sync_advertise_counts(venues)
 
     counts = {"winery": 0, "cidery": 0, "brewery": 0}
     for v in venues:
