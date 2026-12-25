@@ -1384,6 +1384,72 @@
     "holidayHours": [],
     "holidayRanges": []
   },
+  "heartwood-ciders": {
+    "slug": "heartwood-ciders",
+    "name": "Heartwood Ciders",
+    "hours": "",
+    "hoursStatus": "call-ahead",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://heartwoodciders.com/",
+    "hoursNote": "Regular weekly hours were not clearly published on the official site at audit (holiday-week hours were posted). Call ahead or check the site before you go.",
+    "hoursSchedules": [],
+    "holidayClosures": [
+      {
+        "id": "christmas",
+        "name": "Christmas Day",
+        "monthDay": "12-25"
+      }
+    ],
+    "holidayHours": [
+      {
+        "id": "christmas-eve",
+        "monthDay": "12-24",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-26",
+        "monthDay": "12-26",
+        "hours": "Daily 12–8pm"
+      },
+      {
+        "id": "dec-27",
+        "monthDay": "12-27",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "new-years-eve",
+        "monthDay": "12-31",
+        "hours": "Daily 2–9pm"
+      },
+      {
+        "id": "new-years",
+        "monthDay": "01-01",
+        "hours": "Daily 12–8pm"
+      }
+    ],
+    "holidayRanges": []
+  },
+  "taproot-cellars": {
+    "slug": "taproot-cellars",
+    "name": "Taproot Cellars",
+    "hours": "Thu–Fri 3–8pm · Sat 12–7pm · Sun 12–4pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://taprootcellars.com",
+    "hoursNote": null,
+    "hoursSchedules": [
+      {
+        "id": "current",
+        "label": "Current",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Thu–Fri 3–8pm · Sat 12–7pm · Sun 12–4pm"
+      }
+    ],
+    "holidayClosures": [],
+    "holidayHours": [],
+    "holidayRanges": []
+  },
   "rare-bird-brewpub": {
     "slug": "rare-bird-brewpub",
     "name": "Rare Bird Brewpub",
@@ -1714,6 +1780,82 @@
         "hours": "Mon–Thu 2–8pm · Fri–Sat 11am–9pm · Sun 12–8pm"
       }
     ],
+    "holidayClosures": [],
+    "holidayHours": [],
+    "holidayRanges": []
+  },
+  "farm-club": {
+    "slug": "farm-club",
+    "name": "Farm Club",
+    "hours": "Tue–Fri 12–8pm · Sat–Sun 10am–8pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://farmclubtc.com",
+    "hoursNote": null,
+    "hoursSchedules": [
+      {
+        "id": "current",
+        "label": "Restaurant + Brewery",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Tue–Fri 12–8pm · Sat–Sun 10am–8pm"
+      }
+    ],
+    "holidayClosures": [],
+    "holidayHours": [],
+    "holidayRanges": []
+  },
+  "loco-boys-brewing": {
+    "slug": "loco-boys-brewing",
+    "name": "Loco Boys Brewing",
+    "hours": "Mon–Wed 4–9pm · Thu 4–10pm · Fri–Sat 12–10pm · Sun 12–9pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://www.locoboysbrewing.com/",
+    "hoursNote": null,
+    "hoursSchedules": [
+      {
+        "id": "current",
+        "label": "Current",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Mon–Wed 4–9pm · Thu 4–10pm · Fri–Sat 12–10pm · Sun 12–9pm"
+      }
+    ],
+    "holidayClosures": [],
+    "holidayHours": [],
+    "holidayRanges": []
+  },
+  "stone-hound-brewing": {
+    "slug": "stone-hound-brewing",
+    "name": "Stone Hound Brewing Company",
+    "hours": "Sun–Thu 10am–10pm · Fri–Sat 10am–11pm",
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://stonehoundbrewing.com/welcome",
+    "hoursNote": "Kitchen hours close earlier than the taproom; brunch menu published daily 10am–1pm on the official site.",
+    "hoursSchedules": [
+      {
+        "id": "current",
+        "label": "Taproom",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Sun–Thu 10am–10pm · Fri–Sat 10am–11pm"
+      }
+    ],
+    "holidayClosures": [],
+    "holidayHours": [],
+    "holidayRanges": []
+  },
+  "grand-traverse-brewing": {
+    "slug": "grand-traverse-brewing",
+    "name": "Grand Traverse Brewing Company",
+    "hours": "",
+    "hoursStatus": "call-ahead",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://gtbeer.com/",
+    "hoursNote": "Official site: tastings by appointment only. Call or email before you go.",
+    "hoursSchedules": [],
     "holidayClosures": [],
     "holidayHours": [],
     "holidayRanges": []

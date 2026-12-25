@@ -246,7 +246,7 @@ function assertEq(a, b, msg) {
     bad.forEach((b) => console.log(" -", b.join(" | ")));
   }
   assert(bad.length === 0, "all venues have status + checkedAt");
-  assert(verified + callAhead + closedSeason === 35 + 6 + 15, "expected venue counts");
+  assert(verified + callAhead + closedSeason === 35 + 8 + 19, "expected venue counts");
 }
 
 // Arbitrary calendar dates for winter planner

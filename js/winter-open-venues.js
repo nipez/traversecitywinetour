@@ -137,6 +137,13 @@
     "area": "In-town"
   },
   {
+    "slug": "farm-club",
+    "name": "Farm Club",
+    "kind": "brewery",
+    "path": "/breweries/farm-club",
+    "area": "Leelanau"
+  },
+  {
     "slug": "forty-five-north",
     "name": "Forty-Five North Vineyard & Winery",
     "kind": "winery",
@@ -158,11 +165,25 @@
     "area": "Leelanau"
   },
   {
+    "slug": "grand-traverse-brewing",
+    "name": "Grand Traverse Brewing Company",
+    "kind": "brewery",
+    "path": "/breweries/grand-traverse-brewing",
+    "area": "In-town"
+  },
+  {
     "slug": "hawthorne-vineyards",
     "name": "Hawthorne Vineyards",
     "kind": "winery",
     "path": "/wineries/hawthorne-vineyards",
     "area": "Old Mission"
+  },
+  {
+    "slug": "heartwood-ciders",
+    "name": "Heartwood Ciders",
+    "kind": "cidery",
+    "path": "/cideries/heartwood-ciders",
+    "area": "Leelanau"
   },
   {
     "slug": "hop-lot-brewing",
@@ -218,6 +239,13 @@
     "name": "Left Foot Charley Cider",
     "kind": "cidery",
     "path": "/cideries/left-foot-charley-cider",
+    "area": "In-town"
+  },
+  {
+    "slug": "loco-boys-brewing",
+    "name": "Loco Boys Brewing",
+    "kind": "brewery",
+    "path": "/breweries/loco-boys-brewing",
     "area": "In-town"
   },
   {
@@ -319,6 +347,13 @@
     "area": "In-town"
   },
   {
+    "slug": "stone-hound-brewing",
+    "name": "Stone Hound Brewing Company",
+    "kind": "brewery",
+    "path": "/breweries/stone-hound-brewing",
+    "area": "Nearby"
+  },
+  {
     "slug": "suttons-bay-ciders",
     "name": "Suttons Bay Ciders",
     "kind": "cidery",
@@ -337,6 +372,13 @@
     "name": "Tandem Ciders",
     "kind": "cidery",
     "path": "/cideries/tandem-ciders",
+    "area": "Leelanau"
+  },
+  {
+    "slug": "taproot-cellars",
+    "name": "Taproot Cellars",
+    "kind": "cidery",
+    "path": "/cideries/taproot-cellars",
     "area": "Leelanau"
   },
   {

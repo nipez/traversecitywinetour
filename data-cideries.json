@@ -329,5 +329,109 @@
       }
     ],
     "holidayClosures": []
+  },
+  {
+    "name": "Heartwood Ciders",
+    "slug": "heartwood-ciders",
+    "area": "Leelanau Peninsula",
+    "type": "Cidery",
+    "address": "13775 S. Lautner Rd., Traverse City, MI 49684",
+    "phone": "(231) 252-2053",
+    "website": "https://heartwoodciders.com",
+    "hours": "",
+    "description": "Family-run orchard cidery about five miles from downtown Traverse City off M-72 in Leelanau County. Tasting room with hard cider flights, patio seating, and orchard setting.",
+    "known_for": [
+      "Orchard Tasting Room",
+      "Hard Cider Flights",
+      "Patio & Orchard",
+      "Family-Run Farm"
+    ],
+    "amenities": [
+      "Tasting Room",
+      "Orchard Setting",
+      "Patio",
+      "Growlers To-Go",
+      "Family Friendly"
+    ],
+    "photo": "vineyard.jpg",
+    "lat": 44.777981175472,
+    "lng": -85.731757919179,
+    "hoursStatus": "call-ahead",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://heartwoodciders.com/",
+    "hoursNote": "Regular weekly hours were not clearly published on the official site at audit (holiday-week hours were posted). Call ahead or check the site before you go.",
+    "hoursSchedules": [],
+    "holidayClosures": [
+      {
+        "id": "christmas",
+        "name": "Christmas Day",
+        "monthDay": "12-25"
+      }
+    ],
+    "holidayHours": [
+      {
+        "id": "christmas-eve",
+        "monthDay": "12-24",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "dec-26",
+        "monthDay": "12-26",
+        "hours": "Daily 12–8pm"
+      },
+      {
+        "id": "dec-27",
+        "monthDay": "12-27",
+        "hours": "Daily 12–6pm"
+      },
+      {
+        "id": "new-years-eve",
+        "monthDay": "12-31",
+        "hours": "Daily 2–9pm"
+      },
+      {
+        "id": "new-years",
+        "monthDay": "01-01",
+        "hours": "Daily 12–8pm"
+      }
+    ]
+  },
+  {
+    "name": "Taproot Cellars",
+    "slug": "taproot-cellars",
+    "area": "Leelanau Peninsula",
+    "type": "Cidery",
+    "address": "8844 E Lincoln Rd., Cedar, MI 49621",
+    "phone": "",
+    "website": "https://taprootcellars.com",
+    "hours": "Thu–Fri 3–8pm · Sat 12–7pm · Sun 12–4pm",
+    "description": "Artisanal cidery on farmland near Cedar in Leelanau County — a chef-led tasting room for small-batch hard cider about five miles from downtown Traverse City. Distinct from downtown Taproot Cider House on Front Street.",
+    "known_for": [
+      "Small-Batch Cider",
+      "Chef-Led Cidery",
+      "Cedar Farm Setting",
+      "Intimate Tasting Room"
+    ],
+    "amenities": [
+      "Tasting Room",
+      "Farm Setting",
+      "Small-Batch Cider"
+    ],
+    "photo": "grapes.jpg",
+    "lat": 44.795838945916,
+    "lng": -85.678297553993,
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://taprootcellars.com",
+    "hoursSchedules": [
+      {
+        "id": "current",
+        "label": "Current",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Thu–Fri 3–8pm · Sat 12–7pm · Sun 12–4pm"
+      }
+    ],
+    "holidayClosures": []
   }
 ]

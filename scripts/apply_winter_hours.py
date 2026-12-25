@@ -254,13 +254,26 @@ def patch_html_attrs() -> None:
                 if not page.exists():
                     continue
                 html = page.read_text()
+                # Only patch HTML attributes in the body — never CSS selectors like
+                # `.info-row[data-hours-block]` in <style>.
                 if "data-hours-block" in html:
-                    html = re.sub(
-                        r'data-hours-block(?:\s+data-hours="[^"]*")?(?:\s+data-hours-status="[^"]*")?(?:\s+data-hours-checked="[^"]*")?(?:\s+data-hours-slug="[^"]*")?',
-                        f'data-hours-block data-hours="{_esc(hours)}" data-hours-status="{_esc(status)}" data-hours-checked="{_esc(checked)}" data-hours-slug="{_esc(slug)}"',
-                        html,
-                        count=1,
-                    )
+                    parts = re.split(r"(</head>)", html, maxsplit=1, flags=re.I)
+                    if len(parts) == 3:
+                        head, head_close, body = parts
+                        body = re.sub(
+                            r'data-hours-block(?:\s+data-hours="[^"]*")?(?:\s+data-hours-status="[^"]*")?(?:\s+data-hours-checked="[^"]*")?(?:\s+data-hours-slug="[^"]*")?',
+                            f'data-hours-block data-hours="{_esc(hours)}" data-hours-status="{_esc(status)}" data-hours-checked="{_esc(checked)}" data-hours-slug="{_esc(slug)}"',
+                            body,
+                            count=1,
+                        )
+                        html = head + head_close + body
+                    else:
+                        html = re.sub(
+                            r'(<(?:div|span)[^>]*\s)data-hours-block(?:\s+data-hours="[^"]*")?(?:\s+data-hours-status="[^"]*")?(?:\s+data-hours-checked="[^"]*")?(?:\s+data-hours-slug="[^"]*")?',
+                            rf'\1data-hours-block data-hours="{_esc(hours)}" data-hours-status="{_esc(status)}" data-hours-checked="{_esc(checked)}" data-hours-slug="{_esc(slug)}"',
+                            html,
+                            count=1,
+                        )
                 # Update openingHours string + specification
                 html = _patch_schema(html, w, hours)
                 html = _ensure_venue_hours_script(html)

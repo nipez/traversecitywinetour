@@ -89,7 +89,17 @@ def normalize_peninsula(raw: str | None, kind: str, area: str | None = None) -> 
     ):
         return "in-town"
     if kind in ("cidery", "brewery"):
-        if any(x in src for x in ("bellaire", "elk rapids", "lake ann", "nearby")):
+        if any(
+            x in src
+            for x in (
+                "bellaire",
+                "elk rapids",
+                "lake ann",
+                "nearby",
+                "acme",
+                "williamsburg",
+            )
+        ):
             return "nearby"
         return "in-town"
     return "old-mission"

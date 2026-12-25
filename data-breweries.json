@@ -611,5 +611,152 @@
       }
     ],
     "holidayClosures": []
+  },
+  {
+    "name": "Farm Club",
+    "slug": "farm-club",
+    "area": "Leelanau Peninsula",
+    "type": "Brewery",
+    "address": "10051 Lake Leelanau Drive, Traverse City, MI 49684",
+    "phone": "(231) 252-3079",
+    "website": "https://farmclubtc.com",
+    "hours": "Tue–Fri 12–8pm · Sat–Sun 10am–8pm",
+    "description": "Farm, restaurant, brewery, market, and bakery on Lake Leelanau Drive in Leelanau County — about seven miles from downtown Traverse City and reachable via the TART trail. House beers lean lagers, contemporary IPAs, and farmhouse ales with local agricultural ingredients.",
+    "known_for": [
+      "Farmhouse Ales",
+      "Farm Restaurant",
+      "Bakery & Market",
+      "TART Trail Access"
+    ],
+    "amenities": [
+      "Restaurant",
+      "Brewery",
+      "Patio",
+      "Bakery & Market",
+      "No Tour Buses"
+    ],
+    "lat": 44.8331634,
+    "lng": -85.6883791,
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://farmclubtc.com",
+    "hoursSchedules": [
+      {
+        "id": "current",
+        "label": "Restaurant + Brewery",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Tue–Fri 12–8pm · Sat–Sun 10am–8pm"
+      }
+    ],
+    "holidayClosures": []
+  },
+  {
+    "name": "Loco Boys Brewing",
+    "slug": "loco-boys-brewing",
+    "area": "Downtown Traverse City",
+    "type": "Brewery",
+    "address": "901 West Front Street, Traverse City, MI 49684",
+    "phone": "(231) 252-2378",
+    "website": "https://www.locoboysbrewing.com/",
+    "hours": "Mon–Wed 4–9pm · Thu 4–10pm · Fri–Sat 12–10pm · Sun 12–9pm",
+    "description": "Craft brewery and restaurant near Traverse City’s Slabtown neighborhood on West Front Street. Local-focused taproom pouring a rotating craft beer list alongside a full kitchen.",
+    "known_for": [
+      "Slabtown Taproom",
+      "Craft Beer & Kitchen",
+      "West Front Street",
+      "Local Ingredients Focus"
+    ],
+    "amenities": [
+      "Taproom",
+      "Full Kitchen",
+      "Downtown / Slabtown",
+      "Craft Beer"
+    ],
+    "lat": 44.7637148,
+    "lng": -85.6382483,
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://www.locoboysbrewing.com/",
+    "hoursSchedules": [
+      {
+        "id": "current",
+        "label": "Current",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Mon–Wed 4–9pm · Thu 4–10pm · Fri–Sat 12–10pm · Sun 12–9pm"
+      }
+    ],
+    "holidayClosures": []
+  },
+  {
+    "name": "Stone Hound Brewing Company",
+    "slug": "stone-hound-brewing",
+    "area": "Acme / Nearby",
+    "type": "Brewery",
+    "address": "3593 Bunker Hill Road, Williamsburg, MI 49690",
+    "phone": "(231) 421-5010",
+    "website": "https://stonehoundbrewing.com/welcome",
+    "hours": "Sun–Thu 10am–10pm · Fri–Sat 10am–11pm",
+    "description": "Brewery and kitchen on the eastern shore of Grand Traverse Bay in Acme Township (Williamsburg). In-house beer, a full food menu with vegetarian and vegan options, patio seating when weather allows, pinball, and live music.",
+    "known_for": [
+      "Bay-Side Taproom",
+      "In-House Brewing",
+      "Kitchen & Brunch",
+      "Patio & Live Music"
+    ],
+    "amenities": [
+      "Taproom",
+      "Full Kitchen",
+      "Patio",
+      "Live Music",
+      "Pinball"
+    ],
+    "lat": 44.7643489,
+    "lng": -85.5055589,
+    "hoursStatus": "verified",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://stonehoundbrewing.com/welcome",
+    "hoursSchedules": [
+      {
+        "id": "current",
+        "label": "Taproom",
+        "validFrom": "01-01",
+        "validThrough": "12-31",
+        "hours": "Sun–Thu 10am–10pm · Fri–Sat 10am–11pm"
+      }
+    ],
+    "holidayClosures": [],
+    "hoursNote": "Kitchen hours close earlier than the taproom; brunch menu published daily 10am–1pm on the official site."
+  },
+  {
+    "name": "Grand Traverse Brewing Company",
+    "slug": "grand-traverse-brewing",
+    "area": "Traverse City",
+    "type": "Brewery",
+    "address": "1974 Cass-Hartman Ct., Suite C, Traverse City, MI 49685",
+    "phone": "(231) 590-8507",
+    "website": "https://gtbeer.com/",
+    "hours": "",
+    "description": "Traverse City production brewery near Cherry Capital Airport offering tastings with pints, growlers, and kegs by appointment. Contact the brewery before visiting — it is not a walk-in downtown taproom.",
+    "known_for": [
+      "Production Facility",
+      "Appointment Tastings",
+      "Growlers & Kegs",
+      "Near TVC Airport"
+    ],
+    "amenities": [
+      "Production Facility",
+      "Appointment-Only Tasting",
+      "Growler Fills"
+    ],
+    "lat": 44.71490815,
+    "lng": -85.62398517,
+    "hoursStatus": "call-ahead",
+    "hoursCheckedAt": "2026-12-25",
+    "hoursSource": "https://gtbeer.com/",
+    "hoursNote": "Official site: tastings by appointment only. Call or email before you go.",
+    "hoursSchedules": [],
+    "holidayClosures": []
   }
 ]
