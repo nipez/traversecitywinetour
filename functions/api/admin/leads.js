@@ -1,4 +1,8 @@
 import { authorizeAdmin } from "../../_shared/admin-auth.js";
+import {
+  emailSetupStatus,
+  latestLeadEmailError,
+} from "../../_shared/email-config.js";
 import { isAllowedOrigin, jsonResponse } from "../../_shared/leads.js";
 import {
   buildLeadWhere,
@@ -108,6 +112,8 @@ export async function onRequestGet(context) {
     return new Response(csv, { status: 200, headers });
   }
 
+  const lastSendError = await latestLeadEmailError(env.DB);
+
   return jsonResponse(
     {
       ok: true,
@@ -116,6 +122,7 @@ export async function onRequestGet(context) {
       offset,
       counts,
       leads,
+      email_setup: emailSetupStatus(env, { last_send_error: lastSendError }),
     },
     200,
     corsHeaders(request)

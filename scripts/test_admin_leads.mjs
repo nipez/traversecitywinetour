@@ -9,6 +9,10 @@ import {
   parseLeadUpdate,
   summarizeCounts,
 } from "../functions/_shared/admin-leads.js";
+import {
+  emailSetupStatus,
+  latestLeadEmailError,
+} from "../functions/_shared/email-config.js";
 
 // --- filter parsing ---
 {
@@ -163,6 +167,47 @@ assert.ok(LEAD_STATUSES.has("spam"));
   assert.match(flat.payload, /planner_url: https:\/\/example.com\/plan/);
   assert.equal(flat.confirm_status, "sent");
   assert.equal(flat.confirmed_at, "2026-09-01T12:01:00.000Z");
+}
+
+// --- email setup status (non-secret admin indicator) ---
+{
+  const setup = emailSetupStatus({
+    RESEND_API_KEY: "re_should_not_appear",
+    LEADS_FROM_EMAIL: "Traverse City Wine Tour <hello@traversecitywinetour.com>",
+    LEADS_REPLY_TO: "nick@solutionstud.io",
+    LEAD_ALERT_TO: "nick@solutionstud.io",
+  });
+  assert.equal(setup.resend_configured, true);
+  assert.match(setup.from, /hello@traversecitywinetour\.com/);
+  assert.equal(setup.reply_to, "nick@solutionstud.io");
+  assert.equal(setup.alert_to, "nick@solutionstud.io");
+  assert.equal(JSON.stringify(setup).includes("re_should_not_appear"), false);
+
+  const missing = emailSetupStatus({});
+  assert.equal(missing.resend_configured, false);
+  assert.match(missing.from, /@traversecitywinetour\.com/);
+}
+
+{
+  const db = {
+    prepare(sql) {
+      assert.match(sql, /notify_status/);
+      return {
+        async first() {
+          return {
+            id: "abcdef12-3456-7890",
+            notify_status: "email_failed",
+            confirm_status: "failed",
+            created_at: "2026-12-28T12:00:00.000Z",
+          };
+        },
+      };
+    },
+  };
+  const err = await latestLeadEmailError(db);
+  assert.match(err, /notify email_failed/);
+  assert.match(err, /confirm failed/);
+  assert.match(err, /abcdef12/);
 }
 
 console.log("admin leads pipeline tests passed");

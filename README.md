@@ -35,21 +35,37 @@ npx wrangler pages secret put RESEND_API_KEY
 npx wrangler pages secret put DIGEST_TOKEN
 ```
 
-Also set (Pages dashboard env vars, or secrets if you prefer):
+Also set (Pages dashboard env vars, or secrets if you prefer) — **production and preview**:
 
 | Variable | Required | Purpose |
 |---|---|---|
 | `ADMIN_TOKEN` | yes | Bearer token for `/admin/leads` and `/api/admin/leads` |
 | `DIGEST_TOKEN` | no | Bearer token for `POST /api/admin/digest` (falls back to `ADMIN_TOKEN` if unset) |
-| `RESEND_API_KEY` | yes (for email) | Resend API key — operator notify, submitter confirmation, and daily new-lead digest |
-| `NOTIFY_EMAIL` | no | Operator inbox (default `nickperez@gmail.com`); also Reply-To on confirmation emails |
-| `NOTIFY_FROM_EMAIL` | no | Defaults to `Traverse City Wine Tour <leads@elementlongevity.com>` (verified Resend sender) |
+| `RESEND_API_KEY` | yes (for email) | Resend API key from Nick's **personal** Resend account (not another business's account) — operator notify, submitter confirmation, partner routing, and daily digest |
+| `LEADS_FROM_EMAIL` | no | Resend From (default `Traverse City Wine Tour <hello@traversecitywinetour.com>`). Domain must be verified in Resend. |
+| `LEADS_REPLY_TO` | no | Reply-To on customer confirmations (default `nick@solutionstud.io`) |
+| `LEAD_ALERT_TO` | no | Operator / digest inbox (default `nick@solutionstud.io`). Owner alerts also set Reply-To to the lead's email when valid. |
 | `PUBLIC_SITE_URL` | no | Canonical site used in confirmation/digest/admin links (default `https://traversecitywinetour.com`) |
 | `NOTIFY_WEBHOOK_URL` | no | Optional POST webhook fallback if email is unavailable |
 
+Legacy aliases still work if already set in Pages: `NOTIFY_FROM_EMAIL` → `LEADS_FROM_EMAIL`, `NOTIFY_EMAIL` → `LEAD_ALERT_TO` / `LEADS_REPLY_TO`. Prefer the new names going forward.
+
+### Resend + DNS (one-time, Nick)
+
+Lead email must use Nick's personal Resend account and a verified `@traversecitywinetour.com` sender — not another business domain. Steps:
+
+1. In [Resend](https://resend.com) (personal account), create an API key and set it as the Pages secret `RESEND_API_KEY` (production **and** preview).
+2. Add and verify the domain `traversecitywinetour.com` in Resend → Domains.
+3. In Cloudflare DNS for `traversecitywinetour.com`, add the SPF / DKIM / (optional) DMARC records Resend shows.
+4. Set Pages env vars (production + preview), e.g.:
+   - `LEADS_FROM_EMAIL=Traverse City Wine Tour <hello@traversecitywinetour.com>`
+   - `LEADS_REPLY_TO=nick@solutionstud.io`
+   - `LEAD_ALERT_TO=nick@solutionstud.io`
+5. Confirm `/admin/leads` → **Email setup** shows Resend configured and the expected From / Reply-To. Submit a test tour lead; if Resend rejects (unverified domain), the lead still saves and `notify_status` / `confirm_status` record the failure.
+
 ### Daily new-lead digest
 
-Pages Functions have no cron, so `.github/workflows/lead-digest.yml` POSTs `/api/admin/digest` daily at **13:00 UTC** (~8:00 AM America/Detroit in EST). The endpoint emails `NOTIFY_EMAIL` a list of every lead still in status `new` (or sends nothing when the list is empty). Use `?dry_run=1` to build the digest without sending; the HTTP JSON response is count-only plus basic delivery flags (no customer PII or rendered email body). The Actions workflow logs only HTTP status, lead count, and boolean delivery flags.
+Pages Functions have no cron, so `.github/workflows/lead-digest.yml` POSTs `/api/admin/digest` daily at **13:00 UTC** (~8:00 AM America/Detroit in EST). The endpoint emails `LEAD_ALERT_TO` (or legacy `NOTIFY_EMAIL`) a list of every lead still in status `new` (or sends nothing when the list is empty). Use `?dry_run=1` to build the digest without sending; the HTTP JSON response is count-only plus basic delivery flags (no customer PII or rendered email body). The Actions workflow logs only HTTP status, lead count, and boolean delivery flags.
 
 GitHub repo secrets for the workflow:
 
@@ -87,9 +103,10 @@ Operator notify and submitter confirmation are best-effort: a failed or missing 
 - `js/tour-cost-estimator.js` — “What will our wine tour cost?” UI (mounts on `[data-cost-estimator]`)
 - `functions/api/leads.js` — Pages Function that writes leads to D1, best-effort emails Nick, and confirms to the submitter
 - `functions/api/admin/digest.js` — token-gated daily digest of leads still marked `new` (called by GitHub Actions)
-- `functions/_shared/notify.js` — Resend + optional webhook operator notify
-- `functions/_shared/confirm.js` — Resend submitter confirmation (type-specific copy; Reply-To = `NOTIFY_EMAIL`)
-- `admin/leads.html` — token-gated lead pipeline + Preferred Lead Partner management (status/notes, confirmation status, partner deliveries, partner create/edit/pause, monthly delivery metrics, filters, detail, CSV; not in the sitemap)
+- `functions/_shared/email-config.js` — shared From / Reply-To / alert-to defaults + non-secret admin email-setup status
+- `functions/_shared/notify.js` — Resend + optional webhook operator notify (Reply-To = lead email when valid)
+- `functions/_shared/confirm.js` — Resend submitter confirmation (type-specific copy; Reply-To = `LEADS_REPLY_TO`)
+- `admin/leads.html` — token-gated lead pipeline + Preferred Lead Partner management (email setup status, status/notes, confirmation status, partner deliveries, partner create/edit/pause, monthly delivery metrics, filters, detail, CSV; not in the sitemap)
 - `functions/api/admin/partners.js` — token-gated partner summary + create/update (`GET` / `POST` / `PATCH`)
 
 ### Cost estimator

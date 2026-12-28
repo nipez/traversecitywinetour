@@ -3,11 +3,10 @@
  * Uses the same Resend setup as operator notify. Never throws to callers.
  */
 
+import { resolveLeadsFrom, resolveLeadsReplyTo } from "./email-config.js";
 import { escapeHtml } from "./notify.js";
 
-const DEFAULT_FROM = "Traverse City Wine Tour <leads@elementlongevity.com>";
 const DEFAULT_SITE = "https://traversecitywinetour.com";
-const DEFAULT_REPLY_TO = "nickperez@gmail.com";
 
 /** Lead types that get a submitter confirmation. */
 export const CONFIRM_TYPES = new Set([
@@ -48,8 +47,8 @@ export async function sendLeadConfirmation(env, lead, requestOrigin) {
     return { status: "skipped", emailed: false };
   }
 
-  const from = (env.NOTIFY_FROM_EMAIL || "").trim() || DEFAULT_FROM;
-  const replyTo = (env.NOTIFY_EMAIL || "").trim() || DEFAULT_REPLY_TO;
+  const from = resolveLeadsFrom(env);
+  const replyTo = resolveLeadsReplyTo(env);
 
   try {
     const res = await fetch("https://api.resend.com/emails", {

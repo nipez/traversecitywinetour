@@ -178,6 +178,10 @@
     </div>
 
     <div id="leadsView" class="view-panel show" role="tabpanel">
+    <div class="card count-block" id="emailSetupCard" style="margin-bottom:14px;" hidden>
+      <h2>Email setup</h2>
+      <dl class="meta-grid" style="margin:0;" id="emailSetupMeta"></dl>
+    </div>
     <div class="counts">
       <div class="card count-block">
         <h2>By status <span id="totalLabel" class="muted"></span></h2>
@@ -516,6 +520,7 @@ const state = {
   partnerMonth: null,
   editingPartnerId: null,
   partnerFormMode: "create",
+  emailSetup: null,
 };
 
 function token() {
@@ -586,8 +591,10 @@ async function loadLeads(keepSelection) {
   state.total = body.total || 0;
   state.leads = body.leads || [];
   state.counts = body.counts || { total: 0, byType: {}, byStatus: {} };
+  state.emailSetup = body.email_setup || null;
   document.getElementById("listStatus").textContent =
     state.total + " matching lead" + (state.total === 1 ? "" : "s");
+  renderEmailSetup();
   renderCounts();
   renderRows();
   renderPager();
@@ -609,6 +616,30 @@ async function loadLeads(keepSelection) {
   } else if (!state.leads.length) {
     clearDetail();
   }
+}
+
+function renderEmailSetup() {
+  const card = document.getElementById("emailSetupCard");
+  const meta = document.getElementById("emailSetupMeta");
+  const setup = state.emailSetup;
+  if (!card || !meta || !setup) {
+    if (card) card.hidden = true;
+    return;
+  }
+  card.hidden = false;
+  const resendOk = Boolean(setup.resend_configured);
+  const resendLabel = resendOk ? "Configured" : "Missing";
+  const resendStyle = resendOk ? "color:var(--ok);font-weight:650;" : "color:#9b2c2c;font-weight:650;";
+  const lastError = setup.last_send_error
+    ? '<span style="color:#9b2c2c;">' + escapeHtml(setup.last_send_error) + "</span>"
+    : '<span class="muted">None recorded</span>';
+  meta.innerHTML =
+    "<dt>Resend API key</dt><dd style=\"" + resendStyle + "\">" +
+    escapeHtml(resendLabel) + "</dd>" +
+    "<dt>From</dt><dd>" + escapeHtml(setup.from || "—") + "</dd>" +
+    "<dt>Reply-To</dt><dd>" + escapeHtml(setup.reply_to || "—") + "</dd>" +
+    "<dt>Alert inbox</dt><dd>" + escapeHtml(setup.alert_to || "—") + "</dd>" +
+    "<dt>Last send error</dt><dd>" + lastError + "</dd>";
 }
 
 function renderCounts() {

@@ -6,6 +6,15 @@ import {
   sendLeadConfirmation,
 } from "../functions/_shared/confirm.js";
 import {
+  DEFAULT_ALERT_TO,
+  DEFAULT_FROM,
+  DEFAULT_REPLY_TO,
+  emailSetupStatus,
+  resolveLeadAlertTo,
+  resolveLeadsFrom,
+  resolveLeadsReplyTo,
+} from "../functions/_shared/email-config.js";
+import {
   escapeHtml,
   formatLeadNotify,
   notifyOperator,
@@ -18,6 +27,47 @@ import {
 import { authorizeDigest } from "../functions/_shared/admin-auth.js";
 import { onRequestPost as leadsOnRequestPost } from "../functions/api/leads.js";
 import { onRequestPost as digestOnRequestPost } from "../functions/api/admin/digest.js";
+
+// --- email config: TC domain + replyable defaults ---
+{
+  assert.match(DEFAULT_FROM, /@traversecitywinetour\.com/);
+  assert.equal(DEFAULT_REPLY_TO, "nick@solutionstud.io");
+  assert.equal(DEFAULT_ALERT_TO, "nick@solutionstud.io");
+  assert.equal(resolveLeadsFrom({}), DEFAULT_FROM);
+  assert.equal(resolveLeadsReplyTo({}), DEFAULT_REPLY_TO);
+  assert.equal(resolveLeadAlertTo({}), DEFAULT_ALERT_TO);
+  assert.equal(
+    resolveLeadsFrom({ LEADS_FROM_EMAIL: "TCWT <hello@traversecitywinetour.com>" }),
+    "TCWT <hello@traversecitywinetour.com>"
+  );
+  assert.equal(
+    resolveLeadsFrom({ NOTIFY_FROM_EMAIL: "Legacy <legacy@traversecitywinetour.com>" }),
+    "Legacy <legacy@traversecitywinetour.com>"
+  );
+  assert.equal(
+    resolveLeadAlertTo({ LEAD_ALERT_TO: "ops@example.com" }),
+    "ops@example.com"
+  );
+  assert.equal(
+    resolveLeadsReplyTo({ LEADS_REPLY_TO: "reply@example.com" }),
+    "reply@example.com"
+  );
+  const setup = emailSetupStatus(
+    {
+      RESEND_API_KEY: "re_secret_should_never_leak",
+      LEADS_FROM_EMAIL: "Traverse City Wine Tour <hello@traversecitywinetour.com>",
+      LEADS_REPLY_TO: "nick@solutionstud.io",
+      LEAD_ALERT_TO: "nick@solutionstud.io",
+    },
+    { last_send_error: "notify email_failed (lead abcd1234…)" }
+  );
+  assert.equal(setup.resend_configured, true);
+  assert.equal(setup.from, "Traverse City Wine Tour <hello@traversecitywinetour.com>");
+  assert.equal(setup.reply_to, "nick@solutionstud.io");
+  assert.equal(setup.alert_to, "nick@solutionstud.io");
+  assert.match(setup.last_send_error, /email_failed/);
+  assert.equal(JSON.stringify(setup).includes("re_secret"), false);
+}
 
 function expectError(body, message) {
   const result = parseLeadBody(JSON.stringify(body));
@@ -526,6 +576,7 @@ const notify = formatLeadNotify(
   "https://traversecitywinetour.com/admin/leads"
 );
 assert.equal(notify.kind, "lead");
+assert.equal(notify.replyTo, "moh@example.com");
 assert.match(notify.subject, /Bachelorette planning kit/);
 assert.match(notify.subject, /moh@example.com/);
 assert.match(notify.text, /ID: lead-123/);
@@ -716,17 +767,23 @@ assert.equal(escapeHtml("<script>"), "&lt;script&gt;");
     const result = await notifyOperator(
       {
         RESEND_API_KEY: "re_test_key",
-        NOTIFY_EMAIL: "ops@example.com",
-        NOTIFY_FROM_EMAIL: "TCWT <onboarding@resend.dev>",
+        LEAD_ALERT_TO: "ops@example.com",
+        LEADS_FROM_EMAIL: "TCWT <hello@traversecitywinetour.com>",
       },
-      { kind: "lead", subject: "Lead: test", text: "body" }
+      {
+        kind: "lead",
+        subject: "Lead: test",
+        text: "body",
+        replyTo: "guest@example.com",
+      }
     );
     assert.equal(result.emailed, true);
     assert.equal(result.status, "emailed");
     assert.equal(called.url, "https://api.resend.com/emails");
     const body = JSON.parse(called.init.body);
     assert.deepEqual(body.to, ["ops@example.com"]);
-    assert.equal(body.from, "TCWT <onboarding@resend.dev>");
+    assert.equal(body.from, "TCWT <hello@traversecitywinetour.com>");
+    assert.equal(body.reply_to, "guest@example.com");
     assert.equal(body.subject, "Lead: test");
   } finally {
     globalThis.fetch = originalFetch;
@@ -1093,8 +1150,8 @@ assert.equal(looksInvalidEmail("ok@example.com"), false);
     const result = await sendLeadConfirmation(
       {
         RESEND_API_KEY: "re_test_key",
-        NOTIFY_EMAIL: "ops@example.com",
-        NOTIFY_FROM_EMAIL: "TCWT <onboarding@resend.dev>",
+        LEADS_REPLY_TO: "nick@solutionstud.io",
+        LEADS_FROM_EMAIL: "TCWT <hello@traversecitywinetour.com>",
       },
       {
         id: "lead-c1",
@@ -1110,8 +1167,8 @@ assert.equal(looksInvalidEmail("ok@example.com"), false);
     assert.equal(called.url, "https://api.resend.com/emails");
     const body = JSON.parse(called.init.body);
     assert.deepEqual(body.to, ["visitor@example.com"]);
-    assert.equal(body.reply_to, "ops@example.com");
-    assert.equal(body.from, "TCWT <onboarding@resend.dev>");
+    assert.equal(body.reply_to, "nick@solutionstud.io");
+    assert.equal(body.from, "TCWT <hello@traversecitywinetour.com>");
     assert.match(body.subject, /We got your message/);
     assert.match(body.text, /General question/);
     assert.match(body.html, /Message received/);
@@ -1141,7 +1198,7 @@ assert.equal(looksInvalidEmail("ok@example.com"), false);
   }
 }
 
-// --- notifyOperator default FROM uses verified sender (not onboarding@resend.dev) ---
+// --- notifyOperator default FROM uses TC domain (not onboarding@resend.dev) ---
 {
   const originalFetch = globalThis.fetch;
   let called = null;
@@ -1156,9 +1213,10 @@ assert.equal(looksInvalidEmail("ok@example.com"), false);
     );
     assert.equal(result.emailed, true);
     const body = JSON.parse(called.init.body);
-    assert.deepEqual(body.to, ["nickperez@gmail.com"]);
-    assert.match(body.from, /leads@elementlongevity\.com/);
+    assert.deepEqual(body.to, ["nick@solutionstud.io"]);
+    assert.match(body.from, /@traversecitywinetour\.com/);
     assert.doesNotMatch(body.from, /onboarding@resend\.dev/);
+    assert.equal(body.reply_to, undefined);
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -1544,8 +1602,9 @@ assert.equal(looksInvalidEmail("ok@example.com"), false);
       env: {
         DB: db,
         RESEND_API_KEY: "re_test_key",
-        NOTIFY_EMAIL: "nickperez@gmail.com",
-        NOTIFY_FROM_EMAIL: "Traverse City Wine Tour <leads@elementlongevity.com>",
+        LEAD_ALERT_TO: "nick@solutionstud.io",
+        LEADS_REPLY_TO: "nick@solutionstud.io",
+        LEADS_FROM_EMAIL: "Traverse City Wine Tour <hello@traversecitywinetour.com>",
         PUBLIC_SITE_URL: "https://traversecitywinetour.com",
       },
     });
@@ -1558,13 +1617,20 @@ assert.equal(looksInvalidEmail("ok@example.com"), false);
     // Operator notify + submitter confirmation both hit Resend.
     assert.ok(resendBodies.length >= 1, "Resend should be called for operator alert");
     const operatorMail = resendBodies.find((b) =>
-      Array.isArray(b.to) && b.to.includes("nickperez@gmail.com")
+      Array.isArray(b.to) && b.to.includes("nick@solutionstud.io")
     );
-    assert.ok(operatorMail, "operator alert must email nickperez@gmail.com");
+    assert.ok(operatorMail, "operator alert must email nick@solutionstud.io");
     assert.match(operatorMail.subject, /Tour inquiry/);
     assert.match(operatorMail.text, /alert-proof@example.com/);
     assert.match(operatorMail.text, /https:\/\/traversecitywinetour.com\/admin\/leads/);
-    assert.match(operatorMail.from, /leads@elementlongevity\.com/);
+    assert.match(operatorMail.from, /hello@traversecitywinetour\.com/);
+    assert.equal(operatorMail.reply_to, "alert-proof@example.com");
+
+    const confirmMail = resendBodies.find((b) =>
+      Array.isArray(b.to) && b.to.includes("alert-proof@example.com")
+    );
+    assert.ok(confirmMail, "submitter confirmation must email the guest");
+    assert.equal(confirmMail.reply_to, "nick@solutionstud.io");
 
     const notifyUpdate = sqlCalls.find(
       (c) => /UPDATE leads SET notified_at/.test(c.sql) && /notify_status/.test(c.sql)
@@ -1572,6 +1638,106 @@ assert.equal(looksInvalidEmail("ok@example.com"), false);
     assert.ok(notifyUpdate, "notify_status column must be updated after alert");
     assert.equal(notifyUpdate.binds[1], "emailed");
     assert.equal(notifyUpdate.binds[2], body.id);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+// --- Resend rejection still saves the lead (never 500 to visitor) ---
+{
+  const originalFetch = globalThis.fetch;
+  const sqlCalls = [];
+
+  globalThis.fetch = async (url) => {
+    if (String(url).includes("resend.com")) {
+      return new Response(
+        JSON.stringify({
+          statusCode: 403,
+          message: "The traversecitywinetour.com domain is not verified.",
+          name: "validation_error",
+        }),
+        { status: 403 }
+      );
+    }
+    return new Response("unexpected", { status: 500 });
+  };
+
+  const db = {
+    prepare(sql) {
+      const call = { sql, binds: null };
+      sqlCalls.push(call);
+      return {
+        bind(...args) {
+          call.binds = args;
+          return {
+            async first() {
+              if (/COUNT\(\*\)/.test(sql)) return { count: 0 };
+              return null;
+            },
+            async run() {
+              return { meta: { changes: 1 } };
+            },
+            async all() {
+              return { results: [] };
+            },
+          };
+        },
+      };
+    },
+  };
+
+  try {
+    const response = await leadsOnRequestPost({
+      request: new Request("https://traversecitywinetour.com/api/leads", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          type: "tour",
+          email: "group17@example.com",
+          name: "Group Lead",
+          consent: true,
+          source_page: "/wine-tours",
+          payload: {
+            party_size: "17",
+            preferred_date: "2026-11-14",
+            message: "17-person group — Resend must fail without losing the lead",
+          },
+        }),
+      }),
+      env: {
+        DB: db,
+        RESEND_API_KEY: "re_unverified_domain",
+        LEADS_FROM_EMAIL: "Traverse City Wine Tour <hello@traversecitywinetour.com>",
+        LEADS_REPLY_TO: "nick@solutionstud.io",
+        LEAD_ALERT_TO: "nick@solutionstud.io",
+        PUBLIC_SITE_URL: "https://traversecitywinetour.com",
+      },
+    });
+
+    assert.equal(response.status, 201);
+    const body = await response.json();
+    assert.equal(body.ok, true);
+    assert.ok(body.id);
+
+    const insert = sqlCalls.find((c) => /INSERT INTO leads/.test(c.sql));
+    assert.ok(insert, "lead must still be inserted when Resend fails");
+    assert.equal(insert.binds[2], "group17@example.com");
+
+    const notifyUpdate = sqlCalls.find(
+      (c) => /UPDATE leads SET notified_at/.test(c.sql) && /notify_status/.test(c.sql)
+    );
+    assert.ok(notifyUpdate, "notify_status must record the Resend failure");
+    assert.equal(notifyUpdate.binds[0], null);
+    assert.equal(notifyUpdate.binds[1], "email_failed");
+    assert.equal(notifyUpdate.binds[2], body.id);
+
+    const confirmUpdate = sqlCalls.find(
+      (c) => /UPDATE leads SET confirmed_at/.test(c.sql) && /confirm_status/.test(c.sql)
+    );
+    assert.ok(confirmUpdate, "confirm_status must record the Resend failure");
+    assert.equal(confirmUpdate.binds[0], null);
+    assert.equal(confirmUpdate.binds[1], "failed");
+    assert.equal(confirmUpdate.binds[2], body.id);
   } finally {
     globalThis.fetch = originalFetch;
   }

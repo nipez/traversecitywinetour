@@ -3,11 +3,11 @@
  * Prefer Resend email; fall back to webhook. Never throws to callers.
  */
 
-const DEFAULT_TO = "nickperez@gmail.com";
-// Verified Resend domain — onboarding@resend.dev only delivers to the
-// Resend account owner and silently failed real lead alerts when
-// NOTIFY_FROM_EMAIL was unset in Pages.
-const DEFAULT_FROM = "Traverse City Wine Tour <leads@elementlongevity.com>";
+import {
+  isValidEmail,
+  resolveLeadAlertTo,
+  resolveLeadsFrom,
+} from "./email-config.js";
 
 const TYPE_LABELS = {
   newsletter: "Newsletter signup",
@@ -26,13 +26,18 @@ const TYPE_LABELS = {
 
 /**
  * @param {object} env
- * @param {{ kind?: string, subject: string, text: string, html?: string }} payload
+ * @param {{ kind?: string, subject: string, text: string, html?: string, replyTo?: string }} payload
  * @returns {Promise<{ emailed: boolean, webhooked: boolean, status: string }>}
  */
 export async function notifyOperator(env, payload) {
-  const to = (env.NOTIFY_EMAIL || "").trim() || DEFAULT_TO;
-  const from = (env.NOTIFY_FROM_EMAIL || "").trim() || DEFAULT_FROM;
+  const to = resolveLeadAlertTo(env);
+  const from = resolveLeadsFrom(env);
   const kind = payload.kind || "lead";
+  // Prefer an explicit replyTo (e.g. the lead's email on owner alerts) so
+  // Nick can one-click reply. Fall back to no Reply-To when unset/invalid.
+  const replyTo = isValidEmail(payload.replyTo)
+    ? String(payload.replyTo).trim().toLowerCase()
+    : undefined;
 
   let emailed = false;
   let webhooked = false;
@@ -40,23 +45,26 @@ export async function notifyOperator(env, payload) {
 
   if (env.RESEND_API_KEY) {
     try {
+      const body = {
+        from,
+        to: [to],
+        subject: payload.subject,
+        text: payload.text,
+        html: payload.html ?? `<pre>${escapeHtml(payload.text)}</pre>`,
+      };
+      if (replyTo) body.reply_to = replyTo;
+
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${env.RESEND_API_KEY}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          from,
-          to: [to],
-          subject: payload.subject,
-          text: payload.text,
-          html: payload.html ?? `<pre>${escapeHtml(payload.text)}</pre>`,
-        }),
+        body: JSON.stringify(body),
       });
       if (!res.ok) {
-        const body = await res.text();
-        console.error("Resend notify failed", res.status, body);
+        const errBody = await res.text();
+        console.error("Resend notify failed", res.status, errBody);
         status = "email_failed";
       } else {
         emailed = true;
@@ -240,10 +248,15 @@ export function formatLeadNotify(lead, adminUrl) {
       : `Wine weekend plan: ${lead.email}`;
   }
 
+  const replyTo = isValidEmail(lead.email)
+    ? String(lead.email).trim().toLowerCase()
+    : undefined;
+
   return {
     kind: "lead",
     subject,
     text: lines.join("\n"),
+    replyTo,
   };
 }
 
