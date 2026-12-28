@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wineries Open Today | Traverse City Winter Hours</title>
-<meta name="description" content="Which Traverse City wineries are open today? Pick a winter date for Old Mission and Leelanau tasting rooms with verified hours — or jump to this Saturday, Christmas Eve, or New Year's Day.">
+<meta name="description" content="Are Traverse City wineries open in January or February? Verified winter hours for Old Mission and Leelanau, plus a day picker for today, Saturday, Christmas Eve, and New Year's Day.">
 <link rel="canonical" href="https://traversecitywinetour.com/wineries-open-in-winter">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -88,12 +88,29 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .answer-section{padding:48px 40px 16px;background:var(--white);}
 .answer-inner{max-width:860px;margin:0 auto;}
 .answer-inner p{font-size:1.02rem;line-height:1.85;color:var(--text);margin-bottom:16px;}
+.hours-section{padding:24px 40px 48px;background:var(--white);}
+.hours-inner{max-width:1100px;margin:0 auto;}
+.hours-lead{font-size:0.95rem;line-height:1.7;color:var(--text-light);margin:14px 0 22px;max-width:760px;}
+.wo-hours-trail{font-family:'Inter',system-ui,sans-serif;font-size:1.05rem;color:var(--burgundy);margin:28px 0 12px;font-weight:700;}
+.wo-hours-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 8px;max-width:100%;}
+.wo-hours-table{width:100%;border-collapse:collapse;min-width:520px;table-layout:fixed;}
+.wo-hours-table th,.wo-hours-table td{padding:10px 12px;font-size:0.88rem;line-height:1.45;border-bottom:1px solid rgba(74,14,27,0.08);vertical-align:top;text-align:left;word-break:break-word;}
+.wo-hours-table thead th{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);border-bottom:2px solid var(--gold);font-weight:700;}
+.wo-hours-table tbody th{font-weight:600;color:var(--burgundy);}
+.wo-hours-table tbody th a{color:var(--burgundy);text-decoration:none;border-bottom:1px solid var(--gold);}
+.wo-hours-table tbody th a:hover{color:var(--wine);}
+.wo-hours-table tr:nth-child(even) td,.wo-hours-table tr:nth-child(even) th{background:rgba(245,240,232,0.35);}
+.wo-status{display:inline-block;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:4px;white-space:nowrap;}
+.wo-status-ok{background:rgba(45,90,61,0.1);color:#2D5A3D;}
+.wo-status-call{background:rgba(201,169,110,0.18);color:#8a6a2a;}
+.wo-status-closed{background:rgba(74,14,27,0.08);color:var(--burgundy);}
+.hours-note{font-size:0.82rem;color:var(--text-light);line-height:1.55;margin-top:16px;}
 .tool-section{padding:16px 40px 64px;background:var(--cream);}
 .tool-inner{max-width:1100px;margin:0 auto;}
 .tool-intro{max-width:760px;margin-bottom:20px;}
 .tool-intro p{font-size:0.95rem;line-height:1.7;color:var(--text-light);margin-top:12px;}
-#winterOpenTool,#winter-open-tool,#faq{scroll-margin-top:100px;}
-@media(max-width:768px){#winterOpenTool,#winter-open-tool,#faq{scroll-margin-top:230px;}}
+#winterOpenTool,#winter-open-tool,#faq,#jan-feb-hours{scroll-margin-top:100px;}
+@media(max-width:768px){#winterOpenTool,#winter-open-tool,#faq,#jan-feb-hours{scroll-margin-top:230px;}}
 .wo-fallback{margin-top:8px;padding:20px 22px;background:var(--white);border:1px solid rgba(74,14,27,0.08);border-radius:10px;}
 .wo-fallback-lead{font-size:0.92rem;line-height:1.65;color:var(--text);margin-bottom:18px;}
 .wo-fallback-h{font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin:18px 0 10px;font-weight:700;}
@@ -139,11 +156,12 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
   .nav-links{display:none;}.nav-links.show{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:var(--white);padding:20px 24px 28px;border-bottom:1px solid rgba(74,14,27,0.08);gap:18px;}
   .nav-toggle{display:block;}
   .page-hero{min-height:52vh;}
-  .page-hero-content,.breadcrumbs,.answer-section,.tool-section,.cta-band,.faq-section{padding-left:16px;padding-right:16px;}
+  .page-hero-content,.breadcrumbs,.answer-section,.hours-section,.tool-section,.cta-band,.faq-section{padding-left:16px;padding-right:16px;}
   .newsletter-form{flex-direction:column;}
   .footer-grid{grid-template-columns:1fr;}
   .footer-bottom{flex-direction:column;gap:12px;text-align:center;}
   .cta-band-inner{flex-direction:column;align-items:flex-start;}
+  .wo-hours-table{min-width:460px;}
 }
 </style>
 <script type="application/ld+json">
@@ -155,7 +173,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
       "@id": "https://traversecitywinetour.com/wineries-open-in-winter",
       "url": "https://traversecitywinetour.com/wineries-open-in-winter",
       "name": "Wineries Open Today | Traverse City Winter Hours",
-      "description": "Are Traverse City wineries open in winter, December, or January? Pick a date for Old Mission and Leelanau tasting rooms with verified hours.",
+      "description": "Are Traverse City wineries and vineyards open in winter, January, or February? Verified January–February 2027 hours for Old Mission and Leelanau, plus a day picker.",
       "isPartOf": { "@id": "https://traversecitywinetour.com/#website" },
       "about": { "@type": "Place", "name": "Traverse City wine country" }
     },
@@ -177,7 +195,15 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
           "name": "Are Traverse City wineries open in winter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. A large core of Old Mission and Leelanau tasting rooms publish winter hours (typically shorter or weekend-leaning). Some rooms are closed for the season or appointment-only. A few remain call-ahead because published winter hours were not confirmed. Use the Open on… picker for a specific day, then call ahead."
+            "text": "Yes. A large core of Old Mission and Leelanau tasting rooms publish winter hours (typically shorter or weekend-leaning). Some rooms are closed for the season or appointment-only. A few remain call-ahead because published winter hours were not confirmed. Use the January–February hours table and the Open on… picker, then call ahead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are vineyards open in winter in Traverse City?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — tasting rooms at many vineyards stay open through winter even when vineyard rows are dormant. Check the January–February 2027 hours table for Old Mission and Leelanau, or pick a specific day in the planner. A few vineyards close for the season; those are labeled Closed for season."
           }
         },
         {
@@ -193,7 +219,15 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
           "name": "Are Traverse City wineries open in January?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. January stays quieter, but about 25–26 wineries publish Saturday open hours, with a few more call-ahead listings than December. Pick January dates in the planner; some venues publish hours only through New Year's Eve."
+            "text": "Yes. On a mid-January Saturday about 26 wineries publish open hours, with 5 call-ahead and 2 closed for the season. Use the January–February 2027 hours table for typical schedules, then pick your exact date in the planner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Traverse City wineries open in February?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. February tracks close to January — about 26 wineries publish open hours on a mid-month Saturday. The same January–February 2027 hours table applies. If ice wine was made that vintage, ask while you are in the room."
           }
         },
         {
@@ -261,8 +295,69 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     <span class="section-tag">Direct answer</span>
     <h2 class="section-title">Are Traverse City wineries open in winter?</h2>
     <div class="section-divider"></div>
-    <p style="margin-top:22px;"><strong>Yes — including December and January.</strong> Most listed tasting rooms publish winter hours. Some lean weekend-only; a few are closed for the season; a handful stay “call ahead” because we could not confirm hours from an official listing. We never invent hours.</p>
-    <p>For the story behind winter tasting, ice wine, and quieter rooms, read the <a class="body-link" href="/journal/winter-wine-trail">winter wine trail guide</a>. For pins on a map, use the <a class="body-link" href="/winery-map">winery map</a> Open today filter.</p>
+    <p style="margin-top:22px;"><strong>Yes — including January and February.</strong> Most listed tasting rooms publish winter hours. Some lean weekend-only; a few are closed for the season; a handful stay “call ahead” because we could not confirm hours from an official listing. We never invent hours.</p>
+    <p>Are vineyards open in winter? Yes: tasting rooms at many vineyards stay open even when the vines are dormant. Scan the <a class="body-link" href="#jan-feb-hours">January &amp; February 2027 hours table</a> below, then pick your exact day in the planner. For the story behind winter tasting and ice wine, read the <a class="body-link" href="/journal/winter-wine-trail">winter wine trail guide</a>. Plot stops on the <a class="body-link" href="/winery-map">interactive winery map</a>, or plan a winter <a class="body-link" href="/bachelorette">bachelorette wine tour</a>.</p>
+  </div>
+</section>
+
+<section class="hours-section" id="jan-feb-hours">
+  <div class="hours-inner">
+    <span class="section-tag">Verified schedules</span>
+    <h2 class="section-title">January &amp; February 2027 winter hours</h2>
+    <div class="section-divider"></div>
+    <p class="hours-lead">Typical winter tasting-room hours for Old Mission and Leelanau. Verified from official sources (checked Dec 2026). Venues without confirmed January–February hours are labeled Call ahead. Closed for season means the tasting room is shut until spring.</p>
+    <!-- winter-hours-table:start -->
+    <h3 class="wo-hours-trail">Old Mission Peninsula</h3>
+    <div class="wo-hours-scroll">
+    <table class="wo-hours-table">
+    <thead><tr><th scope="col">Winery</th><th scope="col">Jan–Feb 2027 hours</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+    <tr><th scope="row"><a href="/wineries/2-lads-winery">2 Lads Winery</a></th><td>Daily 11am–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/bonobo-winery">Bonobo Winery</a></th><td>Mon–Thu 1–7pm · Fri–Sat 12–8pm · Sun 12–6pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/bowers-harbor-vineyards">Bowers Harbor Vineyards</a></th><td>Sun–Thu 11am–5pm · Fri–Sat 11am–6pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/brys-estate">Brys Estate Vineyard &amp; Winery</a></th><td>Call ahead for January–February</td><td><span class="wo-status wo-status-call">Call ahead</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/chateau-chantal">Chateau Chantal</a></th><td>Daily 11am–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/chateau-grand-traverse">Chateau Grand Traverse</a></th><td>Sun–Thu 11am–5pm · Fri–Sat 11am–6pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/hawthorne-vineyards">Hawthorne Vineyards</a></th><td>Sun–Thu 11am–6pm · Fri–Sat 11am–7pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/left-foot-charley">Left Foot Charley</a></th><td>Sun–Mon 12–6pm · Tue–Sat 12–7pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/mari-vineyards">Mari Vineyards</a></th><td>Daily 9am–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/peninsula-cellars">Peninsula Cellars</a></th><td>Daily 10am–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/tabone-vineyards">Tabone Vineyards</a></th><td>Mon 12–5pm · Thu 12–5pm · Fri 11am–5pm · Sat 11am–5pm · Sun 12–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    </tbody>
+    </table>
+    </div>
+    <h3 class="wo-hours-trail">Leelanau Peninsula</h3>
+    <div class="wo-hours-scroll">
+    <table class="wo-hours-table">
+    <thead><tr><th scope="col">Winery</th><th scope="col">Jan–Feb 2027 hours</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+    <tr><th scope="row"><a href="/wineries/aurora-cellars">Aurora Cellars</a></th><td>Mon, Thu, Fri 12–5pm · Sat–Sun 12–6pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/bel-lago">Bel Lago Vineyard &amp; Winery</a></th><td>Fri–Sat 12–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/black-star-farms">Black Star Farms</a></th><td>Sun–Thu 11am–5:30pm · Fri–Sat 11am–6pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/blustone-vineyards">Blustone Vineyards</a></th><td>Thu–Fri 12–5pm · Sat 12–6pm · Sun–Mon 12–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/boathouse-vineyards">Boathouse Vineyards</a></th><td>Sun–Thu 12–5pm · Fri–Sat 12–6pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/brengman-brothers">Brengman Brothers</a></th><td>Sun–Thu 1–7pm · Fri–Sat 12–8pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/chateau-de-leelanau">Chateau de Leelanau</a></th><td>Call ahead</td><td><span class="wo-status wo-status-call">Call ahead</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/chateau-fontaine">Chateau Fontaine</a></th><td>Thu–Mon 12–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/ciccone-vineyard">Ciccone Vineyard &amp; Winery</a></th><td>Closed for the winter season</td><td><span class="wo-status wo-status-closed">Closed for season</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/dune-bird-winery">Dune Bird Winery</a></th><td>Fri–Sun 12–7pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/forty-five-north">Forty-Five North Vineyard &amp; Winery</a></th><td>Sun–Thu 12–5pm · Fri–Sat 12–6pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/good-harbor-vineyards">Good Harbor Vineyards</a></th><td>Mon, Thu, Fri, Sun 12–5pm · Sat 12–6pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/good-neighbor-organic">Good Neighbor Organic Winery</a></th><td>Call ahead</td><td><span class="wo-status wo-status-call">Call ahead</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/l-mawby">L. Mawby</a></th><td>Sun–Mon 12–5pm · Thu–Fri 12–5pm · Sat 12–6pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/laurentide-winery">Laurentide Winery</a></th><td>Thu–Mon 12–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/leelanau-cellars">Leelanau Cellars</a></th><td>Mon–Sat 10am–6pm · Sun 11am–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/raftshol-vineyards">Raftshol Vineyards</a></th><td>Call ahead</td><td><span class="wo-status wo-status-call">Call ahead</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/rove-estate">Rove Estate</a></th><td>Mon–Thu 12–6pm · Fri–Sat 12–7pm · Sun 12–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/shady-lane-cellars">Shady Lane Cellars</a></th><td>Sun–Thu 12–6pm · Fri–Sat 11am–7pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/silver-leaf-vineyard">Silver Leaf Vineyard &amp; Winery</a></th><td>Call ahead</td><td><span class="wo-status wo-status-call">Call ahead</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/verterra-winery">Verterra Winery</a></th><td>Thu–Mon 12–5pm</td><td><span class="wo-status wo-status-ok">Verified</span></td></tr>
+    <tr><th scope="row"><a href="/wineries/willow-vineyard">Willow Vineyard</a></th><td>Closed for the winter season</td><td><span class="wo-status wo-status-closed">Closed for season</span></td></tr>
+    </tbody>
+    </table>
+    </div>
+    <!-- winter-hours-table:end -->
+    <p class="hours-note">26 verified open schedules · 5 call ahead · 2 closed for season. Hours can change after storms or private events — confirm by phone. A fuller month-by-month narrative lives in the <a class="body-link" href="/journal/winter-wine-trail">winter wine trail guide</a>. Map open rooms with the <a class="body-link" href="/winery-map">winery map Open today filter</a>.</p>
   </div>
 </section>
 
@@ -330,7 +425,11 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     <div class="section-divider"></div>
     <div class="faq-item">
       <h3>Are Traverse City wineries open in winter?</h3>
-      <p>Yes. A large core of Old Mission and Leelanau tasting rooms publish winter hours (typically shorter or weekend-leaning). Some rooms are closed for the season or appointment-only. A few remain call-ahead because published winter hours were not confirmed. Use the Open on… picker for a specific day, then call ahead.</p>
+      <p>Yes. A large core of Old Mission and Leelanau tasting rooms publish winter hours (typically shorter or weekend-leaning). Some rooms are closed for the season or appointment-only. A few remain call-ahead because published winter hours were not confirmed. Use the January–February hours table and the Open on… picker, then call ahead.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are vineyards open in winter in Traverse City?</h3>
+      <p>Yes — tasting rooms at many vineyards stay open through winter even when vineyard rows are dormant. Check the January–February 2027 hours table for Old Mission and Leelanau, or pick a specific day in the planner. A few vineyards close for the season; those are labeled Closed for season.</p>
     </div>
     <div class="faq-item">
       <h3>Are Traverse City wineries open in December?</h3>
@@ -338,7 +437,11 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     </div>
     <div class="faq-item">
       <h3>Are Traverse City wineries open in January?</h3>
-      <p>Yes. January stays quieter, but about 25–26 wineries publish Saturday open hours, with a few more call-ahead listings than December. Pick January dates in the planner; some venues publish hours only through New Year's Eve.</p>
+      <p>Yes. On a mid-January Saturday about 26 wineries publish open hours, with 5 call-ahead and 2 closed for the season. Use the January–February 2027 hours table for typical schedules, then pick your exact date in the planner.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are Traverse City wineries open in February?</h3>
+      <p>Yes. February tracks close to January — about 26 wineries publish open hours on a mid-month Saturday. The same January–February 2027 hours table applies. If ice wine was made that vintage, ask while you are in the room.</p>
     </div>
     <div class="faq-item">
       <h3>What about Christmas Eve and New Year's Day?</h3>
