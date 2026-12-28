@@ -3,7 +3,9 @@
 #   npx wrangler pages secret put ADMIN_TOKEN
 #   npx wrangler pages secret put RESEND_API_KEY
 #   npx wrangler pages secret put DIGEST_TOKEN   # optional; falls back to ADMIN_TOKEN
-# Plain vars can also be set in the Pages dashboard: NOTIFY_EMAIL, NOTIFY_FROM_EMAIL, NOTIFY_WEBHOOK_URL, PUBLIC_SITE_URL
+# Plain vars can also be set in the Pages dashboard:
+#   LEADS_FROM_EMAIL, LEADS_REPLY_TO, LEAD_ALERT_TO, PUBLIC_SITE_URL, NOTIFY_WEBHOOK_URL
+# Legacy aliases still work: NOTIFY_FROM_EMAIL → LEADS_FROM_EMAIL, NOTIFY_EMAIL → LEAD_ALERT_TO / LEADS_REPLY_TO
 
 ADMIN_TOKEN=change-me-in-production
 
@@ -11,15 +13,20 @@ ADMIN_TOKEN=change-me-in-production
 # If unset, the digest endpoint accepts ADMIN_TOKEN instead.
 # DIGEST_TOKEN=change-me-digest-only
 
-# Resend API key (required for operator notify + submitter confirmation + digest emails)
+# Resend API key from Nick's personal Resend account (required for operator
+# notify + submitter confirmation + partner routing + digest emails).
+# Create at https://resend.com → API Keys. Do NOT reuse another business's key.
 RESEND_API_KEY=
 
-# Operator inbox (defaults to nickperez@gmail.com if unset).
-# Also used as Reply-To on submitter confirmation emails so customer replies reach the business.
-NOTIFY_EMAIL=nickperez@gmail.com
+# From address — must use a domain verified in that Resend account.
+# Intended production value once DNS is live:
+LEADS_FROM_EMAIL=Traverse City Wine Tour <hello@traversecitywinetour.com>
 
-# From address — verified Resend sender (required for delivering to anyone but the account owner)
-NOTIFY_FROM_EMAIL=Traverse City Wine Tour <leads@elementlongevity.com>
+# Reply-To on customer confirmation emails (guest replies land here).
+LEADS_REPLY_TO=nick@solutionstud.io
+
+# Operator / digest inbox (owner alerts + daily new-lead digest).
+LEAD_ALERT_TO=nick@solutionstud.io
 
 # Optional canonical site URL used in confirmation/digest email links (defaults to https://traversecitywinetour.com)
 # PUBLIC_SITE_URL=https://traversecitywinetour.com

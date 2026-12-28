@@ -13,6 +13,7 @@
  * slug or name, route ONLY to that partner (routing_mode = 'named').
  */
 
+import { resolveLeadsFrom } from "./email-config.js";
 import { notifyOperator } from "./notify.js";
 
 export const ROUTABLE_LEAD_TYPES = new Set([
@@ -246,9 +247,7 @@ async function sendPartnerEmail(env, partner, emailPayload) {
   if (!env.RESEND_API_KEY) {
     return { ok: false, error: "RESEND_API_KEY missing" };
   }
-  const from =
-    (env.NOTIFY_FROM_EMAIL || "").trim() ||
-    "Traverse City Wine Tour <leads@elementlongevity.com>";
+  const from = resolveLeadsFrom(env);
   // Reply goes to the guest so partners can quote them directly.
   const replyTo = String(emailPayload.replyTo || "").trim() || undefined;
 

@@ -3,9 +3,11 @@ import {
   formatPartnerLeadEmail,
   namedPartnerHint,
   ROUTABLE_LEAD_TYPES,
+  routeLeadToPartnersBestEffort,
   selectPartnersForLead,
 } from "../functions/_shared/partner-routing.js";
 import { formatLeadConfirmation } from "../functions/_shared/confirm.js";
+import { DEFAULT_FROM } from "../functions/_shared/email-config.js";
 import { parseLeadBody } from "../functions/_shared/leads.js";
 
 assert.ok(ROUTABLE_LEAD_TYPES.has("tour"));
@@ -222,5 +224,81 @@ const wcConfirm = formatLeadConfirmation(
 );
 assert.ok(wcConfirm);
 assert.match(wcConfirm.html, /wedding-corporate-tours/);
+
+assert.match(DEFAULT_FROM, /@traversecitywinetour\.com/);
+
+// Partner Resend send uses shared From + guest Reply-To.
+{
+  const originalFetch = globalThis.fetch;
+  let called = null;
+  globalThis.fetch = async (url, init) => {
+    called = { url, init };
+    return new Response(JSON.stringify({ id: "re_partner" }), { status: 200 });
+  };
+
+  const deliverySql = [];
+  const db = {
+    prepare(sql) {
+      const call = { sql, binds: null };
+      deliverySql.push(call);
+      return {
+        bind(...args) {
+          call.binds = args;
+          return this;
+        },
+        async run() {
+          return { meta: { changes: 1 } };
+        },
+        async all() {
+          if (/FROM partners/.test(call.sql) || /FROM partners/.test(sql)) {
+            return {
+              results: [
+                {
+                  id: "p1",
+                  slug: "taste-tc",
+                  name: "TASTE TC",
+                  email: "partner@example.com",
+                  tier: "preferred",
+                  lead_types: "tour,bach_quote,wedding_corporate,itinerary",
+                  active: 1,
+                  last_routed_at: null,
+                },
+              ],
+            };
+          }
+          return { results: [] };
+        },
+        async first() {
+          return null;
+        },
+      };
+    },
+  };
+
+  try {
+    const result = await routeLeadToPartnersBestEffort(
+      {
+        DB: db,
+        RESEND_API_KEY: "re_test",
+        LEADS_FROM_EMAIL: "Traverse City Wine Tour <hello@traversecitywinetour.com>",
+      },
+      {
+        id: "lead-route-1",
+        type: "tour",
+        email: "guest17@example.com",
+        name: "Group of 17",
+        payload: { party_size: "17" },
+      }
+    );
+    assert.equal(result.routed, 1);
+    assert.ok(called);
+    const body = JSON.parse(called.init.body);
+    assert.deepEqual(body.to, ["partner@example.com"]);
+    assert.equal(body.reply_to, "guest17@example.com");
+    assert.match(body.from, /hello@traversecitywinetour\.com/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
 
 console.log("partner routing + bach_quote + wedding_corporate tests passed");
