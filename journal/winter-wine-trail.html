@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wineries Open in Winter | Traverse City Wine Trail</title>
-<meta name="description" content="See which Traverse City wineries are open in winter: month-by-month counts, a date picker for Old Mission and Leelanau, and a short tasting-day plan.">
+<meta name="description" content="Are Traverse City wineries open in January or February? Month-by-month counts, January–February 2027 hours, a date picker for Old Mission and Leelanau, and a winter tasting plan.">
 <link rel="canonical" href="https://traversecitywinetour.com/journal/winter-wine-trail">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -95,12 +95,24 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .winter-open-counts-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
 .winter-open-counts-list li{font-size:0.92rem;line-height:1.6;color:var(--text);}
 .winter-open-counts-note{margin-top:14px;font-size:0.82rem;color:var(--text-light);line-height:1.55;}
+.winter-hours-summary{margin:28px 0 8px;padding:22px 24px;background:var(--cream);border:1px solid rgba(74,14,27,0.08);border-radius:10px;}
+.winter-hours-summary h2{font-family:'Inter',system-ui,sans-serif;font-size:1.25rem;color:var(--burgundy);margin-bottom:10px;}
+.winter-hours-summary p{font-size:0.92rem;line-height:1.7;color:var(--text);margin:0 0 12px;}
+.winter-hours-summary ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px;}
+.winter-hours-summary li{font-size:0.9rem;line-height:1.55;color:var(--text);padding-left:14px;position:relative;}
+.winter-hours-summary li::before{content:'';position:absolute;left:0;top:0.55em;width:6px;height:6px;border-radius:50%;background:var(--gold);}
+.wo-hours-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 8px;max-width:100%;}
+.wo-hours-mini{width:100%;border-collapse:collapse;min-width:420px;}
+.wo-hours-mini th,.wo-hours-mini td{padding:8px 10px;font-size:0.82rem;line-height:1.4;border-bottom:1px solid rgba(74,14,27,0.08);text-align:left;vertical-align:top;word-break:break-word;}
+.wo-hours-mini thead th{font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);border-bottom:2px solid var(--gold);}
+.wo-hours-mini tbody th{font-weight:600;color:var(--burgundy);}
+.wo-hours-mini tbody th a{color:var(--burgundy);text-decoration:none;border-bottom:1px solid var(--gold);}
 .tool-section{padding:24px 40px 72px;background:var(--cream);}
 .tool-inner{max-width:1100px;margin:0 auto;}
 .tool-intro{max-width:760px;margin-bottom:24px;}
 .tool-intro p{font-size:0.95rem;line-height:1.7;color:var(--text-light);margin-top:12px;}
-#answer,#month-counts,#winterOpenTool,#winter-open-tool,#faq,#seasonal-routes{scroll-margin-top:100px;}
-@media(max-width:768px){#answer,#month-counts,#winterOpenTool,#winter-open-tool,#faq,#seasonal-routes{scroll-margin-top:230px;}}
+#answer,#month-counts,#jan-feb-hours,#winterOpenTool,#winter-open-tool,#faq,#seasonal-routes{scroll-margin-top:100px;}
+@media(max-width:768px){#answer,#month-counts,#jan-feb-hours,#winterOpenTool,#winter-open-tool,#faq,#seasonal-routes{scroll-margin-top:230px;}}
 .cta-band{padding:56px 40px;background:linear-gradient(120deg,var(--pine),var(--burgundy));}
 .cta-band-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;}
 .cta-band h2{font-family:'Inter',system-ui,sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--cream);font-weight:500;max-width:26rem;}
@@ -220,7 +232,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
       "@id": "https://traversecitywinetour.com/journal/winter-wine-trail",
       "url": "https://traversecitywinetour.com/journal/winter-wine-trail",
       "name": "Traverse City Wineries Open in Winter (2026–27): Month-by-Month Guide",
-      "description": "Are Traverse City wineries open in winter and January? Month-by-month open counts for 2026–27, a date picker, and a winter tasting-day plan.",
+      "description": "Are Traverse City wineries and vineyards open in winter, January, or February? Month-by-month open counts, January–February 2027 hours, a date picker, and a winter tasting-day plan.",
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
       }
@@ -270,6 +282,22 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Are Traverse City wineries open in winter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A large core of Old Mission and Leelanau tasting rooms publish winter hours. Some lean weekend-only; a few are closed for the season; others need a call because winter hours were not confirmed. Use the January–February 2027 hours table and the day picker below."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are vineyards open in winter in Traverse City?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — tasting rooms at many vineyards stay open through winter even when vineyard rows are dormant. A few close for the season and are labeled Closed for season. See the full January–February 2027 hours table on the wineries open in winter page."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Are Traverse City wineries open in December?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -281,7 +309,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
           "name": "Are Traverse City wineries open in January?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. January stays quieter, but about 25 wineries publish Saturday open hours, with a few more call-ahead listings than December. Shorter daylight means three solid stops beat five rushed ones."
+            "text": "Yes. On a mid-January Saturday about 26 wineries publish open hours, with 5 call-ahead and 2 closed for the season. Shorter daylight means three solid stops beat five rushed ones."
           }
         },
         {
@@ -289,7 +317,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
           "name": "Are Traverse City wineries open in February?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "February tracks close to January — roughly 25 wineries publish open hours on a mid-month Saturday. If ice wine was made that vintage, ask while you are in the room."
+            "text": "Yes. February tracks close to January — about 26 wineries publish open hours on a mid-month Saturday. If ice wine was made that vintage, ask while you are in the room."
           }
         },
         {
@@ -357,8 +385,26 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     <span class="section-tag">Direct answer</span>
     <h2 class="section-title">Are Traverse City wineries open in winter?</h2>
     <div class="section-divider"></div>
-    <p style="margin-top:22px;"><strong>Yes — including January.</strong> A large core of Traverse City wineries on Old Mission and Leelanau stay open through winter with shorter or weekend-leaning hours. Some rooms are appointment-only or closed for the season; a few need a call because published winter hours were not confirmed.</p>
-    <p>Use the planner below for a specific day, or scan the month summaries (mid-month Saturday counts, plus weekday notes). Quieter rooms, ice wine when available, and easier parking are the winter upside.</p>
+    <p style="margin-top:22px;"><strong>Yes — including January and February.</strong> A large core of Traverse City wineries on Old Mission and Leelanau stay open through winter with shorter or weekend-leaning hours. Some rooms are appointment-only or closed for the season; a few need a call because published winter hours were not confirmed.</p>
+    <p>Are vineyards open in winter? Yes: tasting rooms at many vineyards stay open even when the vines are dormant. Use the planner below for a specific day, scan the month summaries, or jump to the full <a class="body-link" href="/wineries-open-in-winter#jan-feb-hours">January &amp; February 2027 hours table</a>. Plot open stops on the <a class="body-link" href="/winery-map">interactive winery map</a>, or plan a winter <a class="body-link" href="/bachelorette">bachelorette wine tour</a>.</p>
+    <div class="winter-hours-summary" id="jan-feb-hours">
+      <h2>January &amp; February 2027 at a glance</h2>
+      <p>About <strong>26 wineries</strong> publish open Saturday hours in mid-January and mid-February, with <strong>5 call ahead</strong> and <strong>2 closed for season</strong>. Sample verified rooms:</p>
+      <div class="wo-hours-scroll">
+        <table class="wo-hours-mini">
+          <thead><tr><th scope="col">Peninsula</th><th scope="col">Sample open rooms</th><th scope="col">Typical hours</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Old Mission</th><td><a href="/wineries/chateau-grand-traverse">Chateau Grand Traverse</a>, <a href="/wineries/chateau-chantal">Chateau Chantal</a>, <a href="/wineries/peninsula-cellars">Peninsula Cellars</a></td><td>Daily or Sun–Thu / Fri–Sat windows, usually closing 5–6pm</td></tr>
+            <tr><th scope="row">Leelanau</th><td><a href="/wineries/black-star-farms">Black Star Farms</a>, <a href="/wineries/l-mawby">L. Mawby</a>, <a href="/wineries/shady-lane-cellars">Shady Lane Cellars</a></td><td>Often weekend-leaning; some rooms closed midweek</td></tr>
+            <tr><th scope="row">Closed / call ahead</th><td><a href="/wineries/ciccone-vineyard">Ciccone</a> &amp; <a href="/wineries/willow-vineyard">Willow</a> closed for season; Brys and several Leelanau rooms call ahead</td><td>Confirm before you drive</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Full venue-by-venue table: <a class="body-link" href="/wineries-open-in-winter#jan-feb-hours">wineries open in winter — Jan &amp; Feb 2027 hours</a></li>
+        <li>Map filter: <a class="body-link" href="/winery-map">Open today on the winery map</a></li>
+      </ul>
+    </div>
     <div class="winter-open-counts" id="month-counts">
       <h2>Winter month snapshot</h2>
       <!-- winter-open-counts:start -->
@@ -629,16 +675,24 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     <div class="section-divider"></div>
     
     <div class="faq-item">
+      <h3>Are Traverse City wineries open in winter?</h3>
+      <p>Yes. A large core of Old Mission and Leelanau tasting rooms publish winter hours. Some lean weekend-only; a few are closed for the season; others need a call because winter hours were not confirmed. Use the January–February 2027 hours table and the day picker below.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are vineyards open in winter in Traverse City?</h3>
+      <p>Yes — tasting rooms at many vineyards stay open through winter even when vineyard rows are dormant. A few close for the season and are labeled Closed for season. See the full <a class="body-link" href="/wineries-open-in-winter#jan-feb-hours">January–February 2027 hours table</a>.</p>
+    </div>
+    <div class="faq-item">
       <h3>Are Traverse City wineries open in December?</h3>
       <p>Yes — many rooms publish December hours. On a mid-December Saturday, 27 wineries are listed as open, with cideries and breweries on top of that. Use the date picker for your exact day; holidays and storms still deserve a call.</p>
     </div>
     <div class="faq-item">
       <h3>Are Traverse City wineries open in January?</h3>
-      <p>Yes. January stays quieter, but about 25 wineries publish Saturday open hours, with a few more call-ahead listings than December. Shorter daylight means three solid stops beat five rushed ones.</p>
+      <p>Yes. On a mid-January Saturday about 26 wineries publish open hours, with 5 call-ahead and 2 closed for the season. Shorter daylight means three solid stops beat five rushed ones.</p>
     </div>
     <div class="faq-item">
       <h3>Are Traverse City wineries open in February?</h3>
-      <p>February tracks close to January — roughly 25 wineries publish open hours on a mid-month Saturday. If ice wine was made that vintage, ask while you are in the room.</p>
+      <p>Yes. February tracks close to January — about 26 wineries publish open hours on a mid-month Saturday. If ice wine was made that vintage, ask while you are in the room.</p>
     </div>
     <div class="faq-item">
       <h3>What about Christmas, New Year’s, and other holidays?</h3>

@@ -183,6 +183,16 @@ function statusFor(slug, iso) {
   const toolPage = readFileSync(join(root, "wineries-open-in-winter.html"), "utf8");
   assert(toolPage.includes('id="winterOpenTool"'), "tool page mount");
   assert(toolPage.includes("winter-open-fallback:start"), "tool page SSR fallback markers");
+  assert(toolPage.includes("winter-hours-table:start"), "Jan–Feb hours table markers");
+  assert(toolPage.includes('id="jan-feb-hours"'), "Jan–Feb hours section id");
+  assert(toolPage.includes("wo-hours-table"), "hours table class");
+  assert(toolPage.includes("wo-hours-scroll"), "hours overflow-x wrapper");
+  assert(toolPage.includes("January &amp; February 2027"), "Jan–Feb 2027 heading");
+  assert(toolPage.includes("Closed for season"), "closed-season label");
+  assert(toolPage.includes("Call ahead"), "call-ahead label");
+  assert(toolPage.includes("Are vineyards open in winter"), "tool FAQ vineyards Q");
+  assert(toolPage.includes("Are Traverse City wineries open in February?"), "tool FAQ Feb Q");
+  assert(toolPage.includes("/bachelorette"), "tool page links bachelorette");
   assert(toolPage.includes("FAQPage"), "tool page FAQPage JSON-LD");
   assert(toolPage.includes("Are Traverse City wineries open in winter?"), "tool FAQ winter Q");
   assert(toolPage.includes("Are Traverse City wineries open in December?"), "tool FAQ Dec Q");
@@ -192,6 +202,10 @@ function statusFor(slug, iso) {
     toolPage.includes('canonical" href="https://traversecitywinetour.com/wineries-open-in-winter"'),
     "tool page canonical"
   );
+  assert(page.includes("winter-hours-summary") || page.includes("jan-feb-hours"), "journal Jan–Feb summary");
+  assert(page.includes("Are vineyards open in winter"), "journal FAQ vineyards Q");
+  assert(page.includes("/winery-map"), "journal links winery map");
+  assert(page.includes("/bachelorette"), "journal links bachelorette");
 
   const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
   assert(

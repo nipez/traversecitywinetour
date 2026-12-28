@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Traverse City Winery Map | Old Mission &amp; Leelanau</title>
-<meta name="description" content="Interactive map of Traverse City wineries on Old Mission and Leelanau, plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.">
+<title>Traverse City Winery Map | 59 Active Venues, Open Today</title>
+<meta name="description" content="Interactive Old Mission &amp; Leelanau winery map with 59 active venues. Filter Open today, compare drive times, and build a printable tasting-day route.">
 <link rel="canonical" href="https://traversecitywinetour.com/winery-map">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -22,14 +22,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Traverse City Winery Map | Old Mission &amp; Leelanau">
-<meta property="og:description" content="Interactive map of Traverse City wineries on Old Mission and Leelanau, plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.">
+<meta property="og:title" content="Traverse City Winery Map | 59 Active Venues, Open Today">
+<meta property="og:description" content="Interactive Old Mission &amp; Leelanau winery map with 59 active venues. Filter Open today, compare drive times, and build a printable tasting-day route.">
 <meta property="og:url" content="https://traversecitywinetour.com/winery-map">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Traverse City Winery Map | Old Mission &amp; Leelanau">
-<meta name="twitter:description" content="Interactive map of Traverse City wineries on Old Mission and Leelanau, plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.">
+<meta name="twitter:title" content="Traverse City Winery Map | 59 Active Venues, Open Today">
+<meta name="twitter:description" content="Interactive Old Mission &amp; Leelanau winery map with 59 active venues. Filter Open today, compare drive times, and build a printable tasting-day route.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
@@ -65,16 +65,16 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .nav-cta::after { display: none !important; }
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
 
-.page-hero { position: relative; height: 32vh; min-height: 240px; display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; overflow: hidden; }
+.page-hero { position: relative; min-height: 280px; display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; overflow: hidden; }
 .page-hero-bg { position: absolute; inset: 0; background: linear-gradient(160deg, #2a0a10 0%, #4A0E1B 30%, #3d1a1a 60%, #2C2420 100%); }
 .page-hero-bg::after { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A96E' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 0.5; }
-.page-hero-content { position: relative; z-index: 2; max-width: 720px; padding: 0 40px 48px; width: 100%; }
-.page-hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 20px; }
+.page-hero-content { position: relative; z-index: 2; max-width: 720px; padding: 56px 40px 40px; width: 100%; }
+.page-hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
 .page-hero-tag::before { content: ''; width: 28px; height: 1.5px; background: var(--gold); }
 .page-hero-tag::after { display: none; }
-.page-hero h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; line-height: 1.12; color: var(--cream); }
+.page-hero h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.85rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.15; color: var(--cream); }
 .page-hero h1 em { font-style: normal; font-weight: 800; color: var(--gold-light); }
-.page-hero-desc { font-family: 'Inter', system-ui, sans-serif; font-size: 1.1rem; line-height: 1.65; color: rgba(245,240,232,0.78); margin-top: 14px; max-width: 560px; }
+.page-hero-desc { font-family: 'Inter', system-ui, sans-serif; font-size: 1.05rem; line-height: 1.6; color: rgba(245,240,232,0.78); margin-top: 12px; max-width: 560px; }
 
 .breadcrumbs { max-width: 1340px; margin: 0 auto; padding: 16px 40px; }
 .breadcrumbs a { font-size: 0.78rem; color: var(--text-light); text-decoration: none; transition: color 0.3s; }
@@ -176,6 +176,7 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
   .nav-links { display: none; position: absolute; top: 80px; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 24px 40px; gap: 16px; border-bottom: 1px solid rgba(74,14,27,0.08); }
   .nav-links.show { display: flex; }
   .nav-toggle { display: block; }
+  .page-hero-content { padding: 40px 16px 32px; }
   .map-section { padding: 0 16px 40px; }
   #wineryMap { height: 500px; }
   .newsletter-form { flex-direction: column; }
@@ -211,6 +212,20 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 .footer-bottom { color: rgba(245,240,232,0.65) !important; }
 .section-desc { line-height: 1.75; font-size: 1.1rem; }
 .winery-detail { font-size: 0.9rem; line-height: 1.6; }
+.map-intro{padding:28px 40px 8px;background:var(--white);}
+.map-intro-inner{max-width:860px;margin:0 auto;}
+.map-intro-inner p{font-size:1rem;line-height:1.75;color:var(--text);margin:0 0 12px;}
+.map-intro-inner a{color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);}
+.faq-section{padding:64px 40px;background:var(--cream);}
+.faq-inner{max-width:860px;margin:0 auto;}
+.faq-item{border-bottom:1px solid rgba(74,14,27,0.1);padding:22px 0;}
+.faq-item h3{font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;}
+.faq-item p{margin:0;line-height:1.75;color:var(--text);font-size:0.95rem;}
+#faq{scroll-margin-top:100px;}
+@media(max-width:768px){
+  .map-intro,.faq-section{padding-left:16px;padding-right:16px;}
+  #faq{scroll-margin-top:230px;}
+}
 
 </style>
 </head>
@@ -223,8 +238,8 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       "@type": "WebPage",
       "@id": "https://traversecitywinetour.com/winery-map",
       "url": "https://traversecitywinetour.com/winery-map",
-      "name": "Traverse City Wineries Map: 34 Old Mission & Leelanau Wineries",
-      "description": "Interactive map of Traverse City wineries on Old Mission and Leelanau — plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.",
+      "name": "Traverse City Winery Map | 59 Active Venues, Open Today",
+      "description": "Interactive Old Mission and Leelanau winery map with 59 active venues. Filter Open today, compare drive times, and build a printable tasting-day route.",
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
       }
@@ -242,8 +257,38 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Traverse City Wineries Map: 34 Old Mission & Leelanau Wineries",
+          "name": "Winery Map",
           "item": "https://traversecitywinetour.com/winery-map"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://traversecitywinetour.com/winery-map#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many venues are on the Traverse City winery map?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "59 active venues: wineries on Old Mission and Leelanau, plus cideries and breweries. Toggle venue type and peninsula filters to narrow the pins."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I see which wineries are open today?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the Open today filter on this map, or pick any winter date on the wineries open in winter planner for Christmas Eve, New Year's Day, and November–April days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I plan drive times and share my stops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Add pins to My Day from the map, then open Plan Your Day for drive times, stop order, and a printable or shareable route. Request a driver quote when you are ready."
+          }
         }
       ]
     },
@@ -1107,13 +1152,20 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 <section class="page-hero">
   <div class="page-hero-bg"></div>
   <div class="page-hero-content">
-    <div class="page-hero-tag">Winery map</div>
-    <h1>Traverse City <em>Winery Map</em>: Old Mission &amp; Leelanau</h1>
-    <p class="page-hero-desc">Map of Traverse City wineries on Old Mission and Leelanau, plus cideries and breweries. Zoom, filter by hours, and plan tasting stops.</p>
+    <div class="page-hero-tag">Interactive map</div>
+    <h1>Traverse City <em>Winery Map</em></h1>
+    <p class="page-hero-desc">Interactive Old Mission &amp; Leelanau map with 59 active venues. Filter Open today, compare drive times, and build a printable tasting-day route.</p>
   </div>
 </section>
 
 <div class="breadcrumbs"><a href="/">Home</a><span>›</span><a href="/wineries/">Traverse City wineries</a><span>›</span><span class="current">Winery Map</span></div>
+
+<section class="map-intro">
+  <div class="map-intro-inner">
+    <p>Pin every active winery, cidery, and brewery on one map. Filter by peninsula or Open today, then add stops to My Day for drive times and a shareable itinerary on <a href="/plan-your-day">Plan Your Day</a>.</p>
+    <p>Visiting in January or February? Start with <a href="/wineries-open-in-winter">wineries open in winter</a> or the <a href="/journal/winter-wine-trail">winter wine trail guide</a>, then come back here to plot the route. Planning a group weekend? See <a href="/bachelorette">2027 bachelorette wine tour packages</a>.</p>
+  </div>
+</section>
 
 <section class="map-section">
   <div class="map-wrapper">
@@ -1151,6 +1203,26 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   </div>
 </section>
 
+<section class="faq-section" id="faq">
+  <div class="faq-inner">
+    <span class="section-tag" style="font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block;">FAQ</span>
+    <h2 style="font-family:'Inter',system-ui,sans-serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:var(--burgundy);line-height:1.15;">Winery map questions</h2>
+    <div style="width:60px;height:1.5px;background:var(--gold);margin:18px 0 0;"></div>
+    <div class="faq-item">
+      <h3>How many venues are on the Traverse City winery map?</h3>
+      <p>59 active venues: wineries on Old Mission and Leelanau, plus cideries and breweries. Toggle venue type and peninsula filters to narrow the pins.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I see which wineries are open today?</h3>
+      <p>Yes. Use the Open today filter on this map, or pick any winter date on the <a href="/wineries-open-in-winter" style="color:var(--burgundy);font-weight:600;">wineries open in winter</a> planner for Christmas Eve, New Year's Day, and November–April days.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I plan drive times and share my stops?</h3>
+      <p>Yes. Add pins to My Day from the map, then open <a href="/plan-your-day" style="color:var(--burgundy);font-weight:600;">Plan Your Day</a> for drive times, stop order, and a printable or shareable route. Request a driver quote when you are ready.</p>
+    </div>
+  </div>
+</section>
+
 <section class="newsletter">
   <div class="newsletter-inner">
     <h2>Stay Connected to Wine Country</h2>
@@ -1168,6 +1240,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="/wineries/">All Wineries</a></li>
+        <li><a href="/wineries-open-in-winter">Open in Winter</a></li>
         <li><a href="/old-mission-peninsula">Old Mission Peninsula</a></li>
         <li><a href="/leelanau-peninsula">Leelanau Peninsula</a></li>
         <li><a href="/journal/">Wine Country Journal</a></li>
@@ -1175,6 +1248,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </ul></div>
       <div class="footer-col"><h4>Plan Your Trip</h4><ul>
         <li><a href="/wine-tours">Wine Tours</a></li>
+        <li><a href="/bachelorette">Bachelorette Wine Tours</a></li>
         <li><a href="/where-to-stay">Hotels & Lodging</a></li>
         <li><a href="/plan-your-day">Plan Your Day</a></li>
       <li><a href="/plan-your-visit">Visitor Guide</a></li>

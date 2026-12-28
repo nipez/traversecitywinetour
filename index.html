@@ -150,9 +150,9 @@ nav.scrolled { box-shadow: 0 2px 30px rgba(74,14,27,0.08); }
 .pin-dot { width: 24px; height: 24px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.2); position: relative; display: flex; align-items: center; justify-content: center; font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700; color: #fff; }
 .pin-dot.om { background: var(--om); }
 .pin-dot.ll { background: var(--ll); }
-.pin-tooltip { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 8px; background: var(--white); padding: 8px 14px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.2s; font-size: 0.75rem; }
+.pin-tooltip { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 8px; background: var(--white); padding: 8px 14px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); white-space: normal; max-width: min(200px, 70vw); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.2s; font-size: 0.75rem; }
 .pin-tooltip::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--white); }
-.winery-pin:hover .pin-tooltip { opacity: 1; }
+.winery-pin:hover .pin-tooltip { opacity: 1; visibility: visible; }
 .pin-tooltip .tt-name { font-weight: 600; color: var(--burgundy); }
 .pin-tooltip .tt-sub { color: var(--text-light); font-size: 0.68rem; margin-top: 2px; }
 .pin-tooltip .tt-action { color: var(--gold); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
@@ -362,8 +362,6 @@ footer { background: var(--charcoal); padding: 80px 40px 40px; color: rgba(245,2
 
 /* ANIMATIONS */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-to { opacity: 1; } }
-50% { transform: translateY(4px); } }
 
 /* RESPONSIVE */
 @media (max-width: 1024px) {
@@ -453,6 +451,11 @@ to { opacity: 1; } }
   .pen-card { height: 380px; }
   .winery-grid { grid-template-columns: 1fr; }
   .winery-grid > .winery-card:nth-child(n) { grid-column: auto; }
+  .experience { padding: 64px 16px; }
+  .exp-grid { grid-template-columns: 1fr; gap: 20px; }
+  .exp-card { padding: 24px 16px; }
+  .exp-card:first-child { padding: 28px 20px; }
+  .plan-visit { padding: 64px 16px; }
   .plan-grid { grid-template-columns: 1fr; }
   .plan-grid > .plan-card:nth-child(n) { grid-column: auto; }
   .journal-grid { grid-template-columns: 1fr; }
@@ -982,6 +985,18 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         <span class="plan-card-link">Open Map <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </a>
     </div>
+    <!-- WINTER OPEN CALLOUT -->
+    <a href="/wineries-open-in-winter" class="gift-season-banner" style="background:linear-gradient(135deg,#1a2e38 0%,#1F3A2E 48%,#2C2420 100%);">
+      <div class="gift-season-banner-copy">
+        <div class="gift-season-banner-eyebrow">January &amp; February 2027</div>
+        <h3 class="gift-season-banner-title">Visiting in January or February?</h3>
+        <p class="gift-season-banner-desc">See which Traverse City wineries are open in winter with verified January–February 2027 hours. Pair it with the winter wine trail guide for ice wine, quieter rooms, and a short tasting-day plan.</p>
+      </div>
+      <div class="gift-season-banner-cta">
+        Open Winter Hours <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </a>
+    <p style="margin:10px 0 0;font-size:0.82rem;color:var(--text-light);line-height:1.55;">Also: <a href="/journal/winter-wine-trail" style="color:var(--burgundy);font-weight:600;">winter wine trail guide</a> · <a href="/winery-map" style="color:var(--burgundy);font-weight:600;">interactive winery map (59 active venues)</a></p>
     <!-- HOLIDAY GIFT CALLOUT -->
     <a href="/gift-a-wine-tour" class="gift-season-banner">
       <div class="gift-season-banner-copy">
@@ -994,13 +1009,13 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </div>
     </a>
     <!-- BACHELORETTE CALLOUT BANNER -->
-    <a href="/bachelorette" style="display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:16px;background:linear-gradient(135deg,#4A0E1B 0%,#6B1A2A 50%,#722F37 100%);border-radius:8px;padding:36px 48px;text-decoration:none;transition:transform 0.3s,box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 40px rgba(74,14,27,0.25)';" onmouseout="this.style.transform='';this.style.boxShadow='';">
-      <div>
-        <div style="font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:#C9A96E;margin-bottom:10px;">Michigan's #1 Bachelorette Destination</div>
-        <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.6rem;font-weight:700;color:#F5F0E8;margin-bottom:8px;">Planning a Bachelorette Party in Traverse City?</h3>
-        <p style="font-size:0.92rem;color:rgba(245,240,232,0.65);max-width:520px;line-height:1.6;">Bus tours, the best group-friendly wineries, a done-for-you weekend itinerary, and a free planning kit for the maid of honor. Everything in one place.</p>
+    <a href="/bachelorette" class="gift-season-banner" style="margin-top:16px;background:linear-gradient(135deg,#4A0E1B 0%,#6B1A2A 50%,#722F37 100%);">
+      <div class="gift-season-banner-copy">
+        <div class="gift-season-banner-eyebrow">2027 Bachelorette Wine Tours</div>
+        <h3 class="gift-season-banner-title" style="font-weight:700;">Planning a Bachelorette Party in Traverse City?</h3>
+        <p class="gift-season-banner-desc">Private buses and shuttles for 8–20+ guests, sample weekend itineraries, and instant operator quotes — plus a free maid-of-honor planning kit.</p>
       </div>
-      <div style="flex-shrink:0;display:flex;align-items:center;gap:10px;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#C9A96E;white-space:nowrap;">
+      <div class="gift-season-banner-cta">
         Start Planning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </div>
     </a>
@@ -1075,9 +1090,12 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="/wineries/">All Wineries</a></li>
+        <li><a href="/wineries-open-in-winter">Wineries Open in Winter</a></li>
+        <li><a href="/winery-map">Winery Map</a></li>
         <li><a href="/old-mission-peninsula">Old Mission Peninsula</a></li>
         <li><a href="/leelanau-peninsula">Leelanau Peninsula</a></li>
         <li><a href="/journal/">Wine Country Journal</a></li>
+        <li><a href="/journal/winter-wine-trail">Winter Wine Trail</a></li>
         <li><a href="/events">Events Calendar</a></li>
         <li><a href="/plan-your-day">Plan Your Day</a></li>
       </ul></div>
