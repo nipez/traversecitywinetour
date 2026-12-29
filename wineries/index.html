@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Traverse City Wineries | Old Mission &amp; Leelanau Guide</title>
-<meta name="description" content="Guide to Traverse City wineries on Old Mission and Leelanau: how many there are, how to plan a day, peninsula maps, hours, and FAQ.">
+<title>Traverse City Wineries Map &amp; Hours | Directory</title>
+<meta name="description" content="Traverse City wineries directory — 33 tasting rooms on Old Mission and Leelanau. Filter by trail or open today, browse the map, then open each winery page.">
 <link rel="canonical" href="https://traversecitywinetour.com/wineries/">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -22,17 +22,21 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Traverse City Wineries | Old Mission &amp; Leelanau Guide">
-<meta property="og:description" content="Guide to Traverse City wineries on Old Mission and Leelanau: how many there are, how to plan a day, peninsula maps, hours, and FAQ.">
+<meta property="og:title" content="Traverse City Wineries Map &amp; Hours | Directory">
+<meta property="og:description" content="Traverse City wineries directory — 33 tasting rooms on Old Mission and Leelanau. Filter by trail or open today, browse the map, then open each winery page.">
 <meta property="og:url" content="https://traversecitywinetour.com/wineries/">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Traverse City Wineries | Old Mission &amp; Leelanau Guide">
-<meta name="twitter:description" content="Guide to Traverse City wineries on Old Mission and Leelanau: how many there are, how to plan a day, peninsula maps, hours, and FAQ.">
+<meta name="twitter:title" content="Traverse City Wineries Map &amp; Hours | Directory">
+<meta name="twitter:description" content="Traverse City wineries directory — 33 tasting rooms on Old Mission and Leelanau. Filter by trail or open today, browse the map, then open each winery page.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/js/map-basemap.js"></script>
 <style>
+
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{
   --burgundy:#4A0E1B;--wine:#722F37;--merlot:#8B3A3A;
@@ -173,6 +177,64 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 .section-desc { line-height: 1.75; font-size: 1.1rem; }
 .winery-detail { font-size: 0.9rem; line-height: 1.6; }
 
+.type-tabs{display:flex;gap:0;justify-content:center;background:var(--white);border-bottom:2px solid rgba(74,14,27,0.08);padding:0 40px;}
+.type-tab{padding:14px 28px;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;border:none;background:none;cursor:pointer;color:var(--text-light);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s;white-space:nowrap;}
+.type-tab.active{color:var(--burgundy);border-bottom-color:var(--burgundy);}
+.type-tab-link{text-decoration:none;}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.venue-card{background:var(--white);border:1px solid rgba(74,14,27,0.08);border-radius:12px;overflow:hidden;transition:box-shadow 0.3s,transform 0.3s;}
+.venue-card:hover{box-shadow:0 8px 32px rgba(74,14,27,0.12);transform:translateY(-3px);}
+.venue-card-img{height:140px;background:linear-gradient(135deg,#4A0E1B,#722F37,#C9A96E);display:flex;align-items:center;justify-content:center;font-size:2.5rem;}
+.venue-card-img.wine{background:linear-gradient(135deg,#2a0a10,#4A0E1B,#8B3A3A);}
+.venue-card-body{padding:20px 22px;}
+.venue-area{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.venue-card h3{font-family:'Inter',system-ui,sans-serif;font-size:1.05rem;color:var(--burgundy);margin-bottom:8px;line-height:1.3;}
+.venue-card p{font-size:0.84rem;line-height:1.6;color:var(--text-light);margin-bottom:14px;}
+.venue-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
+.venue-tag{font-size:0.63rem;padding:3px 9px;background:var(--cream);border-radius:12px;color:var(--text-light);}
+.venue-tag-attr{background:rgba(74,14,27,0.08);color:var(--burgundy);font-weight:600;}
+.venue-link{display:inline-flex;align-items:center;gap:5px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:var(--burgundy);}
+.results-count{font-size:0.82rem;color:var(--text-light);margin-bottom:28px;}
+.dir-section{max-width:1340px;margin:0 auto;padding:40px 40px 80px;}
+.dir-section h2{font-family:'Inter',system-ui,sans-serif;font-size:1.5rem;color:var(--burgundy);margin-bottom:12px;}
+.dir-section p{font-size:1rem;line-height:1.75;color:var(--text);max-width:760px;}
+.body-link{color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);}
+.hub-finder-wrap{max-width:1340px;margin:0 auto;padding:28px 40px 0;}
+.hub-filter-bar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.hub-filter-row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+.hub-filter-label{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-right:6px;flex:0 0 auto;}
+.hub-filter-bar .filter-btn{padding:10px 16px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);background:var(--white);border:1px solid rgba(74,14,27,0.12);border-radius:4px;cursor:pointer;flex:0 0 auto;white-space:nowrap;}
+.hub-filter-bar .filter-btn.active,.hub-filter-bar .filter-btn:hover{color:var(--cream);background:var(--burgundy);border-color:var(--burgundy);}
+.hub-open-today{display:inline-flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--text);cursor:pointer;user-select:none;white-space:nowrap;}
+.hub-open-today input{accent-color:var(--burgundy);}
+.hub-finder-layout{display:grid;grid-template-columns:1.2fr 0.8fr;gap:24px;align-items:start;margin-bottom:12px;min-width:0;max-width:100%;}
+#hubFinderMap{height:420px;width:100%;max-width:100%;border:1px solid rgba(74,14,27,0.08);border-radius:8px;overflow:hidden!important;background:var(--cream-dark);}
+.hub-finder-empty{font-size:0.92rem;color:var(--text-light);padding:12px 0 24px;}
+.venue-map-pin{width:22px;height:22px;display:flex;align-items:center;justify-content:center;}
+.venue-map-dot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,0.25);}
+.venue-map-dot.pin-square{border-radius:2px;}
+.venue-map-dot.pin-diamond{border-radius:2px;transform:rotate(45deg);width:10px;height:10px;}
+.venue-map-dot.pin-circle{border-radius:50%;}
+.leaflet-popup-content-wrapper{border-radius:10px;box-shadow:0 8px 40px rgba(74,14,27,0.15);}
+.leaflet-container{overflow:hidden!important;max-width:100%;}
+.map-leaflet-popup .map-tooltip-name{font-family:'Inter',system-ui,sans-serif;font-size:1rem;font-weight:600;color:var(--burgundy);}
+.map-leaflet-popup .map-tooltip-name a{color:inherit;text-decoration:none;}
+.map-leaflet-popup .map-tooltip-detail{font-size:0.78rem;color:var(--text-light);margin-top:6px;line-height:1.45;}
+.hub-intro{max-width:860px;margin:0 auto;padding:36px 40px 8px;}
+.hub-intro p{font-size:1rem;line-height:1.8;color:var(--text);margin-bottom:14px;}
+.hub-intro .jump-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.hub-intro .jump-links a{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;}
+.faq-block{padding:64px 40px 80px;background:var(--cream);}
+.faq-block .faq-inner{max-width:860px;margin:0 auto;}
+.faq-item{border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;}
+.faq-item h3{font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;}
+.faq-item p{margin:0;line-height:1.75;color:var(--text);}
+html,body{max-width:100%;overflow-x:clip;}
+.type-tabs,.dir-tabs,.filter-bar,.hub-filter-row{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;justify-content:flex-start;}
+@media(max-width:1024px){.cards-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:900px){.hub-finder-layout{grid-template-columns:1fr;}#hubFinderMap{height:300px;}.hub-finder-wrap{padding:20px 16px 0;}}
+@media(max-width:768px){.nav-links{display:none;}.cards-grid{grid-template-columns:1fr;}.hub-intro,.faq-block,.dir-section{padding-left:16px;padding-right:16px;}.footer-grid{grid-template-columns:1fr!important;gap:28px;}.footer-bottom{flex-direction:column;gap:12px;align-items:flex-start;}.nav-inner,.type-tabs{padding-left:16px;padding-right:16px;}.top-bar{padding:8px 12px;font-size:0.68rem;line-height:1.4;}}
+
 </style>
 </head>
 <body>
@@ -184,16 +246,16 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       "@type": "CollectionPage",
       "@id": "https://traversecitywinetour.com/wineries/",
       "url": "https://traversecitywinetour.com/wineries/",
-      "name": "Traverse City Wineries | Old Mission & Leelanau Guide",
-      "description": "Guide to Traverse City wineries on Old Mission and Leelanau: how many there are, how to plan a day, peninsula maps, hours, and FAQ.",
+      "name": "Traverse City Wineries Map & Hours | Directory",
+      "description": "Traverse City wineries directory — 33 tasting rooms on Old Mission and Leelanau. Filter by trail or open today, browse the map, then open each winery page.",
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
       }
     },
     {
       "@type": "ItemList",
-      "name": "Traverse City Wineries | Old Mission & Leelanau Guide",
-      "numberOfItems": 34,
+      "name": "Traverse City Wineries",
+      "numberOfItems": 33,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -303,11 +365,24 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         {
           "@type": "ListItem",
           "position": 16,
+          "url": "https://traversecitywinetour.com/wineries/dune-bird-winery",
+          "name": "Dune Bird Winery",
+          "item": "https://traversecitywinetour.com/wineries/dune-bird-winery"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
           "url": "https://traversecitywinetour.com/wineries/forty-five-north",
           "name": "Forty-Five North Vineyard & Winery",
           "item": "https://traversecitywinetour.com/wineries/forty-five-north"
         },
-
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "url": "https://traversecitywinetour.com/wineries/good-harbor-vineyards",
+          "name": "Good Harbor Vineyards",
+          "item": "https://traversecitywinetour.com/wineries/good-harbor-vineyards"
+        },
         {
           "@type": "ListItem",
           "position": 19,
@@ -350,59 +425,65 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "name": "Left Foot Charley",
           "item": "https://traversecitywinetour.com/wineries/left-foot-charley"
         },
-
         {
           "@type": "ListItem",
-          "position": 27,
+          "position": 25,
+          "url": "https://traversecitywinetour.com/wineries/mari-vineyards",
+          "name": "Mari Vineyards",
+          "item": "https://traversecitywinetour.com/wineries/mari-vineyards"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
           "url": "https://traversecitywinetour.com/wineries/peninsula-cellars",
           "name": "Peninsula Cellars",
           "item": "https://traversecitywinetour.com/wineries/peninsula-cellars"
         },
         {
           "@type": "ListItem",
-          "position": 28,
+          "position": 27,
           "url": "https://traversecitywinetour.com/wineries/raftshol-vineyards",
           "name": "Raftshol Vineyards",
           "item": "https://traversecitywinetour.com/wineries/raftshol-vineyards"
         },
         {
           "@type": "ListItem",
-          "position": 29,
+          "position": 28,
           "url": "https://traversecitywinetour.com/wineries/rove-estate",
           "name": "Rove Estate",
           "item": "https://traversecitywinetour.com/wineries/rove-estate"
         },
         {
           "@type": "ListItem",
-          "position": 30,
+          "position": 29,
           "url": "https://traversecitywinetour.com/wineries/shady-lane-cellars",
           "name": "Shady Lane Cellars",
           "item": "https://traversecitywinetour.com/wineries/shady-lane-cellars"
         },
         {
           "@type": "ListItem",
-          "position": 31,
+          "position": 30,
           "url": "https://traversecitywinetour.com/wineries/silver-leaf-vineyard",
           "name": "Silver Leaf Vineyard & Winery",
           "item": "https://traversecitywinetour.com/wineries/silver-leaf-vineyard"
         },
         {
           "@type": "ListItem",
-          "position": 32,
+          "position": 31,
           "url": "https://traversecitywinetour.com/wineries/tabone-vineyards",
           "name": "Tabone Vineyards",
           "item": "https://traversecitywinetour.com/wineries/tabone-vineyards"
         },
         {
           "@type": "ListItem",
-          "position": 33,
+          "position": 32,
           "url": "https://traversecitywinetour.com/wineries/verterra-winery",
           "name": "Verterra Winery",
           "item": "https://traversecitywinetour.com/wineries/verterra-winery"
         },
         {
           "@type": "ListItem",
-          "position": 34,
+          "position": 33,
           "url": "https://traversecitywinetour.com/wineries/willow-vineyard",
           "name": "Willow Vineyard",
           "item": "https://traversecitywinetour.com/wineries/willow-vineyard"
@@ -436,7 +517,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "name": "How many wineries are in Traverse City?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Visitors usually find 40+ tasting rooms across Old Mission and Leelanau combined. Counts shift as rooms open or pause seasonally \u2014 this directory lists the active stops we track."
+            "text": "This directory lists 33 active tasting rooms across Old Mission (11) and Leelanau (22). Counts shift as rooms open or pause seasonally — filter the map for open today with verified hours."
           }
         },
         {
@@ -452,7 +533,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "name": "Are Traverse City wineries open in winter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Many stay open year-round with shorter hours; some lean on appointments. Use the Wineries open in winter planner to pick a date, or read the winter wine trail guide. Always call ahead after a storm."
+            "text": "Many stay open year-round with shorter hours; some lean on appointments. Use Open today on this directory or the Wineries open in winter planner. Always call ahead after a storm."
           }
         },
         {
@@ -460,7 +541,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "name": "Do I need reservations for wine tasting?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Walk-ins are common on quieter weekdays, but weekends, harvest, and holidays fill fast \u2014 especially for larger groups or seated experiences. Check each winery page and book when a room lists appointments."
+            "text": "Walk-ins are common on quieter weekdays, but weekends, harvest, and holidays fill fast — especially for larger groups or seated experiences. Check each winery page and book when a room lists appointments."
           }
         },
         {
@@ -485,7 +566,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 }
 </script>
 
-<div class="top-bar">Michigan's #1 Wine Destination &nbsp;·&nbsp; 40+ Wineries on Two Peninsulas &nbsp;·&nbsp; Start Planning Today</div>
+<div class="top-bar">Michigan's #1 Wine Destination &nbsp;·&nbsp; 33 Wineries &nbsp;·&nbsp; Cideries &nbsp;·&nbsp; Breweries</div>
 <nav id="mainNav">
   <div class="nav-inner">
     <a href="/" class="logo"><img src="/logo.svg" alt="Traverse City Wine Guide" height="44" style="display:block;"></a>
@@ -497,807 +578,519 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <li><a href="/plan-your-day">Plan Your Day</a></li>
       <li><a href="/wine-tours" class="nav-cta">Book a Tour</a></li>
     </ul>
-    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-    </button>
   </div>
 </nav>
 <section class="page-hero">
   <div class="page-hero-bg"></div>
   <div class="page-hero-content">
-    <div class="page-hero-tag">Complete Winery Directory</div>
+    <div class="page-hero-tag">Winery Directory + Map</div>
     <h1>Traverse City <em>Wineries</em></h1>
-    <p class="page-hero-desc">Old Mission and Leelanau tasting rooms in one guide — plan by peninsula, check hours, and map your day.</p>
+    <p class="page-hero-desc">Filter 33 tasting rooms by trail or open today, pin them on the map, then open each winery page for hours and a driver quote.</p>
   </div>
 </section>
 <div class="breadcrumbs"><a href="/">Home</a><span>›</span><span class="current">All Wineries</span></div>
-<div style="display:flex;gap:0;justify-content:center;background:var(--white);border-bottom:2px solid rgba(74,14,27,0.08);padding:0 40px;">
-  <button style="padding:14px 28px;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border:none;background:none;cursor:default;color:var(--burgundy);border-bottom:3px solid var(--burgundy);margin-bottom:-2px;">🍷 Wineries</button>
-  <a href="/cideries/" style="text-decoration:none;"><button style="padding:14px 28px;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;border:none;background:none;cursor:pointer;color:var(--text-light);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s;" onmouseover="this.style.color='var(--burgundy)'" onmouseout="this.style.color='var(--text-light)'">🍎 Cideries</button></a>
-  <a href="/breweries/" style="text-decoration:none;"><button style="padding:14px 28px;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;border:none;background:none;cursor:pointer;color:var(--text-light);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s;" onmouseover="this.style.color='var(--burgundy)'" onmouseout="this.style.color='var(--text-light)'">🍺 Breweries</button></a>
+<div class="type-tabs">
+  <button class="type-tab active">Wineries (33)</button>
+  <a href="/cideries/" class="type-tab-link"><button class="type-tab">Cideries (8)</button></a>
+  <a href="/breweries/" class="type-tab-link"><button class="type-tab">Breweries (18)</button></a>
 </div>
-<nav class="filter-bar">
-  <div class="filter-inner">
-    <button class="filter-btn active" onclick="filterPen('all',this)">All Wineries (40+)</button>
-    <button class="filter-btn" onclick="filterPen('old',this)">Old Mission Peninsula (11)</button>
-    <button class="filter-btn" onclick="filterPen('lee',this)">Leelanau Peninsula (22)</button>
-    <div class="search-wrap">
-      <input class="search-input" id="winerySearch" type="text" placeholder="Search wineries..." autocomplete="off" oninput="searchWineries(this.value)">
-      <svg class="search-icon" id="searchIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-      <button class="search-clear" id="searchClear" onclick="clearSearch()">×</button>
-    </div>
-  </div>
-</nav>
-
-<section class="wineries-intro" id="guide" style="padding:48px 40px 20px;background:var(--white);">
-  <div style="max-width:860px;margin:0 auto;">
-    <div class="section-tag" style="margin-bottom:12px;">Planning Guide</div>
-    <h2 style="font-family:'Inter',system-ui,sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:500;color:var(--burgundy);line-height:1.2;margin-bottom:18px;">How to explore Traverse City wineries</h2>
-    <p style="font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:16px;">Traverse City anchors one of the Midwest’s most concentrated wine regions: more than 40 tasting rooms spread across two peninsulas that meet at Grand Traverse Bay. Old Mission is the narrow eastern finger — about a dozen wineries along a single scenic spine, often with water views on both sides. Leelanau stretches west with 25+ rooms, rolling hills, inland lakes, and village stops from Suttons Bay to Northport. Together they sit near the 45th parallel, the same latitude band as classic cool-climate regions, which is why Riesling, sparkling wine, Pinot Noir, and aromatic whites define so many local lists.</p>
-    <p style="font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:16px;">A smart day usually means three to four stops, not a marathon. Pick one peninsula unless you have a driver; crossings eat tasting time. Build a route with our <a href="/winery-map" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">interactive winery map</a> or <a href="/plan-your-day" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">Plan Your Day</a> tool, then confirm hours — winter and midweek schedules tighten. First-timers often start on Old Mission for a compact loop, or choose Leelanau when they want sparkling specialists and more variety between pours. Still deciding? Read <a href="/journal/old-mission-vs-leelanau" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">Old Mission vs Leelanau</a>, then book <a href="/" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">Traverse City wine tours</a> if you’d rather leave the driving to a local.</p>
-    <p style="font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:16px;">Season matters too. Summer and harvest weekends are the busiest; spring and late fall trade crowds for quieter bars and easier reservations. Many rooms stay open through winter with shorter hours or appointment windows — useful if you want a slower tasting pace. Whatever the season, group size changes the logistics: couples can walk in more often, while six-plus guests should call ahead for seating and pour schedules.</p>
-    <p style="font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:20px;">Use the jump links below to browse by peninsula, or search the full directory. Each winery page covers hours, map pins, and how to add the stop to a private tour.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;">
-      <a href="#wine-style-filter" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Find by wine style →</a>
-      <a href="/wineries/riesling" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Michigan Riesling →</a>
-      <a href="/wineries/sparkling" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Sparkling wine →</a>
-      <a href="#open-this-week" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Open this week →</a>
-      <a href="/wineries-open-in-winter" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Open in winter →</a>
-      <a href="/valentines-wine-tour" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Valentine’s tour →</a>
-      <a href="/winter-date-night-wine-tour" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Date-night tasting →</a>
-      <a href="#sec-old" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Old Mission Peninsula →</a>
-      <a href="#sec-lee" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Leelanau Peninsula →</a>
-      <a href="#winery-faq" style="display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Winery FAQ →</a>
-    </div>
-  </div>
-</section>
-
-<section class="peninsula-section" id="sec-old">
-  <div class="pen-inner">
-        <!-- MAP CTA + SPONSOR SLOT -->
-<div id="mapAdBlock" style="display:flex;gap:24px;margin-bottom:40px;align-items:stretch;">
-
-  <!-- Map CTA card -->
-  <div style="flex:1;min-width:0;">
-    <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(74,14,27,0.12);box-shadow:0 4px 20px rgba(74,14,27,0.08);background:var(--white);height:100%;display:flex;flex-direction:column;">
-      <div style="pointer-events:none;height:220px;position:relative;flex-shrink:0;">
-        <div id="mapPreview" style="width:100%;height:100%;"></div>
-      </div>
-      <a href="/plan-your-day" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;text-decoration:none;color:inherit;border-top:1px solid rgba(74,14,27,0.06);transition:background 0.2s;margin-top:auto;" onmouseover="this.style.background='rgba(201,169,110,0.04)';" onmouseout="this.style.background='';">
-        <div>
-          <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:3px;">Interactive Planner</div>
-          <div style="font-family:'Inter',system-ui,sans-serif;font-size:1rem;color:var(--burgundy);font-weight:600;">Plan Your Wine Day</div>
-          <div style="font-size:0.75rem;color:var(--text-light);margin-top:2px;">Click pins · get drive times · share your route</div>
-        </div>
-        <div style="background:var(--burgundy);color:var(--cream);font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:10px 18px;border-radius:4px;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:6px;">Open Planner <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-      </a>
-    </div>
-  </div>
-
-  <!-- Sponsor slot -->
-  <div style="width:300px;flex-shrink:0;">
-    <a href="/advertise" style="display:flex;flex-direction:column;height:100%;border-radius:12px;border:2px dashed rgba(201,169,110,0.4);background:rgba(201,169,110,0.03);text-decoration:none;color:inherit;padding:32px 28px;align-items:center;justify-content:center;text-align:center;transition:all 0.25s;gap:12px;" onmouseover="this.style.borderColor='rgba(201,169,110,0.7)';this.style.background='rgba(201,169,110,0.06)';" onmouseout="this.style.borderColor='rgba(201,169,110,0.4)';this.style.background='rgba(201,169,110,0.03)';">
-      <div style="width:48px;height:48px;border-radius:50%;background:rgba(201,169,110,0.12);display:flex;align-items:center;justify-content:center;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-      </div>
-      <div>
-        <div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px;">Featured Placement</div>
-        <div style="font-family:'Inter',system-ui,sans-serif;font-size:1.1rem;color:var(--burgundy);font-weight:600;margin-bottom:8px;">Your Ad Here</div>
-        <div style="font-size:0.75rem;color:var(--text-light);line-height:1.5;">This premium spot reaches every visitor browsing 40+ wineries across both peninsulas — prime real estate for any local business.</div>
-      </div>
-      <div style="margin-top:4px;font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,0.4);padding:8px 16px;border-radius:4px;">Learn About Advertising →</div>
-    </a>
-  </div>
-
-</div>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="/js/map-basemap.js"></script>
-<script src="/js/winery-map-data.js"></script>
-<script>
-(function(){
-  var map = L.map('mapPreview', { center:[44.93,-85.67], zoom:10, maxZoom: TCWT_MAP.MAX_ZOOM, zoomControl:false, dragging:false, scrollWheelZoom:false, doubleClickZoom:false, attributionControl:false, keyboard:false });
-  TCWT_MAP.addBasemap(map);
-  var OM = '#8B3A3A', LL = '#2D5A3D';
-  TCWT_WINERIES.forEach(function(w){
-    L.circleMarker([w.lat,w.lng],{radius:5,fillColor:(w.p==='old-mission'?OM:LL),color:'#fff',weight:1.5,fillOpacity:0.9}).addTo(map);
-  });
-})();
-</script>
-<div id="wineStyleFilter" data-wsf-scope="directory"></div>
 <div id="openThisWeek" data-otw-scope="directory"></div>
-<div class="pen-header winery-section-head">
-      <div>
-        <span class="section-tag">Old Mission Peninsula</span>
-        <h2>Old Mission Peninsula</h2>
-        <p>A narrow strip of land jutting 18 miles into Grand Traverse Bay — 11 wineries, panoramic bay views, and some of Michigan's finest Riesling and Pinot Noir.</p>
-      </div>
-      <span class="pen-count">11 Wineries</span>
-    </div>
-    <div class="winery-grid" id="grid-old">
-      <a href="/wineries/chateau-grand-traverse" class="winery-card" data-hours="Sun–Thu 11am–5pm · Fri–Sat 11am–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="chateau-grand-traverse" data-name="chateau grand traverse" data-type="estate winery & tasting room">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/winery-placeholder.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-badge">Featured</span>
-          <span class="winery-pen-tag">Old Mission</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Chateau Grand Traverse</h3>
-          <div class="winery-type">Estate Winery & Tasting Room</div>
-          <p class="winery-desc">Founded in 1974, Chateau Grand Traverse is the pioneer of northern Michigan winemaking. As the first to plant European vinifera grapes in the region, they proved that Traverse City's terroir — sitting on the same.</p>
-          <div class="winery-known">Known for: <strong>Riesling, Ice Wine, Late Harvest Riesling, Pinot Grigio, Merlot</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sun–Thu 11am–5pm · Fri–Sat 11am–6pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/peninsula-cellars" class="winery-card" data-hours="Daily 10am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="peninsula-cellars" data-name="peninsula cellars" data-type="family owned winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/vineyard.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Old Mission</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Peninsula Cellars</h3>
-          <div class="winery-type">Family Owned Winery</div>
-          <p class="winery-desc">Housed in a charming 1896 one-room schoolhouse, Peninsula Cellars brings a warm, family-friendly atmosphere to the Old Mission wine trail. Known for approachable wines and a welcoming tasting experience.</p>
-          <div class="winery-known">Known for: <strong>Gewürztraminer, Pinot Grigio, Cherry Wine, Riesling, Manigold Red</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 10am–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/chateau-chantal" class="winery-card" data-hours="Daily 11am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="chateau-chantal" data-name="chateau chantal" data-type="winery & b&b inn">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/wineglasses.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-badge">Featured</span>
-          <span class="winery-pen-tag">Old Mission</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Chateau Chantal</h3>
-          <div class="winery-type">Winery & B&B Inn</div>
-          <p class="winery-desc">Perched atop one of the highest points on Old Mission Peninsula, Chateau Chantal combines a European-inspired estate with a bed & breakfast, offering breathtaking 360-degree views of both East and West Grand Traverse.</p>
-          <div class="winery-known">Known for: <strong>Sparkling Wine, Cerise (Cherry Sparkling), Chardonnay, Pinot Noir, Late Harvest Riesling</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 11am–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/brys-estate" class="winery-card" data-hours="Fri–Sat 11am–6pm · Sun–Thu 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="brys-estate" data-name="brys estate vineyard & winery" data-type="estate vineyard & winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/grapes.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Old Mission</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Brys Estate Vineyard & Winery</h3>
-          <div class="winery-type">Estate Vineyard & Winery</div>
-          <p class="winery-desc">Brys Estate is a modern, architecturally striking winery with panoramic views of East Grand Traverse Bay. Their focus on small-lot, handcrafted wines has earned them a reputation as one of the peninsula's finest.</p>
-          <div class="winery-known">Known for: <strong>Signature Red Blend, Naked Chardonnay, Pinot Blanc, Gewürztraminer, Craft Spirits</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Fri–Sat 11am–6pm · Sun–Thu 12–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/bowers-harbor-vineyards" class="winery-card" data-hours="Sun–Thu 11am–5pm · Fri–Sat 11am–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bowers-harbor-vineyards" data-name="bowers harbor vineyards" data-type="vineyard & tasting room">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/cheers.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Old Mission</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Bowers Harbor Vineyards</h3>
-          <div class="winery-type">Vineyard & Tasting Room</div>
-          <p class="winery-desc">A beloved local favorite known for its friendly atmosphere and fun approach to wine. Bowers Harbor Vineyards produces approachable wines in a relaxed setting that makes everyone feel welcome.</p>
-          <div class="winery-known">Known for: <strong>Langley Chardonnay, Pinot Grigio, Rosé, Shipwreck White, Cherry Wine</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 11am–6pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/2-lads-winery" class="winery-card" data-hours="Daily 11am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="2-lads-winery" data-name="2 lads winery" data-type="modern estate winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/winery-placeholder.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Old Mission</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">2 Lads Winery</h3>
-          <div class="winery-type">Modern Estate Winery</div>
-          <p class="winery-desc">A sleek, contemporary winery near the tip of Old Mission Peninsula, 2 Lads is known for its modern aesthetic, small-production wines, and arguably the best view of any tasting room in the region.</p>
-          <div class="winery-known">Known for: <strong>Cabernet Franc, Pinot Noir, Grüner Veltliner, Pinot Blanc, Rosé</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 11am–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/mari-vineyards" class="winery-card" data-hours="Daily 9am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="mari-vineyards" data-name="mari vineyards" data-type="estate winery & underground cellar">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/vineyard.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Old Mission</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Mari Vineyards</h3>
-          <div class="winery-type">Estate Winery & Underground Cellar</div>
-          <p class="winery-desc">Mari Vineyards features a dramatic underground cellar built into the hillside and a focus on bold, terroir-driven wines. Their Italian-inspired approach produces some of the most distinctive wines on the peninsula.</p>
-          <div class="winery-known">Known for: <strong>Sangiovese Blends, Bestow Dessert Wine, Riesling, Pinot Grigio, Dry Rosé</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 9am–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/bonobo-winery" class="winery-card" data-hours="Mon–Thu 1–7pm · Fri–Sat 12–8pm · Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bonobo-winery" data-name="bonobo winery" data-type="boutique winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/wineglasses.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Old Mission</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Bonobo Winery</h3>
-          <div class="winery-type">Boutique Winery</div>
-          <p class="winery-desc">A boutique winery focused on small-batch, handcrafted wines. Bonobo is known for its intimate tasting experience and commitment to sustainable practices.</p>
-          <div class="winery-known">Known for: <strong>Pinot Noir, Chardonnay, Pinot Meunier, Dry Rosé, Blanc de Blancs</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Thu 1–7pm · Fri–Sat 12–8pm · Sun 12–6pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/left-foot-charley" class="winery-card" data-hours="Sun–Mon 12–6pm · Tue–Sat 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="left-foot-charley" data-name="left foot charley" data-type="urban winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/grapes.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Old Mission</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Left Foot Charley</h3>
-          <div class="winery-type">Urban Winery</div>
-          <p class="winery-desc">Located in the historic Village at Grand Traverse Commons, Left Foot Charley is an urban winery known for natural winemaking, exceptional Rieslings, and a vibrant tasting room atmosphere.</p>
-          <div class="winery-known">Known for: <strong>Riesling, Blaufränkisch, Pétillant Naturel, Pinot Blanc, Cider</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sun–Mon 12–6pm · Tue–Sat 12–7pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/hawthorne-vineyards" class="winery-card" data-hours="Sun–Thu 11am–6pm · Fri–Sat 11am–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="hawthorne-vineyards" data-name="hawthorne vineyards" data-type="estate vineyard & winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/cheers.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Old Mission</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Hawthorne Vineyards</h3>
-          <div class="winery-type">Estate Vineyard & Winery</div>
-          <p class="winery-desc">Hawthorne Vineyards occupies one of the most dramatic ridge-top positions on Old Mission Peninsula, perched above Peninsula Drive with sweeping views over both East and West Grand Traverse Bay.</p>
-          <div class="winery-known">Known for: <strong>Riesling, Pinot Grigio, Chardonnay, Pinot Noir</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sun–Thu 11am–6pm · Fri–Sat 11am–7pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/tabone-vineyards" class="winery-card" data-hours="Mon 12–5pm · Thu 12–5pm · Fri 11am–5pm · Sat 11am–5pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="tabone-vineyards" data-name="tabone vineyards" data-type="small-batch estate winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/winery-placeholder.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Old Mission</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Tabone Vineyards</h3>
-          <div class="winery-type">Small-Batch Estate Winery</div>
-          <p class="winery-desc">Tabone Vineyards is a small-batch estate winery with roots stretching back more than 30 years on Old Mission Peninsula, making it one of the longer-tenured family operations on the wine trail.</p>
-          <div class="winery-known">Known for: <strong>Riesling, Pinot Blanc, Red Blends</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon 12–5pm · Thu 12–5pm · Fri 11am–5pm · Sat 11am–5pm · Sun 12–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-    </div>
-    <div class="pen-explore-btn" style="text-align:center;margin-top:40px;">
-      <a href="/old-mission-peninsula" class="btn-primary">Explore Old Mission Peninsula <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-    </div>
+
+<section class="hub-intro" aria-label="How to use this directory">
+  <p>Old Mission (11) is the compact Center Road loop; Leelanau (22) spreads west through Suttons Bay, Lake Leelanau, and Northport. Use trail filters and <strong>Open today</strong> (verified hours only) to shape a realistic list, then deepen the day on <a class="body-link" href="/plan-your-day">Plan Your Day</a> or the full <a class="body-link" href="/winery-map">winery map</a>.</p>
+  <div class="jump-links">
+    <a href="/wineries/?area=old-mission">Old Mission filter</a>
+    <a href="/wineries/?area=leelanau">Leelanau filter</a>
+    <a href="/wineries/?attr=sparkling">Sparkling rooms</a>
+    <a href="/wineries/?attr=lodging">Winery lodging</a>
+    <a href="/wineries/riesling">Michigan Riesling guide</a>
+    <a href="/wineries/sparkling">Sparkling wine guide</a>
+    <a href="/wineries-open-in-winter">Open in winter</a>
+    <a href="#winery-faq">FAQ</a>
   </div>
 </section>
 
-<section class="peninsula-section" id="sec-lee">
-  <div class="pen-inner">
-    <div class="pen-header winery-section-head">
-      <div>
-        <span class="section-tag">Leelanau Peninsula</span>
-        <h2>Leelanau Peninsula</h2>
-        <p>The "Little Finger" of the Michigan mitten — 23 wineries spread across rolling hills, cherry orchards, and charming small towns on the shores of Lake Michigan.</p>
-      </div>
-      <span class="pen-count">23 Wineries</span>
+<div class="hub-finder-wrap" data-venue-hub data-hub-kind="winery">
+  <div class="hub-filter-bar">
+    <div class="hub-filter-row" role="group" aria-label="Filter by trail">
+      <span class="hub-filter-label">Trail</span>
+      <button type="button" class="filter-btn active" data-hub-area="all" aria-pressed="true">All (33)</button>
+      <button type="button" class="filter-btn" data-hub-area="old-mission" aria-pressed="false">Old Mission (11)</button>
+      <button type="button" class="filter-btn" data-hub-area="leelanau" aria-pressed="false">Leelanau (22)</button>
     </div>
-    <div class="winery-grid" id="grid-lee">
-      <a href="/wineries/black-star-farms" class="winery-card" data-hours="Sun–Thu 11am–5:30pm · Fri–Sat 11am–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="black-star-farms" data-name="black star farms" data-type="winery, inn & farm market">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/winery-placeholder.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-badge">Featured</span>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Black Star Farms</h3>
-          <div class="winery-type">Winery, Inn & Farm Market</div>
-          <p class="winery-desc">Black Star Farms is a premier agricultural destination combining an award-winning winery with a luxury inn, farm market, and equestrian facility. Set on a beautifully restored 160-acre farm, it offers one of the most.</p>
-          <div class="winery-known">Known for: <strong>Red Blends (Arcturos), Ice Wine, Late Harvest Riesling, Cabernet Franc, Dessert Wines</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sun–Thu 11am–5:30pm · Fri–Sat 11am–6pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/l-mawby" class="winery-card" data-hours="Sun–Mon 12–5pm · Thu–Fri 12–5pm · Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="l-mawby" data-name="l. mawby" data-type="sparkling wine house">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/vineyard.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-badge">Featured</span>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">L. Mawby</h3>
-          <div class="winery-type">Sparkling Wine House</div>
-          <p class="winery-desc">Michigan's premier sparkling wine house, L. Mawby produces méthode traditionnelle bubbles that rival those of much more famous regions. A Leelanau Peninsula icon and a must-visit for sparkling wine lovers.</p>
-          <div class="winery-known">Known for: <strong>Méthode Traditionnelle Sparkling, Blanc de Blancs, Talismon Brut, M. Lawrence Fizz, Sex (Sparkling Rosé)</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sun–Mon 12–5pm · Thu–Fri 12–5pm · Sat 12–6pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/ciccone-vineyard" class="winery-card" data-hours="Closed for the winter season" data-hours-status="closed-season" data-hours-checked="2026-12-08" data-hours-slug="ciccone-vineyard" data-name="ciccone vineyard & winery" data-type="family estate winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/wineglasses.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Ciccone Vineyard & Winery</h3>
-          <div class="winery-type">Family Estate Winery</div>
-          <p class="winery-desc">A family-owned estate producing Italian-inspired wines on the Leelanau Peninsula. Ciccone Vineyard brings an authentic Italian winemaking heritage to northern Michigan.</p>
-          <div class="winery-known">Known for: <strong>Dolcetto, Cabernet Franc, Gewürztraminer, Pinot Grigio, Dolce Vita Dessert Wine</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Closed for the winter season</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/good-harbor-vineyards" class="winery-card" data-hours="Mon, Thu, Fri, Sun 12–5pm · Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="good-harbor-vineyards" data-name="good harbor vineyards" data-type="estate winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/grapes.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Good Harbor Vineyards</h3>
-          <div class="winery-type">Estate Winery</div>
-          <p class="winery-desc">One of Leelanau's original wineries, Good Harbor Vineyards has been producing award-winning wines since 1980. Known for their Fishtown White and consistent quality across their entire portfolio.</p>
-          <div class="winery-known">Known for: <strong>Fishtown White, Pinot Grigio, Riesling, Moonstruck, Chardonnay</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon, Thu 11am–6pm · Fri–Sun 11am–7pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/forty-five-north" class="winery-card" data-hours="Sun–Thu 12–5pm · Fri–Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="forty-five-north" data-name="forty-five north vineyard & winery" data-type="vineyard & winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/cheers.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Forty-Five North Vineyard & Winery</h3>
-          <div class="winery-type">Vineyard & Winery</div>
-          <p class="winery-desc">Named for the 45th parallel that runs through the property, Forty-Five North is known for bold reds and a standout hilltop setting overlooking Lake Leelanau.</p>
-          <div class="winery-known">Known for: <strong>Cabernet Franc, Red Blends, Pinot Blanc, Riesling, Hard Cider</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sun–Thu 12–5pm · Fri–Sat 12–6pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/shady-lane-cellars" class="winery-card" data-hours="Sun–Thu 12–6pm · Fri–Sat 11am–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="shady-lane-cellars" data-name="shady lane cellars" data-type="winery in historic fieldstone farm">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/winery-placeholder.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Shady Lane Cellars</h3>
-          <div class="winery-type">Winery in Historic Fieldstone Farm</div>
-          <p class="winery-desc">Set in a beautifully restored 1800s fieldstone chicken coop, Shady Lane Cellars produces elegant, cool-climate wines with a focus on Riesling and Pinot Noir.</p>
-          <div class="winery-known">Known for: <strong>Riesling, Pinot Noir, Cabernet Franc, Grüner Veltliner, Rosé</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sun–Thu 12–6pm · Fri–Sat 11am–7pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/leelanau-cellars" class="winery-card" data-hours="Mon–Sat 10am–6pm · Sun 11am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="leelanau-cellars" data-name="leelanau cellars" data-type="pioneer estate winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/vineyard.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Leelanau Cellars</h3>
-          <div class="winery-type">Pioneer Estate Winery</div>
-          <p class="winery-desc">One of the original Leelanau Peninsula wineries, Leelanau Cellars has been producing wines since 1974. Known for a wide range of approachable wines and their popular Witches Brew.</p>
-          <div class="winery-known">Known for: <strong>Witches Brew, Winter White Riesling, Tall Ship Chardonnay, Renaissance Red, Fruit Wines</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 10am–6pm · Sun 11am–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/brengman-brothers" class="winery-card" data-hours="Sun–Thu 1–7pm · Fri–Sat 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="brengman-brothers" data-name="brengman brothers" data-type="winery & tasting room">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/wineglasses.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Brengman Brothers</h3>
-          <div class="winery-type">Winery & Tasting Room</div>
-          <p class="winery-desc">A newer addition to the Leelanau wine trail, Brengman Brothers has quickly earned acclaim for their well-crafted wines and warm, lodge-like tasting room.</p>
-          <div class="winery-known">Known for: <strong>Pinot Grigio, Riesling, Red Blends, Hard Cider, Rosé</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sun–Thu 1–7pm · Fri–Sat 12–8pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-            <a href="/wineries/dune-bird-winery" class="winery-card" data-hours="Fri–Sun 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-17" data-hours-slug="dune-bird-winery" data-name="dune bird winery" data-type="winery & tasting room">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/grapes.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Dune Bird Winery</h3>
-          <div class="winery-type">Winery & Tasting Room</div>
-          <p class="winery-desc">Northport tasting room on N Manitou Trail with locally crafted wines, espresso, and a welcoming M-22 stop on northern Leelanau.</p>
-          <div class="winery-known">Known for: <strong>Locally Crafted Wines, Tasting Room, Espresso, Live Music</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Fri–Sun 12–7pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/bel-lago" class="winery-card" data-hours="Fri–Sat 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bel-lago" data-name="bel lago vineyard & winery" data-type="estate vineyard & winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/cheers.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Bel Lago Vineyard & Winery</h3>
-          <div class="winery-type">Estate Vineyard & Winery</div>
-          <p class="winery-desc">Perched above Lake Leelanau, Bel Lago is known for its lake views, estate-grown wines, and Italian-inspired approach to winemaking.</p>
-          <div class="winery-known">Known for: <strong>Auxerrois, Pinot Noir, Gewürztraminer, Chardonnay, Estate Wines</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Fri–Sat 12–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/verterra-winery" class="winery-card" data-hours="Sun–Thu 12–5pm · Fri–Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="verterra-winery" data-name="verterra winery" data-type="artisan winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/winery-placeholder.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Verterra Winery</h3>
-          <div class="winery-type">Artisan Winery</div>
-          <p class="winery-desc">An artisan winery located in the charming village of Leland, Verterra produces small-batch wines that showcase the distinctive terroir of Leelanau Peninsula.</p>
-          <div class="winery-known">Known for: <strong>Grüner Veltliner, Pinot Noir, Orange Wine, Gewürztraminer, Small-Batch Wines</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sun–Thu 12–5pm · Fri–Sat 12–6pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/aurora-cellars" class="winery-card" data-hours="Mon, Thu, Fri 12–5pm · Sat–Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="aurora-cellars" data-name="aurora cellars" data-type="boutique winery & tasting room">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/vineyard.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Aurora Cellars</h3>
-          <div class="winery-type">Boutique Winery & Tasting Room</div>
-          <p class="winery-desc">Aurora Cellars has cultivated a well-deserved reputation as one of Leelanau Peninsula's finest hidden gems — a boutique winery nestled in the heart of the wine trail that rewards visitors who seek it out with.</p>
-          <div class="winery-known">Known for: <strong>Pinot Grigio, Riesling, Rosé, Red Blends</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Fri 12–6pm · Sat–Sun 12–7pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/blustone-vineyards" class="winery-card" data-hours="Thu–Fri 12–5pm · Sat 12–6pm · Sun–Mon 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="blustone-vineyards" data-name="blustone vineyards" data-type="modern boutique winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/wineglasses.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Blustone Vineyards</h3>
-          <div class="winery-type">Modern Boutique Winery</div>
-          <p class="winery-desc">Blustone Vineyards offers one of the most visually striking tasting experiences on Leelanau Peninsula, with a sleek modern tasting room featuring floor-to-ceiling windows that wrap the visitor in a complete 360-degree.</p>
-          <div class="winery-known">Known for: <strong>Pinot Blanc, Riesling, Rosé, Pinot Noir</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Thu–Fri 12–5pm · Sat 12–6pm · Sun–Mon 12–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/boathouse-vineyards" class="winery-card" data-hours="Sun–Thu 12–5pm · Fri–Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="boathouse-vineyards" data-name="boathouse vineyards" data-type="waterfront vineyard & winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/grapes.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Boathouse Vineyards</h3>
-          <div class="winery-type">Waterfront Vineyard & Winery</div>
-          <p class="winery-desc">Boathouse Vineyards occupies one of the most serene and distinctive locations on Leelanau Peninsula — positioned directly on The Narrows, the waterway connecting North and South Lake Leelanau, with boat traffic.</p>
-          <div class="winery-known">Known for: <strong>Pinot Grigio, Riesling, Rosé, Cab Franc</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sun–Thu 12–5pm · Fri–Sat 12–6pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/rove-estate" class="winery-card" data-hours="Mon–Thu 12–6pm · Fri–Sat 12–7pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="rove-estate" data-name="rove estate" data-type="estate vineyard & winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/cheers.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Rove Estate</h3>
-          <div class="winery-type">Estate Vineyard & Winery</div>
-          <p class="winery-desc">Rove Estate commands what may be the single most dramatic vantage point on Leelanau Peninsula — perched at 1,165 feet, the highest tasting room in Leelanau County, with panoramic views that sweep across vineyards.</p>
-          <div class="winery-known">Known for: <strong>Chardonnay, Pinot Noir, Dry Rosé, Hard Cider</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Thu 12–6pm · Fri–Sat 12–7pm · Sun 12–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/chateau-fontaine" class="winery-card" data-hours="Thu–Mon 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="chateau-fontaine" data-name="chateau fontaine" data-type="estate vineyard & winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/winery-placeholder.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Chateau Fontaine</h3>
-          <div class="winery-type">Estate Vineyard & Winery</div>
-          <p class="winery-desc">Chateau Fontaine sits on 75 acres of rolling Leelanau Peninsula farmland that was once a potato farm — a transformation that mirrors the broader story of Michigan wine country, where agricultural land found its highest.</p>
-          <div class="winery-known">Known for: <strong>Pinot Grigio, Chardonnay, Pinot Noir, Cab Franc</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 12–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/raftshol-vineyards" class="winery-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="raftshol-vineyards" data-name="raftshol vineyards" data-type="historic family estate winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/vineyard.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Raftshol Vineyards</h3>
-          <div class="winery-type">Historic Family Estate Winery</div>
-          <p class="winery-desc">Raftshol Vineyards is one of the more historically significant producers on Leelanau Peninsula — a family farm that brothers Warren and Curtis Raftshol transformed into a winery in 1985 and which helped pioneer red.</p>
-          <div class="winery-known">Known for: <strong>Cab Franc, Merlot, Riesling, Chardonnay</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Call ahead — hours not confirmed for winter</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/willow-vineyard" class="winery-card" data-hours="Closed for the season (reopens mid-June)" data-hours-status="closed-season" data-hours-checked="2026-12-08" data-hours-slug="willow-vineyard" data-name="willow vineyard" data-type="boutique hillside winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/wineglasses.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Willow Vineyard</h3>
-          <div class="winery-type">Boutique Hillside Winery</div>
-          <p class="winery-desc">Willow Vineyard occupies a spectacular wind-swept hillside above Suttons Bay, established in 1992 by John and Jo Crampton as a labor of love that has grown into one of Leelanau Peninsula's most distinctive boutique.</p>
-          <div class="winery-known">Known for: <strong>Pinot Noir, Chardonnay, Riesling, Sparkling</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Closed for the season (reopens mid-June)</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/silver-leaf-vineyard" class="winery-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="silver-leaf-vineyard" data-name="silver leaf vineyard & winery" data-type="small-batch estate winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/grapes.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Silver Leaf Vineyard & Winery</h3>
-          <div class="winery-type">Small-Batch Estate Winery</div>
-          <p class="winery-desc">Silver Leaf Vineyard & Winery offers one of the more intimate and artistically minded tasting experiences on Leelanau Peninsula — a small-batch estate operation where local artwork lines the tasting room walls and.</p>
-          <div class="winery-known">Known for: <strong>Chardonnay, Cab Franc, Cherry Wine, Rosé</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Call ahead — hours not confirmed for winter</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/chateau-de-leelanau" class="winery-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="chateau-de-leelanau" data-name="chateau de leelanau" data-type="sparkling & estate winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/cheers.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Chateau de Leelanau</h3>
-          <div class="winery-type">Sparkling & Estate Winery</div>
-          <p class="winery-desc">Chateau de Leelanau occupies a distinctive position on the Leelanau Peninsula wine trail — a winery equally committed to grape-based estate wines and to celebrating the broader agricultural heritage of the region.</p>
-          <div class="winery-known">Known for: <strong>Sparkling Wines, Riesling, Pinot Noir, Michigan Fruit Wines</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Call ahead — hours not confirmed for winter</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/good-neighbor-organic" class="winery-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="good-neighbor-organic" data-name="good neighbor organic winery" data-type="certified organic vineyard & winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/winery-placeholder.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Good Neighbor Organic Winery</h3>
-          <div class="winery-type">Certified Organic Vineyard & Winery</div>
-          <p class="winery-desc">Good Neighbor Organic Winery holds a unique position on Leelanau Peninsula as one of the only certified organic producers in the Traverse City wine region.</p>
-          <div class="winery-known">Known for: <strong>Organic Riesling, Pinot Gris, Pinot Noir, Natural Wines</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Call ahead — hours not confirmed for winter</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-      <a href="/wineries/laurentide-winery" class="winery-card" data-hours="Thu–Mon 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="laurentide-winery" data-name="laurentide winery" data-type="modern boutique winery">
-        <div class="winery-img">
-          <div class="winery-img-inner" style="background-image:url('/wineglasses.jpg');background-size:cover;background-position:center;"></div>
-          <span class="winery-pen-tag">Leelanau</span>
-        </div>
-        <div class="winery-info">
-          <h3 class="winery-name">Laurentide Winery</h3>
-          <div class="winery-type">Modern Boutique Winery</div>
-          <p class="winery-desc">Laurentide Winery takes its name from the ancient Laurentide Ice Sheet, the glacier whose retreat carved the Leelanau Peninsula landscape and deposited the well-drained soils that make this region so exceptional for.</p>
-          <div class="winery-known">Known for: <strong>Pinot Gris, Chardonnay, Pinot Noir, Rosé</strong></div>
-          <div class="winery-hours"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Fri–Tue 12–5pm</div>
-          <span class="winery-link">View Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
+    <div class="hub-filter-row" role="group" aria-label="Filter by verified attributes">
+      <span class="hub-filter-label">Attrs</span>
+      <button type="button" class="filter-btn" data-hub-attr="lodging" aria-pressed="false">Lodging (5)</button>
+      <button type="button" class="filter-btn" data-hub-attr="lake-view" aria-pressed="false">Lake views (2)</button>
+      <button type="button" class="filter-btn" data-hub-attr="sparkling" aria-pressed="false">Sparkling (8)</button>
     </div>
-    <p style="text-align:center;margin-top:28px;font-size:0.88rem;color:var(--text-light);">Looking for hard cider? Visit <a href="/cideries/tandem-ciders" style="color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">Tandem Ciders</a> on the cideries guide.</p>
-    <div class="pen-explore-btn" style="text-align:center;margin-top:40px;">
-      <a href="/leelanau-peninsula" class="btn-primary">Explore Leelanau Peninsula <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <div class="hub-filter-row">
+      <label class="hub-open-today"><input type="checkbox" id="hubOpenToday"> Open today (verified hours)</label>
     </div>
   </div>
-</section>
+  <p class="results-count" id="hubFinderCount">33 wineries — Old Mission and Leelanau</p>
+  <div class="hub-finder-layout">
+    <div class="cards-grid" id="hubFinderGrid">
+    <div class="venue-card" data-hours="Daily 11am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="2-lads-winery" data-area="old mission" data-area-filter="old-mission" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>2 Lads Winery</h3>
+        <p>A sleek, contemporary winery near the tip of Old Mission Peninsula, 2 Lads is known for its modern aesthetic, small-production wines, and…</p>
+        <div class="venue-tags"><span class="venue-tag">Cabernet Franc</span><span class="venue-tag">Pinot Noir</span><span class="venue-tag">Grüner Veltliner</span></div>
+        <a href="/wineries/2-lads-winery" class="venue-link">View Details →</a>
+      </div>
+    </div>
 
-<div id="noResults" class="no-results">
-  <h3>No wineries found</h3>
-  <p>Try a different search term, or <a href="#" onclick="clearSearch();return false;" style="color:var(--burgundy);font-weight:600;">clear the search</a> to browse all wineries.</p>
+    <div class="venue-card" data-hours="Mon, Thu, Fri 12–5pm · Sat–Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="aurora-cellars" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Aurora Cellars</h3>
+        <p>Aurora Cellars has cultivated a well-deserved reputation as one of Leelanau Peninsula's finest hidden gems — a boutique winery nestled in…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Riesling</span><span class="venue-tag">Rosé</span></div>
+        <a href="/wineries/aurora-cellars" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Fri–Sat 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bel-lago" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="lake-view">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Bel Lago Vineyard &amp; Winery</h3>
+        <p>Perched above Lake Leelanau, Bel Lago is known for its stunning views, estate-grown wines, and Italian-inspired approach to winemaking.</p>
+        <div class="venue-tags"><span class="venue-tag">Auxerrois</span><span class="venue-tag">Pinot Noir</span><span class="venue-tag">Gewürztraminer</span><span class="venue-tag venue-tag-attr">Lake views</span></div>
+        <a href="/wineries/bel-lago" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Thu 11am–5:30pm · Fri–Sat 11am–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="black-star-farms" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="lodging">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Black Star Farms</h3>
+        <p>Black Star Farms is a premier agricultural destination combining an award-winning winery with a luxury inn, farm market, and equestrian…</p>
+        <div class="venue-tags"><span class="venue-tag">Red Blends (Arcturos)</span><span class="venue-tag">Ice Wine</span><span class="venue-tag">Late Harvest Riesling</span><span class="venue-tag venue-tag-attr">Lodging</span></div>
+        <a href="/wineries/black-star-farms" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Thu–Fri 12–5pm · Sat 12–6pm · Sun–Mon 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="blustone-vineyards" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Blustone Vineyards</h3>
+        <p>Blustone Vineyards offers one of the most visually striking tasting experiences on Leelanau Peninsula, with a sleek modern tasting room…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Blanc</span><span class="venue-tag">Riesling</span><span class="venue-tag">Rosé</span></div>
+        <a href="/wineries/blustone-vineyards" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Thu 12–5pm · Fri–Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="boathouse-vineyards" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Boathouse Vineyards</h3>
+        <p>Boathouse Vineyards occupies one of the most serene and distinctive locations on Leelanau Peninsula — positioned directly on The Narrows,…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Riesling</span><span class="venue-tag">Rosé</span></div>
+        <a href="/wineries/boathouse-vineyards" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Mon–Thu 1–7pm · Fri–Sat 12–8pm · Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bonobo-winery" data-area="old mission" data-area-filter="old-mission" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Bonobo Winery</h3>
+        <p>A boutique winery focused on small-batch, handcrafted wines. Bonobo is known for its intimate tasting experience and commitment to…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Noir</span><span class="venue-tag">Chardonnay</span><span class="venue-tag">Pinot Meunier</span></div>
+        <a href="/wineries/bonobo-winery" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Thu 11am–5pm · Fri–Sat 11am–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bowers-harbor-vineyards" data-area="old mission" data-area-filter="old-mission" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Bowers Harbor Vineyards</h3>
+        <p>A beloved local favorite known for its friendly atmosphere and fun approach to wine. Bowers Harbor Vineyards produces approachable wines…</p>
+        <div class="venue-tags"><span class="venue-tag">Langley Chardonnay</span><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Rosé</span></div>
+        <a href="/wineries/bowers-harbor-vineyards" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Thu 1–7pm · Fri–Sat 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="brengman-brothers" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Brengman Brothers</h3>
+        <p>A newer addition to the Leelanau wine trail, Brengman Brothers has quickly earned acclaim for their well-crafted wines and warm,…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Riesling</span><span class="venue-tag">Red Blends</span></div>
+        <a href="/wineries/brengman-brothers" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Fri–Sat 11am–6pm · Sun–Thu 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="brys-estate" data-area="old mission" data-area-filter="old-mission" data-hub-attrs="lodging">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Brys Estate Vineyard &amp; Winery</h3>
+        <p>Brys Estate is a modern, architecturally stunning winery with panoramic views of East Grand Traverse Bay. Their focus on small-lot,…</p>
+        <div class="venue-tags"><span class="venue-tag">Signature Red Blend</span><span class="venue-tag">Naked Chardonnay</span><span class="venue-tag">Pinot Blanc</span><span class="venue-tag venue-tag-attr">Lodging</span></div>
+        <a href="/wineries/brys-estate" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Daily 11am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="chateau-chantal" data-area="old mission" data-area-filter="old-mission" data-hub-attrs="lodging sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Chateau Chantal</h3>
+        <p>Perched atop one of the highest points on Old Mission Peninsula, Chateau Chantal combines a European-inspired estate with a bed &amp;…</p>
+        <div class="venue-tags"><span class="venue-tag">Sparkling Wine</span><span class="venue-tag">Cerise (Cherry Sparkling)</span><span class="venue-tag">Chardonnay</span><span class="venue-tag venue-tag-attr">Lodging</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <a href="/wineries/chateau-chantal" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="chateau-de-leelanau" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Chateau de Leelanau</h3>
+        <p>Chateau de Leelanau occupies a distinctive position on the Leelanau Peninsula wine trail — a winery equally committed to grape-based…</p>
+        <div class="venue-tags"><span class="venue-tag">Sparkling Wines</span><span class="venue-tag">Riesling</span><span class="venue-tag">Pinot Noir</span></div>
+        <a href="/wineries/chateau-de-leelanau" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Thu–Mon 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="chateau-fontaine" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Chateau Fontaine</h3>
+        <p>Chateau Fontaine sits on 75 acres of rolling Leelanau Peninsula farmland that was once a potato farm — a transformation that mirrors the…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Chardonnay</span><span class="venue-tag">Pinot Noir</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <a href="/wineries/chateau-fontaine" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Thu 11am–5pm · Fri–Sat 11am–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="chateau-grand-traverse" data-area="old mission" data-area-filter="old-mission" data-hub-attrs="lodging">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Chateau Grand Traverse</h3>
+        <p>Founded in 1974, Chateau Grand Traverse is the pioneer of northern Michigan winemaking. As the first to plant European vinifera grapes in…</p>
+        <div class="venue-tags"><span class="venue-tag">Riesling</span><span class="venue-tag">Ice Wine</span><span class="venue-tag">Late Harvest Riesling</span><span class="venue-tag venue-tag-attr">Lodging</span></div>
+        <a href="/wineries/chateau-grand-traverse" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Closed for the winter season" data-hours-status="closed-season" data-hours-checked="2026-12-08" data-hours-slug="ciccone-vineyard" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Ciccone Vineyard &amp; Winery</h3>
+        <p>A family-owned estate producing Italian-inspired wines on the Leelanau Peninsula. Ciccone Vineyard brings an authentic Italian winemaking…</p>
+        <div class="venue-tags"><span class="venue-tag">Dolcetto</span><span class="venue-tag">Cabernet Franc</span><span class="venue-tag">Gewürztraminer</span></div>
+        <a href="/wineries/ciccone-vineyard" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Fri–Sun 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-17" data-hours-slug="dune-bird-winery" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="lodging">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Dune Bird Winery</h3>
+        <p>Dune Bird Winery's tasting room on N Manitou Trail in Northport serves locally crafted wines with espresso, live music, and a welcoming…</p>
+        <div class="venue-tags"><span class="venue-tag">Locally Crafted Wines</span><span class="venue-tag">Tasting Room</span><span class="venue-tag">Espresso</span><span class="venue-tag venue-tag-attr">Lodging</span></div>
+        <a href="/wineries/dune-bird-winery" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Thu 12–5pm · Fri–Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="forty-five-north" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Forty-Five North Vineyard &amp; Winery</h3>
+        <p>Named for the 45th parallel that runs through the property, Forty-Five North is known for bold reds and a stunning hilltop setting…</p>
+        <div class="venue-tags"><span class="venue-tag">Cabernet Franc</span><span class="venue-tag">Red Blends</span><span class="venue-tag">Pinot Blanc</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <a href="/wineries/forty-five-north" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Mon, Thu, Fri, Sun 12–5pm · Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="good-harbor-vineyards" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Good Harbor Vineyards</h3>
+        <p>One of Leelanau's original wineries, Good Harbor Vineyards has been producing award-winning wines since 1980. Known for their Fishtown…</p>
+        <div class="venue-tags"><span class="venue-tag">Fishtown White</span><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Riesling</span></div>
+        <a href="/wineries/good-harbor-vineyards" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="good-neighbor-organic" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Good Neighbor Organic Winery</h3>
+        <p>Good Neighbor Organic Winery holds a unique position on Leelanau Peninsula as one of the only certified organic producers in the Traverse…</p>
+        <div class="venue-tags"><span class="venue-tag">Organic Riesling</span><span class="venue-tag">Pinot Gris</span><span class="venue-tag">Pinot Noir</span></div>
+        <a href="/wineries/good-neighbor-organic" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Thu 11am–6pm · Fri–Sat 11am–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="hawthorne-vineyards" data-area="old mission" data-area-filter="old-mission" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Hawthorne Vineyards</h3>
+        <p>Hawthorne Vineyards occupies one of the most dramatic ridge-top positions on Old Mission Peninsula, perched above Peninsula Drive with…</p>
+        <div class="venue-tags"><span class="venue-tag">Riesling</span><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Chardonnay</span></div>
+        <a href="/wineries/hawthorne-vineyards" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Mon 12–5pm · Thu–Fri 12–5pm · Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="l-mawby" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>L. Mawby</h3>
+        <p>Michigan's premier sparkling wine house, L. Mawby produces méthode traditionnelle bubbles that rival those of much more famous regions. A…</p>
+        <div class="venue-tags"><span class="venue-tag">Méthode Traditionnelle Sparkling</span><span class="venue-tag">Blanc de Blancs</span><span class="venue-tag">Talismon Brut</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <a href="/wineries/l-mawby" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Thu–Mon 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="laurentide-winery" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Laurentide Winery</h3>
+        <p>Laurentide Winery takes its name from the ancient Laurentide Ice Sheet, the glacier whose retreat carved the Leelanau Peninsula landscape…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Gris</span><span class="venue-tag">Chardonnay</span><span class="venue-tag">Pinot Noir</span></div>
+        <a href="/wineries/laurentide-winery" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Mon–Sat 10am–6pm · Sun 11am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="leelanau-cellars" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="lake-view">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Leelanau Cellars</h3>
+        <p>One of the original Leelanau Peninsula wineries, Leelanau Cellars has been producing wines since 1974. Known for a wide range of…</p>
+        <div class="venue-tags"><span class="venue-tag">Witches Brew</span><span class="venue-tag">Winter White Riesling</span><span class="venue-tag">Tall Ship Chardonnay</span><span class="venue-tag venue-tag-attr">Lake views</span></div>
+        <a href="/wineries/leelanau-cellars" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Mon 12–6pm · Tue–Sat 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="left-foot-charley" data-area="old mission" data-area-filter="old-mission" data-hub-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Left Foot Charley</h3>
+        <p>Located in the historic Village at Grand Traverse Commons, Left Foot Charley is an urban winery known for natural winemaking, exceptional…</p>
+        <div class="venue-tags"><span class="venue-tag">Riesling</span><span class="venue-tag">Blaufränkisch</span><span class="venue-tag">Pétillant Naturel</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <a href="/wineries/left-foot-charley" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Daily 9am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="mari-vineyards" data-area="old mission" data-area-filter="old-mission" data-hub-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Mari Vineyards</h3>
+        <p>Mari Vineyards features a dramatic underground cellar built into the hillside and a focus on bold, terroir-driven wines. Their…</p>
+        <div class="venue-tags"><span class="venue-tag">Sangiovese Blends</span><span class="venue-tag">Bestow Dessert Wine</span><span class="venue-tag">Riesling</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <a href="/wineries/mari-vineyards" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Daily 10am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="peninsula-cellars" data-area="old mission" data-area-filter="old-mission" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Peninsula Cellars</h3>
+        <p>Housed in a charming 1896 one-room schoolhouse, Peninsula Cellars brings a warm, family-friendly atmosphere to the Old Mission wine trail.…</p>
+        <div class="venue-tags"><span class="venue-tag">Gewürztraminer</span><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Cherry Wine</span></div>
+        <a href="/wineries/peninsula-cellars" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="raftshol-vineyards" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Raftshol Vineyards</h3>
+        <p>Raftshol Vineyards is one of the more historically significant producers on Leelanau Peninsula — a family farm that brothers Warren and…</p>
+        <div class="venue-tags"><span class="venue-tag">Cab Franc</span><span class="venue-tag">Merlot</span><span class="venue-tag">Riesling</span></div>
+        <a href="/wineries/raftshol-vineyards" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Mon–Thu 12–6pm · Fri–Sat 12–7pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="rove-estate" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Rove Estate</h3>
+        <p>Rove Estate commands what may be the single most dramatic vantage point on Leelanau Peninsula — perched at 1,165 feet, the highest tasting…</p>
+        <div class="venue-tags"><span class="venue-tag">Chardonnay</span><span class="venue-tag">Pinot Noir</span><span class="venue-tag">Dry Rosé</span></div>
+        <a href="/wineries/rove-estate" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Thu 12–6pm · Fri–Sat 11am–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="shady-lane-cellars" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Shady Lane Cellars</h3>
+        <p>Set in a beautifully restored 1800s fieldstone chicken coop, Shady Lane Cellars produces elegant, cool-climate wines with a focus on…</p>
+        <div class="venue-tags"><span class="venue-tag">Riesling</span><span class="venue-tag">Pinot Noir</span><span class="venue-tag">Cabernet Franc</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <a href="/wineries/shady-lane-cellars" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="silver-leaf-vineyard" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Silver Leaf Vineyard &amp; Winery</h3>
+        <p>Silver Leaf Vineyard &amp; Winery offers one of the more intimate and artistically minded tasting experiences on Leelanau Peninsula — a…</p>
+        <div class="venue-tags"><span class="venue-tag">Chardonnay</span><span class="venue-tag">Cab Franc</span><span class="venue-tag">Cherry Wine</span></div>
+        <a href="/wineries/silver-leaf-vineyard" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Mon 12–5pm · Thu 12–5pm · Fri 11am–5pm · Sat 11am–5pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="tabone-vineyards" data-area="old mission" data-area-filter="old-mission" data-hub-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Tabone Vineyards</h3>
+        <p>Tabone Vineyards is a small-batch estate winery with roots stretching back more than 30 years on Old Mission Peninsula, making it one of…</p>
+        <div class="venue-tags"><span class="venue-tag">Riesling</span><span class="venue-tag">Pinot Blanc</span><span class="venue-tag">Red Blends</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <a href="/wineries/tabone-vineyards" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Sun–Thu 12–5pm · Fri–Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="verterra-winery" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Verterra Winery</h3>
+        <p>An artisan winery located in the charming village of Leland, Verterra produces small-batch wines that showcase the distinctive terroir of…</p>
+        <div class="venue-tags"><span class="venue-tag">Grüner Veltliner</span><span class="venue-tag">Pinot Noir</span><span class="venue-tag">Orange Wine</span></div>
+        <a href="/wineries/verterra-winery" class="venue-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="venue-card" data-hours="Closed for the season (reopens mid-June)" data-hours-status="closed-season" data-hours-checked="2026-12-08" data-hours-slug="willow-vineyard" data-area="leelanau" data-area-filter="leelanau" data-hub-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Willow Vineyard</h3>
+        <p>Willow Vineyard occupies a spectacular wind-swept hillside above Suttons Bay, established in 1992 by John and Jo Crampton as a labor of…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Noir</span><span class="venue-tag">Chardonnay</span><span class="venue-tag">Riesling</span></div>
+        <a href="/wineries/willow-vineyard" class="venue-link">View Details →</a>
+      </div>
+    </div>
+    </div>
+    <div id="hubFinderMap" role="img" aria-label="Map of Traverse City wineries"></div>
+  </div>
+  <p class="hub-finder-empty" id="hubFinderEmpty" hidden>No wineries match those filters. Try another trail or clear Open today / attributes.</p>
 </div>
 
-<section id="winery-faq" style="padding:64px 40px 80px;background:var(--cream);">
-  <div style="max-width:860px;margin:0 auto;">
+<section class="dir-section hub-extra" style="padding-top:12px;">
+  <h2>Plan a tasting day</h2>
+  <p>Three to four stops is a full day with travel and a meal. Sequence Old Mission or Leelanau in <a class="body-link" href="/plan-your-day">Plan Your Day</a>, compare operators on <a class="body-link" href="/wine-tours">wine tours</a>, or sleep on-site via the <a class="body-link" href="/where-to-stay">winery lodging finder</a>.</p>
+</section>
+
+<section class="winery-tour-cta-band" aria-label="Request a guided tour">
+  <div class="winery-tour-cta-band-inner">
+    <div class="winery-tour-cta-copy">
+      <h2>Want a driver for the wine trail?</h2>
+      <p>Tell us your date and group size for a private-tour quote, or browse sample routes on wine tours.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href="/wine-tours" class="winery-tour-cta" style="text-decoration:none;">Browse wine tours</a>
+      <button type="button" class="winery-tour-cta" data-tour-quote data-tour-interest="Wine tour" data-operator="Wine tour quote" data-tour-label="Traverse City wine tour">Get a wine tour quote</button>
+    </div>
+  </div>
+</section>
+
+<section id="winery-faq" class="faq-block">
+  <div class="faq-inner">
     <div class="section-tag" style="margin-bottom:12px;">FAQ</div>
     <h2 style="font-family:'Inter',system-ui,sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:500;color:var(--burgundy);line-height:1.2;margin-bottom:28px;">Traverse City wineries — common questions</h2>
-    <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">How many wineries are in Traverse City?</h3>
-      <p style="margin:0;line-height:1.75;color:var(--text);">Visitors usually find 40+ tasting rooms across Old Mission and Leelanau combined. Counts shift as rooms open or pause seasonally — this directory lists the active stops we track, with peninsula filters above.</p>
+    <div class="faq-item">
+      <h3>How many wineries are in Traverse City?</h3>
+      <p>This directory lists 33 active tasting rooms across Old Mission (11) and Leelanau (22). Counts shift as rooms open or pause seasonally — use Open today for verified hours.</p>
     </div>
-    <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">Which peninsula is best for first-timers?</h3>
-      <p style="margin:0;line-height:1.75;color:var(--text);">Old Mission is the easiest first day: fewer miles between stops and a straight Center Road corridor. Leelanau rewards a second day or visitors who want sparkling wine and more countryside variety. Compare both in our <a href="/journal/old-mission-vs-leelanau" style="color:var(--burgundy);font-weight:600;">Old Mission vs Leelanau guide</a>.</p>
+    <div class="faq-item">
+      <h3>Which peninsula is best for first-timers?</h3>
+      <p>Old Mission is the easiest first day: fewer miles between stops and a straight Center Road corridor. Leelanau rewards a second day or visitors who want sparkling wine and more countryside variety. Compare both in our <a class="body-link" href="/journal/old-mission-vs-leelanau">Old Mission vs Leelanau guide</a>.</p>
     </div>
-    <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">Are Traverse City wineries open in winter?</h3>
-      <p style="margin:0;line-height:1.75;color:var(--text);">Many stay open year-round with shorter hours; some lean on appointments. Pick a date on our <a href="/wineries-open-in-winter" style="color:var(--burgundy);font-weight:600;">wineries open in winter</a> planner, or read the <a href="/journal/winter-wine-trail" style="color:var(--burgundy);font-weight:600;">winter wine trail guide</a>. Always call ahead after a storm.</p>
+    <div class="faq-item">
+      <h3>Are Traverse City wineries open in winter?</h3>
+      <p>Many stay open year-round with shorter hours; some lean on appointments. Pick a date on our <a class="body-link" href="/wineries-open-in-winter">wineries open in winter</a> planner, or read the <a class="body-link" href="/journal/winter-wine-trail">winter wine trail guide</a>. Always call ahead after a storm.</p>
     </div>
-    <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">Do I need reservations for wine tasting?</h3>
-      <p style="margin:0;line-height:1.75;color:var(--text);">Walk-ins are common on quieter weekdays, but weekends, harvest, and holidays fill fast — especially for larger groups or seated experiences. Check each winery page and book when a room lists appointments.</p>
+    <div class="faq-item">
+      <h3>Do I need reservations for wine tasting?</h3>
+      <p>Walk-ins are common on quieter weekdays, but weekends, harvest, and holidays fill fast — especially for larger groups or seated experiences. Check each winery page and book when a room lists appointments.</p>
     </div>
-    <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">How do I get between wineries?</h3>
-      <p style="margin:0;line-height:1.75;color:var(--text);">Self-drive works if you designate a sober driver. Rideshares are unreliable on the peninsulas. Most visitors hire a private driver or group shuttle — start with <a href="/" style="color:var(--burgundy);font-weight:600;">Traverse City wine tours</a> or request a quote on our booking page.</p>
+    <div class="faq-item">
+      <h3>How do I get between wineries?</h3>
+      <p>Self-drive works if you designate a sober driver. Rideshares are unreliable on the peninsulas. Most visitors hire a private driver or group shuttle — start with <a class="body-link" href="/wine-tours">Traverse City wine tours</a>.</p>
     </div>
-    <div class="faq-item" style="border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;">
-      <h3 style="font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;">How many wineries can I visit in one day?</h3>
-      <p style="margin:0;line-height:1.75;color:var(--text);">Plan on three to four tastings with travel and a meal. Five-plus stops rush the experience and raise alcohol and timing risk. Use <a href="/plan-your-day" style="color:var(--burgundy);font-weight:600;">Plan Your Day</a> to check drive times before you lock the order.</p>
+    <div class="faq-item">
+      <h3>How many wineries can I visit in one day?</h3>
+      <p>Plan on three to four tastings with travel and a meal. Five-plus stops rush the experience and raise alcohol and timing risk. Use <a class="body-link" href="/plan-your-day">Plan Your Day</a> to check drive times before you lock the order.</p>
     </div>
   </div>
 </section>
 
-<section class="newsletter">
-  <div class="newsletter-inner">
-    <h2>Stay Connected to Wine Country</h2>
-    <p>Weekly updates on new wines, events, seasonal guides, and exclusive offers from Traverse City's finest wineries.</p>
-    <form class="newsletter-form"><input type="email" name="email" placeholder="Enter your email address" required autocomplete="email"><button type="submit">Subscribe</button></form>
-  </div>
-</section>
 <footer>
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
+        <a href="/"><img src="/logo.svg" alt="Traverse City Wine Guide" height="44" style="display:block;"></a>
         <p>Practical guides to Traverse City wine country: wineries, tours, lodging, and day planning for Old Mission and Leelanau.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
         <li><a href="/wineries/">All Wineries</a></li>
+        <li><a href="/cideries/">Cideries</a></li>
+        <li><a href="/breweries/">Breweries</a></li>
         <li><a href="/old-mission-peninsula">Old Mission Peninsula</a></li>
         <li><a href="/leelanau-peninsula">Leelanau Peninsula</a></li>
-        <li><a href="/journal/">Wine Country Journal</a></li>
-        <li><a href="/events">Events Calendar</a></li>
-        <li><a href="/plan-your-day">Plan Your Day</a></li>
       </ul></div>
       <div class="footer-col"><h4>Plan Your Trip</h4><ul>
         <li><a href="/wine-tours">Wine Tours</a></li>
-        <li><a href="/bachelorette">Bachelorette Parties</a></li>
         <li><a href="/where-to-stay">Hotels &amp; Lodging</a></li>
         <li><a href="/plan-your-visit">Visitor Guide</a></li>
-        <li><a href="/about">About Us</a></li>
+        <li><a href="/plan-your-day">Plan Your Day</a></li>
+        <li><a href="/winery-map">Winery Map</a></li>
       </ul></div>
       <div class="footer-col"><h4>Resources</h4><ul>
+        <li><a href="/journal/">Wine Country Journal</a></li>
         <li><a href="/advertise">Advertise With Us</a></li>
         <li><a href="/contact">Contact</a></li>
-        <li><a href="/terms">Terms of Service</a></li>
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="/sitemap">Sitemap</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 TraverseCityWineTours.com &middot; All Rights Reserved &middot; Built by <a href="https://solutionstud.io/" target="_blank" rel="noopener">Solution Studio</a></span>
-      <div style="display:flex;gap:24px;"><a href="/privacy">Privacy</a>
-        <a href="/sitemap">Sitemap</a></div>
+      <span>&copy; 2026 TraverseCityWineTour.com &middot; All Rights Reserved &middot; Built by <a href="https://solutionstud.io/" target="_blank" rel="noopener">Solution Studio</a></span>
+      <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/sitemap">Sitemap</a>
     </div>
   </div>
 </footer>
 <script>
 const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
-
-let currentPen = 'all';
-
-function filterPen(pen, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  currentPen = pen;
-  const q = document.getElementById('winerySearch').value;
-  applyFilters(q, pen);
-}
-
-function searchWineries(q) {
-  const clear = document.getElementById('searchClear');
-  const icon = document.getElementById('searchIcon');
-  clear.style.display = q ? 'block' : 'none';
-  icon.style.display = q ? 'none' : 'block';
-  // Hide map/ad block while searching so results are immediately visible
-  const heroBlock = document.getElementById('mapAdBlock');
-  if (heroBlock) heroBlock.style.display = q ? 'none' : '';
-  applyFilters(q, currentPen);
-  // Scroll to first visible card after DOM updates
-  if (q) {
-    setTimeout(() => {
-      const firstCard = document.querySelector('.winery-card[style*="display: block"], .winery-card:not([style*="display: none"])');
-      // Find truly first visible card
-      const allCards = document.querySelectorAll('.winery-card');
-      let target = null;
-      for (const c of allCards) {
-        if (c.style.display !== 'none') { target = c; break; }
-      }
-      if (target) {
-        const navH = document.getElementById('mainNav').offsetHeight + 60;
-        const top = target.getBoundingClientRect().top + window.scrollY - navH;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    }, 30);
-  }
-}
-
-function clearSearch() {
-  const input = document.getElementById('winerySearch');
-  input.value = '';
-  input.focus();
-  searchWineries('');
-}
-
-function applyFilters(q, pen) {
-  const secOld = document.getElementById('sec-old');
-  const secLee = document.getElementById('sec-lee');
-  const noResults = document.getElementById('noResults');
-  const term = q.trim().toLowerCase();
-
-  // If no search term, use peninsula filter only
-  if (!term) {
-    noResults.style.display = 'none';
-    if (pen === 'all') { secOld.style.display=''; secLee.style.display=''; }
-    else if (pen === 'old') { secOld.style.display=''; secLee.style.display='none'; }
-    else { secOld.style.display='none'; secLee.style.display=''; }
-    document.querySelectorAll('.winery-card').forEach(c => c.style.display='');
-    document.querySelectorAll('.winery-section-head').forEach(h => h.style.display='');
-    document.querySelectorAll('.pen-explore-btn').forEach(b => b.style.display='');
-    return;
-  }
-  // Hide explore buttons during search
-  document.querySelectorAll('.pen-explore-btn').forEach(b => b.style.display='none');
-
-  // Show both sections, hide individual non-matching cards
-  secOld.style.display = (pen === 'lee') ? 'none' : '';
-  secLee.style.display = (pen === 'old') ? 'none' : '';
-
-  let totalVisible = 0;
-
-  document.querySelectorAll('.winery-card').forEach(card => {
-    // Determine which section this card is in
-    const inOld = secOld.contains(card);
-    const inLee = secLee.contains(card);
-    if ((pen === 'old' && inLee) || (pen === 'lee' && inOld)) {
-      card.style.display = 'none';
-      return;
-    }
-    const name = (card.querySelector('.winery-name')?.textContent || '').toLowerCase();
-    const type = (card.querySelector('.winery-type')?.textContent || '').toLowerCase();
-    const match = name.includes(term) || type.includes(term);
-    card.style.display = match ? '' : 'none';
-    if (match) totalVisible++;
-  });
-
-  // Hide section headers if all cards in that section are hidden
-  ['sec-old','sec-lee'].forEach(id => {
-    const sec = document.getElementById(id);
-    if (!sec || sec.style.display === 'none') return;
-    const visible = [...sec.querySelectorAll('.winery-card')].some(c => c.style.display !== 'none');
-    const head = sec.querySelector('.winery-section-head');
-    if (head) head.style.display = visible ? '' : 'none';
-  });
-
-  noResults.style.display = totalVisible === 0 ? 'block' : 'none';
-}
-
-const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)';}});},{threshold:0.08});
-document.querySelectorAll('.winery-card').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity 0.5s ease,transform 0.5s ease';obs.observe(el);});
 </script>
 <script src="/js/my-day.js" defer></script>
 <script src="/js/leads.js" defer></script>
 <script src="/js/venue-hours-data.js" defer></script>
 <script src="/js/hours.js" defer></script>
 <script src="/js/open-this-week.js" defer></script>
-<script src="/js/wine-styles-data.js" defer></script>
-<script src="/js/wine-styles.js" defer></script>
+<script src="/js/venue-map-data.js" defer></script>
+<script src="/js/venue-hub-finder.js" defer></script>
 </body>
 </html>

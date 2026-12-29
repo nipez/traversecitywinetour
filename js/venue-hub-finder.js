@@ -1,13 +1,16 @@
 /**
- * Area + open-today finder for /breweries/ and /cideries/ hubs.
+ * Area + open-today (+ optional attr) finder for /breweries/, /cideries/, and /wineries/.
  * Requires: Leaflet, js/map-basemap.js, js/venue-map-data.js, js/hours.js (optional for open-today).
  *
  * Markup:
- *  <div data-venue-hub data-hub-kind="brewery|cidery">
- *    filter buttons [data-hub-area], open-today toggle #hubOpenToday
- *    #hubFinderCount, #hubFinderGrid .venue-card[data-area-filter][data-hours-slug]
+ *  <div data-venue-hub data-hub-kind="brewery|cidery|winery">
+ *    filter buttons [data-hub-area], optional [data-hub-attr], open-today toggle #hubOpenToday
+ *    #hubFinderCount, #hubFinderGrid .venue-card[data-area-filter][data-hours-slug][data-hub-attrs]
  *    #hubFinderMap
  *  </div>
+ *
+ * URL params (winery hub): ?area=old-mission|leelanau|other
+ *   &open=1  &attr=lodging,lake-view,sparkling  (&style=sparkling aliases sparkling attr)
  */
 (function (global) {
   var root = document.querySelector("[data-venue-hub]");
@@ -17,8 +20,10 @@
   var state = {
     area: "all",
     openToday: false,
+    attrs: [],
     map: null,
     markers: {},
+    syncingUrl: false,
   };
 
   function esc(s) {
@@ -58,9 +63,21 @@
     return (card.getAttribute("data-area-filter") || "") === state.area;
   }
 
+  function matchesAttrs(card) {
+    if (!state.attrs.length) return true;
+    var have = (card.getAttribute("data-hub-attrs") || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    return state.attrs.every(function (attr) {
+      return have.indexOf(attr) >= 0;
+    });
+  }
+
   function filteredCards() {
     return cards().filter(function (card) {
       if (!matchesArea(card)) return false;
+      if (!matchesAttrs(card)) return false;
       if (state.openToday && !isOpenToday(card)) return false;
       return true;
     });
@@ -74,19 +91,48 @@
     });
   }
 
+  function setAttrButtons() {
+    root.querySelectorAll("[data-hub-attr]").forEach(function (btn) {
+      var id = btn.getAttribute("data-hub-attr") || "";
+      var active = state.attrs.indexOf(id) >= 0;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function nounForCount(n) {
+    if (kind === "cidery") return n === 1 ? "cidery" : "cideries";
+    if (kind === "winery") return n === 1 ? "winery" : "wineries";
+    return n === 1 ? "brewery" : "breweries";
+  }
+
   function updateCount(list) {
     var el = document.getElementById("hubFinderCount");
     if (!el) return;
-    var label = kind === "cidery" ? "cidery" : "brewery";
-    var plural = kind === "cidery" ? "cideries" : "breweries";
-    var noun = list.length === 1 ? label : plural;
+    var noun = nounForCount(list.length);
     var suffix = state.openToday ? " open today" : "";
     var areaLabel = "";
     if (state.area === "in-town") areaLabel = " in town";
     else if (state.area === "old-mission") areaLabel = " on Old Mission";
     else if (state.area === "leelanau") areaLabel = " on Leelanau";
     else if (state.area === "nearby") areaLabel = " nearby";
-    el.textContent = list.length + " " + noun + areaLabel + suffix;
+    else if (state.area === "other") areaLabel = " (other)";
+    var attrLabel = "";
+    if (state.attrs.length) {
+      var labels = {
+        lodging: "with lodging",
+        "lake-view": "with lake views",
+        sparkling: "with sparkling",
+      };
+      attrLabel =
+        " — " +
+        state.attrs
+          .map(function (a) {
+            return labels[a] || a;
+          })
+          .join(", ");
+    }
+    el.textContent = list.length + " " + noun + areaLabel + suffix + attrLabel;
   }
 
   function applyCardVisibility(list) {
@@ -104,7 +150,8 @@
   }
 
   function pinHtml(color) {
-    var shape = kind === "cidery" ? "pin-diamond" : "pin-square";
+    var shape =
+      kind === "cidery" ? "pin-diamond" : kind === "brewery" ? "pin-square" : "pin-circle";
     return (
       '<div class="venue-map-pin" data-kind="' +
       esc(kind) +
@@ -138,6 +185,19 @@
     });
   }
 
+  function pathForVenue(v) {
+    if (v.link) return v.link;
+    if (kind === "cidery") return "/cideries/" + v.slug;
+    if (kind === "winery") return "/wineries/" + v.slug;
+    return "/breweries/" + v.slug;
+  }
+
+  function pinColor() {
+    if (kind === "cidery") return "#B86B2A";
+    if (kind === "winery") return "#4A0E1B";
+    return "#3D4F6F";
+  }
+
   function syncMap(list) {
     var map = ensureMap();
     if (!map) return;
@@ -149,7 +209,7 @@
     list.forEach(function (card) {
       bySlug[card.getAttribute("data-hours-slug")] = true;
     });
-    var color = kind === "cidery" ? "#B86B2A" : "#3D4F6F";
+    var color = pinColor();
     var bounds = [];
     venuesForKind().forEach(function (v) {
       if (!bySlug[v.slug]) return;
@@ -161,8 +221,7 @@
         iconAnchor: [11, 11],
         popupAnchor: [0, -10],
       });
-      var path =
-        kind === "cidery" ? "/cideries/" + v.slug : "/breweries/" + v.slug;
+      var path = pathForVenue(v);
       var marker = global.L.marker([v.lat, v.lng], { icon: icon });
       marker.bindPopup(
         '<div class="map-leaflet-popup"><div class="map-tooltip-name"><a href="' +
@@ -185,17 +244,96 @@
     }
   }
 
+  function allowedAreas() {
+    var set = {};
+    root.querySelectorAll("[data-hub-area]").forEach(function (btn) {
+      set[btn.getAttribute("data-hub-area")] = true;
+    });
+    return set;
+  }
+
+  function allowedAttrs() {
+    var set = {};
+    root.querySelectorAll("[data-hub-attr]").forEach(function (btn) {
+      set[btn.getAttribute("data-hub-attr")] = true;
+    });
+    return set;
+  }
+
+  function readUrlState() {
+    if (kind !== "winery") return;
+    var params = new URLSearchParams(global.location.search || "");
+    var areas = allowedAreas();
+    var area = (params.get("area") || params.get("trail") || "all").toLowerCase();
+    if (areas[area]) state.area = area;
+    state.openToday = params.get("open") === "1" || params.get("openToday") === "1";
+    var attrs = allowedAttrs();
+    var raw = (params.get("attr") || "").toLowerCase();
+    var list = raw
+      ? raw.split(/[,+\s]+/).filter(Boolean)
+      : [];
+    var style = (params.get("style") || "").toLowerCase();
+    if (style === "sparkling" && attrs.sparkling && list.indexOf("sparkling") < 0) {
+      list.push("sparkling");
+    }
+    state.attrs = list.filter(function (a) {
+      return !!attrs[a];
+    });
+    var openToggle = document.getElementById("hubOpenToday");
+    if (openToggle) openToggle.checked = state.openToday;
+  }
+
+  function writeUrlState() {
+    if (kind !== "winery" || state.syncingUrl) return;
+    if (!global.history || !global.history.replaceState) return;
+    var params = new URLSearchParams(global.location.search || "");
+    if (state.area && state.area !== "all") params.set("area", state.area);
+    else {
+      params.delete("area");
+      params.delete("trail");
+    }
+    if (state.openToday) params.set("open", "1");
+    else {
+      params.delete("open");
+      params.delete("openToday");
+    }
+    if (state.attrs.length) params.set("attr", state.attrs.join(","));
+    else params.delete("attr");
+    // Drop legacy style= when we own the sparkling attr (avoid duplicate filters).
+    if (params.get("style") === "sparkling") params.delete("style");
+    var qs = params.toString();
+    var next = global.location.pathname + (qs ? "?" + qs : "") + (global.location.hash || "");
+    var cur = global.location.pathname + global.location.search + global.location.hash;
+    if (next === cur) return;
+    state.syncingUrl = true;
+    global.history.replaceState(null, "", next);
+    state.syncingUrl = false;
+  }
+
   function render() {
     var list = filteredCards();
     updateCount(list);
     applyCardVisibility(list);
     syncMap(list);
+    writeUrlState();
   }
 
   root.querySelectorAll("[data-hub-area]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       state.area = btn.getAttribute("data-hub-area") || "all";
       setAreaButtons();
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-hub-attr]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-hub-attr") || "";
+      if (!id) return;
+      var idx = state.attrs.indexOf(id);
+      if (idx >= 0) state.attrs.splice(idx, 1);
+      else state.attrs.push(id);
+      setAttrButtons();
       render();
     });
   });
@@ -208,7 +346,9 @@
     });
   }
 
+  readUrlState();
   setAreaButtons();
+  setAttrButtons();
   // Map needs layout; defer one frame after fonts/leaflet.
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
