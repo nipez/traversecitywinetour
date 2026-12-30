@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Michigan Riesling Wineries | Traverse City Dry &amp; Semi-Dry Guide</title>
-<meta name="description" content="Which Old Mission and Leelanau wineries make dry vs semi-dry Riesling? Bottle lists from winery menus, Michigan label meanings, and a Riesling tasting-day plan.">
+<title>Find Your Michigan Riesling | Dry, Semi-Dry &amp; Sweet Where to Taste</title>
+<meta name="description" content="Filter Traverse City Riesling by dry, semi-dry, semi-sweet, sweet, sparkling, or ice wine — plus peninsula and Open today. Verified bottles with sources, map pins, and where to taste.">
 <link rel="canonical" href="https://traversecitywinetour.com/wineries/riesling">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -22,17 +22,21 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Michigan Riesling Wineries | Traverse City Dry & Semi-Dry Guide">
-<meta property="og:description" content="Find Traverse City wineries that list a dry or semi-dry Riesling on their menu, plus a tasting-day plan.">
+<meta property="og:title" content="Find Your Michigan Riesling | Dry, Semi-Dry & Sweet Where to Taste">
+<meta property="og:description" content="Filter dry vs semi-dry vs sweet Michigan Riesling on Old Mission and Leelanau — verified bottles, Open today, and a map.">
 <meta property="og:url" content="https://traversecitywinetour.com/wineries/riesling">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Michigan Riesling Wineries | Traverse City">
-<meta name="twitter:description" content="Dry vs semi-dry Riesling on Old Mission and Leelanau — from winery menus.">
+<meta name="twitter:title" content="Find Your Michigan Riesling | Where to Taste">
+<meta name="twitter:description" content="Dry, semi-dry, sweet, sparkling, and ice wine Riesling — filter by style, peninsula, and Open today.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/js/map-basemap.js"></script>
 <style>
+
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{--burgundy:#4A0E1B;--wine:#722F37;--merlot:#8B3A3A;--gold:#C9A96E;--gold-light:#D4BC8B;--cream:#F5F0E8;--cream-dark:#EDE6D8;--charcoal:#2C2420;--text:#3A3330;--text-light:#7A7068;--white:#FEFCF9;--pine:#1F3A2E;}
 html{scroll-behavior:smooth;}
@@ -146,13 +150,44 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
   .nav-links{display:none;}.nav-links.show{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:var(--white);padding:20px 24px 28px;border-bottom:1px solid rgba(74,14,27,0.08);gap:18px;}
   .nav-toggle{display:block;}
   .page-hero{min-height:58vh;}
-  .page-hero-content,.breadcrumbs,.answer-section,.list-section,.explain-section,.plan-section,.cta-band,.faq-section{padding-left:16px;padding-right:16px;}
+  .page-hero-content,.breadcrumbs,.answer-section,.list-section,.explain-section,.plan-section,.cta-band,.faq-section,.finder-section{padding-left:16px;padding-right:16px;}
   .style-grid{grid-template-columns:1fr;}
   .newsletter-form{flex-direction:column;}
   .footer-grid{grid-template-columns:1fr;}
   .footer-bottom{flex-direction:column;gap:12px;text-align:center;}
   .cta-band-inner{flex-direction:column;align-items:flex-start;}
 }
+
+.hub-finder-wrap,.rf-finder-wrap{max-width:1340px;margin:0 auto;padding:8px 40px 0;}
+.hub-filter-bar,.rf-filter-bar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.hub-filter-row,.rf-filter-row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+.hub-filter-label,.rf-filter-label{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-right:6px;flex:0 0 auto;}
+.rf-filter-bar .filter-btn{padding:10px 16px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);background:var(--white);border:1px solid rgba(74,14,27,0.12);border-radius:4px;cursor:pointer;flex:0 0 auto;white-space:nowrap;}
+.rf-filter-bar .filter-btn.active,.rf-filter-bar .filter-btn:hover{color:var(--cream);background:var(--burgundy);border-color:var(--burgundy);}
+.rf-open-today{display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--text);cursor:pointer;}
+.rf-open-today input{width:16px;height:16px;}
+.rf-finder-layout{display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;align-items:start;margin-bottom:12px;min-width:0;max-width:100%;}
+#rfMap{height:460px;width:100%;max-width:100%;border:1px solid rgba(74,14,27,0.08);border-radius:8px;overflow:hidden!important;background:var(--cream-dark);position:sticky;top:100px;}
+.rf-results-col{min-width:0;}
+.results-count{font-size:0.88rem;color:var(--burgundy);font-weight:600;margin:0 0 14px;}
+.rf-finder-empty{font-size:0.92rem;color:var(--text-light);padding:12px 0 24px;}
+.rf-style-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.rf-style-tag{display:inline-block;padding:3px 10px;background:var(--cream);border-radius:4px;font-size:0.68rem;color:var(--burgundy);font-weight:600;letter-spacing:0.04em;}
+.rf-bottle-list{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px;}
+.rf-bottle-list li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.88rem;color:var(--text);}
+.rf-bottle-name{font-weight:600;color:var(--charcoal);}
+.venue-map-pin{width:22px;height:22px;display:flex;align-items:center;justify-content:center;}
+.venue-map-dot{width:14px;height:14px;border:2px solid #FEFCF9;box-shadow:0 1px 4px rgba(44,36,32,0.35);}
+.venue-map-dot.pin-circle{border-radius:50%;}
+.map-leaflet-popup .map-tooltip-name{font-family:'Inter',system-ui,sans-serif;font-size:1.05rem;font-weight:600;color:var(--burgundy);line-height:1.25;}
+.map-leaflet-popup .map-tooltip-name a{color:inherit;text-decoration:none;}
+.map-leaflet-popup .map-tooltip-detail{font-size:0.78rem;color:var(--text-light);margin-top:6px;line-height:1.45;}
+.leaflet-popup-content-wrapper{border-radius:10px;box-shadow:0 8px 40px rgba(74,14,27,0.15),0 1px 4px rgba(0,0,0,0.08);padding:0;}
+.leaflet-popup-content{margin:14px 16px 12px;}
+.list-section .rf-finder-wrap{padding-top:0;}
+.finder-section{padding:40px 0 56px;background:var(--cream);}
+@media(max-width:900px){.rf-finder-layout{grid-template-columns:1fr;}#rfMap{height:300px;position:static;}.rf-finder-wrap{padding-left:16px;padding-right:16px;}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -162,8 +197,8 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
       "@type": "WebPage",
       "@id": "https://traversecitywinetour.com/wineries/riesling#webpage",
       "url": "https://traversecitywinetour.com/wineries/riesling",
-      "name": "Michigan Riesling Wineries | Traverse City Dry & Semi-Dry Guide",
-      "description": "Which Old Mission and Leelanau wineries make dry vs semi-dry Riesling? Bottle lists from winery menus, Michigan label meanings, and a Riesling tasting-day plan.",
+      "name": "Find Your Michigan Riesling | Dry, Semi-Dry & Sweet Where to Taste",
+      "description": "Filter Traverse City Riesling by dry, semi-dry, semi-sweet, sweet, sparkling, or ice wine — plus peninsula and Open today. Verified bottles with sources, map pins, and a tasting-day plan.",
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
       }
@@ -195,8 +230,8 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     {
       "@type": "ItemList",
       "@id": "https://traversecitywinetour.com/wineries/riesling#list",
-      "name": "Traverse City wineries with dry or semi-dry Riesling",
-      "numberOfItems": 9,
+      "name": "Traverse City wineries with verified Michigan Riesling",
+      "numberOfItems": 11,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -251,6 +286,18 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
           "position": 9,
           "name": "Tabone Vineyards",
           "url": "https://traversecitywinetour.com/wineries/tabone-vineyards"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Mari Vineyards",
+          "url": "https://traversecitywinetour.com/wineries/mari-vineyards"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Shady Lane Cellars",
+          "url": "https://traversecitywinetour.com/wineries/shady-lane-cellars"
         }
       ]
     },
@@ -260,34 +307,58 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What does dry Riesling mean on a Michigan label?",
+          "name": "What does dry vs semi-dry vs sweet mean on a Michigan Riesling label?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dry Riesling is labeled so residual sugar stays low — citrus and mineral notes lead. Confirm on the bottle or tasting sheet; shops such as Chateau Grand Traverse and Peninsula Cellars list Dry Riesling by name."
+            "text": "Michigan labels usually say Dry, Semi-Dry/Semidry/Medium Dry, Semi-Sweet/Medium Sweet, Late Harvest, or Ice Wine. Dry keeps residual sugar low so citrus and mineral notes lead. Semi-dry keeps a touch of sugar. Semi-sweet and sweet (including many late-harvest bottles) taste noticeably sweeter while acid keeps the wine food-friendly. Some Michigan wineries reference the International Riesling Foundation (IRF) scale that balances sugar against acidity — ask to see the tasting sheet."
           }
         },
         {
           "@type": "Question",
-          "name": "What does semi-dry Riesling mean here?",
+          "name": "Which Traverse City wineries make dry Michigan Riesling?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Semi-dry, semidry, medium-dry, off-dry, and some medium-sweet Rieslings keep a touch of sugar. Peninsula Cellars Semidry Riesling and Chateau Grand Traverse Semidry Riesling are clear examples on their own sites."
+            "text": "Verified dry Riesling listings include Chateau Grand Traverse, Black Star Farms (Arcturos), Peninsula Cellars, Chateau Chantal (Reserve Riesling), Left Foot Charley, Good Harbor Vineyards, Forty-Five North, Hawthorne Vineyards, Tabone Vineyards, and Shady Lane Cellars (Reserve Riesling). Confirm the current pour list when you visit."
           }
         },
         {
           "@type": "Question",
-          "name": "Which wineries make dry Riesling?",
+          "name": "Where can I taste Michigan semi-dry or semi-sweet Riesling?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wineries that list a dry Riesling on their menu include Chateau Grand Traverse, Black Star Farms, Peninsula Cellars, Chateau Chantal, Left Foot Charley, Good Harbor Vineyards, Forty-Five North Vineyard & Winery, Hawthorne Vineyards, Tabone Vineyards. Always confirm the current pour list when you visit."
+            "text": "Semi-dry examples include Chateau Grand Traverse Semidry, Black Star Farms Arcturos Semi-Dry, Peninsula Cellars Semidry, Chateau Chantal Semi Dry, Left Foot Charley Longcore (off-dry), and Hawthorne Medium Dry. Semi-sweet examples include Forty-Five North Medium Sweet Riesling and Tabone Estate Semi-Sweet Riesling. Use the sweetness filters on this page."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I plan a Riesling tasting day?",
+          "name": "Where can I taste sparkling or ice wine Riesling in Traverse City?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Stay on one peninsula, add three or four Riesling stops, open Plan Your Day, and request a driver quote so everyone can taste from dry through sweeter pours."
+            "text": "Sparkling Riesling pours include Black Star Farms Bedazzled, Mari Vineyards Simplicissimus, Shady Lane Sparkling Riesling, and Tabone Bubbly Riesling. Riesling ice wine is listed at Chateau Grand Traverse and Hawthorne Vineyards when the vintage cooperates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Michigan Riesling tasting rooms open in winter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many Old Mission and Leelanau rooms publish winter hours. Use the Open today filter on this finder, or pick a date on the wineries open in winter planner. Call ahead after storms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this cover southwest Michigan Riesling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — this finder covers Traverse City wine country (Old Mission Peninsula, Leelanau Peninsula, and in-town rooms such as Left Foot Charley). Southwest Michigan is a separate AVA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I plan a Riesling tasting day with a driver?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Filter the style you want, add three or four stops to My Day, open Plan Your Day for drive times, and request a driver quote from the tour-quote button so everyone can taste."
           }
         }
       ]
@@ -298,7 +369,7 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
 </head>
 <body>
 
-<div class="top-bar">Find wineries by wine style &nbsp;·&nbsp; Dry &amp; semi-dry Riesling &nbsp;·&nbsp; Old Mission &amp; Leelanau</div>
+<div class="top-bar">Find your Michigan Riesling &nbsp;·&nbsp; Dry · Semi-dry · Sweet · Sparkling · Ice wine &nbsp;·&nbsp; Open today</div>
 
 <nav id="mainNav">
   <div class="nav-inner">
@@ -320,12 +391,12 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
 <section class="page-hero">
   <div class="page-hero-bg" role="img" aria-label="Vineyard rows in Traverse City wine country"></div>
   <div class="page-hero-content">
-    <div class="page-hero-tag">Wine style finder</div>
+    <div class="page-hero-tag">Find your Michigan Riesling</div>
     <h1>Michigan <em>Riesling</em></h1>
-    <p class="page-hero-desc">Dry vs semi-dry on Old Mission and Leelanau — which tasting rooms list the style you want, and how to build a Riesling day.</p>
+    <p class="page-hero-desc">Dry, semi-dry, sweet, sparkling, or ice wine — filter Old Mission and Leelanau tasting rooms with verified bottles and Open today hours.</p>
     <div class="hero-buttons">
-      <a class="btn-primary" href="#dry">Dry Riesling list</a>
-      <a class="btn-outline" href="#semi-dry">Semi-dry list</a>
+      <a class="btn-primary" href="#finder">Open the finder</a>
+      <a class="btn-outline" href="#labels">Dry vs semi-dry vs sweet</a>
     </div>
   </div>
 </section>
@@ -337,366 +408,295 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
 <section class="answer-section">
   <div class="answer-inner">
     <span class="section-tag">Direct answer</span>
-    <h2 class="section-title">Which Traverse City wineries make Riesling?</h2>
+    <h2 class="section-title">Where to taste Michigan Riesling near Traverse City</h2>
     <div class="section-divider"></div>
-    <p style="margin-top:22px;">Many Old Mission and Leelanau rooms pour Riesling, but sweetness varies bottle to bottle. This page highlights wineries that list a dry or semi-dry (or clearly labeled medium-sweet / off-dry) Riesling on their menu or shop.</p>
-    <p>Filter Riesling stops on the <a class="body-link" href="/winery-map?style=dry-riesling">winery map</a>, or browse the full <a class="body-link" href="/wineries/">wineries directory</a>. For the “why Riesling thrives here” story, see <a class="body-link" href="/journal/michigan-riesling-moment">Why Michigan Riesling Matters</a>.</p>
+    <p style="margin-top:22px;">11 Old Mission, Leelanau, and in-town rooms list a Riesling style we could verify on a winery site or reputable press source. Use the finder for sweetness, peninsula, and Open today — each result links to the winery page and the shared map.</p>
+    <p>For the climate and winemaker story behind the category, read <a class="body-link" href="/journal/michigan-riesling-moment">why cool-climate Riesling thrives on Michigan’s 45th parallel</a>. Prefer a curated tasting narrative? See the <a class="body-link" href="/journal/best-rieslings-traverse-city">best Traverse City Rieslings tasting guide</a>.</p>
   </div>
 </section>
-<section class="explain-section" id="labels">
-  <div class="explain-inner">
-    <span class="section-tag">Michigan labels</span>
-    <h2 class="section-title">What dry vs semi-dry means here</h2>
+
+<section class="finder-section" id="finder">
+  <div class="rf-finder-wrap" data-riesling-finder>
+    <span class="section-tag">Interactive finder</span>
+    <h2 class="section-title">Find your Michigan Riesling</h2>
     <div class="section-divider"></div>
-    <div class="style-grid">
-      <div class="style-box">
-        <h3>Dry Riesling</h3>
-        <p>Look for “Dry Riesling” or a dry-section listing (for example Chateau Chantal’s Reserve Riesling under dry whites). Expect citrus, mineral, and orchard fruit with acidity in the foreground — sweetness should not lead.</p>
+    <p style="margin:16px 0 20px;max-width:46rem;color:var(--text);line-height:1.7;font-size:0.98rem;">Filter by sweetness style and trail, then toggle Open today (verified winter hours). Pins reuse the same Leaflet basemap as the <a class="body-link" href="/winery-map">winery map</a> and <a class="body-link" href="/plan-your-day">Plan Your Day</a>.</p>
+    <div class="rf-filter-bar">
+      <div class="rf-filter-row" role="group" aria-label="Filter by Riesling sweetness">
+        <span class="rf-filter-label">Style</span>
+        <button type="button" class="filter-btn active" data-rf-style="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-rf-style="dry" aria-pressed="false">Dry</button>
+        <button type="button" class="filter-btn" data-rf-style="semi-dry" aria-pressed="false">Semi-dry</button>
+        <button type="button" class="filter-btn" data-rf-style="semi-sweet" aria-pressed="false">Semi-sweet</button>
+        <button type="button" class="filter-btn" data-rf-style="sweet" aria-pressed="false">Sweet</button>
+        <button type="button" class="filter-btn" data-rf-style="sparkling" aria-pressed="false">Sparkling</button>
+        <button type="button" class="filter-btn" data-rf-style="ice-wine" aria-pressed="false">Ice wine</button>
       </div>
-      <div class="style-box">
-        <h3>Semi-dry / off-dry</h3>
-        <p>Labels may say Semidry, Semi-Dry, Medium Dry, Off-Dry, Semi-Sweet, or Medium Sweet. A little residual sugar softens the edges while acid keeps the wine food-friendly — ask for a pour from dry toward sweet if the list is long.</p>
+      <div class="rf-filter-row" role="group" aria-label="Filter by peninsula">
+        <span class="rf-filter-label">Trail</span>
+        <button type="button" class="filter-btn active" data-rf-area="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-rf-area="old-mission" aria-pressed="false">Old Mission</button>
+        <button type="button" class="filter-btn" data-rf-area="leelanau" aria-pressed="false">Leelanau</button>
+        <button type="button" class="filter-btn" data-rf-area="other" aria-pressed="false">In town / other</button>
+      </div>
+      <div class="rf-filter-row">
+        <label class="rf-open-today"><input type="checkbox" id="rfOpenToday"> Open today (verified hours)</label>
       </div>
     </div>
-    <p style="margin-top:18px;">Late harvest and ice wine Rieslings are sweeter still; they appear under Ice / dessert on the directory filter when a winery lists them.</p>
-  </div>
-</section>
-<section class="list-section" id="dry">
-  <div class="list-inner">
-    <span class="section-tag">Dry Riesling</span>
-    <h2 class="section-title">Dry Riesling tasting rooms</h2>
-    <div class="section-divider"></div>
-    <p style="margin:18px 0 8px;color:var(--text-light);font-size:0.92rem;line-height:1.65;">Add stops to My Day, then open Plan Your Day for map order and a driver quote.</p>
-    
-<article class="venue-card" id="chateau-grand-traverse-dry">
+    <p class="results-count" id="rfCount" aria-live="polite">11 wineries</p>
+    <div class="rf-finder-layout">
+      <div class="rf-results-col">
+        <div id="rfGrid">
+
+<article class="rf-card venue-card" id="rf-chateau-grand-traverse" data-hours-slug="chateau-grand-traverse" data-area-filter="old-mission" data-rf-styles="dry ice-wine semi-dry sweet" data-hours-status="verified" data-hours="Sun–Thu 11am–5pm · Fri–Sat 11am–6pm">
   <div class="venue-card-top">
     <div>
       <div class="venue-pen">Old Mission Peninsula</div>
       <h3><a class="body-link" href="/wineries/chateau-grand-traverse">Chateau Grand Traverse</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
+      <div class="rf-style-row"><span class="rf-style-tag">Dry</span><span class="rf-style-tag">Ice wine</span><span class="rf-style-tag">Semi-dry</span><span class="rf-style-tag">Sweet</span></div>
     </div>
     <div class="venue-actions">
       <button type="button" class="my-day-add" data-add-to-day="chateau-grand-traverse" data-add-to-day-name="Chateau Grand Traverse" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
       <a class="btn-outline-dark small" href="/wineries/chateau-grand-traverse">Venue page</a>
     </div>
   </div>
-  <p class="venue-desc">Founded in 1974, Chateau Grand Traverse is the pioneer of northern Michigan winemaking. As the first to plant European vinifera grapes in the region, they proved that Traverse City&#x27;s terroir — sitting on the same latitude as Bordeaux and Burgundy — could produce world-class wines.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> Dry Riesling, Semidry Riesling, Late Harvest Riesling, Riesling Ice Wine</p>
-  <p class="venue-source">Website: <a href="https://shop.cgtwines.com/search?q=riesling" target="_blank" rel="noopener">shop.cgtwines.com</a></p>
+  <p class="venue-desc">Pioneer estate (1974) with the broadest Riesling ladder on Old Mission — dry through ice wine.</p>
+  <p class="must-try"><strong>Try first:</strong> Dry Riesling, then Semidry, then Riesling Ice Wine when available.</p>
+  <ul class="rf-bottle-list"><li><span class="rf-bottle-name">Dry Riesling</span><span class="rf-style-tag">Dry</span></li><li><span class="rf-bottle-name">Semidry Riesling</span><span class="rf-style-tag">Semi-dry</span></li><li><span class="rf-bottle-name">Late Harvest Riesling</span><span class="rf-style-tag">Sweet</span></li><li><span class="rf-bottle-name">Sweet Harvest Riesling</span><span class="rf-style-tag">Sweet</span></li><li><span class="rf-bottle-name">Riesling Ice Wine</span><span class="rf-style-tag">Ice wine</span></li></ul>
+  <p class="venue-source">Source: <a href="https://shop.cgtwines.com/products/dry-riesling" target="_blank" rel="noopener">shop.cgtwines.com</a></p>
 </article>
 
 
-<article class="venue-card" id="black-star-farms-dry">
+<article class="rf-card venue-card" id="rf-black-star-farms" data-hours-slug="black-star-farms" data-area-filter="leelanau" data-rf-styles="dry semi-dry sparkling" data-hours-status="verified" data-hours="Sun–Thu 11am–5:30pm · Fri–Sat 11am–6pm">
   <div class="venue-card-top">
     <div>
       <div class="venue-pen">Leelanau Peninsula</div>
       <h3><a class="body-link" href="/wineries/black-star-farms">Black Star Farms</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling</div>
+      <div class="rf-style-row"><span class="rf-style-tag">Dry</span><span class="rf-style-tag">Semi-dry</span><span class="rf-style-tag">Sparkling</span></div>
     </div>
     <div class="venue-actions">
       <button type="button" class="my-day-add" data-add-to-day="black-star-farms" data-add-to-day-name="Black Star Farms" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
       <a class="btn-outline-dark small" href="/wineries/black-star-farms">Venue page</a>
     </div>
   </div>
-  <p class="venue-desc">Black Star Farms is a premier agricultural destination combining an award-winning winery with a luxury inn, farm market, and equestrian facility. Set on a beautifully restored 160-acre farm, it offers one of the most complete wine country experiences in the Midwest.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> Arcturos Dry Riesling, Arcturos Semi-Dry Riesling</p>
-  <p class="venue-source">Website: <a href="https://blackstarfarms.com/?s=riesling" target="_blank" rel="noopener">blackstarfarms.com</a></p>
+  <p class="venue-desc">Arcturos Riesling is a Leelanau benchmark; trade sheets also list Bedazzled Sparkling Riesling.</p>
+  <p class="must-try"><strong>Try first:</strong> Arcturos Dry Riesling, then Arcturos Semi-Dry.</p>
+  <ul class="rf-bottle-list"><li><span class="rf-bottle-name">Arcturos Dry Riesling</span><span class="rf-style-tag">Dry</span></li><li><span class="rf-bottle-name">Arcturos Semi-Dry Riesling</span><span class="rf-style-tag">Semi-dry</span></li><li><span class="rf-bottle-name">Bedazzled Sparkling Riesling</span><span class="rf-style-tag">Sparkling</span></li></ul>
+  <p class="venue-source">Source: <a href="https://blackstarfarms.com/winery/for-the-trade/" target="_blank" rel="noopener">blackstarfarms.com</a></p>
 </article>
 
 
-<article class="venue-card" id="peninsula-cellars-dry">
+<article class="rf-card venue-card" id="rf-peninsula-cellars" data-hours-slug="peninsula-cellars" data-area-filter="old-mission" data-rf-styles="dry semi-dry sweet" data-hours-status="verified" data-hours="Daily 10am–5pm">
   <div class="venue-card-top">
     <div>
       <div class="venue-pen">Old Mission Peninsula</div>
       <h3><a class="body-link" href="/wineries/peninsula-cellars">Peninsula Cellars</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
+      <div class="rf-style-row"><span class="rf-style-tag">Dry</span><span class="rf-style-tag">Semi-dry</span><span class="rf-style-tag">Sweet</span></div>
     </div>
     <div class="venue-actions">
       <button type="button" class="my-day-add" data-add-to-day="peninsula-cellars" data-add-to-day-name="Peninsula Cellars" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
       <a class="btn-outline-dark small" href="/wineries/peninsula-cellars">Venue page</a>
     </div>
   </div>
-  <p class="venue-desc">Housed in a charming 1896 one-room schoolhouse, Peninsula Cellars brings a warm, family-friendly atmosphere to the Old Mission wine trail. Known for approachable wines and a welcoming tasting experience.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> 2023 Dry Riesling, 2021 Semidry Riesling, Late Harvest Riesling</p>
-  <p class="venue-source">Website: <a href="https://www.peninsulacellars.com/peninsula-cellars-wines/" target="_blank" rel="noopener">peninsulacellars.com</a></p>
+  <p class="venue-desc">Historic schoolhouse tasting room with clearly labeled Dry, Semidry, and Late Harvest Riesling.</p>
+  <p class="must-try"><strong>Try first:</strong> 2022 Dry Riesling, then 2021 Semidry Riesling.</p>
+  <ul class="rf-bottle-list"><li><span class="rf-bottle-name">2022 Dry Riesling</span><span class="rf-style-tag">Dry</span></li><li><span class="rf-bottle-name">2021 Semidry Riesling</span><span class="rf-style-tag">Semi-dry</span></li><li><span class="rf-bottle-name">2021 Late Harvest Riesling</span><span class="rf-style-tag">Sweet</span></li></ul>
+  <p class="venue-source">Source: <a href="https://www.peninsulacellars.com/peninsula-cellars-wines/" target="_blank" rel="noopener">peninsulacellars.com</a></p>
 </article>
 
 
-<article class="venue-card" id="chateau-chantal-dry">
+<article class="rf-card venue-card" id="rf-chateau-chantal" data-hours-slug="chateau-chantal" data-area-filter="old-mission" data-rf-styles="dry semi-dry sweet" data-hours-status="verified" data-hours="Daily 11am–5pm">
   <div class="venue-card-top">
     <div>
       <div class="venue-pen">Old Mission Peninsula</div>
       <h3><a class="body-link" href="/wineries/chateau-chantal">Chateau Chantal</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
+      <div class="rf-style-row"><span class="rf-style-tag">Dry</span><span class="rf-style-tag">Semi-dry</span><span class="rf-style-tag">Sweet</span></div>
     </div>
     <div class="venue-actions">
       <button type="button" class="my-day-add" data-add-to-day="chateau-chantal" data-add-to-day-name="Chateau Chantal" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
       <a class="btn-outline-dark small" href="/wineries/chateau-chantal">Venue page</a>
     </div>
   </div>
-  <p class="venue-desc">Perched atop one of the highest points on Old Mission Peninsula, Chateau Chantal combines a European-inspired estate with a bed &amp; breakfast, offering breathtaking 360-degree views of both East and West Grand Traverse Bays.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> Reserve Riesling, Semi Dry Riesling, Late Harvest Riesling, Estate Ice Wine, Cabernet Franc Ice Wine</p>
-  <p class="venue-source">Website: <a href="https://www.chateauchantal.com/wp-content/uploads/2026/06/Tasting-Room-Menu-2026.pdf" target="_blank" rel="noopener">chateauchantal.com</a></p>
+  <p class="venue-desc">Ridge-top estate; tasting-room menu lists Reserve Riesling with dry whites and a Semi Dry Riesling.</p>
+  <p class="must-try"><strong>Try first:</strong> Reserve Riesling (dry), then Semi Dry Riesling.</p>
+  <ul class="rf-bottle-list"><li><span class="rf-bottle-name">Reserve Riesling</span><span class="rf-style-tag">Dry</span></li><li><span class="rf-bottle-name">Semi Dry Riesling</span><span class="rf-style-tag">Semi-dry</span></li><li><span class="rf-bottle-name">Late Harvest Riesling</span><span class="rf-style-tag">Sweet</span></li></ul>
+  <p class="venue-source">Source: <a href="https://www.chateauchantal.com/wp-content/uploads/2026/06/Tasting-Room-Menu-2026.pdf" target="_blank" rel="noopener">chateauchantal.com</a></p>
 </article>
 
 
-<article class="venue-card" id="left-foot-charley-dry">
+<article class="rf-card venue-card" id="rf-left-foot-charley" data-hours-slug="left-foot-charley" data-area-filter="other" data-rf-styles="dry semi-dry sweet" data-hours-status="verified" data-hours="Sun–Mon 12–6pm · Tue–Sat 12–7pm">
   <div class="venue-card-top">
     <div>
-      <div class="venue-pen">Old Mission Peninsula</div>
+      <div class="venue-pen">In town / other</div>
       <h3><a class="body-link" href="/wineries/left-foot-charley">Left Foot Charley</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
+      <div class="rf-style-row"><span class="rf-style-tag">Dry</span><span class="rf-style-tag">Semi-dry</span><span class="rf-style-tag">Sweet</span></div>
     </div>
     <div class="venue-actions">
       <button type="button" class="my-day-add" data-add-to-day="left-foot-charley" data-add-to-day-name="Left Foot Charley" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
       <a class="btn-outline-dark small" href="/wineries/left-foot-charley">Venue page</a>
     </div>
   </div>
-  <p class="venue-desc">Located in the historic Village at Grand Traverse Commons, Left Foot Charley is an urban winery known for natural winemaking, exceptional Rieslings, and a vibrant tasting room atmosphere.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> Dry Riesling, 2023 Longcore Riesling, Late Harvest Riesling</p>
-  <p class="venue-source">Website: <a href="https://www.leftfootcharley.com/wine-cider/media-and-wholesale/" target="_blank" rel="noopener">leftfootcharley.com</a></p>
+  <p class="venue-desc">Urban Commons tasting room; native-yeast Dry Riesling plus the off-dry Longcore single-vineyard pour.</p>
+  <p class="must-try"><strong>Try first:</strong> Dry Riesling, then 2023 Longcore Riesling (off-dry, RS 9 g/L).</p>
+  <ul class="rf-bottle-list"><li><span class="rf-bottle-name">Dry Riesling</span><span class="rf-style-tag">Dry</span></li><li><span class="rf-bottle-name">2023 Longcore Riesling</span><span class="rf-style-tag">Semi-dry</span></li><li><span class="rf-bottle-name">Late Harvest Riesling</span><span class="rf-style-tag">Sweet</span></li></ul>
+  <p class="venue-source">Source: <a href="https://www.leftfootcharley.com/wine-cider/media-and-wholesale/" target="_blank" rel="noopener">leftfootcharley.com</a></p>
 </article>
 
 
-<article class="venue-card" id="good-harbor-vineyards-dry">
+<article class="rf-card venue-card" id="rf-good-harbor-vineyards" data-hours-slug="good-harbor-vineyards" data-area-filter="leelanau" data-rf-styles="dry sweet" data-hours-status="verified" data-hours="Mon, Thu, Fri, Sun 12–5pm · Sat 12–6pm">
   <div class="venue-card-top">
     <div>
       <div class="venue-pen">Leelanau Peninsula</div>
       <h3><a class="body-link" href="/wineries/good-harbor-vineyards">Good Harbor Vineyards</a></h3>
-      <div class="venue-styles">Dry Riesling, Ice / dessert</div>
+      <div class="rf-style-row"><span class="rf-style-tag">Dry</span><span class="rf-style-tag">Sweet</span></div>
     </div>
     <div class="venue-actions">
       <button type="button" class="my-day-add" data-add-to-day="good-harbor-vineyards" data-add-to-day-name="Good Harbor Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
       <a class="btn-outline-dark small" href="/wineries/good-harbor-vineyards">Venue page</a>
     </div>
   </div>
-  <p class="venue-desc">One of Leelanau&#x27;s original wineries, Good Harbor Vineyards has been producing award-winning wines since 1980. Known for their Fishtown White and consistent quality across their entire portfolio.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> Dry Riesling, Late Harvest Riesling</p>
-  <p class="venue-source">Website: <a href="https://www.goodharbor.com/blog/what-is-riesling" target="_blank" rel="noopener">goodharbor.com</a></p>
+  <p class="venue-desc">Leelanau pioneer; blog explains IRF dry → sweet levels and lists Dry and Late Harvest bottles.</p>
+  <p class="must-try"><strong>Try first:</strong> Dry Riesling, then Late Harvest Riesling.</p>
+  <ul class="rf-bottle-list"><li><span class="rf-bottle-name">Dry Riesling</span><span class="rf-style-tag">Dry</span></li><li><span class="rf-bottle-name">Late Harvest Riesling</span><span class="rf-style-tag">Sweet</span></li></ul>
+  <p class="venue-source">Source: <a href="https://www.goodharbor.com/blog/what-is-riesling" target="_blank" rel="noopener">goodharbor.com</a></p>
 </article>
 
 
-<article class="venue-card" id="forty-five-north-dry">
+<article class="rf-card venue-card" id="rf-forty-five-north" data-hours-slug="forty-five-north" data-area-filter="leelanau" data-rf-styles="dry semi-sweet sweet" data-hours-status="verified" data-hours="Sun–Thu 12–5pm · Fri–Sat 12–6pm">
   <div class="venue-card-top">
     <div>
       <div class="venue-pen">Leelanau Peninsula</div>
       <h3><a class="body-link" href="/wineries/forty-five-north">Forty-Five North Vineyard &amp; Winery</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
+      <div class="rf-style-row"><span class="rf-style-tag">Dry</span><span class="rf-style-tag">Semi-sweet</span><span class="rf-style-tag">Sweet</span></div>
     </div>
     <div class="venue-actions">
       <button type="button" class="my-day-add" data-add-to-day="forty-five-north" data-add-to-day-name="Forty-Five North Vineyard &amp; Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
       <a class="btn-outline-dark small" href="/wineries/forty-five-north">Venue page</a>
     </div>
   </div>
-  <p class="venue-desc">Named for the 45th parallel that runs through the property, Forty-Five North is known for bold reds and a stunning hilltop setting overlooking Lake Leelanau.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> 2024 Dry Riesling, 2023 Medium Sweet Riesling, 2024 Select Harvest Riesling, Northpor+ dessert wine</p>
-  <p class="venue-source">Website: <a href="https://fortyfivenorth.com/menu/" target="_blank" rel="noopener">fortyfivenorth.com</a></p>
+  <p class="venue-desc">Northport estate with Dry, Medium Sweet, and Select Harvest Riesling on the tasting menu.</p>
+  <p class="must-try"><strong>Try first:</strong> Dry Riesling, then Medium Sweet Riesling.</p>
+  <ul class="rf-bottle-list"><li><span class="rf-bottle-name">2024 Dry Riesling</span><span class="rf-style-tag">Dry</span></li><li><span class="rf-bottle-name">2023 Medium Sweet Riesling</span><span class="rf-style-tag">Semi-sweet</span></li><li><span class="rf-bottle-name">2024 Select Harvest Riesling</span><span class="rf-style-tag">Sweet</span></li></ul>
+  <p class="venue-source">Source: <a href="https://fortyfivenorth.com/menu/" target="_blank" rel="noopener">fortyfivenorth.com</a></p>
 </article>
 
 
-<article class="venue-card" id="hawthorne-vineyards-dry">
+<article class="rf-card venue-card" id="rf-hawthorne-vineyards" data-hours-slug="hawthorne-vineyards" data-area-filter="old-mission" data-rf-styles="dry ice-wine semi-dry sweet" data-hours-status="verified" data-hours="Sun–Thu 11am–6pm · Fri–Sat 11am–7pm">
   <div class="venue-card-top">
     <div>
       <div class="venue-pen">Old Mission Peninsula</div>
       <h3><a class="body-link" href="/wineries/hawthorne-vineyards">Hawthorne Vineyards</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
+      <div class="rf-style-row"><span class="rf-style-tag">Dry</span><span class="rf-style-tag">Ice wine</span><span class="rf-style-tag">Semi-dry</span><span class="rf-style-tag">Sweet</span></div>
     </div>
     <div class="venue-actions">
       <button type="button" class="my-day-add" data-add-to-day="hawthorne-vineyards" data-add-to-day-name="Hawthorne Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
       <a class="btn-outline-dark small" href="/wineries/hawthorne-vineyards">Venue page</a>
     </div>
   </div>
-  <p class="venue-desc">Hawthorne Vineyards occupies one of the most dramatic ridge-top positions on Old Mission Peninsula, perched above Peninsula Drive with sweeping views over both East and West Grand Traverse Bay.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> Dry Riesling, Medium Dry Riesling, Select Harvest Riesling, Ice Wine</p>
-  <p class="venue-source">Website: <a href="https://www.hawthornevineyards.com/" target="_blank" rel="noopener">hawthornevineyards.com</a></p>
+  <p class="venue-desc">Ridge tasting room with Dry, Medium Dry, Select Harvest, and Riesling Ice Wine in the shop.</p>
+  <p class="must-try"><strong>Try first:</strong> Dry Riesling, then Medium Dry Riesling.</p>
+  <ul class="rf-bottle-list"><li><span class="rf-bottle-name">Dry Riesling</span><span class="rf-style-tag">Dry</span></li><li><span class="rf-bottle-name">Medium Dry Riesling</span><span class="rf-style-tag">Semi-dry</span></li><li><span class="rf-bottle-name">Select Harvest Riesling</span><span class="rf-style-tag">Sweet</span></li><li><span class="rf-bottle-name">Riesling Ice Wine</span><span class="rf-style-tag">Ice wine</span></li></ul>
+  <p class="venue-source">Source: <a href="https://www.hawthornevineyards.com/shop/" target="_blank" rel="noopener">hawthornevineyards.com</a></p>
 </article>
 
 
-<article class="venue-card" id="tabone-vineyards-dry">
+<article class="rf-card venue-card" id="rf-tabone-vineyards" data-hours-slug="tabone-vineyards" data-area-filter="old-mission" data-rf-styles="dry semi-sweet sparkling sweet" data-hours-status="verified" data-hours="Mon 12–5pm · Thu 12–5pm · Fri 11am–5pm · Sat 11am–5pm · Sun 12–5pm">
   <div class="venue-card-top">
     <div>
       <div class="venue-pen">Old Mission Peninsula</div>
       <h3><a class="body-link" href="/wineries/tabone-vineyards">Tabone Vineyards</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
+      <div class="rf-style-row"><span class="rf-style-tag">Dry</span><span class="rf-style-tag">Semi-sweet</span><span class="rf-style-tag">Sparkling</span><span class="rf-style-tag">Sweet</span></div>
     </div>
     <div class="venue-actions">
       <button type="button" class="my-day-add" data-add-to-day="tabone-vineyards" data-add-to-day-name="Tabone Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
       <a class="btn-outline-dark small" href="/wineries/tabone-vineyards">Venue page</a>
     </div>
   </div>
-  <p class="venue-desc">Tabone Vineyards is a small-batch estate winery with roots stretching back more than 30 years on Old Mission Peninsula, making it one of the longer-tenured family operations on the wine trail.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> 2021 Estate Dry Riesling, 2020 Estate Semi-Sweet Riesling, 2022 Estate Riesling, 2021 Estate Sweet Harvest Riesling</p>
-  <p class="venue-source">Website: <a href="https://tabonevineyards.com/our-wines/" target="_blank" rel="noopener">tabonevineyards.com</a></p>
+  <p class="venue-desc">Small-batch estate with Dry, Semi-Sweet, Sweet Harvest, and Bubbly Riesling on the wines page and press reviews.</p>
+  <p class="must-try"><strong>Try first:</strong> Estate Dry Riesling, then Estate Semi-Sweet Riesling.</p>
+  <ul class="rf-bottle-list"><li><span class="rf-bottle-name">Estate Dry Riesling</span><span class="rf-style-tag">Dry</span></li><li><span class="rf-bottle-name">Estate Semi-Sweet Riesling</span><span class="rf-style-tag">Semi-sweet</span></li><li><span class="rf-bottle-name">Estate Sweet Harvest Riesling</span><span class="rf-style-tag">Sweet</span></li><li><span class="rf-bottle-name">Bubbly Riesling</span><span class="rf-style-tag">Sparkling</span></li></ul>
+  <p class="venue-source">Source: <a href="https://tabonevineyards.com/our-wines/" target="_blank" rel="noopener">tabonevineyards.com</a></p>
 </article>
 
+
+<article class="rf-card venue-card" id="rf-mari-vineyards" data-hours-slug="mari-vineyards" data-area-filter="old-mission" data-rf-styles="sparkling" data-hours-status="verified" data-hours="Daily 9am–5pm">
+  <div class="venue-card-top">
+    <div>
+      <div class="venue-pen">Old Mission Peninsula</div>
+      <h3><a class="body-link" href="/wineries/mari-vineyards">Mari Vineyards</a></h3>
+      <div class="rf-style-row"><span class="rf-style-tag">Sparkling</span></div>
+    </div>
+    <div class="venue-actions">
+      <button type="button" class="my-day-add" data-add-to-day="mari-vineyards" data-add-to-day-name="Mari Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+      <a class="btn-outline-dark small" href="/wineries/mari-vineyards">Venue page</a>
+    </div>
+  </div>
+  <p class="venue-desc">Cave estate known for Simplicissimus Sparkling Riesling on published tasting materials.</p>
+  <p class="must-try"><strong>Try first:</strong> Simplicissimus Sparkling Riesling.</p>
+  <ul class="rf-bottle-list"><li><span class="rf-bottle-name">Simplicissimus Sparkling Riesling</span><span class="rf-style-tag">Sparkling</span></li></ul>
+  <p class="venue-source">Source: <a href="https://www.marivineyards.com/wp-content/uploads/2026/02/Mari-Vineyards-Event-Booklet-2025.pdf" target="_blank" rel="noopener">marivineyards.com</a></p>
+</article>
+
+
+<article class="rf-card venue-card" id="rf-shady-lane-cellars" data-hours-slug="shady-lane-cellars" data-area-filter="leelanau" data-rf-styles="dry sparkling" data-hours-status="verified" data-hours="Sun–Thu 12–6pm · Fri–Sat 11am–7pm">
+  <div class="venue-card-top">
+    <div>
+      <div class="venue-pen">Leelanau Peninsula</div>
+      <h3><a class="body-link" href="/wineries/shady-lane-cellars">Shady Lane Cellars</a></h3>
+      <div class="rf-style-row"><span class="rf-style-tag">Dry</span><span class="rf-style-tag">Sparkling</span></div>
+    </div>
+    <div class="venue-actions">
+      <button type="button" class="my-day-add" data-add-to-day="shady-lane-cellars" data-add-to-day-name="Shady Lane Cellars" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+      <a class="btn-outline-dark small" href="/wineries/shady-lane-cellars">Venue page</a>
+    </div>
+  </div>
+  <p class="venue-desc">SIP-certified Leelanau estate; FAQ highlights Sparkling Riesling, and Decanter praised the Reserve Riesling.</p>
+  <p class="must-try"><strong>Try first:</strong> Sparkling Riesling, then ask for Reserve Riesling.</p>
+  <ul class="rf-bottle-list"><li><span class="rf-bottle-name">Sparkling Riesling</span><span class="rf-style-tag">Sparkling</span></li><li><span class="rf-bottle-name">Reserve Riesling</span><span class="rf-style-tag">Dry</span></li></ul>
+  <p class="venue-source">Source: <a href="https://shadylanecellars.com/faq/" target="_blank" rel="noopener">shadylanecellars.com</a></p>
+</article>
+
+</div>
+        <p class="rf-finder-empty" id="rfEmpty" hidden>No Riesling stops match those filters. Clear a style, trail, or Open today and try again.</p>
+      </div>
+      <div id="rfMap" role="region" aria-label="Map of Michigan Riesling tasting rooms"></div>
+    </div>
   </div>
 </section>
-<section class="list-section" id="semi-dry">
-  <div class="list-inner">
-    <span class="section-tag">Semi-dry Riesling</span>
-    <h2 class="section-title">Semi-dry &amp; off-dry Riesling tasting rooms</h2>
+
+<section class="explain-section" id="labels">
+  <div class="explain-inner">
+    <span class="section-tag">Michigan labels</span>
+    <h2 class="section-title">Dry vs semi-dry vs sweet (and the IRF scale)</h2>
     <div class="section-divider"></div>
-    <p style="margin:18px 0 8px;color:var(--text-light);font-size:0.92rem;line-height:1.65;">These rooms list a semi-dry, medium-dry, off-dry, or medium-sweet Riesling on their menu.</p>
-    
-<article class="venue-card" id="chateau-grand-traverse-semi-dry">
-  <div class="venue-card-top">
-    <div>
-      <div class="venue-pen">Old Mission Peninsula</div>
-      <h3><a class="body-link" href="/wineries/chateau-grand-traverse">Chateau Grand Traverse</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
+    <div class="style-grid">
+      <div class="style-box">
+        <h3>Dry &amp; semi-dry</h3>
+        <p>Look for Dry Riesling or a dry-section listing (for example Chateau Chantal’s Reserve Riesling). Semi-dry may say Semidry, Semi-Dry, Medium Dry, or Off-Dry — Left Foot Charley’s Longcore lists RS 9 g/L as off-dry. Expect citrus and mineral first; sweetness should not lead.</p>
+      </div>
+      <div class="style-box">
+        <h3>Semi-sweet, sweet &amp; ice</h3>
+        <p>Medium Sweet and Semi-Sweet sit mid-ladder. Late Harvest and Sweet Harvest read as sweet. Ice wine is the richest end when winter allows a pick. Good Harbor’s Riesling guide walks the IRF dry → medium-dry → medium-sweet → sweet idea in plain language.</p>
+      </div>
     </div>
-    <div class="venue-actions">
-      <button type="button" class="my-day-add" data-add-to-day="chateau-grand-traverse" data-add-to-day-name="Chateau Grand Traverse" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
-      <a class="btn-outline-dark small" href="/wineries/chateau-grand-traverse">Venue page</a>
-    </div>
-  </div>
-  <p class="venue-desc">Founded in 1974, Chateau Grand Traverse is the pioneer of northern Michigan winemaking. As the first to plant European vinifera grapes in the region, they proved that Traverse City&#x27;s terroir — sitting on the same latitude as Bordeaux and Burgundy — could produce world-class wines.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> Dry Riesling, Semidry Riesling, Late Harvest Riesling, Riesling Ice Wine</p>
-  <p class="venue-source">Website: <a href="https://shop.cgtwines.com/search?q=riesling" target="_blank" rel="noopener">shop.cgtwines.com</a></p>
-</article>
-
-
-<article class="venue-card" id="black-star-farms-semi-dry">
-  <div class="venue-card-top">
-    <div>
-      <div class="venue-pen">Leelanau Peninsula</div>
-      <h3><a class="body-link" href="/wineries/black-star-farms">Black Star Farms</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling</div>
-    </div>
-    <div class="venue-actions">
-      <button type="button" class="my-day-add" data-add-to-day="black-star-farms" data-add-to-day-name="Black Star Farms" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
-      <a class="btn-outline-dark small" href="/wineries/black-star-farms">Venue page</a>
-    </div>
-  </div>
-  <p class="venue-desc">Black Star Farms is a premier agricultural destination combining an award-winning winery with a luxury inn, farm market, and equestrian facility. Set on a beautifully restored 160-acre farm, it offers one of the most complete wine country experiences in the Midwest.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> Arcturos Dry Riesling, Arcturos Semi-Dry Riesling</p>
-  <p class="venue-source">Website: <a href="https://blackstarfarms.com/?s=riesling" target="_blank" rel="noopener">blackstarfarms.com</a></p>
-</article>
-
-
-<article class="venue-card" id="peninsula-cellars-semi-dry">
-  <div class="venue-card-top">
-    <div>
-      <div class="venue-pen">Old Mission Peninsula</div>
-      <h3><a class="body-link" href="/wineries/peninsula-cellars">Peninsula Cellars</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
-    </div>
-    <div class="venue-actions">
-      <button type="button" class="my-day-add" data-add-to-day="peninsula-cellars" data-add-to-day-name="Peninsula Cellars" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
-      <a class="btn-outline-dark small" href="/wineries/peninsula-cellars">Venue page</a>
-    </div>
-  </div>
-  <p class="venue-desc">Housed in a charming 1896 one-room schoolhouse, Peninsula Cellars brings a warm, family-friendly atmosphere to the Old Mission wine trail. Known for approachable wines and a welcoming tasting experience.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> 2023 Dry Riesling, 2021 Semidry Riesling, Late Harvest Riesling</p>
-  <p class="venue-source">Website: <a href="https://www.peninsulacellars.com/peninsula-cellars-wines/" target="_blank" rel="noopener">peninsulacellars.com</a></p>
-</article>
-
-
-<article class="venue-card" id="chateau-chantal-semi-dry">
-  <div class="venue-card-top">
-    <div>
-      <div class="venue-pen">Old Mission Peninsula</div>
-      <h3><a class="body-link" href="/wineries/chateau-chantal">Chateau Chantal</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
-    </div>
-    <div class="venue-actions">
-      <button type="button" class="my-day-add" data-add-to-day="chateau-chantal" data-add-to-day-name="Chateau Chantal" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
-      <a class="btn-outline-dark small" href="/wineries/chateau-chantal">Venue page</a>
-    </div>
-  </div>
-  <p class="venue-desc">Perched atop one of the highest points on Old Mission Peninsula, Chateau Chantal combines a European-inspired estate with a bed &amp; breakfast, offering breathtaking 360-degree views of both East and West Grand Traverse Bays.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> Reserve Riesling, Semi Dry Riesling, Late Harvest Riesling, Estate Ice Wine, Cabernet Franc Ice Wine</p>
-  <p class="venue-source">Website: <a href="https://www.chateauchantal.com/wp-content/uploads/2026/06/Tasting-Room-Menu-2026.pdf" target="_blank" rel="noopener">chateauchantal.com</a></p>
-</article>
-
-
-<article class="venue-card" id="left-foot-charley-semi-dry">
-  <div class="venue-card-top">
-    <div>
-      <div class="venue-pen">Old Mission Peninsula</div>
-      <h3><a class="body-link" href="/wineries/left-foot-charley">Left Foot Charley</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
-    </div>
-    <div class="venue-actions">
-      <button type="button" class="my-day-add" data-add-to-day="left-foot-charley" data-add-to-day-name="Left Foot Charley" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
-      <a class="btn-outline-dark small" href="/wineries/left-foot-charley">Venue page</a>
-    </div>
-  </div>
-  <p class="venue-desc">Located in the historic Village at Grand Traverse Commons, Left Foot Charley is an urban winery known for natural winemaking, exceptional Rieslings, and a vibrant tasting room atmosphere.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> Dry Riesling, 2023 Longcore Riesling, Late Harvest Riesling</p>
-  <p class="venue-source">Website: <a href="https://www.leftfootcharley.com/wine-cider/media-and-wholesale/" target="_blank" rel="noopener">leftfootcharley.com</a></p>
-</article>
-
-
-<article class="venue-card" id="forty-five-north-semi-dry">
-  <div class="venue-card-top">
-    <div>
-      <div class="venue-pen">Leelanau Peninsula</div>
-      <h3><a class="body-link" href="/wineries/forty-five-north">Forty-Five North Vineyard &amp; Winery</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
-    </div>
-    <div class="venue-actions">
-      <button type="button" class="my-day-add" data-add-to-day="forty-five-north" data-add-to-day-name="Forty-Five North Vineyard &amp; Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
-      <a class="btn-outline-dark small" href="/wineries/forty-five-north">Venue page</a>
-    </div>
-  </div>
-  <p class="venue-desc">Named for the 45th parallel that runs through the property, Forty-Five North is known for bold reds and a stunning hilltop setting overlooking Lake Leelanau.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> 2024 Dry Riesling, 2023 Medium Sweet Riesling, 2024 Select Harvest Riesling, Northpor+ dessert wine</p>
-  <p class="venue-source">Website: <a href="https://fortyfivenorth.com/menu/" target="_blank" rel="noopener">fortyfivenorth.com</a></p>
-</article>
-
-
-<article class="venue-card" id="hawthorne-vineyards-semi-dry">
-  <div class="venue-card-top">
-    <div>
-      <div class="venue-pen">Old Mission Peninsula</div>
-      <h3><a class="body-link" href="/wineries/hawthorne-vineyards">Hawthorne Vineyards</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
-    </div>
-    <div class="venue-actions">
-      <button type="button" class="my-day-add" data-add-to-day="hawthorne-vineyards" data-add-to-day-name="Hawthorne Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
-      <a class="btn-outline-dark small" href="/wineries/hawthorne-vineyards">Venue page</a>
-    </div>
-  </div>
-  <p class="venue-desc">Hawthorne Vineyards occupies one of the most dramatic ridge-top positions on Old Mission Peninsula, perched above Peninsula Drive with sweeping views over both East and West Grand Traverse Bay.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> Dry Riesling, Medium Dry Riesling, Select Harvest Riesling, Ice Wine</p>
-  <p class="venue-source">Website: <a href="https://www.hawthornevineyards.com/" target="_blank" rel="noopener">hawthornevineyards.com</a></p>
-</article>
-
-
-<article class="venue-card" id="tabone-vineyards-semi-dry">
-  <div class="venue-card-top">
-    <div>
-      <div class="venue-pen">Old Mission Peninsula</div>
-      <h3><a class="body-link" href="/wineries/tabone-vineyards">Tabone Vineyards</a></h3>
-      <div class="venue-styles">Dry Riesling, Semi-dry Riesling, Ice / dessert</div>
-    </div>
-    <div class="venue-actions">
-      <button type="button" class="my-day-add" data-add-to-day="tabone-vineyards" data-add-to-day-name="Tabone Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
-      <a class="btn-outline-dark small" href="/wineries/tabone-vineyards">Venue page</a>
-    </div>
-  </div>
-  <p class="venue-desc">Tabone Vineyards is a small-batch estate winery with roots stretching back more than 30 years on Old Mission Peninsula, making it one of the longer-tenured family operations on the wine trail.</p>
-  <p class="must-try"><strong>Bottles listed:</strong> 2021 Estate Dry Riesling, 2020 Estate Semi-Sweet Riesling, 2022 Estate Riesling, 2021 Estate Sweet Harvest Riesling</p>
-  <p class="venue-source">Website: <a href="https://tabonevineyards.com/our-wines/" target="_blank" rel="noopener">tabonevineyards.com</a></p>
-</article>
-
+    <p style="margin-top:18px;">New to the grape? Start dry, then step toward semi-dry or medium-sweet so residual sugar does not mute the acidity that makes Michigan Riesling sing. In winter, filter Open today or use the <a class="body-link" href="/wineries-open-in-winter">wineries open in winter</a> date picker.</p>
   </div>
 </section>
+
 <section class="plan-section" id="plan">
   <div class="plan-inner">
     <span class="section-tag">Tasting day</span>
     <h2 class="section-title">Build a Riesling-focused day</h2>
     <div class="section-divider"></div>
     <ol class="plan-steps">
-      <li><strong>Choose one peninsula.</strong> Crossing the bay costs tasting time. Old Mission is compact for dry benchmarks; Leelanau spreads out with Black Star Farms, 45 North, and Good Harbor.</li>
-      <li><strong>Stack dry → semi-dry → dessert.</strong> Start with a Dry Riesling, then a Semidry or Medium Sweet, and finish with late harvest or ice wine if listed that day.</li>
-      <li><strong>Cap at three or four stops.</strong> Use <a class="body-link" href="/plan-your-day">Plan Your Day</a> after Add to my day so drive times stay honest.</li>
-      <li><strong>Bring a driver.</strong> Request a quote from the band below so the whole group can taste.</li>
+      <li><strong>Choose one trail.</strong> Old Mission is compact for dry benchmarks; Leelanau spreads out with Black Star Farms, Shady Lane, 45 North, and Good Harbor; Left Foot Charley is the in-town coda.</li>
+      <li><strong>Stack dry → sweeter.</strong> Use the style chips, add three or four stops to My Day, then finish with late harvest, sparkling, or ice wine if listed.</li>
+      <li><strong>Check winter hours.</strong> Toggle Open today here, or plan a specific date on <a class="body-link" href="/wineries-open-in-winter">wineries open in winter</a>.</li>
+      <li><strong>Bring a driver.</strong> Open <a class="body-link" href="/plan-your-day">Plan Your Day</a> for drive times, then request a tour quote so the whole group can taste.</li>
     </ol>
-    <p>More context: <a class="body-link" href="/journal/best-rieslings-traverse-city">Best Traverse City Rieslings</a> tasting guide.</p>
   </div>
 </section>
+
 <section class="cta-band">
   <div class="cta-band-inner">
     <div>
@@ -706,16 +706,17 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
     <div class="cta-actions">
       <a class="btn-primary" href="/plan-your-day">Open Plan Your Day</a>
       <button type="button" class="btn-outline-dark" style="border-color:rgba(245,240,232,0.45);color:var(--cream);" data-tour-quote data-tour-interest="Riesling tasting day" data-tour-label="Riesling day planner">Get a driver quote</button>
-      <a class="btn-outline" href="/winery-map?style=dry-riesling">Filter on the map</a>
+      <a class="btn-outline" href="/winery-map?style=dry-riesling">Open winery map</a>
     </div>
   </div>
 </section>
+
 <section class="faq-section" id="faq">
   <div class="faq-inner">
     <span class="section-tag">FAQ</span>
-    <h2 class="section-title">Riesling questions</h2>
+    <h2 class="section-title">Michigan Riesling questions</h2>
     <div class="section-divider"></div>
-    <div class="faq-item"><h3>What does dry Riesling mean on a Michigan label?</h3><p>Dry Riesling is labeled so residual sugar stays low — citrus and mineral notes lead. Confirm on the bottle or tasting sheet; shops such as Chateau Grand Traverse and Peninsula Cellars list Dry Riesling by name.</p></div><div class="faq-item"><h3>What does semi-dry Riesling mean here?</h3><p>Semi-dry, semidry, medium-dry, off-dry, and some medium-sweet Rieslings keep a touch of sugar. Peninsula Cellars Semidry Riesling and Chateau Grand Traverse Semidry Riesling are clear examples on their own sites.</p></div><div class="faq-item"><h3>Which wineries make dry Riesling?</h3><p>Wineries that list a dry Riesling on their menu include Chateau Grand Traverse, Black Star Farms, Peninsula Cellars, Chateau Chantal, Left Foot Charley, Good Harbor Vineyards, Forty-Five North Vineyard &amp; Winery, Hawthorne Vineyards, Tabone Vineyards. Always confirm the current pour list when you visit.</p></div><div class="faq-item"><h3>How do I plan a Riesling tasting day?</h3><p>Stay on one peninsula, add three or four Riesling stops, open Plan Your Day, and request a driver quote so everyone can taste from dry through sweeter pours.</p></div>
+    <div class="faq-item"><h3>What does dry vs semi-dry vs sweet mean on a Michigan Riesling label?</h3><p>Michigan labels usually say Dry, Semi-Dry/Semidry/Medium Dry, Semi-Sweet/Medium Sweet, Late Harvest, or Ice Wine. Dry keeps residual sugar low so citrus and mineral notes lead. Semi-dry keeps a touch of sugar. Semi-sweet and sweet (including many late-harvest bottles) taste noticeably sweeter while acid keeps the wine food-friendly. Some Michigan wineries reference the International Riesling Foundation (IRF) scale that balances sugar against acidity — ask to see the tasting sheet.</p></div><div class="faq-item"><h3>Which Traverse City wineries make dry Michigan Riesling?</h3><p>Verified dry Riesling listings include Chateau Grand Traverse, Black Star Farms (Arcturos), Peninsula Cellars, Chateau Chantal (Reserve Riesling), Left Foot Charley, Good Harbor Vineyards, Forty-Five North, Hawthorne Vineyards, Tabone Vineyards, and Shady Lane Cellars (Reserve Riesling). Confirm the current pour list when you visit.</p></div><div class="faq-item"><h3>Where can I taste Michigan semi-dry or semi-sweet Riesling?</h3><p>Semi-dry examples include Chateau Grand Traverse Semidry, Black Star Farms Arcturos Semi-Dry, Peninsula Cellars Semidry, Chateau Chantal Semi Dry, Left Foot Charley Longcore (off-dry), and Hawthorne Medium Dry. Semi-sweet examples include Forty-Five North Medium Sweet Riesling and Tabone Estate Semi-Sweet Riesling. Use the sweetness filters on this page.</p></div><div class="faq-item"><h3>Where can I taste sparkling or ice wine Riesling in Traverse City?</h3><p>Sparkling Riesling pours include Black Star Farms Bedazzled, Mari Vineyards Simplicissimus, Shady Lane Sparkling Riesling, and Tabone Bubbly Riesling. Riesling ice wine is listed at Chateau Grand Traverse and Hawthorne Vineyards when the vintage cooperates.</p></div><div class="faq-item"><h3>Are Michigan Riesling tasting rooms open in winter?</h3><p>Many Old Mission and Leelanau rooms publish winter hours. Use the Open today filter on this finder, or pick a date on the wineries open in winter planner. Call ahead after storms.</p></div><div class="faq-item"><h3>Does this cover southwest Michigan Riesling?</h3><p>No — this finder covers Traverse City wine country (Old Mission Peninsula, Leelanau Peninsula, and in-town rooms such as Left Foot Charley). Southwest Michigan is a separate AVA.</p></div><div class="faq-item"><h3>How do I plan a Riesling tasting day with a driver?</h3><p>Filter the style you want, add three or four stops to My Day, open Plan Your Day for drive times, and request a driver quote from the tour-quote button so everyone can taste.</p></div>
   </div>
 </section>
 
@@ -769,7 +770,11 @@ footer{background:var(--charcoal);padding:64px 40px 32px;}
 </script>
 <script src="/js/my-day.js" defer></script>
 <script src="/js/leads.js" defer></script>
-
+<script src="/js/venue-hours-data.js" defer></script>
+<script src="/js/hours.js" defer></script>
+<script src="/js/venue-map-data.js" defer></script>
+<script src="/js/riesling-finder-data.js" defer></script>
+<script src="/js/riesling-finder.js" defer></script>
 
 </body>
 </html>

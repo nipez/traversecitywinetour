@@ -1,0 +1,318 @@
+{
+  "updated": "2026-12-30",
+  "styles": [
+    { "id": "dry", "label": "Dry", "short": "Dry" },
+    { "id": "semi-dry", "label": "Semi-dry", "short": "Semi-dry" },
+    { "id": "semi-sweet", "label": "Semi-sweet", "short": "Semi-sweet" },
+    { "id": "sweet", "label": "Sweet", "short": "Sweet" },
+    { "id": "sparkling", "label": "Sparkling", "short": "Sparkling" },
+    { "id": "ice-wine", "label": "Ice wine", "short": "Ice wine" }
+  ],
+  "notes": "Only bottles/styles with a winery-site or reputable-press source. Omit unverified known_for tags. Sweetness IDs follow Michigan label wording and IRF language where wineries cite it.",
+  "venues": [
+    {
+      "slug": "chateau-grand-traverse",
+      "area": "old-mission",
+      "blurb": "Pioneer estate (1974) with the broadest Riesling ladder on Old Mission — dry through ice wine.",
+      "tryFirst": "Dry Riesling, then Semidry, then Riesling Ice Wine when available.",
+      "bottles": [
+        {
+          "name": "Dry Riesling",
+          "styles": ["dry"],
+          "sources": ["https://shop.cgtwines.com/products/dry-riesling", "https://shop.cgtwines.com/search?q=riesling"]
+        },
+        {
+          "name": "Semidry Riesling",
+          "styles": ["semi-dry"],
+          "sources": ["https://shop.cgtwines.com/products/semidry-riesling", "https://shop.cgtwines.com/search?q=riesling"]
+        },
+        {
+          "name": "Late Harvest Riesling",
+          "styles": ["sweet"],
+          "sources": ["https://shop.cgtwines.com/products/late-harvest-riesling", "https://shop.cgtwines.com/search?q=riesling"]
+        },
+        {
+          "name": "Sweet Harvest Riesling",
+          "styles": ["sweet"],
+          "sources": ["https://shop.cgtwines.com/search?q=riesling"]
+        },
+        {
+          "name": "Riesling Ice Wine",
+          "styles": ["ice-wine"],
+          "sources": ["https://shop.cgtwines.com/search?q=riesling"]
+        }
+      ]
+    },
+    {
+      "slug": "black-star-farms",
+      "area": "leelanau",
+      "blurb": "Arcturos Riesling is a Leelanau benchmark; trade sheets also list Bedazzled Sparkling Riesling.",
+      "tryFirst": "Arcturos Dry Riesling, then Arcturos Semi-Dry.",
+      "bottles": [
+        {
+          "name": "Arcturos Dry Riesling",
+          "styles": ["dry"],
+          "sources": ["https://blackstarfarms.com/winery/for-the-trade/", "https://blackstarfarms.com/?s=riesling"]
+        },
+        {
+          "name": "Arcturos Semi-Dry Riesling",
+          "styles": ["semi-dry"],
+          "sources": ["https://blackstarfarms.com/winery/for-the-trade/", "https://blackstarfarms.com/?s=riesling"]
+        },
+        {
+          "name": "Bedazzled Sparkling Riesling",
+          "styles": ["sparkling"],
+          "sources": ["https://blackstarfarms.com/winery/for-the-trade/", "https://blackstarfarms.com/?s=riesling"]
+        }
+      ]
+    },
+    {
+      "slug": "peninsula-cellars",
+      "area": "old-mission",
+      "blurb": "Historic schoolhouse tasting room with clearly labeled Dry, Semidry, and Late Harvest Riesling.",
+      "tryFirst": "2022 Dry Riesling, then 2021 Semidry Riesling.",
+      "bottles": [
+        {
+          "name": "2022 Dry Riesling",
+          "styles": ["dry"],
+          "sources": [
+            "https://www.peninsulacellars.com/peninsula-cellars-wines/",
+            "https://www.peninsulacellars.com/peninsula-cellars-wines/2022-dry-riesling/"
+          ]
+        },
+        {
+          "name": "2021 Semidry Riesling",
+          "styles": ["semi-dry"],
+          "sources": [
+            "https://www.peninsulacellars.com/peninsula-cellars-wines/",
+            "https://www.peninsulacellars.com/peninsula-cellars-wines/2021-semidry-riesling/"
+          ]
+        },
+        {
+          "name": "2021 Late Harvest Riesling",
+          "styles": ["sweet"],
+          "sources": [
+            "https://www.peninsulacellars.com/peninsula-cellars-wines/",
+            "https://www.peninsulacellars.com/peninsula-cellars-wines/2020-late-harvest-riesling/"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chateau-chantal",
+      "area": "old-mission",
+      "blurb": "Ridge-top estate; tasting-room menu lists Reserve Riesling with dry whites and a Semi Dry Riesling.",
+      "tryFirst": "Reserve Riesling (dry), then Semi Dry Riesling.",
+      "bottles": [
+        {
+          "name": "Reserve Riesling",
+          "styles": ["dry"],
+          "sources": [
+            "https://www.chateauchantal.com/wp-content/uploads/2026/06/Tasting-Room-Menu-2026.pdf"
+          ]
+        },
+        {
+          "name": "Semi Dry Riesling",
+          "styles": ["semi-dry"],
+          "sources": [
+            "https://www.chateauchantal.com/wp-content/uploads/2026/06/Tasting-Room-Menu-2026.pdf"
+          ]
+        },
+        {
+          "name": "Late Harvest Riesling",
+          "styles": ["sweet"],
+          "sources": [
+            "https://www.chateauchantal.com/wp-content/uploads/2026/06/Tasting-Room-Menu-2026.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "left-foot-charley",
+      "area": "other",
+      "blurb": "Urban Commons tasting room; native-yeast Dry Riesling plus the off-dry Longcore single-vineyard pour.",
+      "tryFirst": "Dry Riesling, then 2023 Longcore Riesling (off-dry, RS 9 g/L).",
+      "bottles": [
+        {
+          "name": "Dry Riesling",
+          "styles": ["dry"],
+          "sources": ["https://www.leftfootcharley.com/wine-cider/media-and-wholesale/"]
+        },
+        {
+          "name": "2023 Longcore Riesling",
+          "styles": ["semi-dry"],
+          "sources": [
+            "https://www.leftfootcharley.com/wp-content/uploads/2024/12/2023-Longcore-Riesling.pdf",
+            "https://www.leftfootcharley.com/wine-cider/media-and-wholesale/"
+          ]
+        },
+        {
+          "name": "Late Harvest Riesling",
+          "styles": ["sweet"],
+          "sources": ["https://www.leftfootcharley.com/wine-cider/media-and-wholesale/"]
+        }
+      ]
+    },
+    {
+      "slug": "good-harbor-vineyards",
+      "area": "leelanau",
+      "blurb": "Leelanau pioneer; blog explains IRF dry → sweet levels and lists Dry and Late Harvest bottles.",
+      "tryFirst": "Dry Riesling, then Late Harvest Riesling.",
+      "bottles": [
+        {
+          "name": "Dry Riesling",
+          "styles": ["dry"],
+          "sources": [
+            "https://www.goodharbor.com/blog/what-is-riesling",
+            "https://www.goodharbor.com/product/Dry-Riesling"
+          ]
+        },
+        {
+          "name": "Late Harvest Riesling",
+          "styles": ["sweet"],
+          "sources": [
+            "https://www.goodharbor.com/blog/what-is-riesling",
+            "https://www.goodharbor.com/product/Late-Harvest-Riesling"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "forty-five-north",
+      "area": "leelanau",
+      "blurb": "Northport estate with Dry, Medium Sweet, and Select Harvest Riesling on the tasting menu.",
+      "tryFirst": "Dry Riesling, then Medium Sweet Riesling.",
+      "bottles": [
+        {
+          "name": "2024 Dry Riesling",
+          "styles": ["dry"],
+          "sources": ["https://fortyfivenorth.com/menu/"]
+        },
+        {
+          "name": "2023 Medium Sweet Riesling",
+          "styles": ["semi-sweet"],
+          "sources": ["https://fortyfivenorth.com/menu/"]
+        },
+        {
+          "name": "2024 Select Harvest Riesling",
+          "styles": ["sweet"],
+          "sources": ["https://fortyfivenorth.com/menu/"]
+        }
+      ]
+    },
+    {
+      "slug": "hawthorne-vineyards",
+      "area": "old-mission",
+      "blurb": "Ridge tasting room with Dry, Medium Dry, Select Harvest, and Riesling Ice Wine in the shop.",
+      "tryFirst": "Dry Riesling, then Medium Dry Riesling.",
+      "bottles": [
+        {
+          "name": "Dry Riesling",
+          "styles": ["dry"],
+          "sources": [
+            "https://www.hawthornevineyards.com/shop/",
+            "https://hawthorne-vineyards.obtainwine.com/product/2024-dry-riesling"
+          ]
+        },
+        {
+          "name": "Medium Dry Riesling",
+          "styles": ["semi-dry"],
+          "sources": [
+            "https://www.hawthornevineyards.com/shop/",
+            "https://hawthorne-vineyards.obtainwine.com/product/2024-medium-dry-riesling"
+          ]
+        },
+        {
+          "name": "Select Harvest Riesling",
+          "styles": ["sweet"],
+          "sources": [
+            "https://www.hawthornevineyards.com/shop/",
+            "https://hawthorne-vineyards.obtainwine.com/product/2023-select-harvest-riesling"
+          ]
+        },
+        {
+          "name": "Riesling Ice Wine",
+          "styles": ["ice-wine"],
+          "sources": [
+            "https://www.hawthornevineyards.com/shop/",
+            "https://hawthorne-vineyards.obtainwine.com/product/2023-riesling-ice-wine"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tabone-vineyards",
+      "area": "old-mission",
+      "blurb": "Small-batch estate with Dry, Semi-Sweet, Sweet Harvest, and Bubbly Riesling on the wines page and press reviews.",
+      "tryFirst": "Estate Dry Riesling, then Estate Semi-Sweet Riesling.",
+      "bottles": [
+        {
+          "name": "Estate Dry Riesling",
+          "styles": ["dry"],
+          "sources": ["https://tabonevineyards.com/our-wines/"]
+        },
+        {
+          "name": "Estate Semi-Sweet Riesling",
+          "styles": ["semi-sweet"],
+          "sources": [
+            "https://tabonevineyards.com/our-wines/",
+            "https://www.tastings.com/Wine-Review/Tabone-Vineyards-2020-Estate-Semi-Sweet-Riesling-Old-Mission-Peninsula-USA-05-15-2023.aspx"
+          ]
+        },
+        {
+          "name": "Estate Sweet Harvest Riesling",
+          "styles": ["sweet"],
+          "sources": ["https://tabonevineyards.com/our-wines/"]
+        },
+        {
+          "name": "Bubbly Riesling",
+          "styles": ["sparkling"],
+          "sources": [
+            "https://tabonevineyards.com/our-wines/",
+            "https://www.tastings.com/Wine-Review/Tabone-Vineyards-2020-Bubbly-Riesling-Michigan-USA-05-15-2023.aspx"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mari-vineyards",
+      "area": "old-mission",
+      "blurb": "Cave estate known for Simplicissimus Sparkling Riesling on published tasting materials.",
+      "tryFirst": "Simplicissimus Sparkling Riesling.",
+      "bottles": [
+        {
+          "name": "Simplicissimus Sparkling Riesling",
+          "styles": ["sparkling"],
+          "sources": [
+            "https://www.marivineyards.com/wp-content/uploads/2026/02/Mari-Vineyards-Event-Booklet-2025.pdf",
+            "https://www.marivineyards.com/visit/"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shady-lane-cellars",
+      "area": "leelanau",
+      "blurb": "SIP-certified Leelanau estate; FAQ highlights Sparkling Riesling, and Decanter praised the Reserve Riesling.",
+      "tryFirst": "Sparkling Riesling, then ask for Reserve Riesling.",
+      "bottles": [
+        {
+          "name": "Sparkling Riesling",
+          "styles": ["sparkling"],
+          "sources": [
+            "https://shadylanecellars.com/faq/",
+            "https://shadylanecellars.com/product/sparkling-riesling"
+          ]
+        },
+        {
+          "name": "Reserve Riesling",
+          "styles": ["dry"],
+          "sources": [
+            "https://www.decanter.com/wine-reviews/usa/michigan/shady-lane-cellars-reserve-riesling-leelanau-peninsula-76860/",
+            "https://shadylanecellars.com/faq/"
+          ]
+        }
+      ]
+    }
+  ]
+}
