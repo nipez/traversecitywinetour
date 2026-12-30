@@ -632,9 +632,10 @@ def build_sparkling() -> str:
 
 
 def main() -> None:
-    (ROOT / "wineries" / "riesling.html").write_text(build_riesling(), encoding="utf-8")
+    # /wineries/riesling is the interactive finder (data-riesling.json +
+    # js/riesling-finder.js). Do not overwrite it from wineStyles tags.
     (ROOT / "wineries" / "sparkling.html").write_text(build_sparkling(), encoding="utf-8")
-    print("Wrote wineries/riesling.html and wineries/sparkling.html")
+    print("Wrote wineries/sparkling.html (riesling finder is maintained separately)")
 
 
 if __name__ == "__main__":
