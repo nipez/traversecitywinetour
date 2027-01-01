@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leelanau Peninsula Wineries | Traverse City</title>
-<meta name="description" content="Explore Leelanau Peninsula wineries near Traverse City. Tasting rooms from Suttons Bay to Northport, plus hours and visitor tips.">
+<title>Leelanau Peninsula Wine Trail Map &amp; Planner | Traverse City</title>
+<meta name="description" content="Leelanau Peninsula wine trail map and planner — Leelanau County wineries and cideries with open-today, sparkling, lake-view, and food filters plus suggested loops.">
 <link rel="canonical" href="https://traversecitywinetour.com/leelanau-peninsula">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -22,19 +22,29 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Leelanau Peninsula Wineries | Traverse City">
-<meta property="og:description" content="Explore Leelanau Peninsula wineries near Traverse City. Tasting rooms from Suttons Bay to Northport, plus hours and visitor tips.">
+<meta property="og:title" content="Leelanau Peninsula Wine Trail Map &amp; Planner | Traverse City">
+<meta property="og:description" content="Leelanau Peninsula wine trail map and planner — Leelanau County wineries and cideries with open-today, sparkling, lake-view, and food filters plus suggested loops.">
 <meta property="og:url" content="https://traversecitywinetour.com/leelanau-peninsula">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Leelanau Peninsula Wineries | Traverse City">
-<meta name="twitter:description" content="Explore Leelanau Peninsula wineries near Traverse City. Tasting rooms from Suttons Bay to Northport, plus hours and visitor tips.">
+<meta name="twitter:title" content="Leelanau Peninsula Wine Trail Map &amp; Planner | Traverse City">
+<meta name="twitter:description" content="Leelanau Peninsula wine trail map and planner — Leelanau County wineries and cideries with open-today, sparkling, lake-view, and food filters plus suggested loops.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/js/map-basemap.js"></script>
 <style>
+
+
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{--burgundy:#4A0E1B;--wine:#722F37;--merlot:#8B3A3A;--gold:#C9A96E;--gold-light:#D4BC8B;--cream:#F5F0E8;--cream-dark:#EDE6D8;--charcoal:#2C2420;--text:#3A3330;--text-light:#7A7068;--white:#FEFCF9;}
+:root{
+  --burgundy:#4A0E1B;--wine:#722F37;--merlot:#8B3A3A;
+  --gold:#C9A96E;--gold-light:#D4BC8B;
+  --cream:#F5F0E8;--cream-dark:#EDE6D8;
+  --charcoal:#2C2420;--text:#3A3330;--text-light:#7A7068;--white:#FEFCF9;
+}
 html{scroll-behavior:smooth;}
 body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
 svg{flex-shrink:0;}
@@ -54,35 +64,203 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .nav-cta:hover{background:var(--wine)!important;}
 .nav-cta::after{display:none!important;}
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+.page-hero{position:relative;height:40vh;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.page-hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#2a0a10 0%,#4A0E1B 40%,#2C2420 100%);}
+.page-hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 30% 70%,rgba(201,169,110,0.06) 0%,transparent 60%);}
+.page-hero-content{position:relative;z-index:2;max-width:800px;padding:0 40px;}
+.page-hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;}
+.page-hero-tag::before,.page-hero-tag::after{content:'';width:40px;height:1px;background:var(--gold);}
+.page-hero h1{font-family:'Inter',system-ui,sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.12;color:var(--cream);}
+.page-hero h1 em{font-style:normal;font-weight:800;color:var(--gold-light);}
+.page-hero-desc{font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;line-height:1.6;color:rgba(245,240,232,0.75);margin-top:14px;}
+.breadcrumbs{max-width:1340px;margin:0 auto;padding:20px 40px;}
+.breadcrumbs a{font-size:0.78rem;color:var(--text-light);text-decoration:none;transition:color 0.3s;}
+.breadcrumbs a:hover{color:var(--burgundy);}
+.breadcrumbs span{font-size:0.78rem;color:var(--text-light);margin:0 8px;}
+.breadcrumbs .current{font-size:0.78rem;color:var(--burgundy);font-weight:500;}
+.filter-bar{background:var(--cream-dark);border-bottom:1px solid rgba(74,14,27,0.08);padding:0 40px;}
+.filter-inner{max-width:1340px;margin:0 auto;display:flex;gap:0;align-items:center;}
+.filter-btn{padding:18px 24px;font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.filter-btn.active,.filter-btn:hover{color:var(--burgundy);border-bottom-color:var(--gold);}
+.search-wrap{margin-left:auto;padding:10px 0;position:relative;}
+.search-input{width:240px;padding:9px 36px 9px 14px;border:1px solid rgba(74,14,27,0.15);border-radius:20px;background:var(--white);font-family:'Inter',system-ui,sans-serif;font-size:0.8rem;color:var(--text);outline:none;transition:all 0.25s;}
+.search-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,0.12);width:280px;}
+.search-input::placeholder{color:var(--text-light);}
+.search-icon{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none;}
+.search-clear{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--text-light);background:none;border:none;cursor:pointer;display:none;font-size:1.1rem;line-height:1;padding:2px;}
+.no-results{display:none;text-align:center;padding:60px 40px;}
+.no-results h3{font-family:'Inter',system-ui,sans-serif;font-size:1.4rem;color:var(--burgundy);margin-bottom:8px;}
+.no-results p{font-size:0.88rem;color:var(--text-light);}
+@media(max-width:768px){.search-wrap{margin-left:0;width:100%;padding:10px 16px;border-top:1px solid rgba(74,14,27,0.06);}.search-input{width:100%;}.filter-inner{flex-wrap:wrap;}}
+.peninsula-section{padding:60px 40px;}
+.peninsula-section:nth-child(even){background:var(--cream);}
+.pen-inner{max-width:1340px;margin:0 auto;}
+.map-cta-card{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--white);border:1px solid rgba(74,14,27,0.1);border-radius:10px;padding:24px 32px;text-decoration:none;color:inherit;margin-bottom:40px;transition:box-shadow 0.3s,transform 0.3s,border-color 0.3s;}
+.map-cta-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(74,14,27,0.1);border-color:rgba(201,169,110,0.4);}
+.map-cta-left{display:flex;align-items:center;gap:20px;}
+.map-cta-icon{width:52px;height:52px;background:var(--burgundy);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.map-cta-eyebrow{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:600;}
+.map-cta-title{font-family:'Inter',system-ui,sans-serif;font-size:1.1rem;color:var(--burgundy);font-weight:600;margin-bottom:4px;}
+.map-cta-desc{font-size:0.78rem;color:var(--text-light);}
+.map-cta-action{display:flex;align-items:center;gap:7px;background:var(--burgundy);color:var(--cream);font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:12px 22px;border-radius:5px;white-space:nowrap;transition:background 0.25s;flex-shrink:0;}
+.map-cta-card:hover .map-cta-action{background:var(--wine);}
+.pen-header{display:flex;align-items:baseline;gap:20px;margin-bottom:40px;padding-bottom:20px;border-bottom:1px solid rgba(74,14,27,0.08);}
+.pen-header h2{font-family:'Inter',system-ui,sans-serif;font-size:2rem;font-weight:500;color:var(--burgundy);}
+.pen-header p{font-family:'Inter',system-ui,sans-serif;font-size:1.05rem;color:var(--text-light);font-style:italic;}
+.pen-count{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-left:auto;}
+.winery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.winery-card{background:var(--white);border-radius:8px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;border:1px solid rgba(74,14,27,0.06);text-decoration:none;color:inherit;display:block;}
+.winery-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(74,14,27,0.1);}
+.winery-img{height:160px;position:relative;overflow:hidden;}
+.winery-img-inner{width:100%;height:100%;background-size:cover;background-position:center;transition:transform 0.5s;}
+.winery-card:hover .winery-img-inner{transform:scale(1.05);}
+.winery-badge{position:absolute;top:12px;left:12px;background:var(--burgundy);color:var(--gold-light);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:3px;z-index:2;}
+.winery-pen-tag{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.9);color:var(--burgundy);font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:3px;z-index:2;backdrop-filter:blur(4px);}
+.winery-info{padding:22px;}
+.winery-name{font-family:'Inter',system-ui,sans-serif;font-size:1.1rem;font-weight:700;color:var(--burgundy);margin-bottom:4px;}
+.winery-type{font-size:0.72rem;color:var(--text-light);letter-spacing:0.03em;margin-bottom:10px;}
+.winery-desc{font-size:0.82rem;color:var(--text-light);line-height:1.6;margin-bottom:10px;}
+.winery-known{font-size:0.78rem;color:var(--text);margin-bottom:8px;}
+.winery-hours{display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--text-light);margin-bottom:14px;padding-top:10px;border-top:1px solid rgba(74,14,27,0.06);}
+.winery-link{display:inline-flex;align-items:center;gap:6px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--burgundy);text-decoration:none;transition:gap 0.3s;}
+.winery-link:hover,.winery-card:hover .winery-link{gap:10px;}
+.section-tag{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--burgundy);padding:14px 32px;font-family:'Inter',system-ui,sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.3s;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
+.newsletter{padding:80px 40px;background:var(--burgundy);}
+.newsletter-inner{max-width:600px;margin:0 auto;text-align:center;}
+.newsletter h2{font-family:'Inter',system-ui,sans-serif;font-size:2rem;font-weight:700;color:var(--cream);margin-bottom:12px;}
+.newsletter p{font-size:1rem;color:rgba(245,240,232,0.65);margin-bottom:32px;line-height:1.6;}
+.newsletter-form{display:flex;gap:12px;}
+.newsletter-form input{flex:1;padding:14px 20px;border:1px solid rgba(201,169,110,0.25);border-radius:4px;background:rgba(255,255,255,0.05);color:var(--cream);font-family:'Inter',system-ui,sans-serif;font-size:0.9rem;}
+.newsletter-form input::placeholder{color:rgba(245,240,232,0.4);}
+.newsletter-form input:focus{outline:none;border-color:var(--gold);}
+.newsletter-form button{padding:14px 28px;background:var(--gold);color:var(--burgundy);font-family:'Inter',system-ui,sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border:none;border-radius:4px;cursor:pointer;white-space:nowrap;transition:background 0.3s;}
+.newsletter-form button:hover{background:var(--gold-light);}
+footer{background:var(--charcoal);padding:64px 40px 32px;}
+.footer-inner{max-width:1340px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-brand p{font-size:0.88rem;color:rgba(245,240,232,0.4);line-height:1.7;margin-top:16px;}
+.footer-brand .logo-main{color:var(--cream);font-size:1.3rem;}
+.footer-brand .logo-sub{color:var(--gold);}
+.footer-col h4{font-size:0.72rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col a{font-size:0.88rem;color:rgba(245,240,232,0.4);text-decoration:none;transition:color 0.3s;}
+.footer-col a:hover{color:var(--gold-light);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;}
+.footer-bottom span{color:rgba(245,240,232,0.25);}
+.footer-bottom a{color:rgba(245,240,232,0.25);text-decoration:none;}
+@media(max-width:1024px){.winery-grid{grid-template-columns:repeat(2,1fr);}  .footer-grid{grid-template-columns:1fr 1fr;gap:40px;}}
+@media(max-width:768px){.nav-links{display:none;}.nav-toggle{display:block;}.winery-grid{grid-template-columns:1fr;}.newsletter-form{flex-direction:column;}.footer-grid{grid-template-columns:1fr;}.pen-header{flex-direction:column;gap:8px;}.footer-bottom{flex-direction:column;gap:12px;text-align:center;}}
+
+/* ============================================================
+   ACCESSIBILITY: LARGER TEXT FOR 55+ READERS
+   ============================================================ */
+html { font-size: 18px !important; scroll-behavior: smooth; }
+body { font-size: 1rem; line-height: 1.7; }
+p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
+.winery-desc, .exp-card p, .plan-card p, .journal-card p,
+.pen-desc, .section-desc, .footer-brand p,
+.article-body p, .article-body li { font-size: 1rem; line-height: 1.75; }
+.winery-type, .winery-detail, .winery-link, .pen-stat, .pen-link, .pen-label,
+.journal-card-cat, .journal-card-meta, .section-tag, .stat-label, .top-bar,
+.footer-col a, .footer-bottom, .plan-card-link, .quote-attr,
+.hero-tag, .nav-links a, .nav-cta { font-size: 0.9rem !important; }
+.btn-primary, .btn-outline, .btn-outline-dark, .btn-burgundy { font-size: 0.9rem; }
+.winery-name { font-size: 1.25rem; }
+.newsletter-form input, .newsletter-form button { font-size: 1rem; padding: 16px 24px; }
+.hero-desc { line-height: 1.75; }
+.pen-card::after { background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 55%, transparent 75%) !important; }
+.hero-bg-photo { opacity: 0.18 !important; }
+.quote-text { color: var(--cream) !important; opacity: 1 !important; }
+.footer-brand p, .footer-col a { color: rgba(245,240,232,0.72) !important; }
+.footer-bottom { color: rgba(245,240,232,0.65) !important; }
+.section-desc { line-height: 1.75; font-size: 1.1rem; }
+.winery-detail { font-size: 0.9rem; line-height: 1.6; }
+
+
+
 .page-hero{position:relative;height:42vh;min-height:320px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;overflow:hidden;}
 .page-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;}
 .page-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(74,14,27,0.82) 0%,rgba(44,36,32,0.65) 50%,rgba(74,14,27,0.5) 100%);}
-.page-hero-content{position:relative;z-index:2;max-width:720px;padding:0 40px 48px;width:100%;}
+.page-hero-content{position:relative;z-index:2;max-width:760px;padding:0 40px 48px;width:100%;}
 .page-hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;}
-.page-hero-tag::before{content:'';width:28px;height:1.5px;background:var(--gold);}.page-hero-tag::after{display:none;}
-.page-hero-content h1{font-family:'Inter',system-ui,sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:16px;}
+.page-hero-tag::before{content:'';width:28px;height:1.5px;background:var(--gold);}
+.page-hero-content h1{font-family:'Inter',system-ui,sans-serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:16px;}
 .page-hero-content h1 em{font-style:normal;font-weight:800;color:var(--gold-light);}
-.page-hero-desc{font-size:1.05rem;color:rgba(255,255,255,0.82);line-height:1.6;max-width:560px;margin:0;}
+.page-hero-desc{font-size:1.05rem;color:rgba(255,255,255,0.82);line-height:1.6;max-width:620px;margin:0;}
 .breadcrumbs{max-width:1340px;margin:0 auto;padding:16px 40px;display:flex;gap:8px;align-items:center;font-size:0.78rem;color:var(--text-light);}
 .breadcrumbs a{color:var(--text-light);text-decoration:none;}
 .breadcrumbs a:hover{color:var(--burgundy);}
-.breadcrumbs span{color:var(--text-light);}
-.breadcrumbs.current{color:var(--burgundy);font-weight:500;}
-.winery-section{padding:60px 40px 120px;max-width:1340px;margin:0 auto;}
-.section-intro{max-width:800px;margin:0 auto 60px;text-align:center;font-family:'Inter',system-ui,sans-serif;font-size:1.2rem;line-height:1.7;color:var(--text-light);}
-.winery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;}.winery-grid>*:nth-child(1){grid-column:span 7;}.winery-grid>*:nth-child(2){grid-column:span 5;}.winery-grid>*:nth-child(n+3){grid-column:span 4;}
-.winery-card{background:var(--white);border-radius:8px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;border:1px solid rgba(74,14,27,0.06);text-decoration:none;color:inherit;display:block;}
-.winery-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(74,14,27,0.1);}
-.winery-img{height:220px;background:var(--cream-dark);position:relative;overflow:hidden;}
-.winery-img-inner{width:100%;height:100%;background-size:cover;background-position:center;transition:transform 0.5s;}
-.winery-card:hover.winery-img-inner{transform:scale(1.05);}
-.winery-badge{position:absolute;top:14px;left:14px;background:var(--burgundy);color:var(--gold-light);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:4px 10px;border-radius:3px;font-weight:600;}
-.winery-info{padding:28px;}
-.winery-name{font-family:'Inter',system-ui,sans-serif;font-size:1.25rem;font-weight:700;color:var(--burgundy);margin-bottom:6px;}
-.winery-type{font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
-.winery-details{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
-.winery-detail{display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--text-light);}
-.winery-link{display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--burgundy);}
+.breadcrumbs .current{color:var(--burgundy);font-weight:500;}
+.body-link{color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);}
+.pen-intro{max-width:860px;margin:0 auto;padding:36px 40px 8px;}
+.pen-intro p{font-size:1rem;line-height:1.8;color:var(--text);margin-bottom:14px;}
+.pen-intro .jump-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.pen-intro .jump-links a{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;}
+.ptp-wrap{max-width:1340px;margin:0 auto;padding:28px 40px 0;}
+.hub-filter-bar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.hub-filter-row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+.hub-filter-label{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-right:6px;flex:0 0 auto;}
+.hub-filter-bar .filter-btn{padding:10px 16px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);background:var(--white);border:1px solid rgba(74,14,27,0.12);border-radius:4px;cursor:pointer;flex:0 0 auto;white-space:nowrap;}
+.hub-filter-bar .filter-btn.active,.hub-filter-bar .filter-btn:hover{color:var(--cream);background:var(--burgundy);border-color:var(--burgundy);}
+.hub-open-today{display:inline-flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--text);cursor:pointer;user-select:none;white-space:nowrap;}
+.hub-open-today input{accent-color:var(--burgundy);}
+.results-count{font-size:0.82rem;color:var(--text-light);margin-bottom:16px;}
+.hub-finder-layout{display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;align-items:start;margin-bottom:12px;min-width:0;max-width:100%;}
+#ptpMap{height:440px;width:100%;max-width:100%;border:1px solid rgba(74,14,27,0.08);border-radius:8px;overflow:hidden!important;background:var(--cream-dark);}
+.hub-finder-empty{font-size:0.92rem;color:var(--text-light);padding:12px 0 24px;}
+.cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-height:440px;overflow:auto;padding-right:4px;}
+.venue-card{background:var(--white);border:1px solid rgba(74,14,27,0.08);border-radius:12px;overflow:hidden;}
+.venue-card-img{height:96px;background:linear-gradient(135deg,#4A0E1B,#722F37,#C9A96E);display:flex;align-items:center;justify-content:center;font-size:2rem;}
+.venue-card-img.wine{background:linear-gradient(135deg,#2a0a10,#4A0E1B,#8B3A3A);}
+.venue-card-img.cider{background:linear-gradient(135deg,#5a3418,#B86B2A,#C9A96E);}
+.venue-card-body{padding:16px 18px 18px;}
+.venue-area{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.venue-card h3{font-family:'Inter',system-ui,sans-serif;font-size:1.02rem;color:var(--burgundy);margin-bottom:8px;line-height:1.3;}
+.venue-card p{font-size:0.84rem;line-height:1.55;color:var(--text-light);margin-bottom:12px;}
+.venue-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+.venue-tag{font-size:0.63rem;padding:3px 9px;background:var(--cream);border-radius:12px;color:var(--text-light);}
+.venue-tag-attr{background:rgba(74,14,27,0.08);color:var(--burgundy);font-weight:600;}
+.venue-link{display:inline-flex;align-items:center;gap:5px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:var(--burgundy);}
+.ptp-card-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;}
+.my-day-add{appearance:none;border:1px solid rgba(74,14,27,0.18);background:var(--cream);color:var(--burgundy);font-size:0.7rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:8px 12px;border-radius:4px;cursor:pointer;}
+.my-day-add.is-added{background:var(--burgundy);color:var(--cream);border-color:var(--burgundy);}
+.venue-map-pin{width:22px;height:22px;display:flex;align-items:center;justify-content:center;}
+.venue-map-dot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,0.25);}
+.venue-map-dot.pin-square{border-radius:2px;}
+.venue-map-dot.pin-diamond{border-radius:2px;transform:rotate(45deg);width:10px;height:10px;}
+.venue-map-dot.pin-circle{border-radius:50%;}
+.leaflet-popup-content-wrapper{border-radius:10px;box-shadow:0 8px 40px rgba(74,14,27,0.15);}
+.leaflet-container{overflow:hidden!important;max-width:100%;}
+.map-leaflet-popup .map-tooltip-name{font-family:'Inter',system-ui,sans-serif;font-size:1rem;font-weight:600;color:var(--burgundy);}
+.map-leaflet-popup .map-tooltip-name a{color:inherit;text-decoration:none;}
+.map-leaflet-popup .map-tooltip-detail{font-size:0.78rem;color:var(--text-light);margin-top:6px;line-height:1.45;}
+.route-section{max-width:1340px;margin:0 auto;padding:48px 40px 24px;}
+.route-section h2{font-family:'Inter',system-ui,sans-serif;font-size:1.6rem;color:var(--burgundy);margin-bottom:10px;}
+.route-section > p{font-size:1rem;line-height:1.75;color:var(--text);max-width:760px;margin-bottom:24px;}
+.route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.route-card{border:1px solid rgba(74,14,27,0.1);border-radius:10px;padding:22px 22px 20px;background:var(--white);}
+.route-card h3{font-family:'Inter',system-ui,sans-serif;font-size:1.1rem;color:var(--burgundy);margin:0 0 8px;}
+.route-meta{font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600;}
+.route-card p{font-size:0.9rem;line-height:1.65;color:var(--text);margin:0 0 16px;}
+.route-actions{display:flex;flex-wrap:wrap;gap:10px;}
+.route-actions button,.quote-band .btn-primary{appearance:none;border:none;background:var(--burgundy);color:var(--cream);font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:11px 16px;border-radius:4px;cursor:pointer;}
+.route-actions a{display:inline-flex;align-items:center;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--burgundy);text-decoration:none;border-bottom:1px solid var(--gold);}
+.pen-guide{max-width:860px;margin:0 auto;padding:40px 40px 24px;}
+.pen-guide h2{font-family:'Inter',system-ui,sans-serif;font-size:1.55rem;color:var(--burgundy);margin:36px 0 14px;}
+.pen-guide h2:first-child{margin-top:0;}
+.pen-guide p,.pen-guide li{font-size:1rem;line-height:1.8;color:var(--text);margin-bottom:14px;}
+.pen-guide ul{margin:0 0 18px;padding-left:1.1rem;}
+.faq-block{padding:48px 40px 72px;background:var(--cream);}
+.faq-block .faq-inner{max-width:860px;margin:0 auto;}
+.faq-block h2{font-family:'Inter',system-ui,sans-serif;font-size:1.6rem;color:var(--burgundy);margin:0 0 18px;}
+.faq-item{border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;}
+.faq-item h3{font-family:'Inter',system-ui,sans-serif;font-size:1.12rem;color:var(--burgundy);margin:0 0 10px;}
+.faq-item p{margin:0;line-height:1.75;color:var(--text);}
+.quote-band{background:linear-gradient(135deg,#2a0a10,#4A0E1B 55%,#2C2420);padding:56px 40px;text-align:center;}
+.quote-band h2{font-family:'Inter',system-ui,sans-serif;font-size:1.8rem;color:var(--white);margin:0 0 12px;}
+.quote-band p{color:rgba(255,255,255,0.78);max-width:620px;margin:0 auto 22px;line-height:1.7;}
 .newsletter{background:var(--burgundy);padding:80px 40px;text-align:center;}
 .newsletter-inner{max-width:560px;margin:0 auto;}
 .newsletter h2{font-family:'Inter',system-ui,sans-serif;font-size:2rem;color:var(--white);margin-bottom:12px;}
@@ -94,43 +272,20 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 footer{background:var(--charcoal);color:rgba(255,255,255,0.6);padding:60px 40px 30px;}
 .footer-inner{max-width:1340px;margin:0 auto;}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:50px;}
-.footer-brand.logo-main{color:var(--white);}
-.footer-brand.logo-sub{color:var(--gold);}
+.footer-brand .logo-main{color:var(--white);}
+.footer-brand .logo-sub{color:var(--gold);}
 .footer-brand p{margin-top:16px;font-size:0.85rem;line-height:1.7;}
 .footer-col h4{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:600;}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
-.footer-col a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.88rem;transition:color 0.2s;}
+.footer-col a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.88rem;}
 .footer-col a:hover{color:var(--gold);}
 .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;}
 .footer-bottom a{color:rgba(255,255,255,0.4);text-decoration:none;}
-@media(max-width:1024px){.winery-grid{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr 1fr;gap:40px;}}
-@media(max-width:768px){.nav-links{display:none;}.nav-toggle{display:block;}.winery-grid{grid-template-columns:1fr;}.newsletter-form{flex-direction:column;}.footer-grid{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;gap:12px;text-align:center;}.page-hero{height:35vh;min-height:280px;}}
-.nav-links.show{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:var(--white);padding:20px 40px;border-bottom:1px solid rgba(74,14,27,0.08);z-index:200;}
-
-/* ============================================================
-   ACCESSIBILITY: LARGER TEXT FOR 55+ READERS
-   ============================================================ */
+html,body{max-width:100%;overflow-x:clip;}
 html { font-size: 18px !important; scroll-behavior: smooth; }
-body { font-size: 1rem; line-height: 1.7; }
-p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
-.winery-desc,.exp-card p,.plan-card p,.journal-card p,
-.pen-desc,.section-desc,.footer-brand p,
-.article-body p,.article-body li { font-size: 1rem; line-height: 1.75; }
-.winery-type,.winery-detail,.winery-link,.pen-stat,.pen-link,.pen-label,
-.journal-card-cat,.journal-card-meta,.section-tag,.stat-label,.top-bar,
-.footer-col a,.footer-bottom,.plan-card-link,.quote-attr,
-.hero-tag,.nav-links a,.nav-cta { font-size: 0.9rem !important; }
-.btn-primary,.btn-outline,.btn-outline-dark,.btn-burgundy { font-size: 0.9rem; }
-.winery-name { font-size: 1.25rem; }
-.newsletter-form input,.newsletter-form button { font-size: 1rem; padding: 16px 24px; }
-.hero-desc { line-height: 1.75; }
-.pen-card::after { background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 55%, transparent 75%) !important; }
-.hero-bg-photo { opacity: 0.18 !important; }
-.quote-text { color: var(--cream) !important; opacity: 1 !important; }
-.footer-brand p,.footer-col a { color: rgba(245,240,232,0.72) !important; }
-.footer-bottom { color: rgba(245,240,232,0.65) !important; }
-.section-desc { line-height: 1.75; font-size: 1.1rem; }
-.winery-detail { font-size: 0.9rem; line-height: 1.6; }
+@media(max-width:1024px){.route-grid{grid-template-columns:1fr 1fr;}.footer-grid{grid-template-columns:1fr 1fr;gap:40px;}.cards-grid{grid-template-columns:1fr;}}
+@media(max-width:900px){.hub-finder-layout{grid-template-columns:1fr;}#ptpMap{height:300px;}.cards-grid{max-height:none;}.ptp-wrap,.pen-intro,.route-section,.pen-guide,.faq-block{padding-left:16px;padding-right:16px;}}
+@media(max-width:768px){.nav-links{display:none;}.nav-toggle{display:block;}.route-grid{grid-template-columns:1fr;}.newsletter-form{flex-direction:column;}.footer-grid{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;gap:12px;text-align:center;}.page-hero{height:35vh;min-height:280px;}.page-hero-content{padding:0 16px 36px;}}
 
 </style>
 </head>
@@ -143,16 +298,16 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       "@type": "CollectionPage",
       "@id": "https://traversecitywinetour.com/leelanau-peninsula",
       "url": "https://traversecitywinetour.com/leelanau-peninsula",
-      "name": "Leelanau Peninsula Wineries | Traverse City",
-      "description": "Explore Leelanau Peninsula wineries near Traverse City. Tasting rooms from Suttons Bay to Northport, plus hours and visitor tips.",
+      "name": "Leelanau Peninsula Wine Trail Map & Planner | Traverse City",
+      "description": "Leelanau Peninsula wine trail map and planner — Leelanau County wineries and cideries with open-today, sparkling, lake-view, and food filters plus suggested loops.",
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
       }
     },
     {
       "@type": "ItemList",
-      "name": "Leelanau Peninsula Wineries | Traverse City",
-      "numberOfItems": 24,
+      "name": "Leelanau Peninsula Wine Trail",
+      "numberOfItems": 27,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -220,16 +375,16 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         {
           "@type": "ListItem",
           "position": 10,
-          "url": "https://traversecitywinetour.com/wineries/forty-five-north",
-          "name": "Forty-Five North Vineyard & Winery",
-          "item": "https://traversecitywinetour.com/wineries/forty-five-north"
+          "url": "https://traversecitywinetour.com/wineries/dune-bird-winery",
+          "name": "Dune Bird Winery",
+          "item": "https://traversecitywinetour.com/wineries/dune-bird-winery"
         },
         {
           "@type": "ListItem",
           "position": 11,
-          "url": "https://traversecitywinetour.com/wineries/gills-pier",
-          "name": "Gill's Pier Vineyard & Winery",
-          "item": "https://traversecitywinetour.com/wineries/gills-pier"
+          "url": "https://traversecitywinetour.com/wineries/forty-five-north",
+          "name": "Forty-Five North Vineyard & Winery",
+          "item": "https://traversecitywinetour.com/wineries/forty-five-north"
         },
         {
           "@type": "ListItem",
@@ -269,58 +424,79 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         {
           "@type": "ListItem",
           "position": 17,
-          "url": "https://traversecitywinetour.com/wineries/longview-winery",
-          "name": "Longview Winery",
-          "item": "https://traversecitywinetour.com/wineries/longview-winery"
-        },
-        {
-          "@type": "ListItem",
-          "position": 18,
           "url": "https://traversecitywinetour.com/wineries/raftshol-vineyards",
           "name": "Raftshol Vineyards",
           "item": "https://traversecitywinetour.com/wineries/raftshol-vineyards"
         },
         {
           "@type": "ListItem",
-          "position": 19,
+          "position": 18,
           "url": "https://traversecitywinetour.com/wineries/rove-estate",
           "name": "Rove Estate",
           "item": "https://traversecitywinetour.com/wineries/rove-estate"
         },
         {
           "@type": "ListItem",
-          "position": 20,
+          "position": 19,
           "url": "https://traversecitywinetour.com/wineries/shady-lane-cellars",
           "name": "Shady Lane Cellars",
           "item": "https://traversecitywinetour.com/wineries/shady-lane-cellars"
         },
         {
           "@type": "ListItem",
-          "position": 21,
+          "position": 20,
           "url": "https://traversecitywinetour.com/wineries/silver-leaf-vineyard",
           "name": "Silver Leaf Vineyard & Winery",
           "item": "https://traversecitywinetour.com/wineries/silver-leaf-vineyard"
         },
         {
           "@type": "ListItem",
-          "position": 22,
-          "url": "https://traversecitywinetour.com/cideries/tandem-ciders",
-          "name": "Tandem Ciders on the Wine Trail",
-          "item": "https://traversecitywinetour.com/cideries/tandem-ciders"
-        },
-        {
-          "@type": "ListItem",
-          "position": 23,
+          "position": 21,
           "url": "https://traversecitywinetour.com/wineries/verterra-winery",
           "name": "Verterra Winery",
           "item": "https://traversecitywinetour.com/wineries/verterra-winery"
         },
         {
           "@type": "ListItem",
-          "position": 24,
+          "position": 22,
           "url": "https://traversecitywinetour.com/wineries/willow-vineyard",
           "name": "Willow Vineyard",
           "item": "https://traversecitywinetour.com/wineries/willow-vineyard"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "url": "https://traversecitywinetour.com/cideries/bel-lago-cidery",
+          "name": "Bel Lago Winery & Cidery",
+          "item": "https://traversecitywinetour.com/cideries/bel-lago-cidery"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "url": "https://traversecitywinetour.com/cideries/heartwood-ciders",
+          "name": "Heartwood Ciders",
+          "item": "https://traversecitywinetour.com/cideries/heartwood-ciders"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "url": "https://traversecitywinetour.com/cideries/suttons-bay-ciders",
+          "name": "Suttons Bay Ciders",
+          "item": "https://traversecitywinetour.com/cideries/suttons-bay-ciders"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "url": "https://traversecitywinetour.com/cideries/tandem-ciders",
+          "name": "Tandem Ciders",
+          "item": "https://traversecitywinetour.com/cideries/tandem-ciders"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "url": "https://traversecitywinetour.com/cideries/taproot-cellars",
+          "name": "Taproot Cellars",
+          "item": "https://traversecitywinetour.com/cideries/taproot-cellars"
         }
       ]
     },
@@ -337,8 +513,52 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Leelanau Peninsula Wineries",
+          "name": "Wineries",
+          "item": "https://traversecitywinetour.com/wineries/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Leelanau Peninsula",
           "item": "https://traversecitywinetour.com/leelanau-peninsula"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://traversecitywinetour.com/leelanau-peninsula#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many wineries are on the Leelanau Peninsula wine trail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This planner lists 22 active Leelanau wineries plus 5 peninsula cideries from our venue data. Counts shift as rooms pause seasonally — filter Open today for verified hours only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is the Leelanau County winery map?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The interactive map on this page plots Leelanau tasting rooms with coordinates from each venue’s JSON-LD listing (not the approximate lat/lng fields in raw JSON). For both peninsulas together, use the Traverse City wineries directory or the full winery map."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Leelanau wineries have lake views?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only rooms with verified lake, bay, or water view amenities appear in the Lake / bay views filter. In current data that includes Bel Lago and Leelanau Cellars among wineries, plus cideries tagged Bay Views or Lake Views. Broader scenery write-ups live in the lake-view journal guide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Leelanau wineries open in winter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some stay open with shorter hours; others are closed-season or call-ahead in our dataset. Use Open today on this page or the wineries open in winter planner, and phone Northport / Leland rooms after storms."
+          }
         }
       ]
     }
@@ -358,300 +578,506 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <li><a href="/plan-your-day">Plan Your Day</a></li>
       <li><a href="/wine-tours" class="nav-cta">Book a Tour</a></li>
     </ul>
-    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
   </div>
 </nav>
 <section class="page-hero">
   <div class="page-hero-bg" style="background-image: url('/wineglasses.jpg');"></div>
   <div class="page-hero-content">
-    <div class="page-hero-tag">24 Wineries</div>
-    <h1><em>Leelanau Peninsula</em> Wineries</h1>
-    <p class="page-hero-desc">The Leelanau Peninsula wine trail winds through rolling hills, cherry orchards, and charming villages on Michigan's west...</p>
+    <div class="page-hero-tag">22 Wineries · 5 Cideries · Trail Planner</div>
+    <h1><em>Leelanau Peninsula</em> Wine Trail</h1>
+    <p class="page-hero-desc">Plan a Leelanau County wine trail day: filter Suttons Bay to Northport tasting rooms, plot them on the map, and add a north loop or southern half-day to My day.</p>
   </div>
 </section>
 <div class="breadcrumbs">
   <a href="/">Home</a><span>›</span>
   <a href="/wineries/">Wineries</a><span>›</span>
-  <span class="current">Leelanau Peninsula Peninsula</span>
+  <span class="current">Leelanau Peninsula</span>
 </div>
-<div class="winery-section">
-  <p class="section-intro">The Leelanau Peninsula wine trail winds through rolling hills, cherry orchards, and charming villages on Michigan's western coast. With diverse terroir influenced by Lake Michigan and inland lakes, the peninsula produces an impressive range of wines. From crisp whites and elegant sparklings to bold reds and celebrated ice wines.</p>
-  <p class="section-intro" style="margin-top:-36px;margin-bottom:48px;">Filter the full <a class="body-link" href="/wineries/?area=leelanau">Traverse City wineries directory for Leelanau</a> (map + open today), or jump to <a class="body-link" href="/wineries/?area=leelanau&amp;attr=sparkling">Leelanau sparkling rooms</a>.</p>
-  <div class="winery-grid">
-<a href="/wineries/black-star-farms" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/vineyard.jpg'); background-size: cover; background-position: center"></div><span class="winery-badge">Featured</span></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Black Star Farms</h3>
-    <div class="winery-type">Winery, Inn & Farm Market</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 10844 E Revold Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 10am–6pm</div>
+
+<section class="pen-intro" aria-label="Trail planner intro">
+  <p>This page is the interactive Leelanau Peninsula wine trail planner — filter stops, use the shared Leaflet map, load a suggested loop into <a class="body-link" href="/plan-your-day">Plan Your Day</a>, or request a driver quote. For every Traverse City tasting room on both peninsulas, start at the <a class="body-link" href="/wineries/">Traverse City wineries directory</a>. Sibling trail: <a class="body-link" href="/old-mission-peninsula">Old Mission Peninsula trail planner</a>.</p>
+  <div class="jump-links">
+    <a href="/wineries/?area=leelanau">Directory · Leelanau Peninsula filter</a>
+    <a href="/winery-map">Full winery map</a>
+    <a href="/journal/best-lake-view-wineries-traverse-city">Lake &amp; bay view guide</a>
+    <a href="/wine-tour-guides/leelanau-peninsula">Tour operators</a>
+    <a href="#suggested-loops">Suggested loops</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</section>
+
+<div class="ptp-wrap" data-peninsula-trail="leelanau">
+  <div class="hub-filter-bar">
+    <div class="hub-filter-row" role="group" aria-label="Filter trail stops">
+      <span class="hub-filter-label">Filters</span>
+      <button type="button" class="filter-btn" data-ptp-attr="lake-view" aria-pressed="false">Lake / bay views (4)</button>
+      <button type="button" class="filter-btn" data-ptp-attr="sparkling" aria-pressed="false">Sparkling (4)</button>
+      <button type="button" class="filter-btn" data-ptp-attr="food" aria-pressed="false">Food on site (3)</button>
+      <label class="hub-open-today"><input type="checkbox" id="ptpOpenToday"> Open today</label>
     </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
   </div>
-</a>
-<a href="/wineries/l-mawby" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/wineglasses.jpg'); background-size: cover; background-position: center 30%"></div><span class="winery-badge">Featured</span></div>
-  <div class="winery-info">
-    <h3 class="winery-name">L. Mawby</h3>
-    <div class="winery-type">Sparkling Wine House</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 4519 S Elm Valley Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Thu–Mon 12–5pm (Seasonal)</div>
+  <p class="results-count" id="ptpCount">27 stops</p>
+  <div class="hub-finder-layout">
+    <div id="ptpMap" role="region" aria-label="Leelanau Peninsula wine trail map"></div>
+    <div>
+      <div class="cards-grid" id="ptpGrid">
+    <article class="ptp-card venue-card" data-hours="Mon, Thu, Fri 12–5pm · Sat–Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="aurora-cellars" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Aurora Cellars</h3>
+        <p>Aurora Cellars has cultivated a well-deserved reputation as one of Leelanau Peninsula's finest hidden gems — a boutique winery nestled in…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Riesling</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/aurora-cellars" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="aurora-cellars" data-add-to-day-name="Aurora Cellars" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Fri–Sat 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bel-lago" data-ptp-kind="winery" data-ptp-attrs="lake-view">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Bel Lago Vineyard &amp; Winery</h3>
+        <p>Perched above Lake Leelanau, Bel Lago is known for its stunning views, estate-grown wines, and Italian-inspired approach to winemaking.</p>
+        <div class="venue-tags"><span class="venue-tag">Auxerrois</span><span class="venue-tag">Pinot Noir</span><span class="venue-tag venue-tag-attr">Lake views</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/bel-lago" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="bel-lago" data-add-to-day-name="Bel Lago Vineyard &amp; Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Sun–Thu 11am–5:30pm · Fri–Sat 11am–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="black-star-farms" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Black Star Farms</h3>
+        <p>Black Star Farms is a premier agricultural destination combining an award-winning winery with a luxury inn, farm market, and equestrian…</p>
+        <div class="venue-tags"><span class="venue-tag">Red Blends (Arcturos)</span><span class="venue-tag">Ice Wine</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/black-star-farms" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="black-star-farms" data-add-to-day-name="Black Star Farms" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Thu–Fri 12–5pm · Sat 12–6pm · Sun–Mon 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="blustone-vineyards" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Blustone Vineyards</h3>
+        <p>Blustone Vineyards offers one of the most visually striking tasting experiences on Leelanau Peninsula, with a sleek modern tasting room…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Blanc</span><span class="venue-tag">Riesling</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/blustone-vineyards" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="blustone-vineyards" data-add-to-day-name="Blustone Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Sun–Thu 12–5pm · Fri–Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="boathouse-vineyards" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Boathouse Vineyards</h3>
+        <p>Boathouse Vineyards occupies one of the most serene and distinctive locations on Leelanau Peninsula — positioned directly on The Narrows,…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Riesling</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/boathouse-vineyards" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="boathouse-vineyards" data-add-to-day-name="Boathouse Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Sun–Thu 1–7pm · Fri–Sat 12–8pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="brengman-brothers" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Brengman Brothers</h3>
+        <p>A newer addition to the Leelanau wine trail, Brengman Brothers has quickly earned acclaim for their well-crafted wines and warm,…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Riesling</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/brengman-brothers" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="brengman-brothers" data-add-to-day-name="Brengman Brothers" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="chateau-de-leelanau" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Chateau de Leelanau</h3>
+        <p>Chateau de Leelanau occupies a distinctive position on the Leelanau Peninsula wine trail — a winery equally committed to grape-based…</p>
+        <div class="venue-tags"><span class="venue-tag">Sparkling Wines</span><span class="venue-tag">Riesling</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/chateau-de-leelanau" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="chateau-de-leelanau" data-add-to-day-name="Chateau de Leelanau" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Thu–Mon 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="chateau-fontaine" data-ptp-kind="winery" data-ptp-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Chateau Fontaine</h3>
+        <p>Chateau Fontaine sits on 75 acres of rolling Leelanau Peninsula farmland that was once a potato farm — a transformation that mirrors the…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Grigio</span><span class="venue-tag">Chardonnay</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/chateau-fontaine" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="chateau-fontaine" data-add-to-day-name="Chateau Fontaine" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Closed for the winter season" data-hours-status="closed-season" data-hours-checked="2026-12-08" data-hours-slug="ciccone-vineyard" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Ciccone Vineyard &amp; Winery</h3>
+        <p>A family-owned estate producing Italian-inspired wines on the Leelanau Peninsula. Ciccone Vineyard brings an authentic Italian winemaking…</p>
+        <div class="venue-tags"><span class="venue-tag">Dolcetto</span><span class="venue-tag">Cabernet Franc</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/ciccone-vineyard" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="ciccone-vineyard" data-add-to-day-name="Ciccone Vineyard &amp; Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Fri–Sun 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-17" data-hours-slug="dune-bird-winery" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Dune Bird Winery</h3>
+        <p>Dune Bird Winery's tasting room on N Manitou Trail in Northport serves locally crafted wines with espresso, live music, and a welcoming…</p>
+        <div class="venue-tags"><span class="venue-tag">Locally Crafted Wines</span><span class="venue-tag">Tasting Room</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/dune-bird-winery" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="dune-bird-winery" data-add-to-day-name="Dune Bird Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Sun–Thu 12–5pm · Fri–Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="forty-five-north" data-ptp-kind="winery" data-ptp-attrs="sparkling food">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Forty-Five North Vineyard &amp; Winery</h3>
+        <p>Named for the 45th parallel that runs through the property, Forty-Five North is known for bold reds and a stunning hilltop setting…</p>
+        <div class="venue-tags"><span class="venue-tag">Cabernet Franc</span><span class="venue-tag">Red Blends</span><span class="venue-tag venue-tag-attr">Sparkling</span><span class="venue-tag venue-tag-attr">Food on site</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/forty-five-north" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="forty-five-north" data-add-to-day-name="Forty-Five North Vineyard &amp; Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Mon, Thu, Fri, Sun 12–5pm · Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="good-harbor-vineyards" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Good Harbor Vineyards</h3>
+        <p>One of Leelanau's original wineries, Good Harbor Vineyards has been producing award-winning wines since 1980. Known for their Fishtown…</p>
+        <div class="venue-tags"><span class="venue-tag">Fishtown White</span><span class="venue-tag">Pinot Grigio</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/good-harbor-vineyards" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="good-harbor-vineyards" data-add-to-day-name="Good Harbor Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="good-neighbor-organic" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Good Neighbor Organic Winery</h3>
+        <p>Good Neighbor Organic Winery holds a unique position on Leelanau Peninsula as one of the only certified organic producers in the Traverse…</p>
+        <div class="venue-tags"><span class="venue-tag">Organic Riesling</span><span class="venue-tag">Pinot Gris</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/good-neighbor-organic" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="good-neighbor-organic" data-add-to-day-name="Good Neighbor Organic Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Sun–Mon 12–5pm · Thu–Fri 12–5pm · Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="l-mawby" data-ptp-kind="winery" data-ptp-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>L. Mawby</h3>
+        <p>Michigan's premier sparkling wine house, L. Mawby produces méthode traditionnelle bubbles that rival those of much more famous regions. A…</p>
+        <div class="venue-tags"><span class="venue-tag">Méthode Traditionnelle Sparkling</span><span class="venue-tag">Blanc de Blancs</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/l-mawby" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="l-mawby" data-add-to-day-name="L. Mawby" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Thu–Mon 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="laurentide-winery" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Laurentide Winery</h3>
+        <p>Laurentide Winery takes its name from the ancient Laurentide Ice Sheet, the glacier whose retreat carved the Leelanau Peninsula landscape…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Gris</span><span class="venue-tag">Chardonnay</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/laurentide-winery" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="laurentide-winery" data-add-to-day-name="Laurentide Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Mon–Sat 10am–6pm · Sun 11am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="leelanau-cellars" data-ptp-kind="winery" data-ptp-attrs="lake-view">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Leelanau Cellars</h3>
+        <p>One of the original Leelanau Peninsula wineries, Leelanau Cellars has been producing wines since 1974. Known for a wide range of…</p>
+        <div class="venue-tags"><span class="venue-tag">Witches Brew</span><span class="venue-tag">Winter White Riesling</span><span class="venue-tag venue-tag-attr">Lake views</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/leelanau-cellars" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="leelanau-cellars" data-add-to-day-name="Leelanau Cellars" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="raftshol-vineyards" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Raftshol Vineyards</h3>
+        <p>Raftshol Vineyards is one of the more historically significant producers on Leelanau Peninsula — a family farm that brothers Warren and…</p>
+        <div class="venue-tags"><span class="venue-tag">Cab Franc</span><span class="venue-tag">Merlot</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/raftshol-vineyards" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="raftshol-vineyards" data-add-to-day-name="Raftshol Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Mon–Thu 12–6pm · Fri–Sat 12–7pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="rove-estate" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Rove Estate</h3>
+        <p>Rove Estate commands what may be the single most dramatic vantage point on Leelanau Peninsula — perched at 1,165 feet, the highest tasting…</p>
+        <div class="venue-tags"><span class="venue-tag">Chardonnay</span><span class="venue-tag">Pinot Noir</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/rove-estate" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="rove-estate" data-add-to-day-name="Rove Estate" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Sun–Thu 12–6pm · Fri–Sat 11am–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="shady-lane-cellars" data-ptp-kind="winery" data-ptp-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Shady Lane Cellars</h3>
+        <p>Set in a beautifully restored 1800s fieldstone chicken coop, Shady Lane Cellars produces elegant, cool-climate wines with a focus on…</p>
+        <div class="venue-tags"><span class="venue-tag">Riesling</span><span class="venue-tag">Pinot Noir</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/shady-lane-cellars" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="shady-lane-cellars" data-add-to-day-name="Shady Lane Cellars" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-08" data-hours-slug="silver-leaf-vineyard" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Silver Leaf Vineyard &amp; Winery</h3>
+        <p>Silver Leaf Vineyard &amp; Winery offers one of the more intimate and artistically minded tasting experiences on Leelanau Peninsula — a…</p>
+        <div class="venue-tags"><span class="venue-tag">Chardonnay</span><span class="venue-tag">Cab Franc</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/silver-leaf-vineyard" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="silver-leaf-vineyard" data-add-to-day-name="Silver Leaf Vineyard &amp; Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Sun–Thu 12–5pm · Fri–Sat 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="verterra-winery" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Verterra Winery</h3>
+        <p>An artisan winery located in the charming village of Leland, Verterra produces small-batch wines that showcase the distinctive terroir of…</p>
+        <div class="venue-tags"><span class="venue-tag">Grüner Veltliner</span><span class="venue-tag">Pinot Noir</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/verterra-winery" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="verterra-winery" data-add-to-day-name="Verterra Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Closed for the season (reopens mid-June)" data-hours-status="closed-season" data-hours-checked="2026-12-08" data-hours-slug="willow-vineyard" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Willow Vineyard</h3>
+        <p>Willow Vineyard occupies a spectacular wind-swept hillside above Suttons Bay, established in 1992 by John and Jo Crampton as a labor of…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Noir</span><span class="venue-tag">Chardonnay</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/willow-vineyard" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="willow-vineyard" data-add-to-day-name="Willow Vineyard" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Fri–Sat 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bel-lago-cidery" data-ptp-kind="cidery" data-ptp-attrs="lake-view">
+      <div class="venue-card-img cider">🍎</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Bel Lago Winery &amp; Cidery</h3>
+        <p>Estate winery and cidery set on a stunning Lake Leelanau property. Bel Lago crafts both award-winning wines and heritage-style hard ciders…</p>
+        <div class="venue-tags"><span class="venue-tag">Heritage Hard Cider</span><span class="venue-tag">Estate Wines</span><span class="venue-tag venue-tag-attr">Lake views</span><span class="venue-tag venue-tag-attr">Cidery</span></div>
+        <div class="ptp-card-actions">
+          <a href="/cideries/bel-lago-cidery" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="bel-lago-cidery" data-add-to-day-name="Bel Lago Winery &amp; Cidery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="" data-hours-status="call-ahead" data-hours-checked="2026-12-25" data-hours-slug="heartwood-ciders" data-ptp-kind="cidery" data-ptp-attrs="">
+      <div class="venue-card-img cider">🍎</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Heartwood Ciders</h3>
+        <p>Family-run orchard cidery about five miles from downtown Traverse City off M-72 in Leelanau County. Tasting room with hard cider flights,…</p>
+        <div class="venue-tags"><span class="venue-tag">Orchard Tasting Room</span><span class="venue-tag">Hard Cider Flights</span><span class="venue-tag venue-tag-attr">Cidery</span></div>
+        <div class="ptp-card-actions">
+          <a href="/cideries/heartwood-ciders" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="heartwood-ciders" data-add-to-day-name="Heartwood Ciders" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Fri 1–6pm · Sat 12–7pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="suttons-bay-ciders" data-ptp-kind="cidery" data-ptp-attrs="lake-view food">
+      <div class="venue-card-img cider">🍎</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Suttons Bay Ciders</h3>
+        <p>Family-friendly cidery with panoramic views of West Grand Traverse Bay. Known for creative fruit-forward ciders using local apples,…</p>
+        <div class="venue-tags"><span class="venue-tag">Smackintosh</span><span class="venue-tag">Power Island Tart Cherry</span><span class="venue-tag venue-tag-attr">Lake views</span><span class="venue-tag venue-tag-attr">Food on site</span><span class="venue-tag venue-tag-attr">Cidery</span></div>
+        <div class="ptp-card-actions">
+          <a href="/cideries/suttons-bay-ciders" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="suttons-bay-ciders" data-add-to-day-name="Suttons Bay Ciders" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Mon–Sat 12–6pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="tandem-ciders" data-ptp-kind="cidery" data-ptp-attrs="food">
+      <div class="venue-card-img cider">🍎</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Tandem Ciders</h3>
+        <p>One of Michigan's most acclaimed cideries, Tandem uses locally sourced Leelanau and Old Mission Peninsula apples to craft small-batch,…</p>
+        <div class="venue-tags"><span class="venue-tag">Farmhouse Cider</span><span class="venue-tag">Smackintosh</span><span class="venue-tag venue-tag-attr">Food on site</span><span class="venue-tag venue-tag-attr">Cidery</span></div>
+        <div class="ptp-card-actions">
+          <a href="/cideries/tandem-ciders" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="tandem-ciders" data-add-to-day-name="Tandem Ciders" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Thu–Fri 3–8pm · Sat 12–7pm · Sun 12–4pm" data-hours-status="verified" data-hours-checked="2026-12-25" data-hours-slug="taproot-cellars" data-ptp-kind="cidery" data-ptp-attrs="">
+      <div class="venue-card-img cider">🍎</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Leelanau</div>
+        <h3>Taproot Cellars</h3>
+        <p>Artisanal cidery on farmland near Cedar in Leelanau County — a chef-led tasting room for small-batch hard cider about five miles from…</p>
+        <div class="venue-tags"><span class="venue-tag">Small-Batch Cider</span><span class="venue-tag">Chef-Led Cidery</span><span class="venue-tag venue-tag-attr">Cidery</span></div>
+        <div class="ptp-card-actions">
+          <a href="/cideries/taproot-cellars" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="taproot-cellars" data-add-to-day-name="Taproot Cellars" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+      </div>
+      <p class="hub-finder-empty" id="ptpEmpty" hidden>No stops match those filters. Clear a filter or turn off Open today.</p>
     </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/ciccone-vineyard" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/grapes.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Ciccone Vineyard & Winery</h3>
-    <div class="winery-type">Family Estate Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 10343 E Hilltop Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 12–6pm · Sun 12–5pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/good-harbor-vineyards" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/cheers.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Good Harbor Vineyards</h3>
-    <div class="winery-type">Estate Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 34 S Manitou Trail</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 11am–5pm · Sun 12–5pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/forty-five-north" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/winery-placeholder.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Forty-Five North Vineyard & Winery</h3>
-    <div class="winery-type">Vineyard & Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 8580 E Horn Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 11am–6pm (Seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/shady-lane-cellars" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/vineyard.jpg'); background-size: cover; background-position: center"></div><span class="winery-badge">Featured</span></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Shady Lane Cellars</h3>
-    <div class="winery-type">Winery in Historic Fieldstone Farm</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 9580 Shady Ln</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 11am–6pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/leelanau-cellars" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/wineglasses.jpg'); background-size: cover; background-position: center 30%"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Leelanau Cellars</h3>
-    <div class="winery-type">Pioneer Estate Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 5019 N West Bay Shore Dr</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 10am–6pm · Sun 12–5pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/brengman-brothers" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/grapes.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Brengman Brothers</h3>
-    <div class="winery-type">Winery & Tasting Room</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 9720 S Center Hwy</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 11am–6pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/dune-bird-winery" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image:url('/grapes.jpg');background-size:cover;background-position:center;"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Dune Bird Winery</h3>
-    <div class="winery-type">Winery & Tasting Room</div>
-    <p class="winery-desc">Northport tasting room on N Manitou Trail — locally crafted wines on northern Leelanau / M-22.</p>
-  </div>
-</a>
-<a href="/wineries/bel-lago" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/winery-placeholder.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Bel Lago Vineyard & Winery</h3>
-    <div class="winery-type">Estate Vineyard & Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 6530 S Lake Shore Dr</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 12–5pm · Sun 12–5pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/verterra-winery" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/vineyard.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Verterra Winery</h3>
-    <div class="winery-type">Artisan Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 103 E River St</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 12–6pm (Seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/aurora-cellars" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/wineglasses.jpg'); background-size: cover; background-position: center 30%"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Aurora Cellars</h3>
-    <div class="winery-type">Boutique Winery & Tasting Room</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 5062 N. West Bay Shore Dr</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 11am–6pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/blustone-vineyards" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/grapes.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Blustone Vineyards</h3>
-    <div class="winery-type">Modern Boutique Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 780 N. Sylt Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 12–6pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/boathouse-vineyards" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/cheers.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Boathouse Vineyards</h3>
-    <div class="winery-type">Waterfront Vineyard & Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 3808 S. Lake Leelanau Dr</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 12–6pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/rove-estate" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/winery-placeholder.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Rove Estate</h3>
-    <div class="winery-type">Estate Vineyard & Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 7007 E. Traverse Hwy</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 12–7pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/chateau-fontaine" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/vineyard.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Chateau Fontaine</h3>
-    <div class="winery-type">Estate Vineyard & Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 2290 S. French Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 11am–6pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/raftshol-vineyards" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/wineglasses.jpg'); background-size: cover; background-position: center 30%"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Raftshol Vineyards</h3>
-    <div class="winery-type">Historic Family Estate Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 1865 N. West Bay Shore Dr</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Thu–Sun 12–5pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/willow-vineyard" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/grapes.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Willow Vineyard</h3>
-    <div class="winery-type">Boutique Hillside Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 10702 E. Hilltop Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Fri–Sun 12–5pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/silver-leaf-vineyard" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/cheers.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Silver Leaf Vineyard & Winery</h3>
-    <div class="winery-type">Small-Batch Estate Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 9065 E. Horn Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Fri–Sun 11am–5pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/chateau-de-leelanau" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/winery-placeholder.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Chateau de Leelanau</h3>
-    <div class="winery-type">Sparkling & Estate Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 5048 S. West Bay Shore Dr</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 11am–6pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/good-neighbor-organic" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/vineyard.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Good Neighbor Organic Winery</h3>
-    <div class="winery-type">Certified Organic Vineyard & Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 3560 N. Setterbo Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sat–Sun 12–5pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/laurentide-winery" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/grapes.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Laurentide Winery</h3>
-    <div class="winery-type">Modern Boutique Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 135 E. Harbor Hwy</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 12–6pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/cideries/tandem-ciders" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/cheers.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Tandem Ciders</h3>
-    <div class="winery-type">Artisan Cidery & Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 2055 N. Setterbo Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 12–6pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
   </div>
 </div>
+
+<section class="route-section" id="suggested-loops">
+  <h2>Suggested loop routes</h2>
+  <p>Built from venues already on this trail. Add a loop to My day to open <a class="body-link" href="/plan-your-day">Plan Your Day</a> with those stops loaded — then request a driver quote from the planner or the band below.</p>
+  <div class="route-grid">
+    <article class="route-card" id="lee-loop">
+      <div class="route-meta">5 stops</div>
+      <h3>Central Leelanau loop</h3>
+      <p>Black Star Farms, Shady Lane, Forty-Five North, L. Mawby sparkling, and Good Harbor — the classic half-to-full day.</p>
+      <p style="font-size:0.82rem;color:var(--text-light);margin-top:-6px;">Black Star Farms, Shady Lane Cellars, Forty-Five North Vineyard &amp; Winery, L. Mawby, Good Harbor Vineyards</p>
+      <div class="route-actions">
+        <button type="button" data-add-route data-route-stops="black-star-farms,shady-lane-cellars,forty-five-north,l-mawby,good-harbor-vineyards">Add to My day</button>
+        <a href="/plan-your-day?stops=black-star-farms,shady-lane-cellars,forty-five-north,l-mawby,good-harbor-vineyards">Open in Plan Your Day</a>
+      </div>
+    </article>
+    <article class="route-card" id="lee-north">
+      <div class="route-meta">3 stops</div>
+      <h3>North loop (Northport / M-22)</h3>
+      <p>Leelanau Cellars, Dune Bird in Northport, and Verterra in Leland — longer scenic miles; start earlier.</p>
+      <p style="font-size:0.82rem;color:var(--text-light);margin-top:-6px;">Leelanau Cellars, Dune Bird Winery, Verterra Winery</p>
+      <div class="route-actions">
+        <button type="button" data-add-route data-route-stops="leelanau-cellars,dune-bird-winery,verterra-winery">Add to My day</button>
+        <a href="/plan-your-day?stops=leelanau-cellars,dune-bird-winery,verterra-winery">Open in Plan Your Day</a>
+      </div>
+    </article>
+    <article class="route-card" id="lee-south">
+      <div class="route-meta">3 stops</div>
+      <h3>Southern half-day + lake views</h3>
+      <p>Bel Lago above Lake Leelanau, Brengman Brothers, and Suttons Bay Ciders — food and verified water-view tags only.</p>
+      <p style="font-size:0.82rem;color:var(--text-light);margin-top:-6px;">Bel Lago Vineyard &amp; Winery, Brengman Brothers, Suttons Bay Ciders</p>
+      <div class="route-actions">
+        <button type="button" data-add-route data-route-stops="bel-lago,brengman-brothers,suttons-bay-ciders">Add to My day</button>
+        <a href="/plan-your-day?stops=bel-lago,brengman-brothers,suttons-bay-ciders">Open in Plan Your Day</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+  <div class="pen-guide">
+    <h2>Why Leelanau Peninsula Rewards a Full Scenic Day</h2>
+    <p>The Leelanau Peninsula wine trail winds west of Traverse City through cherry orchards, Lake Leelanau hills, and M-22 villages from Suttons Bay toward Northport and Leland. This hub lists 22 active wineries plus 5 peninsula cideries drawn from our venue data — more countryside miles than Old Mission, and the region’s strongest sparkling footprint (L. Mawby, Forty-Five North, Shady Lane, Chateau Fontaine are wineStyles-tagged for sparkling).</p>
+    <p>Looking for every Traverse City tasting room across both peninsulas? That head term belongs to the <a class="body-link" href="/wineries/">Traverse City wineries directory</a>. Lake-and-bay scenery narratives live on <a class="body-link" href="/journal/best-lake-view-wineries-traverse-city">wineries with lake and bay views</a>; only rooms with verified lake/bay/water view amenities appear in the Lake / bay views filter here (currently Bel Lago and Leelanau Cellars among wineries, plus tagged cideries).</p>
+
+    <h2>How to Route M-22, Suttons Bay, and Lake Leelanau</h2>
+    <p>Most Leelanau days leave Traverse City via M-22 / Peninsula roads toward Suttons Bay, then either loop inland around Lake Leelanau or continue north toward Northport and Leland. Drives between north-end rooms are longer than Old Mission Center Road hops — three confirmed stops is a strong half-day; five is a full day with lunch.</p>
+    <ul>
+      <li><strong>Central / Suttons Bay corridor:</strong> <a class="body-link" href="/wineries/black-star-farms">Black Star Farms</a>, <a class="body-link" href="/wineries/shady-lane-cellars">Shady Lane Cellars</a>, <a class="body-link" href="/wineries/l-mawby">L. Mawby</a>, <a class="body-link" href="/wineries/forty-five-north">Forty-Five North</a>, <a class="body-link" href="/wineries/good-harbor-vineyards">Good Harbor Vineyards</a>.</li>
+      <li><strong>Lake Leelanau views:</strong> <a class="body-link" href="/wineries/bel-lago">Bel Lago</a> (Lake Views amenity) and nearby <a class="body-link" href="/cideries/bel-lago-cidery">Bel Lago Cidery</a>.</li>
+      <li><strong>Northport / Leland:</strong> <a class="body-link" href="/wineries/leelanau-cellars">Leelanau Cellars</a> (Water Views), <a class="body-link" href="/wineries/dune-bird-winery">Dune Bird</a>, <a class="body-link" href="/wineries/verterra-winery">Verterra</a> in Leland.</li>
+      <li><strong>Cidery add-ons:</strong> <a class="body-link" href="/cideries/tandem-ciders">Tandem Ciders</a>, <a class="body-link" href="/cideries/suttons-bay-ciders">Suttons Bay Ciders</a>, and other Leelanau-area cideries on the map.</li>
+    </ul>
+
+    <h2>What Leelanau Actually Pours</h2>
+    <p>Expect cool-climate Riesling and Pinot family wines across many estates, méthode traditionnelle sparkling at L. Mawby, hilltop reds and cider at Forty-Five North, Auxerrois and estate wines at Bel Lago, and small-batch Grüner / orange wine experiments at Verterra — all drawn from each room’s known-for notes in our dataset. Fruit wines and ice wines remain part of the story at pioneer rooms such as Leelanau Cellars and Black Star Farms.</p>
+    <p>We do not publish live tasting fees. Confirm reservation rules, waive policies, and current flights with each tasting room.</p>
+
+    <h2>Winter Hours Caveat</h2>
+    <p>Leelanau has more seasonal variance than Old Mission in our hours data: 2 active winery listing(s) currently marked closed-season and 4 marked call-ahead. Open today only counts verified schedules. For winter planning use <a class="body-link" href="/wineries-open-in-winter">wineries open in winter</a>, and treat Northport / Leland legs as appointment-sensitive after November.</p>
+
+    <h2>Tour Guides Versus Self-Drive</h2>
+    <p>Self-drive works for sober-driver couples who keep stops modest. Longer M-22 legs make a private driver especially useful for sparkling-focused or north-loop days. Compare operators on <a class="body-link" href="/wine-tour-guides/leelanau-peninsula">Leelanau tour guides</a>, then request a quote below or via <a class="body-link" href="/wine-tours">wine tours</a>. Pair with <a class="body-link" href="/old-mission-peninsula">Old Mission</a> if you want a compact first day and a scenic second.</p>
+  </div>
+
+
+<section class="faq-block" id="faq"><div class="faq-inner"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How many wineries are on the Leelanau Peninsula wine trail?</h3><p>This planner lists 22 active Leelanau wineries plus 5 peninsula cideries from our venue data. Counts shift as rooms pause seasonally — filter Open today for verified hours only.</p></div><div class="faq-item"><h3>Where is the Leelanau County winery map?</h3><p>The interactive map on this page plots Leelanau tasting rooms with coordinates from each venue’s JSON-LD listing (not the approximate lat/lng fields in raw JSON). For both peninsulas together, use the Traverse City wineries directory or the full winery map.</p></div><div class="faq-item"><h3>Which Leelanau wineries have lake views?</h3><p>Only rooms with verified lake, bay, or water view amenities appear in the Lake / bay views filter. In current data that includes Bel Lago and Leelanau Cellars among wineries, plus cideries tagged Bay Views or Lake Views. Broader scenery write-ups live in the lake-view journal guide.</p></div><div class="faq-item"><h3>Are Leelanau wineries open in winter?</h3><p>Some stay open with shorter hours; others are closed-season or call-ahead in our dataset. Use Open today on this page or the wineries open in winter planner, and phone Northport / Leland rooms after storms.</p></div></div></section>
+
+<section class="quote-band">
+  <h2>Want a driver for this peninsula?</h2>
+  <p>Tell us your party size and preferred stops. We route the quote with this page as the source and tag interest as Leelanau Peninsula wine trail.</p>
+  <button type="button" class="btn-primary" data-tour-quote data-tour-interest="Leelanau Peninsula wine trail" data-tour-label="Leelanau Peninsula wine trail">Get a driver quote</button>
+</section>
+
 <section class="newsletter">
   <div class="newsletter-inner">
     <h2>Stay Connected to Wine Country</h2>
@@ -663,7 +1089,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
+        <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours &amp; Winery Guide</span></div>
         <p>Practical guides to Traverse City wine country: wineries, tours, lodging, and day planning for Old Mission and Leelanau.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
@@ -675,9 +1101,9 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </ul></div>
       <div class="footer-col"><h4>Plan Your Trip</h4><ul>
         <li><a href="/wine-tours">Wine Tours</a></li>
-        <li><a href="/where-to-stay">Hotels & Lodging</a></li>
+        <li><a href="/where-to-stay">Hotels &amp; Lodging</a></li>
         <li><a href="/plan-your-day">Plan Your Day</a></li>
-      <li><a href="/plan-your-visit">Visitor Guide</a></li>
+        <li><a href="/plan-your-visit">Visitor Guide</a></li>
         <li><a href="/about">About Us</a></li>
       </ul></div>
       <div class="footer-col"><h4>Resources</h4><ul>
@@ -698,6 +1124,11 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
 </script>
+<script src="/js/venue-map-data.js"></script>
+<script src="/js/venue-hours-data.js"></script>
+<script src="/js/hours.js"></script>
+<script src="/js/my-day.js" defer></script>
+<script src="/js/peninsula-trail-planner.js" defer></script>
 <script src="/js/leads.js" defer></script>
 </body>
 </html>
