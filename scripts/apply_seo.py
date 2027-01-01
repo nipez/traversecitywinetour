@@ -26,8 +26,8 @@ PAGE_TITLES = {
     "wine-tours.html": "Book a Traverse City Wine Tour | Private & Group",
     "winery-map.html": "Interactive Winery Map | Traverse City Wine Trail",
     "where-to-stay.html": "Where to Stay | Traverse City Wine Country",
-    "old-mission-peninsula.html": "Old Mission Peninsula Wineries | Traverse City",
-    "leelanau-peninsula.html": "Leelanau Peninsula Wineries | Traverse City",
+    "old-mission-peninsula.html": "Old Mission Peninsula Wine Trail Map & Planner | Traverse City",
+    "leelanau-peninsula.html": "Leelanau Peninsula Wine Trail Map & Planner | Traverse City",
     "about.html": "About | Traverse City Wine Tour",
     "privacy.html": "Privacy Policy | Traverse City Wine Tour",
     "terms.html": "Terms of Service | Traverse City Wine Tour",
@@ -45,7 +45,7 @@ PAGE_TITLES = {
     "cideries/tandem-ciders.html": "Tandem Ciders | Traverse City Cidery Guide",
     "journal/first-timers-guide-wine-tasting-traverse-city.html": "First-Timer's Wine Tasting Guide | TC Wine Journal",
     "journal/48-hour-traverse-city-wine-weekend.html": "48-Hour Wine Weekend | TC Wine Journal",
-    "journal/best-lake-view-wineries-traverse-city.html": "Best Lake View Wineries | Traverse City Wine Trail",
+    "journal/best-lake-view-wineries-traverse-city.html": "Wineries With Lake & Bay Views | Traverse City",
     "journal/best-pinot-noir-traverse-city.html": "Best Pinot Noir in Traverse City | Michigan Wine Guide",
     "journal/best-rieslings-traverse-city.html": "Best Traverse City Rieslings | TC Wine Journal",
     "journal/harvest-season-traverse-city.html": "Harvest Season Wineries | TC Wine Journal",
@@ -67,8 +67,8 @@ PAGE_DESCS = {
     "wine-tours.html": "Book a guided Traverse City wine tour. Compare private drivers, group shuttles, and custom Old Mission or Leelanau itineraries.",
     "winery-map.html": "Explore 40+ Traverse City wineries on an interactive map of Old Mission and Leelanau Peninsulas. Zoom, filter, and plan tasting stops.",
     "where-to-stay.html": "Find hotels, vineyard B&Bs, and downtown inns for a Traverse City wine-country trip, including stays at Chateau Chantal and Black Star Farms.",
-    "old-mission-peninsula.html": "Visit Old Mission Peninsula wineries near Traverse City. Tasting rooms, hours, and a compact bay-to-bay wine trail you can drive in a day.",
-    "leelanau-peninsula.html": "Explore Leelanau Peninsula wineries near Traverse City. Tasting rooms from Suttons Bay to Northport, plus hours and visitor tips.",
+    "old-mission-peninsula.html": "Old Mission Peninsula wine trail map and planner — filter tasting rooms by open today, sparkling, or food on site, then add a suggested loop to My day.",
+    "leelanau-peninsula.html": "Leelanau Peninsula wine trail map and planner — Leelanau County wineries and cideries with open-today, sparkling, lake-view, and food filters plus suggested loops.",
     "about.html": "Traverse City Wine Tour is an independent guide to wineries, cideries, and breweries on Old Mission and Leelanau Peninsulas.",
     "privacy.html": "How Traverse City Wine Tour collects, stores, and uses emails and form submissions for newsletters, lodging listings, and planning kits.",
     "terms.html": "Terms of Service for Traverse City Wine Tour — an independent local guide, directory, and referral service covering Preferred Partners, affiliates, and third-party operators.",
@@ -91,7 +91,7 @@ PAGE_DESCS = {
     "cideries/tandem-ciders.html": "Tandem Ciders crafts small-batch, terroir-driven hard cider from Leelanau and Old Mission apples in a rustic Suttons Bay barn.",
     "journal/first-timers-guide-wine-tasting-traverse-city.html": "Everything you need before a first Traverse City tasting: fees, how many wineries to visit, what to wear, and where to start on each peninsula.",
     "journal/48-hour-traverse-city-wine-weekend.html": "A 48-hour Traverse City wine-country weekend: where to taste, eat, and stay on Old Mission and Leelanau without overbooking the day.",
-    "journal/best-lake-view-wineries-traverse-city.html": "Discover Traverse City wineries with the best lake and bay views on Old Mission and Leelanau — Chateau Chantal, 2 Lads, Bel Lago, Brys Estate, and more.",
+    "journal/best-lake-view-wineries-traverse-city.html": "Michigan wineries with vineyard and water views near Traverse City — Old Mission bay panoramas and Leelanau lake decks, plus a one-day lake-view itinerary.",
     "journal/best-pinot-noir-traverse-city.html": "Find the best Pinot Noir in Traverse City wine country — cool-climate bottles from Shady Lane, 2 Lads, Bel Lago, Bonobo, Gill's Pier, and more.",
     "journal/best-rieslings-traverse-city.html": "A tasting guide to the best Rieslings in Traverse City, from dry Old Mission bottles to late-harvest and ice wines on Leelanau Peninsula.",
     "journal/harvest-season-traverse-city.html": "The best Traverse City wineries to visit during harvest, when the vineyards are working and tasting rooms pour the vintage as it comes in.",
@@ -511,10 +511,11 @@ def json_ld_for(path: Path, title: str, desc: str) -> dict:
         return website_ld(title, desc)
     if rel == "wineries/index.html":
         return collection_ld(path, title, desc, "wineries")
-    if rel == "old-mission-peninsula.html":
-        return collection_ld(path, title, desc, "wineries", peninsula="Old Mission")
-    if rel == "leelanau-peninsula.html":
-        return collection_ld(path, title, desc, "wineries", peninsula="Leelanau")
+    # Peninsula hubs own hand-built ItemList + FAQPage via
+    # scripts/rebuild_peninsula_hubs.py — do not regenerate a file-scan ItemList
+    # that can reintroduce archived venues.
+    if rel in {"old-mission-peninsula.html", "leelanau-peninsula.html"}:
+        return webpage_ld(path, title, desc)
     if rel == "breweries/index.html":
         return collection_ld(path, title, desc, "breweries")
     if rel == "cideries/index.html":
@@ -771,7 +772,9 @@ def process_page(path: Path) -> None:
         # Keep the wine-trail URL live, but point Google at the stronger cidery page.
         canonical = f"{SITE}/cideries/tandem-ciders"
     html = insert_head(html, seo_head_block(path, title, desc, canonical, noindex=False))
-    html = insert_jsonld(html, json_ld_for(path, title, desc))
+    # Peninsula hubs keep FAQPage + ItemList from rebuild_peninsula_hubs.py.
+    if rel not in {"old-mission-peninsula.html", "leelanau-peninsula.html"}:
+        html = insert_jsonld(html, json_ld_for(path, title, desc))
     path.write_text(html)
     print(f"updated {rel}")
 

@@ -431,8 +431,11 @@ def winery_hub(venues: list, cider_n: int, brew_n: int, lodging: set[str]) -> st
   <div class="jump-links">
     <a href="/wineries/?area=old-mission">Old Mission filter</a>
     <a href="/wineries/?area=leelanau">Leelanau filter</a>
+    <a href="/old-mission-peninsula">Old Mission trail planner</a>
+    <a href="/leelanau-peninsula">Leelanau trail planner</a>
     <a href="/wineries/?attr=sparkling">Sparkling rooms</a>
     <a href="/wineries/?attr=lodging">Winery lodging</a>
+    <a href="/journal/best-lake-view-wineries-traverse-city">Lake &amp; bay views</a>
     <a href="/wineries/riesling">Michigan Riesling guide</a>
     <a href="/wineries/sparkling">Sparkling wine guide</a>
     <a href="/wineries-open-in-winter">Open in winter</a>
