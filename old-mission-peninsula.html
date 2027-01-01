@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Old Mission Peninsula Wineries | Traverse City</title>
-<meta name="description" content="Visit Old Mission Peninsula wineries near Traverse City. Tasting rooms, hours, and a compact bay-to-bay wine trail you can drive in a day.">
+<title>Old Mission Peninsula Wine Trail Map &amp; Planner | Traverse City</title>
+<meta name="description" content="Old Mission Peninsula wine trail map and planner — filter tasting rooms by open today, sparkling, or food on site, then add a suggested loop to My day.">
 <link rel="canonical" href="https://traversecitywinetour.com/old-mission-peninsula">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -22,19 +22,29 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Traverse City Wine Tour">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Old Mission Peninsula Wineries | Traverse City">
-<meta property="og:description" content="Visit Old Mission Peninsula wineries near Traverse City. Tasting rooms, hours, and a compact bay-to-bay wine trail you can drive in a day.">
+<meta property="og:title" content="Old Mission Peninsula Wine Trail Map &amp; Planner | Traverse City">
+<meta property="og:description" content="Old Mission Peninsula wine trail map and planner — filter tasting rooms by open today, sparkling, or food on site, then add a suggested loop to My day.">
 <meta property="og:url" content="https://traversecitywinetour.com/old-mission-peninsula">
 <meta property="og:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <meta property="og:image:alt" content="Vineyards in Traverse City wine country, Michigan">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Old Mission Peninsula Wineries | Traverse City">
-<meta name="twitter:description" content="Visit Old Mission Peninsula wineries near Traverse City. Tasting rooms, hours, and a compact bay-to-bay wine trail you can drive in a day.">
+<meta name="twitter:title" content="Old Mission Peninsula Wine Trail Map &amp; Planner | Traverse City">
+<meta name="twitter:description" content="Old Mission Peninsula wine trail map and planner — filter tasting rooms by open today, sparkling, or food on site, then add a suggested loop to My day.">
 <meta name="twitter:image" content="https://traversecitywinetour.com/vineyard.jpg">
 <link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/js/map-basemap.js"></script>
 <style>
+
+
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{--burgundy:#4A0E1B;--wine:#722F37;--merlot:#8B3A3A;--gold:#C9A96E;--gold-light:#D4BC8B;--cream:#F5F0E8;--cream-dark:#EDE6D8;--charcoal:#2C2420;--text:#3A3330;--text-light:#7A7068;--white:#FEFCF9;}
+:root{
+  --burgundy:#4A0E1B;--wine:#722F37;--merlot:#8B3A3A;
+  --gold:#C9A96E;--gold-light:#D4BC8B;
+  --cream:#F5F0E8;--cream-dark:#EDE6D8;
+  --charcoal:#2C2420;--text:#3A3330;--text-light:#7A7068;--white:#FEFCF9;
+}
 html{scroll-behavior:smooth;}
 body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
 svg{flex-shrink:0;}
@@ -54,35 +64,203 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 .nav-cta:hover{background:var(--wine)!important;}
 .nav-cta::after{display:none!important;}
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+.page-hero{position:relative;height:40vh;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.page-hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#2a0a10 0%,#4A0E1B 40%,#2C2420 100%);}
+.page-hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 30% 70%,rgba(201,169,110,0.06) 0%,transparent 60%);}
+.page-hero-content{position:relative;z-index:2;max-width:800px;padding:0 40px;}
+.page-hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;}
+.page-hero-tag::before,.page-hero-tag::after{content:'';width:40px;height:1px;background:var(--gold);}
+.page-hero h1{font-family:'Inter',system-ui,sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.12;color:var(--cream);}
+.page-hero h1 em{font-style:normal;font-weight:800;color:var(--gold-light);}
+.page-hero-desc{font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;line-height:1.6;color:rgba(245,240,232,0.75);margin-top:14px;}
+.breadcrumbs{max-width:1340px;margin:0 auto;padding:20px 40px;}
+.breadcrumbs a{font-size:0.78rem;color:var(--text-light);text-decoration:none;transition:color 0.3s;}
+.breadcrumbs a:hover{color:var(--burgundy);}
+.breadcrumbs span{font-size:0.78rem;color:var(--text-light);margin:0 8px;}
+.breadcrumbs .current{font-size:0.78rem;color:var(--burgundy);font-weight:500;}
+.filter-bar{background:var(--cream-dark);border-bottom:1px solid rgba(74,14,27,0.08);padding:0 40px;}
+.filter-inner{max-width:1340px;margin:0 auto;display:flex;gap:0;align-items:center;}
+.filter-btn{padding:18px 24px;font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.filter-btn.active,.filter-btn:hover{color:var(--burgundy);border-bottom-color:var(--gold);}
+.search-wrap{margin-left:auto;padding:10px 0;position:relative;}
+.search-input{width:240px;padding:9px 36px 9px 14px;border:1px solid rgba(74,14,27,0.15);border-radius:20px;background:var(--white);font-family:'Inter',system-ui,sans-serif;font-size:0.8rem;color:var(--text);outline:none;transition:all 0.25s;}
+.search-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,0.12);width:280px;}
+.search-input::placeholder{color:var(--text-light);}
+.search-icon{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none;}
+.search-clear{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--text-light);background:none;border:none;cursor:pointer;display:none;font-size:1.1rem;line-height:1;padding:2px;}
+.no-results{display:none;text-align:center;padding:60px 40px;}
+.no-results h3{font-family:'Inter',system-ui,sans-serif;font-size:1.4rem;color:var(--burgundy);margin-bottom:8px;}
+.no-results p{font-size:0.88rem;color:var(--text-light);}
+@media(max-width:768px){.search-wrap{margin-left:0;width:100%;padding:10px 16px;border-top:1px solid rgba(74,14,27,0.06);}.search-input{width:100%;}.filter-inner{flex-wrap:wrap;}}
+.peninsula-section{padding:60px 40px;}
+.peninsula-section:nth-child(even){background:var(--cream);}
+.pen-inner{max-width:1340px;margin:0 auto;}
+.map-cta-card{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--white);border:1px solid rgba(74,14,27,0.1);border-radius:10px;padding:24px 32px;text-decoration:none;color:inherit;margin-bottom:40px;transition:box-shadow 0.3s,transform 0.3s,border-color 0.3s;}
+.map-cta-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(74,14,27,0.1);border-color:rgba(201,169,110,0.4);}
+.map-cta-left{display:flex;align-items:center;gap:20px;}
+.map-cta-icon{width:52px;height:52px;background:var(--burgundy);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.map-cta-eyebrow{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:600;}
+.map-cta-title{font-family:'Inter',system-ui,sans-serif;font-size:1.1rem;color:var(--burgundy);font-weight:600;margin-bottom:4px;}
+.map-cta-desc{font-size:0.78rem;color:var(--text-light);}
+.map-cta-action{display:flex;align-items:center;gap:7px;background:var(--burgundy);color:var(--cream);font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:12px 22px;border-radius:5px;white-space:nowrap;transition:background 0.25s;flex-shrink:0;}
+.map-cta-card:hover .map-cta-action{background:var(--wine);}
+.pen-header{display:flex;align-items:baseline;gap:20px;margin-bottom:40px;padding-bottom:20px;border-bottom:1px solid rgba(74,14,27,0.08);}
+.pen-header h2{font-family:'Inter',system-ui,sans-serif;font-size:2rem;font-weight:500;color:var(--burgundy);}
+.pen-header p{font-family:'Inter',system-ui,sans-serif;font-size:1.05rem;color:var(--text-light);font-style:italic;}
+.pen-count{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-left:auto;}
+.winery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.winery-card{background:var(--white);border-radius:8px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;border:1px solid rgba(74,14,27,0.06);text-decoration:none;color:inherit;display:block;}
+.winery-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(74,14,27,0.1);}
+.winery-img{height:160px;position:relative;overflow:hidden;}
+.winery-img-inner{width:100%;height:100%;background-size:cover;background-position:center;transition:transform 0.5s;}
+.winery-card:hover .winery-img-inner{transform:scale(1.05);}
+.winery-badge{position:absolute;top:12px;left:12px;background:var(--burgundy);color:var(--gold-light);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:3px;z-index:2;}
+.winery-pen-tag{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.9);color:var(--burgundy);font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:3px;z-index:2;backdrop-filter:blur(4px);}
+.winery-info{padding:22px;}
+.winery-name{font-family:'Inter',system-ui,sans-serif;font-size:1.1rem;font-weight:700;color:var(--burgundy);margin-bottom:4px;}
+.winery-type{font-size:0.72rem;color:var(--text-light);letter-spacing:0.03em;margin-bottom:10px;}
+.winery-desc{font-size:0.82rem;color:var(--text-light);line-height:1.6;margin-bottom:10px;}
+.winery-known{font-size:0.78rem;color:var(--text);margin-bottom:8px;}
+.winery-hours{display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--text-light);margin-bottom:14px;padding-top:10px;border-top:1px solid rgba(74,14,27,0.06);}
+.winery-link{display:inline-flex;align-items:center;gap:6px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--burgundy);text-decoration:none;transition:gap 0.3s;}
+.winery-link:hover,.winery-card:hover .winery-link{gap:10px;}
+.section-tag{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--burgundy);padding:14px 32px;font-family:'Inter',system-ui,sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.3s;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
+.newsletter{padding:80px 40px;background:var(--burgundy);}
+.newsletter-inner{max-width:600px;margin:0 auto;text-align:center;}
+.newsletter h2{font-family:'Inter',system-ui,sans-serif;font-size:2rem;font-weight:700;color:var(--cream);margin-bottom:12px;}
+.newsletter p{font-size:1rem;color:rgba(245,240,232,0.65);margin-bottom:32px;line-height:1.6;}
+.newsletter-form{display:flex;gap:12px;}
+.newsletter-form input{flex:1;padding:14px 20px;border:1px solid rgba(201,169,110,0.25);border-radius:4px;background:rgba(255,255,255,0.05);color:var(--cream);font-family:'Inter',system-ui,sans-serif;font-size:0.9rem;}
+.newsletter-form input::placeholder{color:rgba(245,240,232,0.4);}
+.newsletter-form input:focus{outline:none;border-color:var(--gold);}
+.newsletter-form button{padding:14px 28px;background:var(--gold);color:var(--burgundy);font-family:'Inter',system-ui,sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border:none;border-radius:4px;cursor:pointer;white-space:nowrap;transition:background 0.3s;}
+.newsletter-form button:hover{background:var(--gold-light);}
+footer{background:var(--charcoal);padding:64px 40px 32px;}
+.footer-inner{max-width:1340px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-brand p{font-size:0.88rem;color:rgba(245,240,232,0.4);line-height:1.7;margin-top:16px;}
+.footer-brand .logo-main{color:var(--cream);font-size:1.3rem;}
+.footer-brand .logo-sub{color:var(--gold);}
+.footer-col h4{font-size:0.72rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col a{font-size:0.88rem;color:rgba(245,240,232,0.4);text-decoration:none;transition:color 0.3s;}
+.footer-col a:hover{color:var(--gold-light);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;}
+.footer-bottom span{color:rgba(245,240,232,0.25);}
+.footer-bottom a{color:rgba(245,240,232,0.25);text-decoration:none;}
+@media(max-width:1024px){.winery-grid{grid-template-columns:repeat(2,1fr);}  .footer-grid{grid-template-columns:1fr 1fr;gap:40px;}}
+@media(max-width:768px){.nav-links{display:none;}.nav-toggle{display:block;}.winery-grid{grid-template-columns:1fr;}.newsletter-form{flex-direction:column;}.footer-grid{grid-template-columns:1fr;}.pen-header{flex-direction:column;gap:8px;}.footer-bottom{flex-direction:column;gap:12px;text-align:center;}}
+
+/* ============================================================
+   ACCESSIBILITY: LARGER TEXT FOR 55+ READERS
+   ============================================================ */
+html { font-size: 18px !important; scroll-behavior: smooth; }
+body { font-size: 1rem; line-height: 1.7; }
+p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
+.winery-desc, .exp-card p, .plan-card p, .journal-card p,
+.pen-desc, .section-desc, .footer-brand p,
+.article-body p, .article-body li { font-size: 1rem; line-height: 1.75; }
+.winery-type, .winery-detail, .winery-link, .pen-stat, .pen-link, .pen-label,
+.journal-card-cat, .journal-card-meta, .section-tag, .stat-label, .top-bar,
+.footer-col a, .footer-bottom, .plan-card-link, .quote-attr,
+.hero-tag, .nav-links a, .nav-cta { font-size: 0.9rem !important; }
+.btn-primary, .btn-outline, .btn-outline-dark, .btn-burgundy { font-size: 0.9rem; }
+.winery-name { font-size: 1.25rem; }
+.newsletter-form input, .newsletter-form button { font-size: 1rem; padding: 16px 24px; }
+.hero-desc { line-height: 1.75; }
+.pen-card::after { background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 55%, transparent 75%) !important; }
+.hero-bg-photo { opacity: 0.18 !important; }
+.quote-text { color: var(--cream) !important; opacity: 1 !important; }
+.footer-brand p, .footer-col a { color: rgba(245,240,232,0.72) !important; }
+.footer-bottom { color: rgba(245,240,232,0.65) !important; }
+.section-desc { line-height: 1.75; font-size: 1.1rem; }
+.winery-detail { font-size: 0.9rem; line-height: 1.6; }
+
+
+
 .page-hero{position:relative;height:42vh;min-height:320px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;overflow:hidden;}
 .page-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;}
 .page-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(74,14,27,0.82) 0%,rgba(44,36,32,0.65) 50%,rgba(74,14,27,0.5) 100%);}
-.page-hero-content{position:relative;z-index:2;max-width:720px;padding:0 40px 48px;width:100%;}
+.page-hero-content{position:relative;z-index:2;max-width:760px;padding:0 40px 48px;width:100%;}
 .page-hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;}
-.page-hero-tag::before{content:'';width:28px;height:1.5px;background:var(--gold);}.page-hero-tag::after{display:none;}
-.page-hero-content h1{font-family:'Inter',system-ui,sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:16px;}
+.page-hero-tag::before{content:'';width:28px;height:1.5px;background:var(--gold);}
+.page-hero-content h1{font-family:'Inter',system-ui,sans-serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:16px;}
 .page-hero-content h1 em{font-style:normal;font-weight:800;color:var(--gold-light);}
-.page-hero-desc{font-size:1.05rem;color:rgba(255,255,255,0.82);line-height:1.6;max-width:560px;margin:0;}
+.page-hero-desc{font-size:1.05rem;color:rgba(255,255,255,0.82);line-height:1.6;max-width:620px;margin:0;}
 .breadcrumbs{max-width:1340px;margin:0 auto;padding:16px 40px;display:flex;gap:8px;align-items:center;font-size:0.78rem;color:var(--text-light);}
 .breadcrumbs a{color:var(--text-light);text-decoration:none;}
 .breadcrumbs a:hover{color:var(--burgundy);}
-.breadcrumbs span{color:var(--text-light);}
-.breadcrumbs.current{color:var(--burgundy);font-weight:500;}
-.winery-section{padding:60px 40px 120px;max-width:1340px;margin:0 auto;}
-.section-intro{max-width:800px;margin:0 auto 60px;text-align:center;font-family:'Inter',system-ui,sans-serif;font-size:1.2rem;line-height:1.7;color:var(--text-light);}
-.winery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;}.winery-grid>*:nth-child(1){grid-column:span 7;}.winery-grid>*:nth-child(2){grid-column:span 5;}.winery-grid>*:nth-child(n+3){grid-column:span 4;}
-.winery-card{background:var(--white);border-radius:8px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;border:1px solid rgba(74,14,27,0.06);text-decoration:none;color:inherit;display:block;}
-.winery-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(74,14,27,0.1);}
-.winery-img{height:220px;background:var(--cream-dark);position:relative;overflow:hidden;}
-.winery-img-inner{width:100%;height:100%;background-size:cover;background-position:center;transition:transform 0.5s;}
-.winery-card:hover.winery-img-inner{transform:scale(1.05);}
-.winery-badge{position:absolute;top:14px;left:14px;background:var(--burgundy);color:var(--gold-light);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:4px 10px;border-radius:3px;font-weight:600;}
-.winery-info{padding:28px;}
-.winery-name{font-family:'Inter',system-ui,sans-serif;font-size:1.25rem;font-weight:700;color:var(--burgundy);margin-bottom:6px;}
-.winery-type{font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
-.winery-details{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
-.winery-detail{display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--text-light);}
-.winery-link{display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--burgundy);}
+.breadcrumbs .current{color:var(--burgundy);font-weight:500;}
+.body-link{color:var(--burgundy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);}
+.pen-intro{max-width:860px;margin:0 auto;padding:36px 40px 8px;}
+.pen-intro p{font-size:1rem;line-height:1.8;color:var(--text);margin-bottom:14px;}
+.pen-intro .jump-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.pen-intro .jump-links a{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid rgba(74,14,27,0.15);border-radius:4px;color:var(--burgundy);text-decoration:none;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;}
+.ptp-wrap{max-width:1340px;margin:0 auto;padding:28px 40px 0;}
+.hub-filter-bar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.hub-filter-row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+.hub-filter-label{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-right:6px;flex:0 0 auto;}
+.hub-filter-bar .filter-btn{padding:10px 16px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);background:var(--white);border:1px solid rgba(74,14,27,0.12);border-radius:4px;cursor:pointer;flex:0 0 auto;white-space:nowrap;}
+.hub-filter-bar .filter-btn.active,.hub-filter-bar .filter-btn:hover{color:var(--cream);background:var(--burgundy);border-color:var(--burgundy);}
+.hub-open-today{display:inline-flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--text);cursor:pointer;user-select:none;white-space:nowrap;}
+.hub-open-today input{accent-color:var(--burgundy);}
+.results-count{font-size:0.82rem;color:var(--text-light);margin-bottom:16px;}
+.hub-finder-layout{display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;align-items:start;margin-bottom:12px;min-width:0;max-width:100%;}
+#ptpMap{height:440px;width:100%;max-width:100%;border:1px solid rgba(74,14,27,0.08);border-radius:8px;overflow:hidden!important;background:var(--cream-dark);}
+.hub-finder-empty{font-size:0.92rem;color:var(--text-light);padding:12px 0 24px;}
+.cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-height:440px;overflow:auto;padding-right:4px;}
+.venue-card{background:var(--white);border:1px solid rgba(74,14,27,0.08);border-radius:12px;overflow:hidden;}
+.venue-card-img{height:96px;background:linear-gradient(135deg,#4A0E1B,#722F37,#C9A96E);display:flex;align-items:center;justify-content:center;font-size:2rem;}
+.venue-card-img.wine{background:linear-gradient(135deg,#2a0a10,#4A0E1B,#8B3A3A);}
+.venue-card-img.cider{background:linear-gradient(135deg,#5a3418,#B86B2A,#C9A96E);}
+.venue-card-body{padding:16px 18px 18px;}
+.venue-area{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.venue-card h3{font-family:'Inter',system-ui,sans-serif;font-size:1.02rem;color:var(--burgundy);margin-bottom:8px;line-height:1.3;}
+.venue-card p{font-size:0.84rem;line-height:1.55;color:var(--text-light);margin-bottom:12px;}
+.venue-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+.venue-tag{font-size:0.63rem;padding:3px 9px;background:var(--cream);border-radius:12px;color:var(--text-light);}
+.venue-tag-attr{background:rgba(74,14,27,0.08);color:var(--burgundy);font-weight:600;}
+.venue-link{display:inline-flex;align-items:center;gap:5px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:var(--burgundy);}
+.ptp-card-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;}
+.my-day-add{appearance:none;border:1px solid rgba(74,14,27,0.18);background:var(--cream);color:var(--burgundy);font-size:0.7rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:8px 12px;border-radius:4px;cursor:pointer;}
+.my-day-add.is-added{background:var(--burgundy);color:var(--cream);border-color:var(--burgundy);}
+.venue-map-pin{width:22px;height:22px;display:flex;align-items:center;justify-content:center;}
+.venue-map-dot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,0.25);}
+.venue-map-dot.pin-square{border-radius:2px;}
+.venue-map-dot.pin-diamond{border-radius:2px;transform:rotate(45deg);width:10px;height:10px;}
+.venue-map-dot.pin-circle{border-radius:50%;}
+.leaflet-popup-content-wrapper{border-radius:10px;box-shadow:0 8px 40px rgba(74,14,27,0.15);}
+.leaflet-container{overflow:hidden!important;max-width:100%;}
+.map-leaflet-popup .map-tooltip-name{font-family:'Inter',system-ui,sans-serif;font-size:1rem;font-weight:600;color:var(--burgundy);}
+.map-leaflet-popup .map-tooltip-name a{color:inherit;text-decoration:none;}
+.map-leaflet-popup .map-tooltip-detail{font-size:0.78rem;color:var(--text-light);margin-top:6px;line-height:1.45;}
+.route-section{max-width:1340px;margin:0 auto;padding:48px 40px 24px;}
+.route-section h2{font-family:'Inter',system-ui,sans-serif;font-size:1.6rem;color:var(--burgundy);margin-bottom:10px;}
+.route-section > p{font-size:1rem;line-height:1.75;color:var(--text);max-width:760px;margin-bottom:24px;}
+.route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.route-card{border:1px solid rgba(74,14,27,0.1);border-radius:10px;padding:22px 22px 20px;background:var(--white);}
+.route-card h3{font-family:'Inter',system-ui,sans-serif;font-size:1.1rem;color:var(--burgundy);margin:0 0 8px;}
+.route-meta{font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600;}
+.route-card p{font-size:0.9rem;line-height:1.65;color:var(--text);margin:0 0 16px;}
+.route-actions{display:flex;flex-wrap:wrap;gap:10px;}
+.route-actions button,.quote-band .btn-primary{appearance:none;border:none;background:var(--burgundy);color:var(--cream);font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:11px 16px;border-radius:4px;cursor:pointer;}
+.route-actions a{display:inline-flex;align-items:center;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--burgundy);text-decoration:none;border-bottom:1px solid var(--gold);}
+.pen-guide{max-width:860px;margin:0 auto;padding:40px 40px 24px;}
+.pen-guide h2{font-family:'Inter',system-ui,sans-serif;font-size:1.55rem;color:var(--burgundy);margin:36px 0 14px;}
+.pen-guide h2:first-child{margin-top:0;}
+.pen-guide p,.pen-guide li{font-size:1rem;line-height:1.8;color:var(--text);margin-bottom:14px;}
+.pen-guide ul{margin:0 0 18px;padding-left:1.1rem;}
+.faq-block{padding:48px 40px 72px;background:var(--cream);}
+.faq-block .faq-inner{max-width:860px;margin:0 auto;}
+.faq-block h2{font-family:'Inter',system-ui,sans-serif;font-size:1.6rem;color:var(--burgundy);margin:0 0 18px;}
+.faq-item{border-bottom:1px solid rgba(74,14,27,0.1);padding:20px 0;}
+.faq-item h3{font-family:'Inter',system-ui,sans-serif;font-size:1.12rem;color:var(--burgundy);margin:0 0 10px;}
+.faq-item p{margin:0;line-height:1.75;color:var(--text);}
+.quote-band{background:linear-gradient(135deg,#2a0a10,#4A0E1B 55%,#2C2420);padding:56px 40px;text-align:center;}
+.quote-band h2{font-family:'Inter',system-ui,sans-serif;font-size:1.8rem;color:var(--white);margin:0 0 12px;}
+.quote-band p{color:rgba(255,255,255,0.78);max-width:620px;margin:0 auto 22px;line-height:1.7;}
 .newsletter{background:var(--burgundy);padding:80px 40px;text-align:center;}
 .newsletter-inner{max-width:560px;margin:0 auto;}
 .newsletter h2{font-family:'Inter',system-ui,sans-serif;font-size:2rem;color:var(--white);margin-bottom:12px;}
@@ -94,56 +272,20 @@ nav.scrolled{box-shadow:0 2px 30px rgba(74,14,27,0.08);}
 footer{background:var(--charcoal);color:rgba(255,255,255,0.6);padding:60px 40px 30px;}
 .footer-inner{max-width:1340px;margin:0 auto;}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:50px;}
-.footer-brand.logo-main{color:var(--white);}
-.footer-brand.logo-sub{color:var(--gold);}
+.footer-brand .logo-main{color:var(--white);}
+.footer-brand .logo-sub{color:var(--gold);}
 .footer-brand p{margin-top:16px;font-size:0.85rem;line-height:1.7;}
 .footer-col h4{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:600;}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
-.footer-col a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.88rem;transition:color 0.2s;}
+.footer-col a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.88rem;}
 .footer-col a:hover{color:var(--gold);}
 .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;}
 .footer-bottom a{color:rgba(255,255,255,0.4);text-decoration:none;}
-@media(max-width:1024px){.winery-grid{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr 1fr;gap:40px;}}
-@media(max-width:768px){.nav-links{display:none;}.nav-toggle{display:block;}.winery-grid{grid-template-columns:1fr;}.newsletter-form{flex-direction:column;}.footer-grid{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;gap:12px;text-align:center;}.page-hero{height:35vh;min-height:280px;}}
-.nav-links.show{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:var(--white);padding:20px 40px;border-bottom:1px solid rgba(74,14,27,0.08);z-index:200;}
-
-/* ============================================================
-   ACCESSIBILITY: LARGER TEXT FOR 55+ READERS
-   ============================================================ */
+html,body{max-width:100%;overflow-x:clip;}
 html { font-size: 18px !important; scroll-behavior: smooth; }
-body { font-size: 1rem; line-height: 1.7; }
-p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
-.winery-desc,.exp-card p,.plan-card p,.journal-card p,
-.pen-desc,.section-desc,.footer-brand p,
-.article-body p,.article-body li { font-size: 1rem; line-height: 1.75; }
-.winery-type,.winery-detail,.winery-link,.pen-stat,.pen-link,.pen-label,
-.journal-card-cat,.journal-card-meta,.section-tag,.stat-label,.top-bar,
-.footer-col a,.footer-bottom,.plan-card-link,.quote-attr,
-.hero-tag,.nav-links a,.nav-cta { font-size: 0.9rem !important; }
-.btn-primary,.btn-outline,.btn-outline-dark,.btn-burgundy { font-size: 0.9rem; }
-.winery-name { font-size: 1.25rem; }
-.newsletter-form input,.newsletter-form button { font-size: 1rem; padding: 16px 24px; }
-.hero-desc { line-height: 1.75; }
-.pen-card::after { background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 55%, transparent 75%) !important; }
-.hero-bg-photo { opacity: 0.18 !important; }
-.quote-text { color: var(--cream) !important; opacity: 1 !important; }
-.footer-brand p,.footer-col a { color: rgba(245,240,232,0.72) !important; }
-.footer-bottom { color: rgba(245,240,232,0.65) !important; }
-.section-desc { line-height: 1.75; font-size: 1.1rem; }
-.winery-detail { font-size: 0.9rem; line-height: 1.6; }
-
-
-.omp-guide{max-width:860px;margin:0 auto 56px;text-align:left;}
-.omp-guide h2{font-family:'Inter',system-ui,sans-serif;font-size:1.6rem;color:var(--burgundy);margin:40px 0 14px;text-align:left;}
-.omp-guide p{font-family:'Inter',system-ui,sans-serif;font-size:1rem;line-height:1.8;color:var(--text);margin-bottom:18px;text-align:left;}
-.omp-guide ul{margin:0 0 22px 1.2rem;text-align:left;}
-.omp-guide li{font-family:'Inter',system-ui,sans-serif;font-size:1rem;line-height:1.75;color:var(--text);margin-bottom:10px;}
-.omp-guide a.body-link{color:var(--burgundy);font-weight:600;text-decoration:none;}
-.omp-guide a.body-link:hover{text-decoration:underline;}
-.faq-item{border-bottom:1px solid rgba(74,14,27,0.08);padding:22px 0;}
-.faq-item:last-child{border-bottom:none;}
-.faq-item h3{font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;color:var(--burgundy);margin:0 0 10px;}
-.faq-item p{font-size:0.95rem;line-height:1.75;color:var(--text);margin:0;}
+@media(max-width:1024px){.route-grid{grid-template-columns:1fr 1fr;}.footer-grid{grid-template-columns:1fr 1fr;gap:40px;}.cards-grid{grid-template-columns:1fr;}}
+@media(max-width:900px){.hub-finder-layout{grid-template-columns:1fr;}#ptpMap{height:300px;}.cards-grid{max-height:none;}.ptp-wrap,.pen-intro,.route-section,.pen-guide,.faq-block{padding-left:16px;padding-right:16px;}}
+@media(max-width:768px){.nav-links{display:none;}.nav-toggle{display:block;}.route-grid{grid-template-columns:1fr;}.newsletter-form{flex-direction:column;}.footer-grid{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;gap:12px;text-align:center;}.page-hero{height:35vh;min-height:280px;}.page-hero-content{padding:0 16px 36px;}}
 
 </style>
 </head>
@@ -156,15 +298,15 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       "@type": "CollectionPage",
       "@id": "https://traversecitywinetour.com/old-mission-peninsula",
       "url": "https://traversecitywinetour.com/old-mission-peninsula",
-      "name": "Old Mission Peninsula Wineries | Traverse City",
-      "description": "Visit Old Mission Peninsula wineries near Traverse City. Tasting rooms, hours, and a compact bay-to-bay wine trail you can drive in a day.",
+      "name": "Old Mission Peninsula Wine Trail Map & Planner | Traverse City",
+      "description": "Old Mission Peninsula wine trail map and planner — filter tasting rooms by open today, sparkling, or food on site, then add a suggested loop to My day.",
       "isPartOf": {
         "@id": "https://traversecitywinetour.com/#website"
       }
     },
     {
       "@type": "ItemList",
-      "name": "Old Mission Peninsula Wineries | Traverse City",
+      "name": "Old Mission Peninsula Wine Trail",
       "numberOfItems": 11,
       "itemListElement": [
         {
@@ -259,7 +401,13 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Old Mission Peninsula Wineries",
+          "name": "Wineries",
+          "item": "https://traversecitywinetour.com/wineries/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Old Mission Peninsula",
           "item": "https://traversecitywinetour.com/old-mission-peninsula"
         }
       ]
@@ -273,7 +421,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "name": "How many wineries are on Old Mission Peninsula?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "This guide lists eleven Old Mission\u2013area producers on the map below, from estate pioneers like Chateau Grand Traverse to boutique rooms such as Bonobo and seasonal estates like Tabone and Hawthorne. Always confirm open hours before you drive."
+            "text": "This trail planner lists 11 Old Mission–area producers on the map, from estate pioneers like Chateau Grand Traverse to boutique rooms such as Bonobo and seasonal estates like Tabone and Hawthorne. Always confirm open hours before you drive."
           }
         },
         {
@@ -281,7 +429,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "name": "Is Old Mission better than Leelanau for a first visit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Old Mission is usually the easier first peninsula: shorter drives from downtown Traverse City and tasting rooms clustered along Center Road and Peninsula Drive. Leelanau rewards a longer scenic day \u2014 compare both peninsula pages before you choose."
+            "text": "Old Mission is usually the easier first peninsula: shorter drives from downtown Traverse City and tasting rooms clustered along Center Road and Peninsula Drive. Leelanau rewards a longer scenic day — compare both peninsula trail planners before you choose."
           }
         },
         {
@@ -289,7 +437,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "name": "Do I need a wine tour on Old Mission?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not required, but a private driver helps when your group wants to taste freely. Compare operators on wine tour guides and Old Mission\u2013specific guide pages, then book through wine tours."
+            "text": "Not required, but a private driver helps when your group wants to taste freely. Compare operators on wine tour guides and Old Mission–specific guide pages, then book through wine tours or the quote button on this page."
           }
         },
         {
@@ -297,7 +445,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
           "name": "Where can I eat or drink beer on Old Mission?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Jolly Pumpkin Restaurant & Brewery on Peninsula Drive is a full-service dining and artisan beer stop among the vineyards. Downtown Traverse City adds more brewery and cidery options after you leave the peninsula."
+            "text": "Jolly Pumpkin Restaurant & Brewery on Peninsula Drive is a full-service dining and artisan beer stop among the vineyards. In our amenity data, Bowers Harbor lists seasonal food trucks and Left Foot Charley lists food pop-ups — use the Food on site filter when those tags matter."
           }
         }
       ]
@@ -318,205 +466,284 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       <li><a href="/plan-your-day">Plan Your Day</a></li>
       <li><a href="/wine-tours" class="nav-cta">Book a Tour</a></li>
     </ul>
-    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
   </div>
 </nav>
 <section class="page-hero">
   <div class="page-hero-bg" style="background-image: url('/vineyard.jpg');"></div>
   <div class="page-hero-content">
-    <div class="page-hero-tag">11 Wineries</div>
-    <h1><em>Old Mission Peninsula</em> Wineries</h1>
-    <p class="page-hero-desc">Stretching 18 miles into Grand Traverse Bay along the 45th parallel, Old Mission Peninsula is home to some of Michigan's...</p>
+    <div class="page-hero-tag">11 Wineries · Trail Planner</div>
+    <h1><em>Old Mission Peninsula</em> Wine Trail</h1>
+    <p class="page-hero-desc">Filter the compact bay-to-bay wine trail, pin tasting rooms on the shared map, and load a suggested loop into Plan Your Day.</p>
   </div>
 </section>
 <div class="breadcrumbs">
   <a href="/">Home</a><span>›</span>
   <a href="/wineries/">Wineries</a><span>›</span>
-  <span class="current">Old Mission Peninsula Peninsula</span>
+  <span class="current">Old Mission Peninsula</span>
 </div>
-<div class="winery-section">
-  <p class="section-intro">Stretching 18 miles into Grand Traverse Bay along the 45th parallel, Old Mission Peninsula is home to some of Michigan's finest wineries. The narrow peninsula's unique microclimate. Moderated by water on both sides. Produces exceptional Riesling, Pinot Noir, and Chardonnay. Use the guide below, then browse each estate card.</p>
 
-  <div class="omp-guide">
+<section class="pen-intro" aria-label="Trail planner intro">
+  <p>This page is the interactive Old Mission Peninsula wine trail planner — filter stops, use the shared Leaflet map, load a suggested loop into <a class="body-link" href="/plan-your-day">Plan Your Day</a>, or request a driver quote. For every Traverse City tasting room on both peninsulas, start at the <a class="body-link" href="/wineries/">Traverse City wineries directory</a>. Sibling trail: <a class="body-link" href="/leelanau-peninsula">Leelanau Peninsula trail planner</a>.</p>
+  <div class="jump-links">
+    <a href="/wineries/?area=old-mission">Directory · Old Mission Peninsula filter</a>
+    <a href="/winery-map">Full winery map</a>
+    <a href="/journal/best-lake-view-wineries-traverse-city">Lake &amp; bay view guide</a>
+    <a href="/wine-tour-guides/old-mission-peninsula">Tour operators</a>
+    <a href="#suggested-loops">Suggested loops</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</section>
+
+<div class="ptp-wrap" data-peninsula-trail="old-mission">
+  <div class="hub-filter-bar">
+    <div class="hub-filter-row" role="group" aria-label="Filter trail stops">
+      <span class="hub-filter-label">Filters</span>
+      <button type="button" class="filter-btn" data-ptp-attr="sparkling" aria-pressed="false">Sparkling (4)</button>
+      <button type="button" class="filter-btn" data-ptp-attr="food" aria-pressed="false">Food on site (2)</button>
+      <label class="hub-open-today"><input type="checkbox" id="ptpOpenToday"> Open today</label>
+    </div>
+  </div>
+  <p class="results-count" id="ptpCount">11 stops</p>
+  <div class="hub-finder-layout">
+    <div id="ptpMap" role="region" aria-label="Old Mission Peninsula wine trail map"></div>
+    <div>
+      <div class="cards-grid" id="ptpGrid">
+    <article class="ptp-card venue-card" data-hours="Daily 11am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="2-lads-winery" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>2 Lads Winery</h3>
+        <p>A sleek, contemporary winery near the tip of Old Mission Peninsula, 2 Lads is known for its modern aesthetic, small-production wines, and…</p>
+        <div class="venue-tags"><span class="venue-tag">Cabernet Franc</span><span class="venue-tag">Pinot Noir</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/2-lads-winery" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="2-lads-winery" data-add-to-day-name="2 Lads Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Mon–Thu 1–7pm · Fri–Sat 12–8pm · Sun 12–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bonobo-winery" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Bonobo Winery</h3>
+        <p>A boutique winery focused on small-batch, handcrafted wines. Bonobo is known for its intimate tasting experience and commitment to…</p>
+        <div class="venue-tags"><span class="venue-tag">Pinot Noir</span><span class="venue-tag">Chardonnay</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/bonobo-winery" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="bonobo-winery" data-add-to-day-name="Bonobo Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Sun–Thu 11am–5pm · Fri–Sat 11am–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="bowers-harbor-vineyards" data-ptp-kind="winery" data-ptp-attrs="food">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Bowers Harbor Vineyards</h3>
+        <p>A beloved local favorite known for its friendly atmosphere and fun approach to wine. Bowers Harbor Vineyards produces approachable wines…</p>
+        <div class="venue-tags"><span class="venue-tag">Langley Chardonnay</span><span class="venue-tag">Pinot Grigio</span><span class="venue-tag venue-tag-attr">Food on site</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/bowers-harbor-vineyards" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="bowers-harbor-vineyards" data-add-to-day-name="Bowers Harbor Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Fri–Sat 11am–6pm · Sun–Thu 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="brys-estate" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Brys Estate Vineyard &amp; Winery</h3>
+        <p>Brys Estate is a modern, architecturally stunning winery with panoramic views of East Grand Traverse Bay. Their focus on small-lot,…</p>
+        <div class="venue-tags"><span class="venue-tag">Signature Red Blend</span><span class="venue-tag">Naked Chardonnay</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/brys-estate" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="brys-estate" data-add-to-day-name="Brys Estate Vineyard &amp; Winery" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Daily 11am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="chateau-chantal" data-ptp-kind="winery" data-ptp-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Chateau Chantal</h3>
+        <p>Perched atop one of the highest points on Old Mission Peninsula, Chateau Chantal combines a European-inspired estate with a bed &amp;…</p>
+        <div class="venue-tags"><span class="venue-tag">Sparkling Wine</span><span class="venue-tag">Cerise (Cherry Sparkling)</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/chateau-chantal" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="chateau-chantal" data-add-to-day-name="Chateau Chantal" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Sun–Thu 11am–5pm · Fri–Sat 11am–6pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="chateau-grand-traverse" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Chateau Grand Traverse</h3>
+        <p>Founded in 1974, Chateau Grand Traverse is the pioneer of northern Michigan winemaking. As the first to plant European vinifera grapes in…</p>
+        <div class="venue-tags"><span class="venue-tag">Riesling</span><span class="venue-tag">Ice Wine</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/chateau-grand-traverse" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="chateau-grand-traverse" data-add-to-day-name="Chateau Grand Traverse" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Sun–Thu 11am–6pm · Fri–Sat 11am–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="hawthorne-vineyards" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Hawthorne Vineyards</h3>
+        <p>Hawthorne Vineyards occupies one of the most dramatic ridge-top positions on Old Mission Peninsula, perched above Peninsula Drive with…</p>
+        <div class="venue-tags"><span class="venue-tag">Riesling</span><span class="venue-tag">Pinot Grigio</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/hawthorne-vineyards" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="hawthorne-vineyards" data-add-to-day-name="Hawthorne Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Sun–Mon 12–6pm · Tue–Sat 12–7pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="left-foot-charley" data-ptp-kind="winery" data-ptp-attrs="sparkling food">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Left Foot Charley</h3>
+        <p>Located in the historic Village at Grand Traverse Commons, Left Foot Charley is an urban winery known for natural winemaking, exceptional…</p>
+        <div class="venue-tags"><span class="venue-tag">Riesling</span><span class="venue-tag">Blaufränkisch</span><span class="venue-tag venue-tag-attr">Sparkling</span><span class="venue-tag venue-tag-attr">Food on site</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/left-foot-charley" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="left-foot-charley" data-add-to-day-name="Left Foot Charley" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Daily 9am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="mari-vineyards" data-ptp-kind="winery" data-ptp-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Mari Vineyards</h3>
+        <p>Mari Vineyards features a dramatic underground cellar built into the hillside and a focus on bold, terroir-driven wines. Their…</p>
+        <div class="venue-tags"><span class="venue-tag">Sangiovese Blends</span><span class="venue-tag">Bestow Dessert Wine</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/mari-vineyards" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="mari-vineyards" data-add-to-day-name="Mari Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Daily 10am–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="peninsula-cellars" data-ptp-kind="winery" data-ptp-attrs="">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Peninsula Cellars</h3>
+        <p>Housed in a charming 1896 one-room schoolhouse, Peninsula Cellars brings a warm, family-friendly atmosphere to the Old Mission wine trail.…</p>
+        <div class="venue-tags"><span class="venue-tag">Gewürztraminer</span><span class="venue-tag">Pinot Grigio</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/peninsula-cellars" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="peninsula-cellars" data-add-to-day-name="Peninsula Cellars" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="ptp-card venue-card" data-hours="Mon 12–5pm · Thu 12–5pm · Fri 11am–5pm · Sat 11am–5pm · Sun 12–5pm" data-hours-status="verified" data-hours-checked="2026-12-08" data-hours-slug="tabone-vineyards" data-ptp-kind="winery" data-ptp-attrs="sparkling">
+      <div class="venue-card-img wine">🍷</div>
+      <div class="venue-card-body">
+        <div class="venue-area">Old Mission</div>
+        <h3>Tabone Vineyards</h3>
+        <p>Tabone Vineyards is a small-batch estate winery with roots stretching back more than 30 years on Old Mission Peninsula, making it one of…</p>
+        <div class="venue-tags"><span class="venue-tag">Riesling</span><span class="venue-tag">Pinot Blanc</span><span class="venue-tag venue-tag-attr">Sparkling</span></div>
+        <div class="ptp-card-actions">
+          <a href="/wineries/tabone-vineyards" class="venue-link">View details →</a>
+          <button type="button" class="my-day-add" data-add-to-day="tabone-vineyards" data-add-to-day-name="Tabone Vineyards" data-add-label="Add to my day" data-view-when-added="true" data-view-label="View my day" aria-pressed="false">Add to my day</button>
+        </div>
+      </div>
+    </article>
+
+      </div>
+      <p class="hub-finder-empty" id="ptpEmpty" hidden>No stops match those filters. Clear a filter or turn off Open today.</p>
+    </div>
+  </div>
+</div>
+
+<section class="route-section" id="suggested-loops">
+  <h2>Suggested loop routes</h2>
+  <p>Built from venues already on this trail. Add a loop to My day to open <a class="body-link" href="/plan-your-day">Plan Your Day</a> with those stops loaded — then request a driver quote from the planner or the band below.</p>
+  <div class="route-grid">
+    <article class="route-card" id="omp-first">
+      <div class="route-meta">3 stops</div>
+      <h3>First-timer compact day</h3>
+      <p>Pioneer Riesling, a mid-peninsula estate, and ridge-top sparkling — three stops with short Center Road hops.</p>
+      <p style="font-size:0.82rem;color:var(--text-light);margin-top:-6px;">Chateau Grand Traverse, Brys Estate Vineyard &amp; Winery, Chateau Chantal</p>
+      <div class="route-actions">
+        <button type="button" data-add-route data-route-stops="chateau-grand-traverse,brys-estate,chateau-chantal">Add to My day</button>
+        <a href="/plan-your-day?stops=chateau-grand-traverse,brys-estate,chateau-chantal">Open in Plan Your Day</a>
+      </div>
+    </article>
+    <article class="route-card" id="omp-views">
+      <div class="route-meta">4 stops</div>
+      <h3>Reds &amp; tip-of-peninsula views</h3>
+      <p>Mari’s underground cellar, Brys reds, 2 Lads near the tip, then Chateau Chantal. Confirm tip drive time and closings.</p>
+      <p style="font-size:0.82rem;color:var(--text-light);margin-top:-6px;">Mari Vineyards, Brys Estate Vineyard &amp; Winery, 2 Lads Winery, Chateau Chantal</p>
+      <div class="route-actions">
+        <button type="button" data-add-route data-route-stops="mari-vineyards,brys-estate,2-lads-winery,chateau-chantal">Add to My day</button>
+        <a href="/plan-your-day?stops=mari-vineyards,brys-estate,2-lads-winery,chateau-chantal">Open in Plan Your Day</a>
+      </div>
+    </article>
+    <article class="route-card" id="omp-half">
+      <div class="route-meta">3 stops</div>
+      <h3>Southern half-day</h3>
+      <p>Schoolhouse Peninsula Cellars, Bowers Harbor, then Left Foot Charley in the Commons as an in-town coda.</p>
+      <p style="font-size:0.82rem;color:var(--text-light);margin-top:-6px;">Peninsula Cellars, Bowers Harbor Vineyards, Left Foot Charley</p>
+      <div class="route-actions">
+        <button type="button" data-add-route data-route-stops="peninsula-cellars,bowers-harbor-vineyards,left-foot-charley">Add to My day</button>
+        <a href="/plan-your-day?stops=peninsula-cellars,bowers-harbor-vineyards,left-foot-charley">Open in Plan Your Day</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+  <div class="pen-guide">
     <h2>Why Old Mission Peninsula Anchors Traverse City Wine Country</h2>
-    <p>Old Mission Peninsula stretches roughly 18 miles into Grand Traverse Bay along the 45th parallel. The same latitude band often cited alongside classic cool-climate wine regions. Water on both sides moderates the vineyards, which is why Riesling, Pinot Noir, Chardonnay, sparkling wine, and orchard-adjacent specialties thrive here. For many first-time visitors, this peninsula is the clearest one-day introduction to Michigan wine: shorter hops between tasting rooms than <a class="body-link" href="/leelanau-peninsula">Leelanau</a>, and an easy return to downtown lodging.</p>
-    <p>Use this page as the planning spine. The cards below link to each winery detail page. Filter the full <a class="body-link" href="/wineries/?area=old-mission">Traverse City wineries directory for Old Mission</a> (map + open today), including <a class="body-link" href="/wineries/?area=old-mission&amp;attr=lodging">OMP rooms with on-site lodging</a>. For chauffeured itineraries, compare operators on <a class="body-link" href="/wine-tours">wine tours</a> and the deeper operator notes in <a class="body-link" href="/wine-tour-guides/">wine tour guides</a>, including the focused <a class="body-link" href="/wine-tour-guides/old-mission-peninsula">Old Mission Peninsula tour guides</a> page. Self-builders can mix stops in <a class="body-link" href="/plan-your-day">Plan Your Day</a> alongside <a class="body-link" href="/cideries/">cideries</a> and <a class="body-link" href="/breweries/">breweries</a> when the group wants more than grape wine.</p>
+    <p>Old Mission Peninsula stretches roughly 18 miles into Grand Traverse Bay along the 45th parallel. Water on both sides moderates the vineyards, which is why Riesling, Pinot Noir, Chardonnay, sparkling wine, and orchard-adjacent specialties thrive here. For many first-time visitors, this peninsula is the clearest one-day introduction to Michigan wine: shorter hops between tasting rooms than <a class="body-link" href="/leelanau-peninsula">Leelanau</a>, and an easy return to downtown lodging.</p>
+    <p>Use the filterable map above as the planning spine. Each card links to a winery detail page. For the full two-peninsula directory that owns the head term “Traverse City wineries,” browse <a class="body-link" href="/wineries/?area=old-mission">Traverse City wineries — Old Mission filter</a>. Ridge and bay scenery write-ups live on <a class="body-link" href="/journal/best-lake-view-wineries-traverse-city">wineries with lake and bay views</a> (amenity-verified lake-view tags in our data are still sparse on Old Mission — we only filter what amenities or known-for fields confirm).</p>
 
     <h2>How to Route Center Road and Peninsula Drive</h2>
-    <p>Most Old Mission days run north from Traverse City along Center Road (M-37), with optional dips to Peninsula Drive for bay-side addresses. Start earlier than you think: several rooms open mid-morning on weekdays, while Sunday hours often start at noon. Build two to four confirmed stops rather than racing eleven doors. Quality conversations beat a blur of stickers.</p>
+    <p>Most Old Mission days run north from Traverse City along Center Road (M-37), with optional dips to Peninsula Drive for bay-side addresses. Start earlier than you think: several rooms open mid-morning on weekdays, while Sunday hours often start at noon. Build two to four confirmed stops rather than racing every door.</p>
     <ul>
-      <li><strong>Pioneer and panoramic estates:</strong> <a class="body-link" href="/wineries/chateau-grand-traverse">Chateau Grand Traverse</a> (founded 1974; Riesling, ice wine, late-harvest Riesling) and ridge-top <a class="body-link" href="/wineries/chateau-chantal">Chateau Chantal</a> (sparkling wine, Cerise cherry sparkling, Chardonnay, Pinot Noir) set the classic OMP tone.</li>
-      <li><strong>Modern glass and bay views:</strong> <a class="body-link" href="/wineries/brys-estate">Brys Estate</a> brings a contemporary tasting room, signature reds, Naked Chardonnay, and craft spirits context; <a class="body-link" href="/wineries/2-lads-winery">2 Lads</a> near the tip emphasizes Cabernet Franc, Pinot Noir, and Grüner with dramatic bay vistas.</li>
-      <li><strong>Approachable and creative:</strong> <a class="body-link" href="/wineries/bowers-harbor-vineyards">Bowers Harbor Vineyards</a> is known for Langley Chardonnay, rosés, and a welcoming local favorite vibe; <a class="body-link" href="/wineries/peninsula-cellars">Peninsula Cellars</a> pours in an 1896 schoolhouse with Gewürztraminer, Pinot Grigio, cherry wine, and Riesling.</li>
-      <li><strong>Italian hillside and boutique rooms:</strong> <a class="body-link" href="/wineries/mari-vineyards">Mari Vineyards</a> features a large underground cellar and Sangiovese-minded blends; <a class="body-link" href="/wineries/bonobo-winery">Bonobo Winery</a> keeps a small-batch, intimate pace with Pinot Noir, Chardonnay, and Pinot Meunier.</li>
-      <li><strong>Seasonal and ridge estates:</strong> <a class="body-link" href="/wineries/hawthorne-vineyards">Hawthorne Vineyards</a> lists daily 12–6pm seasonal hours with Riesling and Pinot family wines; <a class="body-link" href="/wineries/tabone-vineyards">Tabone Vineyards</a> is a small-batch estate often open Thu–Sun 12–5pm seasonally. Call before you go.</li>
-      <li><strong>Urban OMP producer in town:</strong> <a class="body-link" href="/wineries/left-foot-charley">Left Foot Charley</a> sits at Grand Traverse Commons rather than on Center Road, with Riesling, Blaufränkisch, pét-nat, and cider. A strong downtown coda after peninsula driving.</li>
+      <li><strong>Pioneer and panoramic estates:</strong> <a class="body-link" href="/wineries/chateau-grand-traverse">Chateau Grand Traverse</a> and ridge-top <a class="body-link" href="/wineries/chateau-chantal">Chateau Chantal</a>.</li>
+      <li><strong>Modern glass and tip stops:</strong> <a class="body-link" href="/wineries/brys-estate">Brys Estate</a> and <a class="body-link" href="/wineries/2-lads-winery">2 Lads</a>.</li>
+      <li><strong>Approachable and creative:</strong> <a class="body-link" href="/wineries/bowers-harbor-vineyards">Bowers Harbor Vineyards</a> and schoolhouse <a class="body-link" href="/wineries/peninsula-cellars">Peninsula Cellars</a>.</li>
+      <li><strong>Italian hillside and boutique rooms:</strong> <a class="body-link" href="/wineries/mari-vineyards">Mari Vineyards</a> and <a class="body-link" href="/wineries/bonobo-winery">Bonobo Winery</a>.</li>
+      <li><strong>Seasonal ridge estates:</strong> <a class="body-link" href="/wineries/hawthorne-vineyards">Hawthorne Vineyards</a> and <a class="body-link" href="/wineries/tabone-vineyards">Tabone Vineyards</a> — call before you go.</li>
+      <li><strong>Urban OMP producer in town:</strong> <a class="body-link" href="/wineries/left-foot-charley">Left Foot Charley</a> at Grand Traverse Commons.</li>
     </ul>
 
     <h2>What the Peninsula Actually Pours</h2>
-    <p>Cool-climate whites lead many flights: Riesling in dry through late-harvest and ice-wine expressions at estates such as Chateau Grand Traverse; Pinot Grigio and Gewürztraminer at Peninsula Cellars and Brys; Chardonnay styles from oak-kissed to “naked” at Brys and Bowers Harbor. Sparkling wine is a Chateau Chantal signature (including Cerise). Reds reward patience in warmer vintages. Pinot Noir at Chantal, Bonobo, and 2 Lads; Cabernet Franc at 2 Lads; Italian-leaning blends at Mari. Fruit wines and cherry specialties still appear because this is cherry country as much as grape country.</p>
-    <p>Fees and flight menus change. Our winery data records hours and house strengths, not a live price sheet. Ask each tasting room for current tasting fees, waive policies, and reservation rules. Peak summer Saturdays book out; shoulder-season weekdays often feel more conversational.</p>
+    <p>Cool-climate whites lead many flights: Riesling in dry through late-harvest and ice-wine expressions at estates such as Chateau Grand Traverse; Pinot Grigio and Gewürztraminer at Peninsula Cellars and Brys; Chardonnay styles from oak-kissed to “naked” at Brys and Bowers Harbor. Sparkling wine is a Chateau Chantal signature (wineStyles-tagged), with Mari and Tabone also tagged for sparkling in our dataset. Reds reward patience in warmer vintages — Pinot Noir, Cabernet Franc, and Italian-leaning blends at Mari.</p>
+    <p>Fees and flight menus change. Our winery data records hours and house strengths, not a live price sheet. Ask each tasting room for current tasting fees, waive policies, and reservation rules.</p>
 
-    <h2>Food, Beer, and Non-Wine Stops on the Same Map</h2>
-    <p><a class="body-link" href="/breweries/jolly-pumpkin">Jolly Pumpkin Restaurant &amp; Brewery</a> on Peninsula Drive is the peninsula's full-service restaurant and artisan brewery. Wild-fermented and oak-aged ales plus a real dining room when your group needs lunch between vineyards. After you return to town, <a class="body-link" href="/cideries/taproot-cider-house">Taproot Cider House</a>, <a class="body-link" href="/cideries/left-foot-charley-cider">Left Foot Charley cider</a>, and downtown brewpubs extend the craft day without another peninsula loop.</p>
-    <p>If cider is a priority, keep Leelanau orchard stops (<a class="body-link" href="/cideries/tandem-ciders">Tandem</a>, <a class="body-link" href="/cideries/suttons-bay-ciders">Suttons Bay Ciders</a>, <a class="body-link" href="/cideries/bel-lago-cidery">Bel Lago</a>) for a second day so Old Mission stays focused. The <a class="body-link" href="/cideries/">cideries hub</a> and <a class="body-link" href="/breweries/">breweries directory</a> help you split the itinerary cleanly.</p>
-
-    <h2>Sample Day Structures (Adjust to Open Hours)</h2>
-    <p><strong>First-timer compact day:</strong> Late-morning flight at <a class="body-link" href="/wineries/chateau-grand-traverse">Chateau Grand Traverse</a>, lunch or beer at <a class="body-link" href="/breweries/jolly-pumpkin">Jolly Pumpkin</a>, afternoon views at <a class="body-link" href="/wineries/chateau-chantal">Chateau Chantal</a> or <a class="body-link" href="/wineries/brys-estate">Brys Estate</a>, then downtown dinner. Book a driver via <a class="body-link" href="/wine-tours">wine tours</a> if everyone wants to taste.</p>
-    <p><strong>Design-and-view day:</strong> <a class="body-link" href="/wineries/2-lads-winery">2 Lads</a> near the tip, <a class="body-link" href="/wineries/mari-vineyards">Mari</a> for the underground cellar story, <a class="body-link" href="/wineries/bowers-harbor-vineyards">Bowers Harbor</a> for a lighter social stop, optional boutique pour at <a class="body-link" href="/wineries/bonobo-winery">Bonobo</a>. Confirm tip-of-peninsula drive time and closing hours. Several rooms wind down at 5–6pm.</p>
-    <p><strong>Schoolhouse and seasonal estates:</strong> <a class="body-link" href="/wineries/peninsula-cellars">Peninsula Cellars</a>, then call ahead for <a class="body-link" href="/wineries/hawthorne-vineyards">Hawthorne</a> and <a class="body-link" href="/wineries/tabone-vineyards">Tabone</a> before committing the miles. Finish at <a class="body-link" href="/wineries/left-foot-charley">Left Foot Charley</a> in the Commons if you want urban natural wine and cider without more Center Road driving.</p>
+    <h2>Food, Beer, and Winter Hours</h2>
+    <p>On-site food tags in our data currently cover seasonal food trucks at Bowers Harbor and food pop-ups at Left Foot Charley — use the Food on site filter above when those tags matter. <a class="body-link" href="/breweries/jolly-pumpkin">Jolly Pumpkin Restaurant &amp; Brewery</a> on Peninsula Drive remains the full-service dining and artisan beer stop among the vineyards.</p>
+    <p>Winter shortens daylight and schedules. Prefer <strong>Open today</strong> (verified hours only) or the <a class="body-link" href="/wineries-open-in-winter">wineries open in winter</a> planner, and re-check phones after storms.</p>
 
     <h2>Tour Guides Versus Self-Drive</h2>
-    <p>Self-drive works when one adult stays sober, parking is available, and you keep the stop count modest. Guided options shine for celebrations, multi-couple groups, and winter roads. Read <a class="body-link" href="/wine-tour-guides/how-to-choose">how to choose a wine tour guide</a>, skim vehicle fits on <a class="body-link" href="/wine-tour-guides/limo-bus-tours">limo and bus tours</a> and <a class="body-link" href="/wine-tour-guides/private-group-tours">private group tours</a>, then shortlist OMP-savvy operators through <a class="body-link" href="/wine-tour-guides/old-mission-peninsula">Old Mission guides</a> and the <a class="body-link" href="/wine-tour-guides/">guides hub</a>. Deposit, cancellation, and tasting-fee policies belong to each operator. Get them in writing.</p>
-    <p>Weather and season change the peninsula's personality. Summer brings full hours and crowds; fall harvest energy; winter shorter daylight and leaner schedules. Pair this page with seasonal journal guidance and always re-check hours on the winery sites or phones listed on each detail page. Lodging and broader trip logistics sit under <a class="body-link" href="/plan-your-visit">visitor guide</a> and <a class="body-link" href="/where-to-stay">where to stay</a>.</p>
-  </div>
-<div class="winery-grid">
-<a href="/wineries/chateau-grand-traverse" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/vineyard.jpg'); background-size: cover; background-position: center"></div><span class="winery-badge">Featured</span></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Chateau Grand Traverse</h3>
-    <div class="winery-type">Estate Winery & Tasting Room</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 12239 Center Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 10am–6pm · Sun 12–5pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/peninsula-cellars" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/wineglasses.jpg'); background-size: cover; background-position: center 30%"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Peninsula Cellars</h3>
-    <div class="winery-type">Family Owned Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 11480 Center Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 10am–6pm · Sun 12–6pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/chateau-chantal" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/grapes.jpg'); background-size: cover; background-position: center"></div><span class="winery-badge">Featured</span></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Chateau Chantal</h3>
-    <div class="winery-type">Winery & B&B Inn</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 15900 Rue de Vin</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 11am–7pm · Sun 12–6pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/brys-estate" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/cheers.jpg'); background-size: cover; background-position: center"></div><span class="winery-badge">Featured</span></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Brys Estate Vineyard & Winery</h3>
-    <div class="winery-type">Estate Vineyard & Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 3309 Blue Water Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 11am–6pm · Sun 12–6pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/bowers-harbor-vineyards" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/winery-placeholder.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Bowers Harbor Vineyards</h3>
-    <div class="winery-type">Vineyard & Tasting Room</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 2896 Bowers Harbor Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 10:30am–6pm · Sun 12–6pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/2-lads-winery" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/vineyard.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">2 Lads Winery</h3>
-    <div class="winery-type">Modern Estate Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 16985 Smokey Hollow Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 12–6pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/mari-vineyards" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/wineglasses.jpg'); background-size: cover; background-position: center 30%"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Mari Vineyards</h3>
-    <div class="winery-type">Estate Winery & Underground Cellar</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 8175 Center Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 12–6pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/bonobo-winery" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/grapes.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Bonobo Winery</h3>
-    <div class="winery-type">Boutique Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 12011 Center Rd</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 11am–6pm · Sun 12–5pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/left-foot-charley" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/cheers.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Left Foot Charley</h3>
-    <div class="winery-type">Urban Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 806 Red Dr</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Mon–Sat 12–8pm · Sun 12–6pm</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/hawthorne-vineyards" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/winery-placeholder.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Hawthorne Vineyards</h3>
-    <div class="winery-type">Estate Vineyard & Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 1000 Camino Maria Dr</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Daily 12–6pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
-<a href="/wineries/tabone-vineyards" class="winery-card">
-  <div class="winery-img"><div class="winery-img-inner" style="background-image: url('/vineyard.jpg'); background-size: cover; background-position: center"></div></div>
-  <div class="winery-info">
-    <h3 class="winery-name">Tabone Vineyards</h3>
-    <div class="winery-type">Small-Batch Estate Winery</div>
-    <div class="winery-details">
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> 14916 Peninsula Dr</div>
-      <div class="winery-detail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Thu–Sun 12–5pm (seasonal)</div>
-    </div>
-    <span class="winery-link">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-  </div>
-</a>
+    <p>Self-drive works when one adult stays sober and you keep the stop count modest. Guided options shine for celebrations and winter roads. Compare operators on <a class="body-link" href="/wine-tour-guides/old-mission-peninsula">Old Mission tour guides</a> and the <a class="body-link" href="/wine-tour-guides/">guides hub</a>, then book through <a class="body-link" href="/wine-tours">wine tours</a>.</p>
   </div>
 
-  <div class="omp-guide">
-    <h2>After the Cards: Lock the Details</h2>
-    <p>Each card above opens a dedicated winery page with address, listed hours, amenities, and deeper notes grounded in our winery data. Cross-check against <a class="body-link" href="/wineries/">the full wineries directory</a> if you are also browsing Leelanau estates the same week. When your group wants a single booking conversation instead of six phone calls, start with <a class="body-link" href="/wine-tours">Traverse City wine tours</a> and the comparison articles in <a class="body-link" href="/wine-tour-guides/">wine tour guides</a>.</p>
-    <p>Old Mission is compact enough to feel complete in one focused day and rich enough to reward a second visit for the rooms you skipped. Keep the hero of day one on bay views and Riesling; save Commons natural wine at Left Foot Charley, seasonal ridge estates, or a Jolly Pumpkin dinner for the version of the trip that matches your season and stamina.</p>
 
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq-item"><h3>How many wineries are on Old Mission Peninsula?</h3><p>This guide lists eleven Old Mission–area producers on the map below, from estate pioneers like Chateau Grand Traverse to boutique rooms such as Bonobo and seasonal estates like Tabone and Hawthorne. Always confirm open hours before you drive.</p></div>
-    <div class="faq-item"><h3>Is Old Mission better than Leelanau for a first visit?</h3><p>Old Mission is usually the easier first peninsula: shorter drives from downtown Traverse City and tasting rooms clustered along Center Road and Peninsula Drive. Leelanau rewards a longer scenic day. Compare both peninsula pages before you choose.</p></div>
-    <div class="faq-item"><h3>Do I need a wine tour on Old Mission?</h3><p>Not required, but a private driver helps when your group wants to taste freely. Compare operators on <a class="body-link" href="/wine-tour-guides/">wine tour guides</a> and <a class="body-link" href="/wine-tour-guides/old-mission-peninsula">Old Mission–specific guide pages</a>, then book through <a class="body-link" href="/wine-tours">wine tours</a>.</p></div>
-    <div class="faq-item"><h3>Where can I eat or drink beer on Old Mission?</h3><p><a class="body-link" href="/breweries/jolly-pumpkin">Jolly Pumpkin Restaurant &amp; Brewery</a> on Peninsula Drive is a full-service dining and artisan beer stop among the vineyards. Downtown Traverse City adds more brewery and cidery options after you leave the peninsula.</p></div>
-  </div>
-</div>
+<section class="faq-block" id="faq"><div class="faq-inner"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How many wineries are on Old Mission Peninsula?</h3><p>This trail planner lists 11 Old Mission–area producers on the map, from estate pioneers like Chateau Grand Traverse to boutique rooms such as Bonobo and seasonal estates like Tabone and Hawthorne. Always confirm open hours before you drive.</p></div><div class="faq-item"><h3>Is Old Mission better than Leelanau for a first visit?</h3><p>Old Mission is usually the easier first peninsula: shorter drives from downtown Traverse City and tasting rooms clustered along Center Road and Peninsula Drive. Leelanau rewards a longer scenic day — compare both peninsula trail planners before you choose.</p></div><div class="faq-item"><h3>Do I need a wine tour on Old Mission?</h3><p>Not required, but a private driver helps when your group wants to taste freely. Compare operators on wine tour guides and Old Mission–specific guide pages, then book through wine tours or the quote button on this page.</p></div><div class="faq-item"><h3>Where can I eat or drink beer on Old Mission?</h3><p>Jolly Pumpkin Restaurant &amp; Brewery on Peninsula Drive is a full-service dining and artisan beer stop among the vineyards. In our amenity data, Bowers Harbor lists seasonal food trucks and Left Foot Charley lists food pop-ups — use the Food on site filter when those tags matter.</p></div></div></section>
+
+<section class="quote-band">
+  <h2>Want a driver for this peninsula?</h2>
+  <p>Tell us your party size and preferred stops. We route the quote with this page as the source and tag interest as Old Mission Peninsula wine trail.</p>
+  <button type="button" class="btn-primary" data-tour-quote data-tour-interest="Old Mission Peninsula wine trail" data-tour-label="Old Mission Peninsula wine trail">Get a driver quote</button>
+</section>
+
 <section class="newsletter">
   <div class="newsletter-inner">
     <h2>Stay Connected to Wine Country</h2>
@@ -528,7 +755,7 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours & Winery Guide</span></div>
+        <div class="logo"><span class="logo-main">Traverse City Wine</span><span class="logo-sub">Tours &amp; Winery Guide</span></div>
         <p>Practical guides to Traverse City wine country: wineries, tours, lodging, and day planning for Old Mission and Leelanau.</p>
       </div>
       <div class="footer-col"><h4>Explore</h4><ul>
@@ -540,9 +767,9 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
       </ul></div>
       <div class="footer-col"><h4>Plan Your Trip</h4><ul>
         <li><a href="/wine-tours">Wine Tours</a></li>
-        <li><a href="/where-to-stay">Hotels & Lodging</a></li>
+        <li><a href="/where-to-stay">Hotels &amp; Lodging</a></li>
         <li><a href="/plan-your-day">Plan Your Day</a></li>
-      <li><a href="/plan-your-visit">Visitor Guide</a></li>
+        <li><a href="/plan-your-visit">Visitor Guide</a></li>
         <li><a href="/about">About Us</a></li>
       </ul></div>
       <div class="footer-col"><h4>Resources</h4><ul>
@@ -563,6 +790,11 @@ p, li, td, th, label, blockquote { font-size: 1rem; line-height: 1.7; }
 const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
 </script>
+<script src="/js/venue-map-data.js"></script>
+<script src="/js/venue-hours-data.js"></script>
+<script src="/js/hours.js"></script>
+<script src="/js/my-day.js" defer></script>
+<script src="/js/peninsula-trail-planner.js" defer></script>
 <script src="/js/leads.js" defer></script>
 </body>
 </html>
